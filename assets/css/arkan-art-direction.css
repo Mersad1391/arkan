@@ -110,3 +110,16 @@ body.arkan-motion .brand-hero-panel:after{
 body.arkan-motion.motion-login .brand-hero-panel:after{animation-duration:14s!important}
 body.arkan-motion.motion-register .brand-hero-panel:after{animation-duration:7s!important}
 body.arkan-motion.motion-otp .brand-hero-panel:after{animation-duration:10s!important}
+
+
+/* USER REQUEST: image panels must contain absolutely no text or copy */
+body[class*="arkan-"] .brand-hero-panel > *,
+body[class*="arkan-forgot-"] .art > *,
+body[class*="arkan-forgot-"] .visual > *{
+ display:none!important;visibility:hidden!important;
+}
+body[class*="arkan-"] .page-footer{display:none!important}
+body[class*="arkan-forgot-"] .art,
+body[class*="arkan-forgot-"] .visual{
+ color:transparent!important;font-size:0!important;
+}
