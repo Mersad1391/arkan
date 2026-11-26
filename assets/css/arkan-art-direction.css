@@ -90,3 +90,23 @@ body.arkan-motion .brand-hero-panel{perspective:1100px!important;isolation:isola
 body.arkan-motion.motion-login .brand-hero-panel:after{animation-duration:14s!important}
 body.arkan-motion.motion-register .brand-hero-panel:after{animation-duration:7s!important}
 body.arkan-motion.motion-otp .brand-hero-panel:after{animation-duration:10s!important}
+
+
+/* Final photo overrides — keep all three demos on real photographic assets */
+body.arkan-creative .brand-hero-panel{
+ background-image:linear-gradient(180deg,rgba(18,10,42,.10),rgba(18,10,42,.42)),url("https://images.unsplash.com/photo-1578632767115-351597cf2477?auto=format&fit=crop&w=1800&q=90")!important;
+ background-size:cover!important;background-position:center!important;background-repeat:no-repeat!important;
+}
+body.arkan-education .brand-hero-panel{
+ background-image:linear-gradient(180deg,rgba(15,42,83,.08),rgba(15,42,83,.28)),url("https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=1800&q=90")!important;
+ background-size:cover!important;background-position:center!important;background-repeat:no-repeat!important;
+}
+body.arkan-motion .brand-hero-panel:after{
+ animation-name:arkanGlobeSpin!important;
+ animation-duration:14s!important;animation-timing-function:linear!important;animation-iteration-count:infinite!important;
+ animation-play-state:running!important;
+ transform-origin:center!important;
+}
+body.arkan-motion.motion-login .brand-hero-panel:after{animation-duration:14s!important}
+body.arkan-motion.motion-register .brand-hero-panel:after{animation-duration:7s!important}
+body.arkan-motion.motion-otp .brand-hero-panel:after{animation-duration:10s!important}
