@@ -1,0 +1,63 @@
+/* ARKAN Demo Art Direction — shared auth behavior, distinct visual identities */
+:root{--ad-ink:#f8fafc;--ad-muted:#94a3b8}
+body[class*="arkan-"]{min-height:100vh;transition:background .35s ease}
+body[class*="arkan-"] .top-header{width:min(1320px,calc(100% - 52px));margin:0 auto;padding:20px 0;border:0;background:transparent}
+body[class*="arkan-"] .brand-title,body[class*="arkan-"] .brand-title span:first-child{color:var(--ad-ink)}
+body[class*="arkan-"] .auth-container{width:100%;max-width:1320px;min-height:calc(100vh - 145px);margin:0 auto 20px;padding:20px 26px 36px;display:grid;grid-template-columns:minmax(390px,.94fr) minmax(420px,1.06fr);gap:clamp(26px,4.5vw,68px);align-items:stretch}
+body[class*="arkan-"] .glass-card{align-self:center;position:relative;z-index:2;padding:clamp(23px,3vw,40px);color:var(--ad-ink);background:var(--ad-card);border:1px solid var(--ad-line);border-radius:var(--ad-radius,24px);backdrop-filter:var(--ad-blur,none);box-shadow:var(--ad-shadow,0 22px 70px #0002)}
+body[class*="arkan-"] .glass-card .form-group label,body[class*="arkan-"] .glass-card .checkbox-label{color:var(--ad-muted)}
+body[class*="arkan-"] .tab-pills{background:var(--ad-tab-bg);border:1px solid var(--ad-line);border-radius:13px;padding:5px}
+body[class*="arkan-"] .tab-pill{color:var(--ad-muted);border-radius:9px}
+body[class*="arkan-"] .tab-pill.active{background:linear-gradient(120deg,var(--ad-primary),var(--ad-secondary));color:#fff;box-shadow:0 8px 22px color-mix(in srgb,var(--ad-primary),transparent 68%)}
+body[class*="arkan-"] .input-wrapper input{background:var(--ad-input);color:var(--ad-ink);border:1px solid var(--ad-line)}
+body[class*="arkan-"] .input-wrapper input::placeholder{color:var(--ad-muted)}
+body[class*="arkan-"] .btn-submit{background:linear-gradient(120deg,var(--ad-primary),var(--ad-secondary));color:#fff;border:0;border-radius:12px;box-shadow:0 10px 25px color-mix(in srgb,var(--ad-primary),transparent 72%)}
+body[class*="arkan-"] .btn-quick{background:var(--ad-input);border:1px solid var(--ad-line);color:var(--ad-ink);border-radius:11px}
+body[class*="arkan-"] .forgot-link{color:var(--ad-primary)}
+body[class*="arkan-"] .btn-admin-link{background:var(--ad-panel);border:1px solid var(--ad-line);color:var(--ad-ink);border-radius:11px}
+body[class*="arkan-"] .brand-hero-panel{position:relative;isolation:isolate;overflow:hidden;min-height:610px;padding:clamp(28px,4vw,56px);display:flex;flex-direction:column;justify-content:center;border-radius:var(--ad-hero-radius,26px);background-image:linear-gradient(180deg,var(--ad-image-top),var(--ad-image-bottom)),var(--ad-image);background-position:center;background-size:cover;box-shadow:var(--ad-hero-shadow,0 24px 80px #0002)}
+body[class*="arkan-"] .brand-hero-panel:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(135deg,color-mix(in srgb,var(--ad-primary),transparent 55%),transparent 65%);pointer-events:none}
+body[class*="arkan-"] .hero-heading{color:#fff;font-size:clamp(29px,3.5vw,47px);line-height:1.45;text-shadow:0 3px 24px #0009}
+body[class*="arkan-"] .gradient-txt{background:linear-gradient(90deg,#fff,var(--ad-secondary));background-clip:text;-webkit-background-clip:text;color:transparent}
+body[class*="arkan-"] .hero-description{color:#f5f6fa;text-shadow:0 2px 15px #0009}
+body[class*="arkan-"] .hero-tag{color:#fff;background:#07101d70;border-color:#ffffff55;backdrop-filter:blur(12px)}
+body[class*="arkan-"] .feature-pill{background:#07101d82;border:1px solid #ffffff38;backdrop-filter:blur(12px);border-radius:13px}
+body[class*="arkan-"] .feature-pill h4,body[class*="arkan-"] .feature-pill p{color:#fff}
+body[class*="arkan-"] .feature-pill-icon{background:var(--ad-primary);color:#fff}
+body[class*="arkan-"] .page-footer{color:var(--ad-muted);border-color:var(--ad-line)}
+/* Medical — clean clinical white, confident doctor portrait */
+body.arkan-medical{--ad-primary:#148b78;--ad-secondary:#8bd6c1;--ad-bg:#edf6f2;--ad-card:#fff;--ad-ink:#18352f;--ad-muted:#71847e;--ad-input:#f6faf8;--ad-line:#d9e8e1;--ad-tab-bg:#f1f7f4;--ad-panel:#e4f1eb;--ad-radius:25px;--ad-image:url("https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=1800&q=88");--ad-image-top:#092d2490;--ad-image-bottom:#061b18b8;--ad-shadow:0 22px 70px #194b3818;--ad-hero-radius:24px;background:linear-gradient(135deg,#f7fcf9,#e6f2ed)}
+body.arkan-medical .glass-card:after{content:"";position:absolute;top:0;right:0;width:5px;height:100%;background:linear-gradient(var(--ad-primary),var(--ad-secondary));border-radius:0 25px 25px 0}
+/* Creative — original ARKAN glassmorphism identity */
+body.arkan-creative{--ad-primary:#9b7bff;--ad-secondary:#06b6d4;--ad-bg:#090d18;--ad-card:linear-gradient(145deg,rgba(25,31,51,.95),rgba(13,19,33,.9));--ad-ink:#f8fafc;--ad-muted:#9aa8bd;--ad-input:rgba(15,23,42,.82);--ad-line:#9b7bff45;--ad-tab-bg:#ffffff0c;--ad-panel:#161c30;--ad-radius:24px;--ad-image:url("https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1800&q=88");--ad-image-top:#0b1020a8;--ad-image-bottom:#15102dd9;--ad-shadow:0 25px 90px #0009,0 0 50px #9b7bff18;--ad-hero-radius:26px;background:radial-gradient(circle at 15% 20%,#9b7bff28,transparent 32%),radial-gradient(circle at 88% 82%,#06b6d424,transparent 30%),#090d18}
+/* Corporate — editorial grid, warm ivory, architectural workplace */
+body.arkan-corporate{--ad-primary:#98784c;--ad-secondary:#d5bd91;--ad-bg:#f5f2eb;--ad-card:#fffdfa;--ad-ink:#292820;--ad-muted:#79766d;--ad-input:#f8f6f1;--ad-line:#e5dfd3;--ad-tab-bg:#f3f0e9;--ad-panel:#eee9df;--ad-radius:8px;--ad-image:url("https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1800&q=88");--ad-image-top:#211b1180;--ad-image-bottom:#211b11b8;--ad-hero-radius:7px;--ad-shadow:0 12px 45px #40331b12;background-color:#f5f2eb;background-image:linear-gradient(#e7e1d6 1px,transparent 1px),linear-gradient(90deg,#e7e1d6 1px,transparent 1px);background-size:48px 48px}
+body.arkan-corporate .auth-container{gap:clamp(45px,7vw,100px)}
+/* E-commerce — energetic product-led composition */
+body.arkan-commerce{--ad-primary:#e76b36;--ad-secondary:#ffb46c;--ad-bg:#fff5eb;--ad-card:#fff;--ad-ink:#332116;--ad-muted:#8a6d5c;--ad-input:#fffaf5;--ad-line:#f0ddcf;--ad-tab-bg:#fff3e8;--ad-panel:#fff0e3;--ad-radius:28px 8px 28px 8px;--ad-image:url("https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=1800&q=88");--ad-image-top:#32170735;--ad-image-bottom:#321707a8;--ad-hero-radius:30px 30px 100px 30px;--ad-shadow:0 25px 70px #9b51221c;background:radial-gradient(circle at 10% 10%,#ffdfc4,transparent 28%),#fff6ee}
+body.arkan-commerce .auth-container{grid-template-columns:minmax(390px,.88fr) minmax(470px,1.12fr);gap:24px}
+body.arkan-commerce .brand-hero-panel{background-position:center 58%}
+/* Motion — dark cinematic stage with animated orbit */
+body.arkan-motion{--ad-primary:#56a4ff;--ad-secondary:#b56dff;--ad-bg:#070914;--ad-card:rgba(16,20,39,.9);--ad-ink:#f5f7ff;--ad-muted:#a2aac5;--ad-input:#ffffff0d;--ad-line:#8c82ff55;--ad-tab-bg:#ffffff0c;--ad-panel:#11172b;--ad-radius:24px;--ad-image:url("https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1800&q=88");--ad-image-top:#10142b80;--ad-image-bottom:#080b18c9;--ad-hero-radius:28px;background:radial-gradient(circle at 50% 0%,#283a7655,transparent 38%),#070914}
+body.arkan-motion .brand-hero-panel{border:1px solid #6c9dff66}
+body.arkan-motion .brand-hero-panel:after{content:"";position:absolute;inset:9%;border:1px solid #8f79ff55;border-radius:50%;transform:rotate(-18deg) scale(1.1);box-shadow:0 0 60px #786bff33;pointer-events:none;animation:arkanOrbit 18s linear infinite}
+body.arkan-motion .glass-card{box-shadow:0 0 0 1px #5b9bff15,0 28px 90px #000b,0 0 60px #745dff22}
+@keyframes arkanOrbit{to{transform:rotate(342deg) scale(1.1)}}
+/* Education — bright campus blue and structured paper surface */
+body.arkan-education{--ad-primary:#386bc9;--ad-secondary:#69b9ed;--ad-bg:#edf4ff;--ad-card:#fff;--ad-ink:#1b3155;--ad-muted:#70819d;--ad-input:#f6f9ff;--ad-line:#d9e4f5;--ad-tab-bg:#f1f6ff;--ad-panel:#e4edff;--ad-radius:18px;--ad-image:url("https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1800&q=88");--ad-image-top:#102c5c70;--ad-image-bottom:#102c5cc2;--ad-hero-radius:18px;--ad-shadow:0 22px 70px #203f7614;background:linear-gradient(135deg,#eaf2ff,#f9fbff 55%,#e4efff)}
+body.arkan-education .tab-pills,body.arkan-education .btn-submit{border-radius:9px}
+/* Fintech — deep emerald terminal, luminous financial imagery */
+body.arkan-fintech{--ad-primary:#20b889;--ad-secondary:#7de0bd;--ad-bg:#071b1a;--ad-card:#102725;--ad-ink:#e9fff8;--ad-muted:#9bbcb4;--ad-input:#0b201e;--ad-line:#244741;--ad-tab-bg:#ffffff08;--ad-panel:#102725;--ad-radius:17px;--ad-image:url("https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&fit=crop&w=1800&q=88");--ad-image-top:#051d19a8;--ad-image-bottom:#041411e0;--ad-hero-radius:20px;background:radial-gradient(ellipse at 80% 5%,#0e65504a,transparent 35%),linear-gradient(145deg,#061412,#071d1a)}
+body.arkan-fintech .glass-card{background:linear-gradient(145deg,#12302b,#0d211f);border-color:#2c6659;box-shadow:0 25px 80px #0007,0 0 50px #20b88915}
+/* Real estate — warm stone and luxury architecture */
+body.arkan-estate{--ad-primary:#a8794d;--ad-secondary:#d9b58d;--ad-bg:#f4eee6;--ad-card:#fffdf9;--ad-ink:#30271f;--ad-muted:#817264;--ad-input:#faf6f0;--ad-line:#e8ddcf;--ad-tab-bg:#f6f0e8;--ad-panel:#eee4d8;--ad-radius:5px;--ad-image:url("https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1800&q=88");--ad-image-top:#291b0d55;--ad-image-bottom:#291b0dcc;--ad-hero-radius:4px;--ad-shadow:0 18px 55px #5e44251a;background:linear-gradient(120deg,#f5eee4,#e9dfd1)}
+body.arkan-estate .brand-hero-panel{min-height:660px}
+/* SaaS — crisp product-led cloud software */
+body.arkan-saas{--ad-primary:#586ee8;--ad-secondary:#62c8df;--ad-bg:#f2f5fb;--ad-card:#fff;--ad-ink:#202b43;--ad-muted:#71809a;--ad-input:#f7f9fd;--ad-line:#e0e6f0;--ad-tab-bg:#f3f6fc;--ad-panel:#e8edf8;--ad-radius:18px;--ad-image:url("https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1800&q=88");--ad-image-top:#17223bcc;--ad-image-bottom:#192d4ddd;--ad-hero-radius:20px;--ad-shadow:0 22px 65px #283b6415;background:linear-gradient(145deg,#f6f8fc,#e9eef8)}
+body.arkan-saas .brand-hero-panel{border-radius:20px}
+/* Beauty — editorial blush palette, portrait-led luxury */
+body.arkan-beauty{--ad-primary:#d66a9c;--ad-secondary:#f3b5c9;--ad-bg:#fff2f5;--ad-card:#fffdfd;--ad-ink:#482d3a;--ad-muted:#9a7888;--ad-input:#fff8fa;--ad-line:#f0dce5;--ad-tab-bg:#fff3f7;--ad-panel:#f8e6ed;--ad-radius:34px;--ad-image:url("https://images.unsplash.com/photo-1596462502278-27bfdc40348?auto=format&fit=crop&w=1800&q=88");--ad-image-top:#4a1f36a8;--ad-image-bottom:#351526d9;--ad-hero-radius:180px 180px 28px 28px;--ad-shadow:0 25px 70px #8c47611c;background:radial-gradient(circle at 8% 20%,#f9dbe6,transparent 34%),linear-gradient(135deg,#fff8fa,#fbeaf0)}
+body.arkan-beauty .brand-hero-panel{min-height:650px}
+@media(max-width:900px){body[class*="arkan-"] .auth-container{grid-template-columns:1fr;max-width:700px;min-height:0;padding:10px 18px 30px;gap:18px}body[class*="arkan-"] .brand-hero-panel{order:-1;min-height:420px}body[class*="arkan-"] .glass-card{width:100%}body[class*="arkan-"] .top-header{width:calc(100% - 36px)}}
+@media(max-width:560px){body[class*="arkan-"] .top-header{padding:13px 0}body[class*="arkan-"] .auth-container{padding:8px 13px 22px;gap:15px}body[class*="arkan-"] .brand-hero-panel{min-height:340px;padding:23px;border-radius:22px}body[class*="arkan-"] .glass-card{padding:21px 16px;border-radius:18px}body[class*="arkan-"] .tab-pill{font-size:.7rem;padding:8px 4px}body[class*="arkan-"] .feature-badge-row{gap:8px}}
+@media(prefers-reduced-motion:reduce){body.arkan-motion .brand-hero-panel:after{animation:none}}
