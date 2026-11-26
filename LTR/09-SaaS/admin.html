@@ -1,0 +1,1307 @@
+
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ARKAN Admin Console | 09-SaaS</title>
+
+  <!-- فونت وزیرمتن و آیکون‌های متریال -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+  
+  <style>
+    :root {
+      --bg-dark: #0a0e18;
+      --card-bg: rgba(18, 24, 38, 0.72);
+      --card-border: rgba(111, 124, 255, 0.22);
+      --primary-neon: #6f7cff;
+      --cyan-neon: #aab3ff;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --radius: 16px;
+      --blur-val: 20px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Vazirmatn', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      background-image: 
+        radial-gradient(circle at 15% 20%, rgba(111, 124, 255, 0.12) 0%, transparent 45%),
+        radial-gradient(circle at 85% 75%, rgba(170, 179, 255, 0.08) 0%, transparent 45%);
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+      display: flex;
+    }
+
+    /* سایدبار ناوبری */
+    .admin-sidebar {
+      width: 280px;
+      background: rgba(11, 15, 25, 0.96);
+      border-left: 1px solid var(--card-border);
+      padding: 24px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 100vh;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(20px);
+    }
+
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 22px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .brand-crown-img {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      object-fit: cover;
+      background: #000;
+      border: 1px solid rgba(111, 124, 255, 0.45);
+      box-shadow: 0 0 18px rgba(111, 124, 255, 0.5);
+    }
+
+    .brand-info h2 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .brand-info span {
+      font-size: 0.74rem;
+      color: var(--cyan-neon);
+      font-weight: 500;
+    }
+
+    .nav-menu {
+      margin-top: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex-grow: 1;
+    }
+
+    .nav-label {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin: 12px 10px 4px;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: all 0.25s ease;
+    }
+
+    .nav-item:hover, .nav-item.active {
+      background: rgba(111, 124, 255, 0.15);
+      color: #fff;
+      border: 1px solid rgba(111, 124, 255, 0.3);
+    }
+
+    .nav-item.active {
+      background: linear-gradient(90deg, rgba(111, 124, 255, 0.3), rgba(170, 179, 255, 0.1));
+      border-right: 3px solid var(--primary-neon);
+      color: #6f7cff;
+      font-weight: 700;
+    }
+
+    /* ناحیه محتوای اصلی */
+    .admin-main {
+      flex: 1;
+      padding: 28px 36px;
+      overflow-y: auto;
+      max-width: calc(100vw - 280px);
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .cluster-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 20px;
+      background: rgba(111, 124, 255, 0.12);
+      border: 1px solid rgba(111, 124, 255, 0.28);
+      font-size: 0.74rem;
+      color: #6f7cff;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 18px;
+      border-radius: 12px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.25s ease;
+    }
+
+    .btn-glow-primary {
+      background: linear-gradient(135deg, #6f7cff, #aab3ff);
+      color: #fff;
+      box-shadow: 0 4px 18px rgba(111, 124, 255, 0.35);
+    }
+
+    .btn-glow-primary:hover {
+      box-shadow: 0 6px 24px rgba(111, 124, 255, 0.6);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline-glass {
+      background: rgba(255, 255, 255, 0.04);
+      border-color: var(--card-border);
+      color: var(--text-main);
+    }
+
+    .btn-outline-glass:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(111, 124, 255, 0.5);
+    }
+
+    /* کارت‌های آماری بالای صفحه */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .stat-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 18px;
+      padding: 20px;
+      backdrop-filter: blur(var(--blur-val));
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+    }
+
+    .stat-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      margin-bottom: 10px;
+    }
+
+    .stat-val {
+      font-size: 1.85rem;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 6px;
+    }
+
+    .stat-sub {
+      font-size: 0.74rem;
+      color: #10b981;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* چیدمان‌های گرید پنل‌ها */
+    .dashboard-two-cols {
+      display: grid;
+      grid-template-columns: 1fr 1.6fr;
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+
+    .panel-box {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      padding: 22px;
+      backdrop-filter: blur(var(--blur-val));
+    }
+
+    .panel-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #fff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    /* سطرهای Authentication methods */
+    .method-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      margin-bottom: 10px;
+      transition: all 0.2s;
+    }
+
+    .method-row:hover {
+      border-color: rgba(111, 124, 255, 0.35);
+      background: rgba(255, 255, 255, 0.035);
+    }
+
+    /* سوییچ تعاملی */
+    .toggle-switch {
+      position: relative;
+      display: inline-block;
+      width: 44px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+
+    .toggle-switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background-color: #334155;
+      transition: .3s;
+      border-radius: 24px;
+    }
+
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 18px;
+      width: 18px;
+      left: 3px;
+      bottom: 3px;
+      background-color: white;
+      transition: .3s;
+      border-radius: 50%;
+    }
+
+    input:checked + .slider {
+      background: linear-gradient(135deg, #6f7cff, #aab3ff);
+    }
+
+    input:checked + .slider:before {
+      transform: translateX(20px);
+    }
+
+    /* بخش شخصی سازی شیشه */
+    .theme-color-palette {
+      display: flex;
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .palette-circle {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: transform 0.2s;
+    }
+
+    .palette-circle:hover, .palette-circle.active {
+      transform: scale(1.15);
+      border-color: #fff;
+    }
+
+    /* جدول نشست‌ها */
+    .table-container {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      padding: 22px;
+      backdrop-filter: blur(var(--blur-val));
+      margin-bottom: 24px;
+    }
+
+    .table-tools {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      gap: 16px;
+    }
+
+    .search-input-box {
+      position: relative;
+      flex: 1;
+      max-width: 380px;
+    }
+
+    .search-input-box input {
+      width: 100%;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 10px 14px 10px 38px;
+      color: #fff;
+      font-size: 0.84rem;
+      outline: none;
+    }
+
+    .search-input-box input:focus {
+      border-color: var(--primary-neon);
+      box-shadow: 0 0 14px rgba(111, 124, 255, 0.3);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      font-size: 18px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: right;
+    }
+
+    th {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      padding: 12px 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      font-weight: 600;
+    }
+
+    td {
+      padding: 14px;
+      font-size: 0.84rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    }
+
+    tr:hover td {
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .badge-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    .badge-active {
+      background: rgba(16, 185, 129, 0.15);
+      color: #10b981;
+    }
+
+    .badge-blocked {
+      background: rgba(239, 68, 68, 0.15);
+      color: #ef4444;
+    }
+
+    /* دکمه‌های آیکونی جدول */
+    .action-icon-btn {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      padding: 4px;
+      border-radius: 6px;
+      transition: color 0.2s;
+    }
+    .action-icon-btn:hover {
+      color: #fff;
+    }
+
+    /* پاپ‌آپ توست */
+    .toast-box {
+      position: fixed;
+      bottom: 24px;
+      left: 24px;
+      background: #182032;
+      border: 1px solid var(--primary-neon);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5), 0 0 20px rgba(168,85,247,0.3);
+      padding: 14px 20px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      z-index: 100;
+      transform: translateY(100px);
+      opacity: 0;
+      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .toast-box.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    /* مودال */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 99;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 480px;
+      background: #111726;
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      padding: 26px;
+    }
+  .arkan-mark{display:grid;place-items:center;font-size:1.4rem;font-weight:900;color:#fff;background:linear-gradient(135deg,#6f7cff,#aab3ff);border:1px solid #6f7cff!important;box-shadow:0 0 18px #6f7cff66!important}.admin-sidebar{border-color:#6f7cff55}.nav-item.active{border-right-color:#6f7cff;color:#6f7cff}.cluster-tag{color:#6f7cff;border-color:#6f7cff66;background:#6f7cff22}body{direction:ltr}.admin-sidebar{border-left:0;border-right:1px solid var(--card-border)}.admin-main{text-align:left}.nav-item.active{border-right:0;border-left:3px solid #6f7cff}table{text-align:left}.search-icon{left:auto;right:12px}.search-input-box input{padding:10px 38px 10px 14px}.toast-box{left:auto;right:24px}</style>
+</head>
+<body>
+
+  <!-- ================= سایدبار ناوبری آرکان ================= -->
+  <aside class="admin-sidebar">
+    <div>
+      <div class="brand-box">
+        <div class="brand-crown-img arkan-mark" aria-label="ARKAN">A</div>
+        <div class="brand-info">
+          <h2>آرکـان (ARKAN)</h2>
+          <span>Identity Admin Console</span>
+        </div>
+      </div>
+
+      <nav class="nav-menu">
+        <div class="nav-label">SYSTEM CONFIGURATION</div>
+        <a href="#overview" class="nav-item active">
+          <span class="material-symbols-outlined">dashboard</span>
+          <span>Dashboard</span>
+        </a>
+        <a href="#forms" class="nav-item">
+          <span class="material-symbols-outlined">fact_check</span>
+          <span>Registration Fields</span>
+        </a>
+        <a href="#protocols" class="nav-item">
+          <span class="material-symbols-outlined">tune</span>
+          <span>Authentication Methods</span>
+        </a>
+        <a href="#glass-settings" class="nav-item">
+          <span class="material-symbols-outlined">palette</span>
+          <span>Appearance Settings</span>
+        </a>
+        <a href="#sessions" class="nav-item">
+          <span class="material-symbols-outlined">group</span>
+          <span>Active Users & Sessions</span>
+        </a>
+        <a href="#logs" class="nav-item">
+          <span class="material-symbols-outlined">security</span>
+          <span>Security Logs</span>
+        </a>
+      </nav>
+    </div>
+
+    <!-- اطلاعات کاربر راهبر در پایین سایدبار -->
+    <div style="padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.06); display: flex; align-items: center; justify-content: space-between;">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <div style="width:34px; height:34px; border-radius:10px; background:rgba(139,92,246,0.2); border:1px solid rgba(139,92,246,0.4); display:flex; align-items:center; justify-content:center; color:#6f7cff;">
+          <span class="material-symbols-outlined" style="font-size:20px;">admin_panel_settings</span>
+        </div>
+        <div>
+          <div style="font-size:0.82rem; font-weight:700;">System Administrator</div>
+          <div style="font-size:0.72rem; color:var(--text-muted);">Administrator</div>
+        </div>
+      </div>
+      <a href="index.html" title="Sign out" style="color:var(--text-muted);"><span class="material-symbols-outlined" style="font-size:20px;">logout</span></a>
+    </div>
+  </aside>
+
+  <!-- ================= محتوای اصلی پنل ================= -->
+  <main class="admin-main">
+    
+    <!-- نوار بالا و عملیات Save -->
+    <header class="top-bar">
+      <div>
+        <div style="display:flex; align-items:center; gap:10px; margin-bottom:4px;">
+          <h1 style="font-size:1.4rem; font-weight:800; color:#fff;">ARKAN Admin Console</h1>
+          <span class="cluster-tag">Version 4.2</span>
+          <span style="font-size:0.75rem; color:#10b981; display:flex; align-items:center; gap:4px;">
+            <span style="width:8px; height:8px; border-radius:50%; background:#10b981;"></span>
+            Demo service active
+          </span>
+        </div>
+        <p style="font-size:0.8rem; color:var(--text-muted);">Manage the demo interface, authentication options, and user experience settings.</p>
+      </div>
+
+      <div class="header-actions">
+        <div style="display:flex; align-items:center; gap:16px; margin-left:12px; font-size:0.78rem; color:var(--text-muted);">
+          <span>Server response: <b style="color:var(--cyan-neon);">۲۴ms</b></span>
+          <span>Uptime: <b style="color:#fff;">۹۹.۹۸٪</b></span>
+        </div>
+        <button type="button" class="btn-action btn-outline-glass" id="btnDiscard">
+          <span class="material-symbols-outlined" style="font-size:18px;">restart_alt</span>
+          <span>Reset</span>
+        </button>
+        <button type="button" class="btn-action btn-glow-primary" id="btnSaveConfig">
+          <span class="material-symbols-outlined" style="font-size:18px;">save</span>
+          <span>Save changes</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ۱. ۴ کارت شاخص‌های کلیدی Status -->
+    <section class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-card-header">
+          <span>Total users</span>
+          <span class="material-symbols-outlined" style="color:#6f7cff;">groups</span>
+        </div>
+        <div class="stat-val">۱۲,۴۸۰</div>
+        <div class="stat-sub">↑ ۱۴.۲٪ رشد ماه جاری: ۱,۲۲۰ کاربر</div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-card-header">
+          <span>Successful daily sign-ins</span>
+          <span class="material-symbols-outlined" style="color:#aab3ff;">verified_user</span>
+        </div>
+        <div class="stat-val">۳,۹۲۰</div>
+        <div class="stat-sub">۹۹.۴٪ نرخ موفق • میانگین زمان توکن: ۰.۳ ثانیه</div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-card-header">
+          <span>Concurrent users</span>
+          <span class="material-symbols-outlined" style="color:#10b981;">hub</span>
+        </div>
+        <div class="stat-val" id="onlineCounter">۸۴۵</div>
+        <div class="stat-sub">● زنده • ترافیک وب‌سوکت: ۲.۱ MB/s</div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-card-header">
+          <span>Security alerts and blocked IPs</span>
+          <span class="material-symbols-outlined" style="color:#ef4444;">shield</span>
+        </div>
+        <div class="stat-val" style="color:#ef4444;">۶۴</div>
+        <div class="stat-sub" style="color:var(--text-muted);">🛡️ خودکار WAF • آخرین حمله: Brute-force ۴ دقیقه پیش</div>
+      </div>
+    </section>
+
+    <!-- ۲. ردیف Authentication methods + نمودار توزیع ترافیک -->
+    <div class="dashboard-two-cols">
+      
+      <!-- Authentication methods -->
+      <div class="panel-box" id="protocols">
+        <div class="panel-title">
+          <span>Authentication methods</span>
+          <span style="font-size:0.74rem; color:var(--cyan-neon);">Configure demo sign-in options</span>
+        </div>
+
+        <div class="method-row">
+          <div>
+            <div style="font-size:0.86rem; font-weight:700;">Password</div>
+            <div style="font-size:0.74rem; color:var(--text-muted);">Demo password option</div>
+          </div>
+          <label class="toggle-switch">
+            <input type="checkbox" checked class="protocol-toggle" data-name="Password">
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="method-row">
+          <div>
+            <div style="font-size:0.86rem; font-weight:700;">رمز یکبار مصرف (SMS OTP)</div>
+            <div style="font-size:0.74rem; color:var(--text-muted);">درگاه کاوه‌نگار / ملی‌پیامک</div>
+          </div>
+          <label class="toggle-switch">
+            <input type="checkbox" checked class="protocol-toggle" data-name="پیامک OTP">
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="method-row">
+          <div>
+            <div style="font-size:0.86rem; font-weight:700;">گوگل (Google SSO)</div>
+            <div style="font-size:0.74rem; color:var(--text-muted);">پروتکل امن OAuth 2.0 / OIDC</div>
+          </div>
+          <label class="toggle-switch">
+            <input type="checkbox" checked class="protocol-toggle" data-name="Google SSO">
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="method-row">
+          <div>
+            <div style="font-size:0.86rem; font-weight:700;">بیومتریک WebAuthn / Passkey</div>
+            <div style="font-size:0.74rem; color:var(--text-muted);">احراز بدون گذرواژه سخت‌افزاری</div>
+          </div>
+          <label class="toggle-switch">
+            <input type="checkbox" class="protocol-toggle" data-name="بیومتریک Passkey">
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div style="background:rgba(139,92,246,0.1); border:1px dashed rgba(139,92,246,0.3); border-radius:12px; padding:12px; display:flex; align-items:center; gap:10px; margin-top:12px;">
+          <span class="material-symbols-outlined" style="color:#6f7cff;">verified_user</span>
+          <div style="font-size:0.76rem; color:#6f7cff;">
+            <b>الزام احراز دو مرحله‌ای (2FA):</b> برای تمام حساب‌های دارای نقش ادمین و حساس‌تر الزامی است.
+          </div>
+        </div>
+      </div>
+
+      <!-- نمودار ترافیک هفتگی احراز هویت -->
+      <div class="panel-box">
+        <div class="panel-title">
+          <span>توزیع ترافیک هفتگی احراز هویت</span>
+          <div style="display:flex; gap:6px;">
+            <button type="button" class="btn-action btn-outline-glass" style="padding:3px 10px; font-size:0.74rem; background:rgba(139,92,246,0.2); border-color:#6f7cff;">هفتگی</button>
+            <button type="button" class="btn-action btn-outline-glass" style="padding:3px 10px; font-size:0.74rem;">ماهانه</button>
+            <button type="button" class="btn-action btn-outline-glass" style="padding:3px 10px; font-size:0.74rem;">سالیانه</button>
+          </div>
+        </div>
+        <div style="font-size:0.76rem; color:var(--text-muted); margin-bottom:12px;">مقایسه درخواست‌های OTP، رمز عبور مستقیم و ورود اجتماعی</div>
+
+        <!-- نمودار گرافیکی SVG -->
+        <div style="width:100%; height:190px; position:relative;">
+          <svg viewBox="0 0 500 180" style="width:100%; height:100%; overflow:visible;">
+            <defs>
+              <linearGradient id="gradPurple" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#6f7cff" stop-opacity="0.35"/>
+                <stop offset="100%" stop-color="#6f7cff" stop-opacity="0"/>
+              </linearGradient>
+              <linearGradient id="gradCyan" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#aab3ff" stop-opacity="0.35"/>
+                <stop offset="100%" stop-color="#aab3ff" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+
+            <!-- خطوط راهنما -->
+            <line x1="0" y1="40" x2="500" y2="40" stroke="rgba(255,255,255,0.05)" />
+            <line x1="0" y1="90" x2="500" y2="90" stroke="rgba(255,255,255,0.05)" />
+            <line x1="0" y1="140" x2="500" y2="140" stroke="rgba(255,255,255,0.05)" />
+
+            <!-- منحنی بنفش (OTP) -->
+            <path d="M 0,140 Q 70,60 140,110 T 280,30 T 420,80 T 500,40 L 500,180 L 0,180 Z" fill="url(#gradPurple)"/>
+            <path d="M 0,140 Q 70,60 140,110 T 280,30 T 420,80 T 500,40" fill="none" stroke="#6f7cff" stroke-width="3"/>
+
+            <!-- منحنی فیروزه‌ای (رمز عبور) -->
+            <path d="M 0,160 Q 80,120 160,140 T 300,70 T 420,110 T 500,60 L 500,180 L 0,180 Z" fill="url(#gradCyan)"/>
+            <path d="M 0,160 Q 80,120 160,140 T 300,70 T 420,110 T 500,60" fill="none" stroke="#aab3ff" stroke-width="2.5"/>
+
+            <!-- نقاط شاخص -->
+            <circle cx="280" cy="30" r="5" fill="#fff" stroke="#6f7cff" stroke-width="2"/>
+            <circle cx="420" cy="110" r="4" fill="#fff" stroke="#aab3ff" stroke-width="2"/>
+          </svg>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; color:var(--text-muted); font-size:0.72rem; margin-top:8px;">
+          <span>شنبه</span><span>یکشنبه</span><span>دوشنبه</span><span>سه‌شنبه</span><span>چهارشنبه</span><span>پنج‌شنبه</span><span>جمعه (امروز)</span>
+        </div>
+
+        <div style="display:flex; justify-content:center; gap:20px; margin-top:14px; font-size:0.75rem;">
+          <span style="display:flex; align-items:center; gap:6px;"><span style="width:10px; height:10px; border-radius:50%; background:#6f7cff;"></span>ورود با نام‌کاربری و رمز عبور (۵۸٪)</span>
+          <span style="display:flex; align-items:center; gap:6px;"><span style="width:10px; height:10px; border-radius:50%; background:#aab3ff;"></span>کد یکبار مصرف پیامکی (۳۲٪) OTP</span>
+          <span style="display:flex; align-items:center; gap:6px;"><span style="width:10px; height:10px; border-radius:50%; background:#fff;"></span>ورود سریع Google SSO (۱۰٪)</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ۳. ردیف شخصی‌سازی ظاهر و افکت شیشه + پیکربندی فیلدهای ثبت‌نام -->
+    <div class="dashboard-two-cols">
+      
+      <!-- شخصی‌سازی ظاهر و افکت شیشه -->
+      <div class="panel-box" id="glass-settings">
+        <div class="panel-title">
+          <span>شخصی‌سازی ظاهر و افکت شیشه</span>
+          <span class="material-symbols-outlined" style="color:#6f7cff; font-size:20px;">auto_awesome</span>
+        </div>
+        <div style="font-size:0.75rem; color:var(--text-muted); margin-bottom:14px;">پیش‌View زنده موتور رندرینگ گلس پورتال احراز</div>
+
+        <div style="margin-bottom:16px;">
+          <div style="display:flex; justify-content:space-between; font-size:0.8rem; margin-bottom:6px;">
+            <span>شدت تاری پس‌زمینه (Backdrop Blur)</span>
+            <span id="blurValText" style="color:var(--cyan-neon); font-weight:700;">24px</span>
+          </div>
+          <input type="range" id="blurRange" min="4" max="48" value="24" style="width:100%; accent-color:#6f7cff;">
+          <div style="display:flex; justify-content:space-between; font-size:0.7rem; color:var(--text-muted); margin-top:2px;">
+            <span>حداقل (4px)</span><span>متوسط استاندارد (24px)</span><span>فوق شیشه‌ای (48px)</span>
+          </div>
+        </div>
+
+        <div style="margin-bottom:16px;">
+          <div style="display:flex; justify-content:space-between; font-size:0.8rem; margin-bottom:6px;">
+            <span>شعاع گوشه‌ها (Border Radius)</span>
+            <span id="radiusValText" style="color:var(--cyan-neon); font-weight:700;">16px</span>
+          </div>
+          <input type="range" id="radiusRange" min="0" max="32" value="16" style="width:100%; accent-color:#aab3ff;">
+          <div style="display:flex; justify-content:space-between; font-size:0.7rem; color:var(--text-muted); margin-top:2px;">
+            <span>تخت (0px)</span><span>مدور مدرن (16px)</span><span>کپسولی (32px)</span>
+          </div>
+        </div>
+
+        <div>
+          <span style="font-size:0.8rem; display:block; margin-bottom:6px;">تم رنگی Active سامانه:</span>
+          <div class="theme-color-palette">
+            <div class="palette-circle active" style="background:#6f7cff;" title="کهکشانی بنفش" data-color="#6f7cff"></div>
+            <div class="palette-circle" style="background:#aab3ff;" title="آبی نئون" data-color="#aab3ff"></div>
+            <div class="palette-circle" style="background:#f43f5e;" title="رز سایبر" data-color="#f43f5e"></div>
+          </div>
+        </div>
+
+        <div style="margin-top:16px; background:rgba(255,255,255,0.02); border:1px solid var(--card-border); border-radius:12px; padding:12px; display:flex; align-items:center; justify-content:space-between;">
+          <div style="display:flex; align-items:center; gap:8px;">
+            <span class="material-symbols-outlined" style="color:#6f7cff;">view_quilt</span>
+            <div>
+              <div style="font-size:0.8rem; font-weight:700;">پیش‌View زنده المان‌ها</div>
+              <div style="font-size:0.72rem; color:var(--text-muted);">رندر بی‌درنگ استایل در کلاینت Users بفرما</div>
+            </div>
+          </div>
+          <button type="button" class="btn-action btn-outline-glass" style="padding:4px 10px; font-size:0.74rem;" onclick="alert('تغییرات بلافاصله روی CDN آپلود می‌شوند.')">اعمال استایل</button>
+        </div>
+      </div>
+
+      <!-- پیکربندی فیلدهای فرم ثبت‌نام -->
+      <div class="panel-box" id="forms">
+        <div class="panel-title">
+          <span>پیکربندی فیلدهای فرم ثبت‌نام</span>
+          <button type="button" class="btn-action btn-outline-glass" id="btnOpenFieldModal" style="padding:4px 12px; font-size:0.78rem;">
+            <span class="material-symbols-outlined" style="font-size:16px;">add</span>
+            <span>افزودن فیلد دلخواه</span>
+          </button>
+        </div>
+        <div style="font-size:0.75rem; color:var(--text-muted); margin-bottom:12px;">Active‌سازی، تعیین اجباری/اختیاری بودن و ترتیب ورودی‌ها در پورتال ورودی بفرما</div>
+
+        <div id="fieldsContainer" style="display:flex; flex-direction:column; gap:8px;">
+          
+          <div class="method-row" style="background:rgba(255,255,255,0.015);">
+            <div style="display:flex; align-items:center; gap:10px;">
+              <span class="material-symbols-outlined" style="color:var(--text-muted); cursor:grab; font-size:18px;">drag_indicator</span>
+              <span class="material-symbols-outlined" style="color:#6f7cff; font-size:18px;">badge</span>
+              <div>
+                <div style="font-size:0.84rem; font-weight:700;">نام و نام‌خانوادگی</div>
+                <div style="font-size:0.72rem; color:var(--text-muted);">نوع: رشته متنی استاندارد</div>
+              </div>
+            </div>
+            <div style="display:flex; align-items:center; gap:14px;">
+              <label style="display:flex; align-items:center; gap:4px; font-size:0.75rem; color:#10b981; cursor:pointer;">
+                <input type="checkbox" checked> اجباری
+              </label>
+              <label class="toggle-switch">
+                <input type="checkbox" checked class="field-toggle">
+                <span class="slider"></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="method-row" style="background:rgba(255,255,255,0.015);">
+            <div style="display:flex; align-items:center; gap:10px;">
+              <span class="material-symbols-outlined" style="color:var(--text-muted); cursor:grab; font-size:18px;">drag_indicator</span>
+              <span class="material-symbols-outlined" style="color:#aab3ff; font-size:18px;">smartphone</span>
+              <div>
+                <div style="font-size:0.84rem; font-weight:700;">شماره تلفن همراه</div>
+                <div style="font-size:0.72rem; color:var(--text-muted);">الگوی اعتبارسنجی ۰۹xxxxxxxxx</div>
+              </div>
+            </div>
+            <div style="display:flex; align-items:center; gap:14px;">
+              <label style="display:flex; align-items:center; gap:4px; font-size:0.75rem; color:#10b981; cursor:pointer;">
+                <input type="checkbox" checked> اجباری
+              </label>
+              <label class="toggle-switch">
+                <input type="checkbox" checked class="field-toggle">
+                <span class="slider"></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="method-row" style="background:rgba(255,255,255,0.015);">
+            <div style="display:flex; align-items:center; gap:10px;">
+              <span class="material-symbols-outlined" style="color:var(--text-muted); cursor:grab; font-size:18px;">drag_indicator</span>
+              <span class="material-symbols-outlined" style="color:#f59e0b; font-size:18px;">mail</span>
+              <div>
+                <div style="font-size:0.84rem; font-weight:700;">آدرس پست الکترونیکی</div>
+                <div style="font-size:0.72rem; color:var(--text-muted);">اعتبارسنجی خودکار RFC 5322</div>
+              </div>
+            </div>
+            <div style="display:flex; align-items:center; gap:14px;">
+              <label style="display:flex; align-items:center; gap:4px; font-size:0.75rem; color:var(--text-muted); cursor:pointer;">
+                <input type="checkbox"> اختیاری
+              </label>
+              <label class="toggle-switch">
+                <input type="checkbox" checked class="field-toggle">
+                <span class="slider"></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="method-row" style="background:rgba(255,255,255,0.015);">
+            <div style="display:flex; align-items:center; gap:10px;">
+              <span class="material-symbols-outlined" style="color:var(--text-muted); cursor:grab; font-size:18px;">drag_indicator</span>
+              <span class="material-symbols-outlined" style="color:#ef4444; font-size:18px;">key</span>
+              <div>
+                <div style="font-size:0.84rem; font-weight:700;">کلمه عبور امن</div>
+                <div style="font-size:0.72rem; color:var(--text-muted);">حداقل ۸ کاراکتر به همراه نماد</div>
+              </div>
+            </div>
+            <div style="display:flex; align-items:center; gap:14px;">
+              <label style="display:flex; align-items:center; gap:4px; font-size:0.75rem; color:#10b981; cursor:pointer;">
+                <input type="checkbox" checked> اجباری
+              </label>
+              <label class="toggle-switch">
+                <input type="checkbox" checked class="field-toggle">
+                <span class="slider"></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="method-row" style="background:rgba(255,255,255,0.015);">
+            <div style="display:flex; align-items:center; gap:10px;">
+              <span class="material-symbols-outlined" style="color:var(--text-muted); cursor:grab; font-size:18px;">drag_indicator</span>
+              <span class="material-symbols-outlined" style="color:#10b981; font-size:18px;">calendar_month</span>
+              <div>
+                <div style="font-size:0.84rem; font-weight:700;">تاریخ تولد شمسی</div>
+                <div style="font-size:0.72rem; color:var(--text-muted);">استعلام از درگاه شاهکار</div>
+              </div>
+            </div>
+            <div style="display:flex; align-items:center; gap:14px;">
+              <label style="display:flex; align-items:center; gap:4px; font-size:0.75rem; color:var(--text-muted); cursor:pointer;">
+                <input type="checkbox"> غیرActive
+              </label>
+              <label class="toggle-switch">
+                <input type="checkbox" class="field-toggle">
+                <span class="slider"></span>
+              </label>
+            </div>
+          </div>
+
+        </div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:14px; font-size:0.74rem; color:var(--text-muted);">
+          <span>فیلدهای سفارشی فرم عمومی با اتصال به وب‌هوک پشتیبانی می‌شوند.</span>
+          <a href="#rules" style="color:#6f7cff; text-decoration:none;">تنظیم اعتبارسنجی پیشرفته</a>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ۴. جدول جامع Users اخیر و نشست‌های ورودی -->
+    <section class="table-container" id="sessions">
+      <div class="panel-title" style="border:none; margin-bottom:12px; padding:0;">
+        <div>
+          <span style="font-size:1.1rem; font-weight:800;">Users اخیر و نشست‌های ورودی</span>
+          <div style="font-size:0.75rem; color:var(--text-muted); margin-top:2px;">پایش Status احراز هویت، دستگاه‌ها و اقدامات سریع Manageی</div>
+        </div>
+        <div style="display:flex; gap:10px;">
+          <button type="button" class="btn-action btn-outline-glass" style="padding:6px 14px; font-size:0.78rem;">
+            <span class="material-symbols-outlined" style="font-size:16px;">filter_list</span>
+            <span>فیلتر</span>
+          </button>
+          <button type="button" class="btn-action btn-outline-glass" id="btnExportExcel" style="padding:6px 14px; font-size:0.78rem;">
+            <span class="material-symbols-outlined" style="font-size:16px;">download</span>
+            <span>Sign outی اکسل</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="table-tools">
+        <div class="search-input-box">
+          <input type="text" id="userSearchInput" placeholder="Searchی کاربر، ایمیل، IP...">
+          <span class="material-symbols-outlined search-icon">search</span>
+        </div>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>کاربر / هویت</th>
+            <th>شماره تماس / ایمیل</th>
+            <th>روش ورود</th>
+            <th>زمان آخرین Activeیت</th>
+            <th>آدرس IP و موقعیت</th>
+            <th>Status</th>
+            <th style="text-align:center;">عملیات دسترسی</th>
+          </tr>
+        </thead>
+        <tbody id="userTableBody">
+          <tr>
+            <td>
+              <div style="display:flex; align-items:center; gap:8px;">
+                <div style="width:34px; height:34px; border-radius:50%; background:#6f7cff; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:0.8rem; color:#fff;">سم</div>
+                <div>
+                  <div style="font-weight:700;">سهراب مرادی</div>
+                  <div style="font-size:0.72rem; color:var(--text-muted);">مدیر مالی</div>
+                </div>
+              </div>
+            </td>
+            <td>
+              <div style="direction:ltr; text-align:right;">۰۹۱۲ ۲۴۵ ۶۷۸۹</div>
+              <div style="font-size:0.72rem; color:var(--text-muted);">s.moradi@company.ir</div>
+            </td>
+            <td>
+              <span style="font-size:0.76rem; background:rgba(139,92,246,0.12); color:#6f7cff; padding:3px 8px; border-radius:6px; display:inline-flex; align-items:center; gap:4px;">
+                <span class="material-symbols-outlined" style="font-size:14px;">sms</span> OTP پیامکی
+              </span>
+            </td>
+            <td>هم‌اکنون (برخط)</td>
+            <td>۵.۲۰۰.۱۴.۸۸ <span style="font-size:0.72rem; color:var(--text-muted);">(تهران، ایران)</span></td>
+            <td><span class="badge-status badge-active">● Active</span></td>
+            <td style="text-align:center;">
+              <button class="action-icon-btn btn-block-user" title="Blockedسازی"><span class="material-symbols-outlined" style="font-size:18px;">block</span></button>
+              <button class="action-icon-btn" title="پایان نشست"><span class="material-symbols-outlined" style="font-size:18px;">link_off</span></button>
+              <button class="action-icon-btn" title="Edit دسترسی"><span class="material-symbols-outlined" style="font-size:18px;">edit</span></button>
+            </td>
+          </tr>
+
+          <tr>
+            <td>
+              <div style="display:flex; align-items:center; gap:8px;">
+                <div style="width:34px; height:34px; border-radius:50%; background:#aab3ff; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:0.8rem; color:#fff;">ن‌آ</div>
+                <div>
+                  <div style="font-weight:700;">نگین آریافر</div>
+                  <div style="font-size:0.72rem; color:var(--text-muted);">کاربر عادی</div>
+                </div>
+              </div>
+            </td>
+            <td>
+              <div style="direction:ltr; text-align:right;">۰۹۳۵ ۷۸۹ ۱۲۳۴</div>
+              <div style="font-size:0.72rem; color:var(--text-muted);">ariafar@gmail.com</div>
+            </td>
+            <td>
+              <span style="font-size:0.76rem; background:rgba(6,182,212,0.12); color:#22d3ee; padding:3px 8px; border-radius:6px; display:inline-flex; align-items:center; gap:4px;">
+                <span class="material-symbols-outlined" style="font-size:14px;">login</span> Google SSO
+              </span>
+            </td>
+            <td>۱۲ دقیقه پیش</td>
+            <td>۱۸۵.۱۹۰.۲۲.۴ <span style="font-size:0.72rem; color:var(--text-muted);">(اصفهان، ایران)</span></td>
+            <td><span class="badge-status badge-active">● Active</span></td>
+            <td style="text-align:center;">
+              <button class="action-icon-btn btn-block-user" title="Blockedسازی"><span class="material-symbols-outlined" style="font-size:18px;">block</span></button>
+              <button class="action-icon-btn" title="پایان نشست"><span class="material-symbols-outlined" style="font-size:18px;">link_off</span></button>
+              <button class="action-icon-btn" title="Edit دسترسی"><span class="material-symbols-outlined" style="font-size:18px;">edit</span></button>
+            </td>
+          </tr>
+
+          <tr>
+            <td>
+              <div style="display:flex; align-items:center; gap:8px;">
+                <div style="width:34px; height:34px; border-radius:50%; background:#ef4444; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:0.8rem; color:#fff;">⚠️</div>
+                <div>
+                  <div style="font-weight:700; color:#ef4444;">Demo suspicious session</div>
+                  <div style="font-size:0.72rem; color:var(--text-muted);">۱۰ تلاش ناموفق پیاپی</div>
+                </div>
+              </div>
+            </td>
+            <td>
+              <div style="direction:ltr; text-align:right;">root@bot-network.cc</div>
+              <div style="font-size:0.72rem; color:var(--text-muted);">شماره ثبت‌نشده</div>
+            </td>
+            <td>
+              <span style="font-size:0.76rem; background:rgba(239,68,68,0.15); color:#f87171; padding:3px 8px; border-radius:6px; display:inline-flex; align-items:center; gap:4px;">
+                <span class="material-symbols-outlined" style="font-size:14px;">password</span> حمله Brute-Force
+              </span>
+            </td>
+            <td>۳۴ دقیقه پیش</td>
+            <td>۹۱.۲۴۰.۱۱۸.۲ <span style="font-size:0.72rem; color:var(--text-muted);">(فرانکفورت Proxy)</span></td>
+            <td><span class="badge-status badge-blocked">● Blocked خودکار</span></td>
+            <td style="text-align:center;">
+              <button type="button" class="btn-action btn-outline-glass btn-unblock-user" style="padding:4px 10px; font-size:0.75rem; color:#10b981; border-color:#10b981;">رفع Blockedیت دستی</button>
+            </td>
+          </tr>
+
+          <tr>
+            <td>
+              <div style="display:flex; align-items:center; gap:8px;">
+                <div style="width:34px; height:34px; border-radius:50%; background:#6f7cff; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:0.8rem; color:#fff;">ک‌ح</div>
+                <div>
+                  <div style="font-weight:700;">کامبیز حسینی</div>
+                  <div style="font-size:0.72rem; color:var(--text-muted);">توسعه‌دهنده ارشد</div>
+                </div>
+              </div>
+            </td>
+            <td>
+              <div style="direction:ltr; text-align:right;">۰۹۰۱ ۲۲۲ ۳۴۴۵</div>
+              <div style="font-size:0.72rem; color:var(--text-muted);">kambiz.dev@befarma.io</div>
+            </td>
+            <td>
+              <span style="font-size:0.76rem; background:rgba(6,182,212,0.12); color:#22d3ee; padding:3px 8px; border-radius:6px; display:inline-flex; align-items:center; gap:4px;">
+                <span class="material-symbols-outlined" style="font-size:14px;">token</span> Personal Access Token
+              </span>
+            </td>
+            <td>۲ ساعت پیش</td>
+            <td>۲.۱۴۴.۹۰.۱۱ <span style="font-size:0.72rem; color:var(--text-muted);">(شیراز، ایران)</span></td>
+            <td><span class="badge-status badge-active">● Active</span></td>
+            <td style="text-align:center;">
+              <button class="action-icon-btn btn-block-user" title="Blockedسازی"><span class="material-symbols-outlined" style="font-size:18px;">block</span></button>
+              <button class="action-icon-btn" title="پایان نشست"><span class="material-symbols-outlined" style="font-size:18px;">link_off</span></button>
+              <button class="action-icon-btn" title="Edit دسترسی"><span class="material-symbols-outlined" style="font-size:18px;">edit</span></button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- صفحه‌بندی جدول -->
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-top:16px; padding-top:12px; border-top:1px solid rgba(255,255,255,0.05); font-size:0.76rem; color:var(--text-muted);">
+        <span>Showing 1–4 of demo users</span>
+        <div style="display:flex; gap:6px;">
+          <button class="btn-action btn-outline-glass" style="padding:4px 8px; font-size:0.74rem;">‹</button>
+          <button class="btn-action btn-glow-primary" style="padding:4px 10px; font-size:0.74rem;">۱</button>
+          <button class="btn-action btn-outline-glass" style="padding:4px 10px; font-size:0.74rem;">۲</button>
+          <button class="btn-action btn-outline-glass" style="padding:4px 10px; font-size:0.74rem;">۳</button>
+          <span>...</span>
+          <button class="btn-action btn-outline-glass" style="padding:4px 10px; font-size:0.74rem;">۳۱۲</button>
+          <button class="btn-action btn-outline-glass" style="padding:4px 8px; font-size:0.74rem;">›</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- مودال افزودن فیلد ثبت‌نام -->
+  <div class="modal-overlay" id="fieldModal">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:18px;">
+        <h3 style="font-size:1.1rem; font-weight:800; color:#fff;">Add registration field</h3>
+        <button type="button" id="btnCloseModal" style="background:none; border:none; color:var(--text-muted); cursor:pointer;"><span class="material-symbols-outlined">close</span></button>
+      </div>
+
+      <div style="display:flex; flex-direction:column; gap:14px;">
+        <div>
+          <label style="font-size:0.82rem; color:var(--text-muted); display:block; margin-bottom:6px;">Field label</label>
+          <input type="text" id="modalFieldName" placeholder="مثال: کد پستی، شناسه مالیاتی یا کدملی" style="width:100%; background:rgba(15,23,42,0.9); border:1px solid var(--card-border); border-radius:10px; padding:10px; color:#fff; font-size:0.84rem; outline:none;">
+        </div>
+
+        <div>
+          <label style="font-size:0.82rem; color:var(--text-muted); display:block; margin-bottom:6px;">Input type</label>
+          <select id="modalFieldType" style="width:100%; background:rgba(15,23,42,0.9); border:1px solid var(--card-border); border-radius:10px; padding:10px; color:#fff; font-size:0.84rem; outline:none;">
+            <option value="رشته متنی استاندارد">متنی (Text)</option>
+            <option value="عددی با اعتبارسنجی">عددی (Number)</option>
+            <option value="تاریخ تقویمی شمسی">تاریخ تقویمی</option>
+            <option value="منوی چندگزینه‌ای">منوی انتخابی (Dropdown)</option>
+          </select>
+        </div>
+
+        <div style="display:flex; align-items:center; gap:10px; margin-top:8px;">
+          <input type="checkbox" id="modalFieldRequired" checked style="width:16px; height:16px;">
+          <label for="modalFieldRequired" style="font-size:0.84rem; cursor:pointer;">Required field</label>
+        </div>
+      </div>
+
+      <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:24px;">
+        <button type="button" class="btn-action btn-outline-glass" id="btnCancelModal">Cancel</button>
+        <button type="button" class="btn-action btn-glow-primary" id="btnSubmitField">Add field</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- توست اعلان‌های سیستم -->
+  <div class="toast-box" id="adminToast">
+    <span class="material-symbols-outlined" id="toastIcon" style="color:#10b981; font-size:24px;">check_circle</span>
+    <div>
+      <div id="toastTitle" style="font-size:0.88rem; font-weight:700; color:#fff;">Action completed</div>
+      <div id="toastDesc" style="font-size:0.75rem; color:var(--text-muted); margin-top:2px;">Demo settings updated.</div>
+    </div>
+  </div>
+
+  <!-- جاوااسکریپت تعاملی -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const toast = document.getElementById('adminToast');
+      const toastTitle = document.getElementById('toastTitle');
+      const toastDesc = document.getElementById('toastDesc');
+      const toastIcon = document.getElementById('toastIcon');
+
+      function showToast(title, desc, isError = false) {
+        if (!toast) return;
+        toastTitle.textContent = title;
+        toastDesc.textContent = desc;
+        if (isError) {
+          toastIcon.textContent = 'error';
+          toastIcon.style.color = '#ef4444';
+          toast.style.borderColor = '#ef4444';
+        } else {
+          toastIcon.textContent = 'check_circle';
+          toastIcon.style.color = '#10b981';
+          toast.style.borderColor = 'var(--primary-neon)';
+        }
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 3200);
+      }
+
+      // اسلایدرهای تاری و گردی گوشه‌ها
+      const blurRange = document.getElementById('blurRange');
+      const blurText = document.getElementById('blurValText');
+      if (blurRange && blurText) {
+        blurRange.addEventListener('input', (e) => {
+          blurText.textContent = e.target.value + 'px';
+          document.documentElement.style.setProperty('--blur-val', e.target.value + 'px');
+        });
+      }
+
+      const radiusRange = document.getElementById('radiusRange');
+      const radiusText = document.getElementById('radiusValText');
+      if (radiusRange && radiusText) {
+        radiusRange.addEventListener('input', (e) => {
+          radiusText.textContent = e.target.value + 'px';
+          document.documentElement.style.setProperty('--radius', e.target.value + 'px');
+        });
+      }
+
+      // پالت رنگ‌ها
+      document.querySelectorAll('.palette-circle').forEach(circle => {
+        circle.addEventListener('click', function() {
+          document.querySelectorAll('.palette-circle').forEach(c => c.classList.remove('active'));
+          this.classList.add('active');
+          const color = this.dataset.color;
+          document.documentElement.style.setProperty('--primary-neon', color);
+          showToast('تم رنگی تغییر یافت', `پالت ${this.title} به‌عنوان پوسته اصلی Active گردید.`);
+        });
+      });
+
+      // Save و Reset
+      document.getElementById('btnSaveConfig')?.addEventListener('click', () => {
+        showToast('پیکربندی با موفقیت Save شد', 'This is a front-end preview. Connect a backend to persist changes.');
+      });
+
+      document.getElementById('btnDiscard')?.addEventListener('click', () => {
+        showToast('تنظیمات Reset شد', 'پیکربندی پنل Manage آرکان به مقادیر پیش‌فرض پایدار بازگردانده شد.');
+      });
+
+      // فیلتر زنده Search
+      document.getElementById('userSearchInput')?.addEventListener('input', (e) => {
+        const query = e.target.value.toLowerCase().trim();
+        document.querySelectorAll('#userTableBody tr').forEach(r => {
+          r.style.display = r.textContent.toLowerCase().includes(query) ? '' : 'none';
+        });
+      });
+
+      // عملیات ردیف‌های جدول
+      document.querySelectorAll('.btn-block-user').forEach(btn => {
+        btn.onclick = function() {
+          const row = this.closest('tr');
+          const statusBadge = row.querySelector('.badge-status');
+          if (statusBadge) {
+            statusBadge.className = 'badge-status badge-blocked';
+            statusBadge.textContent = '● Blocked دستی';
+          }
+          showToast('نشست Blocked شد', 'دسترسی کاربر مورد نظر به پورتال سازمانی بلافاصله قطع گردید.', true);
+        };
+      });
+
+      document.querySelectorAll('.btn-unblock-user').forEach(btn => {
+        btn.onclick = function() {
+          const row = this.closest('tr');
+          const statusBadge = row.querySelector('.badge-status');
+          if (statusBadge) {
+            statusBadge.className = 'badge-status badge-active';
+            statusBadge.textContent = '● Active شد';
+          }
+          this.textContent = 'آزاد شد';
+          this.disabled = true;
+          this.style.opacity = '0.5';
+          showToast('رفع Blockedیت انجام شد', 'دسترسی مجدد به کاربر با موفقیت اعطا شد.');
+        };
+      });
+
+      // Sign outی اکسل
+      document.getElementById('btnExportExcel')?.addEventListener('click', () => {
+        showToast('Sign outی اکسل صادر شد', 'فایل گزارش کامل نشست‌های امنیتی Users آرکان با موفقیت دانلود شد.');
+      });
+
+      // مودال افزودن فیلد
+      const modal = document.getElementById('fieldModal');
+      const toggleModal = (open) => modal?.classList.toggle('open', open);
+
+      document.getElementById('btnOpenFieldModal')?.addEventListener('click', () => toggleModal(true));
+      document.getElementById('btnCloseModal')?.addEventListener('click', () => toggleModal(false));
+      document.getElementById('btnCancelModal')?.addEventListener('click', () => toggleModal(false));
+
+      document.getElementById('btnSubmitField')?.addEventListener('click', () => {
+        const name = document.getElementById('modalFieldName')?.value.trim() || 'فیلد جدید';
+        const type = document.getElementById('modalFieldType')?.value || 'رشته متنی';
+        const isReq = document.getElementById('modalFieldRequired')?.checked;
+        const container = document.getElementById('fieldsContainer');
+
+        if (container) {
+          const newRow = document.createElement('div');
+          newRow.className = 'method-row';
+          newRow.style.background = 'rgba(255,255,255,0.015)';
+          newRow.innerHTML = `
+            <div style="display:flex; align-items:center; gap:10px;">
+              <span class="material-symbols-outlined" style="color:var(--text-muted); cursor:grab; font-size:18px;">drag_indicator</span>
+              <span class="material-symbols-outlined" style="color:#aab3ff; font-size:18px;">extension</span>
+              <div>
+                <div style="font-size:0.84rem; font-weight:700;">${name}</div>
+                <div style="font-size:0.72rem; color:var(--text-muted);">نوع: ${type}</div>
+              </div>
+            </div>
+            <div style="display:flex; align-items:center; gap:14px;">
+              <label style="display:flex; align-items:center; gap:4px; font-size:0.75rem; color:${isReq ? '#10b981' : 'var(--text-muted)'}; cursor:pointer;">
+                <input type="checkbox" ${isReq ? 'checked' : ''}> ${isReq ? 'اجباری' : 'اختیاری'}
+              </label>
+              <label class="toggle-switch">
+                <input type="checkbox" checked class="field-toggle">
+                <span class="slider"></span>
+              </label>
+            </div>
+          `;
+          container.appendChild(newRow);
+        }
+        document.getElementById('modalFieldName').value = '';
+        toggleModal(false);
+        showToast('فیلد اضافه شد', `فیلد «${name}» با موفقیت در فرم ثبت‌نام پورتال ادغام گردید.`);
+      });
+    });
+  </script>
+
+</body>
+</html>
