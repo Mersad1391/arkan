@@ -206,6 +206,19 @@
       button.textContent = document.documentElement.lang === 'fa' ? 'آزاد شد' : 'Unblocked';
       button.disabled = true;
       notify('وضعیت نمایشی تغییر کرد', 'این تغییر فقط در جدول نمایشی اعمال شده و دسترسی واقعی کاربر را تغییر نمی‌دهد.');
-    }
+    } else if (button.classList.contains('action-icon-btn')) {
+      const title = button.getAttribute('title') || '';
+      if (/پایان نشست|end session/i.test(title)) {
+        event.preventDefault(); event.stopImmediatePropagation();
+        const status = button.closest('tr')?.querySelector('.badge-status');
+        if (status) {
+          status.className = 'badge-status badge-blocked';
+          status.textContent = document.documentElement.lang === 'fa' ? '● پایان نشست آزمایشی' : '● Demo session ended';
+        }
+        notify('پایان نشست نمایشی', 'فقط وضعیت این ردیف در پیش‌نمایش تغییر کرد؛ نشست واقعی وجود ندارد.');
+      } else if (/ویرایش دسترسی|edit access/i.test(title)) {
+        event.preventDefault(); event.stopImmediatePropagation();
+        notify('ویرایش دسترسی', 'این دکمه نمایشی است. اعمال نقش و مجوز واقعی به API و کنترل دسترسی سمت سرور نیاز دارد.');
+      }
   }, true);
 })();
