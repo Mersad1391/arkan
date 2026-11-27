@@ -9,6 +9,7 @@
   const OTP_LENGTH = 5;
   let recoveryStep = 1;
   let recoveryEmail = '';
+  let authPurpose = 'login';
 
   const normalizeDigits = value => String(value || '')
     .replace(/[۰-۹]/g, digit => String('۰۱۲۳۴۵۶۷۸۹'.indexOf(digit)))
@@ -58,7 +59,10 @@
       if (!email || !email.reportValidity()) return;
       recoveryEmail = email.value.trim();
       recoveryStep = 2;
-      form.innerHTML = '<p class="desc">Enter the 5-digit demonstration code for <strong></strong>.</p><div class="field"><label for="recoveryOtp">Verification code</label><input id="recoveryOtp" inputmode="numeric" autocomplete="one-time-code" maxlength="5" pattern="[0-9۰-۹٠-٩]{5}" required></div><p class="note">Demo code: <strong>12345</strong>. No SMS or email is sent.</p><button type="submit">Verify code</button><button type="button" data-recovery-back>Back</button>';
+      const isFa = document.documentElement.lang === 'fa';
+      form.innerHTML = isFa
+        ? '<p class="desc">کد آزمایشی پنج‌رقمی را برای <strong></strong> وارد کنید.</p><div class="field"><label for="recoveryOtp">کد تأیید</label><input id="recoveryOtp" inputmode="numeric" autocomplete="one-time-code" maxlength="5" pattern="[0-9۰-۹٠-٩]{5}" required></div><p class="note">کد آزمایشی: <strong>۱۲۳۴۵</strong>. پیامک یا ایمیل واقعی ارسال نمی‌شود.</p><button type="submit">تأیید کد</button><button type="button" data-recovery-back>بازگشت</button>'
+        : '<p class="desc">Enter the 5-digit demo code for <strong></strong>.</p><div class="field"><label for="recoveryOtp">Verification code</label><input id="recoveryOtp" inputmode="numeric" autocomplete="one-time-code" maxlength="5" pattern="[0-9۰-۹٠-٩]{5}" required></div><p class="note">Demo code: <strong>12345</strong>. No SMS or email is sent.</p><button type="submit">Verify code</button><button type="button" data-recovery-back>Back</button>';
       form.querySelector('strong').textContent = recoveryEmail;
       return;
     }
@@ -71,7 +75,10 @@
         return;
       }
       recoveryStep = 3;
-      form.innerHTML = '<div class="field"><label for="newPassword">New password</label><input id="newPassword" type="password" minlength="8" autocomplete="new-password" required></div><div class="field"><label for="confirmPassword">Confirm password</label><input id="confirmPassword" type="password" minlength="8" autocomplete="new-password" required></div><button type="submit">Save new password</button><p class="note">This is a front-end demonstration. The password will not be saved.</p>';
+      const isFa = document.documentElement.lang === 'fa';
+      form.innerHTML = isFa
+        ? '<div class="field"><label for="newPassword">رمز عبور جدید</label><input id="newPassword" type="password" minlength="8" autocomplete="new-password" required></div><div class="field"><label for="confirmPassword">تکرار رمز عبور</label><input id="confirmPassword" type="password" minlength="8" autocomplete="new-password" required></div><button type="submit">ثبت رمز جدید</button><p class="note">این یک پیش‌نمایش فرانت‌اند است و رمز عبور ذخیره نمی‌شود.</p>'
+        : '<div class="field"><label for="newPassword">New password</label><input id="newPassword" type="password" minlength="8" autocomplete="new-password" required></div><div class="field"><label for="confirmPassword">Confirm password</label><input id="confirmPassword" type="password" minlength="8" autocomplete="new-password" required></div><button type="submit">Save new password</button><p class="note">This is a front-end demonstration. The password will not be saved.</p>';
       return;
     }
 
@@ -84,7 +91,10 @@
       confirmation.setCustomValidity('');
       return;
     }
-    form.innerHTML = '<h2>Demo flow completed</h2><p class="desc">The recovery screens were completed successfully in preview mode. No account password was changed.</p><a class="back" href="index.html">Return to login</a>';
+    const isFa = document.documentElement.lang === 'fa';
+    form.innerHTML = isFa
+      ? '<h2>بازیابی آزمایشی تکمیل شد</h2><p class="desc">مراحل بازیابی در حالت پیش‌نمایش انجام شد؛ رمز حساب واقعی تغییر نکرده است.</p><a class="back" href="index.html">بازگشت به ورود</a>'
+      : '<h2>Demo flow completed</h2><p class="desc">The recovery screens were completed in preview mode. No real account password was changed.</p><a class="back" href="index.html">Return to login</a>';
   }
 
   document.addEventListener('submit', event => {
@@ -106,6 +116,7 @@
       event.preventDefault();
       event.stopImmediatePropagation();
       if (!form.reportValidity()) return;
+      authPurpose = 'register';
       const phone = document.getElementById('regPhone')?.value.trim() || '';
       const otpPhone = document.getElementById('otpPhoneInput');
       if (otpPhone && phone) otpPhone.value = phone;
@@ -143,7 +154,17 @@
         toast('Incorrect demo code. Use 12345.');
         return;
       }
-      toast('Demo verification completed. Real verification requires a backend.');
+      if (authPurpose === 'register') {
+        const isFa = document.documentElement.lang === 'fa';
+        const card = document.querySelector('.glass-card');
+        if (card) card.innerHTML = isFa
+          ? '<div class="auth-result" role="status" style="text-align:center;padding:34px 16px"><h2>ثبت‌نام آزمایشی تکمیل شد</h2><p>کد تأیید پذیرفته شد. برای ایجاد حساب واقعی باید API ثبت‌نام و تأیید شماره متصل شود.</p><a class="back" href="index.html">بازگشت به صفحه ورود</a></div>'
+          : '<div class="auth-result" role="status" style="text-align:center;padding:34px 16px"><h2>Demo registration completed</h2><p>The demo code was accepted. Connect registration and phone-verification APIs to create a real account.</p><a class="back" href="index.html">Return to login</a></div>';
+        return;
+      }
+      toast(document.documentElement.lang === 'fa'
+        ? 'تأیید آزمایشی انجام شد؛ برای تأیید واقعی به بک‌اند نیاز است.'
+        : 'Demo verification completed. Real verification requires a backend.');
       if (typeof window.switchAuthMode === 'function') window.switchAuthMode('login');
     }
   }, true);
