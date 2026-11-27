@@ -45,7 +45,18 @@
 
   function showRecoveryStepOne(form) {
     recoveryStep = 1;
-    form.innerHTML = '<div class="field"><label for="email">Email address</label><input id="email" name="email" type="email" autocomplete="email" required placeholder="name@example.com"></div><button type="submit">Continue</button>';
+    const isFa = document.documentElement.lang === 'fa';
+    form.innerHTML = isFa
+      ? '<div class="field"><label for="email">آدرس ایمیل</label><input id="email" name="email" type="email" autocomplete="email" required placeholder="name@example.com"></div><button type="submit">ادامه</button>'
+      : '<div class="field"><label for="email">Email address</label><input id="email" name="email" type="email" autocomplete="email" required placeholder="name@example.com"></div><button type="submit">Continue</button>';
+  }
+
+  function showRecoveryPasswordStep(form) {
+    recoveryStep = 3;
+    const isFa = document.documentElement.lang === 'fa';
+    form.innerHTML = isFa
+      ? '<div class="field"><label for="newPassword">رمز عبور جدید</label><input id="newPassword" type="password" minlength="8" autocomplete="new-password" required></div><div class="field"><label for="confirmPassword">تکرار رمز عبور</label><input id="confirmPassword" type="password" minlength="8" autocomplete="new-password" required></div><button type="submit">ثبت رمز جدید</button><p class="note">این صفحه صرفاً پیش‌نمایش رابط است؛ اعتبارسنجی توکن و ذخیره رمز به بک‌اند نیاز دارد.</p>'
+      : '<div class="field"><label for="newPassword">New password</label><input id="newPassword" type="password" minlength="8" autocomplete="new-password" required></div><div class="field"><label for="confirmPassword">Confirm password</label><input id="confirmPassword" type="password" minlength="8" autocomplete="new-password" required></div><button type="submit">Save new password</button><p class="note">This is a UI preview. Token validation and password updates require a backend.</p>';
   }
 
   function handleRecoverySubmit(event) {
@@ -71,14 +82,10 @@
       const otp = form.querySelector('#recoveryOtp');
       const value = normalizeDigits(otp?.value).replace(/\D/g, '');
       if (value !== DEMO_OTP) {
-        toast('Invalid demo code. Use 12345 to continue.');
+        toast(document.documentElement.lang === 'fa' ? 'کد آزمایشی نادرست است؛ کد ۱۲۳۴۵ را وارد کنید.' : 'Invalid demo code. Use 12345 to continue.');
         return;
       }
-      recoveryStep = 3;
-      const isFa = document.documentElement.lang === 'fa';
-      form.innerHTML = isFa
-        ? '<div class="field"><label for="newPassword">رمز عبور جدید</label><input id="newPassword" type="password" minlength="8" autocomplete="new-password" required></div><div class="field"><label for="confirmPassword">تکرار رمز عبور</label><input id="confirmPassword" type="password" minlength="8" autocomplete="new-password" required></div><button type="submit">ثبت رمز جدید</button><p class="note">این یک پیش‌نمایش فرانت‌اند است و رمز عبور ذخیره نمی‌شود.</p>'
-        : '<div class="field"><label for="newPassword">New password</label><input id="newPassword" type="password" minlength="8" autocomplete="new-password" required></div><div class="field"><label for="confirmPassword">Confirm password</label><input id="confirmPassword" type="password" minlength="8" autocomplete="new-password" required></div><button type="submit">Save new password</button><p class="note">This is a front-end demonstration. The password will not be saved.</p>';
+      showRecoveryPasswordStep(form);
       return;
     }
 
@@ -86,7 +93,7 @@
     const confirmation = form.querySelector('#confirmPassword');
     if (!password?.reportValidity() || !confirmation?.reportValidity()) return;
     if (password.value !== confirmation.value) {
-      confirmation.setCustomValidity('Passwords do not match.');
+      confirmation.setCustomValidity(document.documentElement.lang === 'fa' ? 'رمزهای عبور یکسان نیستند.' : 'Passwords do not match.');
       confirmation.reportValidity();
       confirmation.setCustomValidity('');
       return;
@@ -168,11 +175,11 @@
       event.stopImmediatePropagation();
       const code = digitsFromForm();
       if (code.length !== OTP_LENGTH) {
-        toast('Enter all 5 digits of the demo code.');
+        toast(document.documentElement.lang === 'fa' ? 'هر پنج رقم کد آزمایشی را وارد کنید.' : 'Enter all 5 digits of the demo code.');
         return;
       }
       if (code !== DEMO_OTP) {
-        toast('Incorrect demo code. Use 12345.');
+        toast(document.documentElement.lang === 'fa' ? 'کد نادرست است؛ کد ۱۲۳۴۵ را وارد کنید.' : 'Incorrect demo code. Use 12345.');
         return;
       }
       if (authPurpose === 'register') {
@@ -253,6 +260,25 @@
     if (timer) timer.insertAdjacentElement('beforebegin', hint);
     else otpPanel.appendChild(hint);
   }
+
+  function applyDemoRoute() {
+    const route = window.location.hash.toLowerCase();
+    if (route === '#register' && typeof window.switchAuthMode === 'function') {
+      window.switchAuthMode('register');
+    } else if (route === '#otp' && typeof window.switchAuthMode === 'function') {
+      window.switchAuthMode('otp');
+    } else if (route === '#reset') {
+      const form = document.getElementById('recover');
+      if (form) showRecoveryPasswordStep(form);
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', applyDemoRoute, { once: true });
+  } else {
+    applyDemoRoute();
+  }
+  window.addEventListener('hashchange', applyDemoRoute);
 
   window.ArkanDemoAuth = Object.freeze({
     isDemo: true,
