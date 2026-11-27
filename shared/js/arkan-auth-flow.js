@@ -1,0 +1,189 @@
+'use strict';
+
+/**
+ * ARKAN Demo Authentication Flow
+ * Front-end demonstration only. No credentials, OTPs or accounts are sent to a server.
+ */
+(() => {
+  const DEMO_OTP = '12345';
+  const OTP_LENGTH = 5;
+  let recoveryStep = 1;
+  let recoveryEmail = '';
+
+  const normalizeDigits = value => String(value || '')
+    .replace(/[۰-۹]/g, digit => String('۰۱۲۳۴۵۶۷۸۹'.indexOf(digit)))
+    .replace(/[٠-٩]/g, digit => String('٠١٢٣٤٥٦٧٨٩'.indexOf(digit)));
+
+  function toast(message) {
+    let node = document.getElementById('arkanDemoToast') || document.getElementById('toast');
+    if (!node) {
+      node = document.createElement('div');
+      node.id = 'arkanDemoToast';
+      node.setAttribute('role', 'status');
+      node.setAttribute('aria-live', 'polite');
+      Object.assign(node.style, {
+        position: 'fixed', zIndex: '99999', bottom: '22px', left: '50%',
+        transform: 'translateX(-50%)', maxWidth: 'min(92vw,520px)',
+        padding: '13px 18px', borderRadius: '12px', background: '#172033',
+        color: '#fff', boxShadow: '0 12px 35px #0004', font: '13px/1.8 inherit',
+        textAlign: 'center'
+      });
+      document.body.appendChild(node);
+    }
+    node.textContent = message;
+    node.classList.add('show');
+    clearTimeout(toast.timer);
+    toast.timer = setTimeout(() => node.classList.remove('show'), 4200);
+  }
+
+  function digitsFromForm() {
+    return [...document.querySelectorAll('.otp-digit-box')].map(input =>
+      normalizeDigits(input.value).replace(/\\D/g, '').slice(0, 1)
+    ).join('');
+  }
+
+  function showRecoveryStepOne(form) {
+    recoveryStep = 1;
+    form.innerHTML = '<div class="field"><label for="email">Email address</label><input id="email" name="email" type="email" autocomplete="email" required placeholder="name@example.com"></div><button type="submit">Continue</button>';
+  }
+
+  function handleRecoverySubmit(event) {
+    const form = event.target;
+    if (form.id !== 'recover') return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+
+    if (recoveryStep === 1) {
+      const email = form.querySelector('input[type="email"]');
+      if (!email || !email.reportValidity()) return;
+      recoveryEmail = email.value.trim();
+      recoveryStep = 2;
+      form.innerHTML = '<p class="desc">Enter the 5-digit demonstration code for <strong></strong>.</p><div class="field"><label for="recoveryOtp">Verification code</label><input id="recoveryOtp" inputmode="numeric" autocomplete="one-time-code" maxlength="5" pattern="[0-9۰-۹٠-٩]{5}" required></div><p class="note">Demo code: <strong>12345</strong>. No SMS or email is sent.</p><button type="submit">Verify code</button><button type="button" data-recovery-back>Back</button>';
+      form.querySelector('strong').textContent = recoveryEmail;
+      return;
+    }
+
+    if (recoveryStep === 2) {
+      const otp = form.querySelector('#recoveryOtp');
+      const value = normalizeDigits(otp?.value).replace(/\\D/g, '');
+      if (value !== DEMO_OTP) {
+        toast('Invalid demo code. Use 12345 to continue.');
+        return;
+      }
+      recoveryStep = 3;
+      form.innerHTML = '<div class="field"><label for="newPassword">New password</label><input id="newPassword" type="password" minlength="8" autocomplete="new-password" required></div><div class="field"><label for="confirmPassword">Confirm password</label><input id="confirmPassword" type="password" minlength="8" autocomplete="new-password" required></div><button type="submit">Save new password</button><p class="note">This is a front-end demonstration. The password will not be saved.</p>';
+      return;
+    }
+
+    const password = form.querySelector('#newPassword');
+    const confirmation = form.querySelector('#confirmPassword');
+    if (!password?.reportValidity() || !confirmation?.reportValidity()) return;
+    if (password.value !== confirmation.value) {
+      confirmation.setCustomValidity('Passwords do not match.');
+      confirmation.reportValidity();
+      confirmation.setCustomValidity('');
+      return;
+    }
+    form.innerHTML = '<h2>Demo flow completed</h2><p class="desc">The recovery screens were completed successfully in preview mode. No account password was changed.</p><a class="back" href="index.html">Return to login</a>';
+  }
+
+  document.addEventListener('submit', event => {
+    const form = event.target;
+    if (form.id === 'recover') {
+      handleRecoverySubmit(event);
+      return;
+    }
+
+    if (form.id === 'formLogin') {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      if (!form.reportValidity()) return;
+      toast('Login UI validated. Connect an authentication API for real sign-in.');
+      return;
+    }
+
+    if (form.id === 'formRegister') {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      if (!form.reportValidity()) return;
+      const phone = document.getElementById('regPhone')?.value.trim() || '';
+      const otpPhone = document.getElementById('otpPhoneInput');
+      if (otpPhone && phone) otpPhone.value = phone;
+      if (typeof window.switchAuthMode === 'function') window.switchAuthMode('otp');
+      toast('Registration preview: use demo code 12345. No SMS is sent.');
+      return;
+    }
+
+    if (form.id === 'otpStepPhone') {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      if (!form.reportValidity()) return;
+      const phone = document.getElementById('otpPhoneInput')?.value.trim() || '';
+      const shownPhone = document.getElementById('displayOtpPhone');
+      if (shownPhone) shownPhone.textContent = phone;
+      const first = document.getElementById('otpStepPhone');
+      const second = document.getElementById('otpStepVerify');
+      if (first) first.style.display = 'none';
+      if (second) second.style.display = 'block';
+      if (typeof window.startOtpTimer === 'function') window.startOtpTimer();
+      toast('Demo code: 12345. No text message is sent.');
+      document.querySelector('.otp-digit-box')?.focus();
+      return;
+    }
+
+    if (form.id === 'otpStepVerify') {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      const code = digitsFromForm();
+      if (code.length !== OTP_LENGTH) {
+        toast('Enter all 5 digits of the demo code.');
+        return;
+      }
+      if (code !== DEMO_OTP) {
+        toast('Incorrect demo code. Use 12345.');
+        return;
+      }
+      toast('Demo verification completed. Real verification requires a backend.');
+      if (typeof window.switchAuthMode === 'function') window.switchAuthMode('login');
+    }
+  }, true);
+
+  document.addEventListener('click', event => {
+    if (event.target.closest('[data-recovery-back]')) {
+      const form = document.getElementById('recover');
+      if (form) showRecoveryStepOne(form);
+    }
+  });
+
+  document.addEventListener('input', event => {
+    if (event.target.matches('.otp-digit-box, #recoveryOtp')) {
+      event.target.value = normalizeDigits(event.target.value).replace(/\\D/g, '').slice(0, event.target.id === 'recoveryOtp' ? OTP_LENGTH : 1);
+    }
+  });
+
+  document.addEventListener('paste', event => {
+    if (!event.target.matches('.otp-digit-box')) return;
+    const boxes = [...document.querySelectorAll('.otp-digit-box')];
+    if (!boxes.length) return;
+    event.preventDefault();
+    const pasted = normalizeDigits(event.clipboardData.getData('text')).replace(/\\D/g, '').slice(0, OTP_LENGTH);
+    boxes.forEach((box, index) => { box.value = pasted[index] || ''; });
+    (boxes.find(box => !box.value) || boxes[boxes.length - 1]).focus();
+  });
+
+  window.resendOtpCode = function () {
+    document.querySelectorAll('.otp-digit-box').forEach(input => { input.value = ''; });
+    if (typeof window.startOtpTimer === 'function') window.startOtpTimer();
+    toast('New demo code: 12345. No SMS is sent.');
+    document.querySelector('.otp-digit-box')?.focus();
+  };
+
+  window.ArkanDemoAuth = Object.freeze({
+    isDemo: true,
+    demoOtp: DEMO_OTP,
+    resetRecovery: () => {
+      const form = document.getElementById('recover');
+      if (form) showRecoveryStepOne(form);
+    }
+  });
+})();
