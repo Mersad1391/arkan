@@ -220,5 +220,6 @@
         event.preventDefault(); event.stopImmediatePropagation();
         notify('ویرایش دسترسی', 'این دکمه نمایشی است. اعمال نقش و مجوز واقعی به API و کنترل دسترسی سمت سرور نیاز دارد.');
       }
+    }
   }, true);
 })();
