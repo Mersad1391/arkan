@@ -115,9 +115,25 @@
     if (form.id === 'formRegister') {
       event.preventDefault();
       event.stopImmediatePropagation();
+      const regPhone = document.getElementById('regPhone');
+      const regPassword = document.getElementById('regPassword');
+      if (regPhone) regPhone.value = normalizeDigits(regPhone.value).replace(/\D/g, '');
+      if (regPassword && regPassword.value.length < 8) {
+        regPassword.setCustomValidity(document.documentElement.lang === 'fa'
+          ? 'رمز عبور باید حداقل ۸ نویسه داشته باشد.'
+          : 'Password must contain at least 8 characters.');
+      } else if (regPassword) {
+        regPassword.setCustomValidity('');
+      }
+      if (regPhone) {
+        const validPhone = /^09\d{9}$/.test(regPhone.value);
+        regPhone.setCustomValidity(validPhone ? '' : (document.documentElement.lang === 'fa'
+          ? 'شماره همراه باید با ۰۹ شروع شود و ۱۱ رقم داشته باشد.'
+          : 'Enter an 11-digit mobile number starting with 09.'));
+      }
       if (!form.reportValidity()) return;
       authPurpose = 'register';
-      const phone = document.getElementById('regPhone')?.value.trim() || '';
+      const phone = regPhone?.value.trim() || '';
       const otpPhone = document.getElementById('otpPhoneInput');
       if (otpPhone && phone) otpPhone.value = phone;
       if (typeof window.switchAuthMode === 'function') window.switchAuthMode('otp');
@@ -128,8 +144,13 @@
     if (form.id === 'otpStepPhone') {
       event.preventDefault();
       event.stopImmediatePropagation();
+      const phoneInput = document.getElementById('otpPhoneInput');
+      if (phoneInput) phoneInput.value = normalizeDigits(phoneInput.value).replace(/\D/g, '');
+      if (phoneInput) phoneInput.setCustomValidity(/^09\d{9}$/.test(phoneInput.value) ? '' : (document.documentElement.lang === 'fa'
+        ? 'شماره همراه معتبر وارد کنید.'
+        : 'Enter a valid 11-digit mobile number.'));
       if (!form.reportValidity()) return;
-      const phone = document.getElementById('otpPhoneInput')?.value.trim() || '';
+      const phone = phoneInput?.value.trim() || '';
       const shownPhone = document.getElementById('displayOtpPhone');
       if (shownPhone) shownPhone.textContent = phone;
       const first = document.getElementById('otpStepPhone');
