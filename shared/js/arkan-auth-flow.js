@@ -209,6 +209,17 @@
 
     if (target.id === 'tabLogin' || target.id === 'tabOtp') authPurpose = 'login';
 
+    if (target.id === 'btnResendOtp') {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      document.querySelectorAll('.otp-digit-box').forEach(input => { input.value = ''; });
+      if (typeof window.startOtpTimer === 'function') window.startOtpTimer();
+      toast(document.documentElement.lang === 'fa'
+        ? 'کد آزمایشی ۱۲۳۴۵ است؛ در این پیش‌نمایش پیامکی ارسال نمی‌شود.'
+        : 'Demo code: 12345. No SMS is sent in this preview.');
+      return;
+    }
+
     const label = (target.textContent || '').trim().toLowerCase();
     const inlineAction = target.getAttribute('onclick') || '';
     if (/google|sso/i.test(label + ' ' + inlineAction)) {
