@@ -188,6 +188,24 @@
       event.preventDefault(); event.stopImmediatePropagation(); exportCsv();
     } else if (button.id === 'btnSubmitField') {
       event.preventDefault(); event.stopImmediatePropagation(); addFieldSafely();
+    } else if (button.classList.contains('btn-block-user')) {
+      event.preventDefault(); event.stopImmediatePropagation();
+      const status = button.closest('tr')?.querySelector('.badge-status');
+      if (status) {
+        status.className = 'badge-status badge-blocked';
+        status.textContent = document.documentElement.lang === 'fa' ? '● مسدود آزمایشی' : '● Demo blocked';
+      }
+      notify('وضعیت نمایشی تغییر کرد', 'این عملیات فقط ظاهر جدول را در پیش‌نمایش تغییر می‌دهد و هیچ نشست واقعی را مسدود نمی‌کند.');
+    } else if (button.classList.contains('btn-unblock-user')) {
+      event.preventDefault(); event.stopImmediatePropagation();
+      const status = button.closest('tr')?.querySelector('.badge-status');
+      if (status) {
+        status.className = 'badge-status badge-active';
+        status.textContent = document.documentElement.lang === 'fa' ? '● فعال آزمایشی' : '● Demo active';
+      }
+      button.textContent = document.documentElement.lang === 'fa' ? 'آزاد شد' : 'Unblocked';
+      button.disabled = true;
+      notify('وضعیت نمایشی تغییر کرد', 'این تغییر فقط در جدول نمایشی اعمال شده و دسترسی واقعی کاربر را تغییر نمی‌دهد.');
     }
   }, true);
 })();
