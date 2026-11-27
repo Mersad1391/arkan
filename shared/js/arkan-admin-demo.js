@@ -178,6 +178,17 @@
   document.addEventListener('click', event => {
     const button = event.target.closest('button');
     if (!button) return;
+    const buttonLabel = (button.textContent || '').trim().toLowerCase();
+    if (/اعمال استایل|apply style/.test(buttonLabel)) {
+      event.preventDefault(); event.stopImmediatePropagation();
+      notify(
+        document.documentElement.lang === 'fa' ? 'پیش‌نمایش استایل' : 'Style preview',
+        document.documentElement.lang === 'fa'
+          ? 'تغییرات ظاهری فقط در همین صفحه پیش‌نمایش هستند؛ هیچ فایلی به CDN یا سرور ارسال نمی‌شود.'
+          : 'Style changes are preview-only on this page. Nothing is uploaded to a CDN or server.'
+      );
+      return;
+    }
     if (button.id === 'btnSaveConfig') {
       event.preventDefault(); event.stopImmediatePropagation(); save();
     } else if (button.id === 'btnDiscard') {
