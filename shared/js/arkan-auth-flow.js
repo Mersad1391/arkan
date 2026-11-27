@@ -190,6 +190,24 @@
     document.querySelector('.otp-digit-box')?.focus();
   };
 
+  const otpPanel = document.getElementById('otpStepVerify');
+  if (otpPanel && !otpPanel.querySelector('[data-arkan-demo-code]')) {
+    const hint = document.createElement('p');
+    hint.setAttribute('data-arkan-demo-code', '');
+    hint.textContent = document.documentElement.lang === 'fa'
+      ? 'کد آزمایشی برای پیش‌نمایش: ۱۲۳۴۵ — پیامک واقعی ارسال نمی‌شود.'
+      : 'Preview code: 12345 — no real SMS is sent.';
+    Object.assign(hint.style, {
+      margin: '12px 0', padding: '10px 12px', borderRadius: '10px',
+      background: 'rgba(139, 92, 246, .09)', border: '1px solid rgba(139, 92, 246, .24)',
+      color: 'var(--text-muted, #64748b)', fontSize: '12px', lineHeight: '1.8',
+      textAlign: 'center'
+    });
+    const timer = otpPanel.querySelector('.otp-timer-bar');
+    if (timer) timer.insertAdjacentElement('beforebegin', hint);
+    else otpPanel.appendChild(hint);
+  }
+
   window.ArkanDemoAuth = Object.freeze({
     isDemo: true,
     demoOtp: DEMO_OTP,
