@@ -42,3 +42,14 @@ Suggested endpoints (adapt to the buyer's backend):
 ## Static preview
 
 Open the desired file directly or serve the package through a local static web server. The preview code is intentionally fixed and must never be used as real account security.
+
+
+## Standalone demo routes
+
+Each of the 10 demos in both RTL and LTR includes these route entry files:
+
+- `register.html` opens the registration tab in that demo's `index.html`.
+- `verify-otp.html` opens the OTP phone-verification flow in that demo's `index.html`.
+- `reset-password.html` opens the password-entry preview in `forgot-password.html`.
+
+These lightweight route files reuse the shared UI and avoid duplicating large HTML documents. The reset-password route is a visual preview only: it does not validate a recovery token or prove that an email/OTP step occurred. A production application must enforce that sequence on the server before accepting a password update.
