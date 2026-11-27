@@ -115,7 +115,7 @@
       event.preventDefault();
       event.stopImmediatePropagation();
       if (!form.reportValidity()) return;
-      toast('Login UI validated. Connect an authentication API for real sign-in.');
+      toast(document.documentElement.lang === 'fa' ? 'اعتبارسنجی فرم ورود انجام شد؛ ورود واقعی به API احراز هویت نیاز دارد.' : 'Login UI validated. Connect an authentication API for real sign-in.');
       return;
     }
 
@@ -144,7 +144,7 @@
       const otpPhone = document.getElementById('otpPhoneInput');
       if (otpPhone && phone) otpPhone.value = phone;
       if (typeof window.switchAuthMode === 'function') window.switchAuthMode('otp');
-      toast('Registration preview: use demo code 12345. No SMS is sent.');
+      toast(document.documentElement.lang === 'fa' ? 'پیش‌نمایش ثبت‌نام: کد آزمایشی ۱۲۳۴۵ است؛ پیامکی ارسال نمی‌شود.' : 'Registration preview: use demo code 12345. No SMS is sent.');
       return;
     }
 
@@ -165,7 +165,7 @@
       if (first) first.style.display = 'none';
       if (second) second.style.display = 'block';
       if (typeof window.startOtpTimer === 'function') window.startOtpTimer();
-      toast('Demo code: 12345. No text message is sent.');
+      toast(document.documentElement.lang === 'fa' ? 'کد آزمایشی ۱۲۳۴۵ است؛ پیامکی ارسال نمی‌شود.' : 'Demo code: 12345. No text message is sent.');
       document.querySelector('.otp-digit-box')?.focus();
       return;
     }
@@ -207,12 +207,14 @@
       return;
     }
 
+    if (target.id === 'tabLogin' || target.id === 'tabOtp') authPurpose = 'login';
+
     const label = (target.textContent || '').trim().toLowerCase();
     const inlineAction = target.getAttribute('onclick') || '';
     if (/google|sso/i.test(label + ' ' + inlineAction)) {
       event.preventDefault();
       event.stopImmediatePropagation();
-      toast('Google sign-in is a visual preview. Configure OAuth credentials and a backend callback to enable it.');
+      toast(document.documentElement.lang === 'fa' ? 'ورود با گوگل نمایشی است؛ برای فعال‌سازی به اطلاعات OAuth و مسیر بازگشت بک‌اند نیاز دارید.' : 'Google sign-in is a visual preview. Configure OAuth credentials and a backend callback to enable it.');
     }
   }, true);
 
