@@ -209,3 +209,19 @@ body.arkan-motion .brand-hero-panel:after{content:""!important;display:block!imp
 @media(max-width:900px){body[class*="arkan-"] .auth-container{grid-template-columns:minmax(0,1fr);max-width:620px;min-height:auto;gap:22px;padding:14px 18px 28px}body[class*="arkan-"] .brand-hero-panel{grid-row:1;min-height:clamp(220px,38vh,340px)}body[class*="arkan-"] .glass-card{grid-row:2;width:100%}body[class*="arkan-"] .top-header{width:calc(100% - 36px);padding:14px 0}}
 @media(max-width:560px){body[class*="arkan-"] .auth-container{padding-inline:12px;gap:16px}body[class*="arkan-"] .glass-card{padding:20px 16px;border-radius:18px}body[class*="arkan-"] .brand-hero-panel{min-height:220px;border-radius:18px}body[class*="arkan-"] .top-header{width:calc(100% - 24px)}body[class*="arkan-"] .brand-logo-img{width:38px;height:38px}body[class*="arkan-"] .btn-admin-link{padding:7px 10px;font-size:.76rem}}
 @media(prefers-reduced-motion:reduce){body[class*="arkan-"] *,body[class*="arkan-"] *:before,body[class*="arkan-"] *:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
+
+/* Recovery views: reveal the supplied preview image after legacy text hiding. */
+body[class*="arkan-forgot-"] .demo-photo-art{position:relative!important;overflow:hidden!important;padding:0!important;isolation:isolate}
+body[class*="arkan-forgot-"] .demo-photo-art > .demo-photo{display:block!important;visibility:visible!important;position:absolute!important;inset:0!important;width:100%!important;height:100%!important;min-height:100%!important;max-width:none!important;object-fit:cover!important;object-position:center!important;z-index:0!important;opacity:1!important}
+body[class*="arkan-forgot-"] .demo-photo-art > :not(.demo-photo){display:none!important;visibility:hidden!important}
+body.arkan-forgot-medical .demo-photo-art{background:#e6f2ed!important}
+body.arkan-forgot-creative .demo-photo-art{background:#090d18!important}
+body.arkan-forgot-corporate .demo-photo-art{background:#f5f2eb!important}
+body.arkan-forgot-commerce .demo-photo-art{background:#fff5eb!important}
+body.arkan-forgot-motion .demo-photo-art{background:#070914!important}
+body.arkan-forgot-education .demo-photo-art{background:#132746!important}
+body.arkan-forgot-fintech .demo-photo-art{background:#071a16!important}
+body.arkan-forgot-estate .demo-photo-art{background:#17130f!important}
+body.arkan-forgot-saas .demo-photo-art{background:#0c1020!important}
+body.arkan-forgot-beauty .demo-photo-art{background:#21131c!important}
