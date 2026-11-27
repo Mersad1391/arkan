@@ -212,6 +212,10 @@
   document.addEventListener('input', event => {
     if (event.target.matches('.otp-digit-box, #recoveryOtp')) {
       event.target.value = normalizeDigits(event.target.value).replace(/\D/g, '').slice(0, event.target.id === 'recoveryOtp' ? OTP_LENGTH : 1);
+      return;
+    }
+    if (event.target.matches('#regPhone, #otpPhoneInput, #regPassword')) {
+      event.target.setCustomValidity('');
     }
   });
 
