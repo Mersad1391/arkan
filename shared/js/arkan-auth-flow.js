@@ -149,11 +149,23 @@
   }, true);
 
   document.addEventListener('click', event => {
-    if (event.target.closest('[data-recovery-back]')) {
+    const target = event.target.closest('button, a');
+    if (!target) return;
+
+    if (target.closest('[data-recovery-back]')) {
       const form = document.getElementById('recover');
       if (form) showRecoveryStepOne(form);
+      return;
     }
-  });
+
+    const label = (target.textContent || '').trim().toLowerCase();
+    const inlineAction = target.getAttribute('onclick') || '';
+    if (/google|sso/i.test(label + ' ' + inlineAction)) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      toast('Google sign-in is a visual preview. Configure OAuth credentials and a backend callback to enable it.');
+    }
+  }, true);
 
   document.addEventListener('input', event => {
     if (event.target.matches('.otp-digit-box, #recoveryOtp')) {
