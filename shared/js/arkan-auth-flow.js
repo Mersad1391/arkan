@@ -38,7 +38,7 @@
 
   function digitsFromForm() {
     return [...document.querySelectorAll('.otp-digit-box')].map(input =>
-      normalizeDigits(input.value).replace(/\\D/g, '').slice(0, 1)
+      normalizeDigits(input.value).replace(/\D/g, '').slice(0, 1)
     ).join('');
   }
 
@@ -65,7 +65,7 @@
 
     if (recoveryStep === 2) {
       const otp = form.querySelector('#recoveryOtp');
-      const value = normalizeDigits(otp?.value).replace(/\\D/g, '');
+      const value = normalizeDigits(otp?.value).replace(/\D/g, '');
       if (value !== DEMO_OTP) {
         toast('Invalid demo code. Use 12345 to continue.');
         return;
@@ -157,7 +157,7 @@
 
   document.addEventListener('input', event => {
     if (event.target.matches('.otp-digit-box, #recoveryOtp')) {
-      event.target.value = normalizeDigits(event.target.value).replace(/\\D/g, '').slice(0, event.target.id === 'recoveryOtp' ? OTP_LENGTH : 1);
+      event.target.value = normalizeDigits(event.target.value).replace(/\D/g, '').slice(0, event.target.id === 'recoveryOtp' ? OTP_LENGTH : 1);
     }
   });
 
@@ -166,7 +166,7 @@
     const boxes = [...document.querySelectorAll('.otp-digit-box')];
     if (!boxes.length) return;
     event.preventDefault();
-    const pasted = normalizeDigits(event.clipboardData.getData('text')).replace(/\\D/g, '').slice(0, OTP_LENGTH);
+    const pasted = normalizeDigits(event.clipboardData.getData('text')).replace(/\D/g, '').slice(0, OTP_LENGTH);
     boxes.forEach((box, index) => { box.value = pasted[index] || ''; });
     (boxes.find(box => !box.value) || boxes[boxes.length - 1]).focus();
   });
