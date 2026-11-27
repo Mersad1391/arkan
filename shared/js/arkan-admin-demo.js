@@ -169,6 +169,10 @@
 
   document.addEventListener('DOMContentLoaded', () => {
     restore();
+    const exportLabel = document.querySelector('#btnExportExcel span:last-child');
+    if (exportLabel) {
+      exportLabel.textContent = document.documentElement.lang === 'fa' ? 'خروجی CSV' : 'Export CSV';
+    }
     document.getElementById('blurRange')?.addEventListener('input', () =>
       applyRange('blurRange', '--blur-val', 'blurValText', 'px'));
     document.getElementById('radiusRange')?.addEventListener('input', () =>
