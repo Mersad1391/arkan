@@ -182,3 +182,30 @@ body.arkan-forgot-education .art{background:linear-gradient(180deg,rgba(10,32,70
 body.arkan-forgot-estate .art{background:linear-gradient(180deg,rgba(32,21,12,.04),rgba(32,21,12,.25)),url("https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=1600&q=90") center 28%/cover no-repeat!important}
 body[class*="arkan-forgot-"] .art:before,
 body[class*="arkan-forgot-"] .art:after{content:none!important;display:none!important}
+
+
+/* -------------------------------------------------------------------------
+   ARKAN visual quality pass — image panels, missing demo identities,
+   responsive layout, accessible focus and restrained motion.
+   ------------------------------------------------------------------------- */
+body[class*="arkan-"] .auth-container{gap:clamp(22px,3.2vw,52px);padding-inline:clamp(16px,2.4vw,32px)}
+body[class*="arkan-"] .brand-hero-panel{position:relative;min-height:clamp(360px,64vh,620px);padding:0!important;overflow:hidden;border:1px solid var(--ad-line);isolation:isolate}
+body[class*="arkan-"] .brand-hero-panel > .demo-photo{display:block!important;visibility:visible!important;position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;object-fit:cover!important;object-position:center!important;z-index:0!important;opacity:1!important;filter:saturate(.92) contrast(1.03);transition:transform .7s cubic-bezier(.2,.7,.2,1),filter .5s ease}
+body[class*="arkan-"] .brand-hero-panel:hover > .demo-photo{transform:scale(1.035);filter:saturate(1.05) contrast(1.05)}
+body[class*="arkan-"] .brand-hero-panel > :not(.demo-photo){display:none!important;visibility:hidden!important}
+body[class*="arkan-"] .glass-card{transition:box-shadow .25s ease,border-color .25s ease}
+body[class*="arkan-"] .glass-card:focus-within{border-color:color-mix(in srgb,var(--ad-primary),transparent 42%);box-shadow:0 24px 75px #0002,0 0 0 3px color-mix(in srgb,var(--ad-primary),transparent 88%)}
+body[class*="arkan-"] .input-wrapper input{min-height:48px;transition:border-color .2s ease,box-shadow .2s ease,background .2s ease}
+body[class*="arkan-"] .input-wrapper input:focus{outline:0;border-color:var(--ad-primary);box-shadow:0 0 0 3px color-mix(in srgb,var(--ad-primary),transparent 84%)}
+body[class*="arkan-"] .btn-submit,body[class*="arkan-"] .btn-quick,body[class*="arkan-"] .tab-pill{transition:transform .2s ease,filter .2s ease,box-shadow .2s ease}
+body[class*="arkan-"] .btn-submit:hover,body[class*="arkan-"] .btn-quick:hover{filter:brightness(1.06);transform:translateY(-1px)}
+body[class*="arkan-"] .btn-submit:active,body[class*="arkan-"] .btn-quick:active{transform:translateY(0)}
+body.arkan-fintech{--ad-primary:#168c68;--ad-secondary:#8be0b9;--ad-bg:#071a16;--ad-card:#10251f;--ad-ink:#effcf6;--ad-muted:#9bb8aa;--ad-input:#0b1e18;--ad-line:#285544;--ad-tab-bg:#0c211a;--ad-panel:#102b21;--ad-radius:20px;--ad-image-top:#061a12aa;--ad-image-bottom:#061a12cc;--ad-shadow:0 24px 72px #001b12aa;background:radial-gradient(circle at 12% 15%,#168c6830,transparent 34%),#071a16}
+body.arkan-estate{--ad-primary:#b8794b;--ad-secondary:#e4b58a;--ad-bg:#17130f;--ad-card:#211b16;--ad-ink:#fff8f0;--ad-muted:#c2ad99;--ad-input:#19130f;--ad-line:#594331;--ad-tab-bg:#2a2119;--ad-panel:#302419;--ad-radius:16px;background:linear-gradient(135deg,#21170f,#100e0c)}
+body.arkan-saas{--ad-primary:#6f7cff;--ad-secondary:#aab3ff;--ad-bg:#0c1020;--ad-card:#151b30;--ad-ink:#f5f6ff;--ad-muted:#a7afd0;--ad-input:#10172b;--ad-line:#343e68;--ad-tab-bg:#171f38;--ad-panel:#202b4b;--ad-radius:22px;background:radial-gradient(circle at 85% 10%,#6f7cff28,transparent 34%),#0c1020}
+body.arkan-beauty{--ad-primary:#d66a9c;--ad-secondary:#f4a9ca;--ad-bg:#21131c;--ad-card:#2c1c27;--ad-ink:#fff5fa;--ad-muted:#d0aebe;--ad-input:#241722;--ad-line:#684057;--ad-tab-bg:#35202e;--ad-panel:#40283a;--ad-radius:28px;background:radial-gradient(circle at 12% 12%,#d66a9c30,transparent 34%),#21131c}
+body.arkan-motion .brand-hero-panel > .demo-photo{display:none!important}
+body.arkan-motion .brand-hero-panel:after{content:""!important;display:block!important;position:absolute!important;z-index:1!important;width:min(58%,390px)!important;aspect-ratio:1!important;left:50%!important;top:50%!important;border-radius:50%!important;background-image:radial-gradient(ellipse at 30% 23%,rgba(255,255,255,.48),transparent 22%),linear-gradient(90deg,rgba(1,8,25,.82),transparent 38%,rgba(1,8,25,.08) 58%,rgba(1,8,25,.78)),url("https://images.unsplash.com/photo-1614730321146-b6fa6a46bcb4?auto=format&fit=crop&w=1100&q=92")!important;background-size:cover,cover,200% 100%!important;background-position:center,center,0% 50%!important;border:1px solid rgba(175,220,255,.62)!important;box-shadow:inset -30px -12px 58px #020817cc,0 0 75px #5aaaff70!important;animation:arkanEarthTexture 14s linear infinite!important;will-change:background-position,transform!important}
+@media(max-width:900px){body[class*="arkan-"] .auth-container{grid-template-columns:minmax(0,1fr);max-width:620px;min-height:auto;gap:22px;padding:14px 18px 28px}body[class*="arkan-"] .brand-hero-panel{grid-row:1;min-height:clamp(220px,38vh,340px)}body[class*="arkan-"] .glass-card{grid-row:2;width:100%}body[class*="arkan-"] .top-header{width:calc(100% - 36px);padding:14px 0}}
+@media(max-width:560px){body[class*="arkan-"] .auth-container{padding-inline:12px;gap:16px}body[class*="arkan-"] .glass-card{padding:20px 16px;border-radius:18px}body[class*="arkan-"] .brand-hero-panel{min-height:220px;border-radius:18px}body[class*="arkan-"] .top-header{width:calc(100% - 24px)}body[class*="arkan-"] .brand-logo-img{width:38px;height:38px}body[class*="arkan-"] .btn-admin-link{padding:7px 10px;font-size:.76rem}}
+@media(prefers-reduced-motion:reduce){body[class*="arkan-"] *,body[class*="arkan-"] *:before,body[class*="arkan-"] *:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
