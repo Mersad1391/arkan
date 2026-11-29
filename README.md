@@ -9,3 +9,6 @@ A responsive HTML/CSS/JavaScript authentication interface collection with 10 the
 - Shared demo interaction script: `shared/js/arkan-auth-flow.js`
 
 See the integration guide for the demo OTP, API responsibilities, and production security requirements.
+
+- [Buyer installation and customization guide](Documentation/Buyer-Guide.md)
+- [Release QA checklist](Documentation/QA-Checklist.md)
