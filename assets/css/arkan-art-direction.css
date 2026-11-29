@@ -225,3 +225,17 @@ body.arkan-forgot-fintech .demo-photo-art{background:#071a16!important}
 body.arkan-forgot-estate .demo-photo-art{background:#17130f!important}
 body.arkan-forgot-saas .demo-photo-art{background:#0c1020!important}
 body.arkan-forgot-beauty .demo-photo-art{background:#21131c!important}
+
+
+/* Compact-screen refinements shared by all RTL/LTR login demos. */
+@media(max-width:420px){
+  body[class*="arkan-"] .otp-digits-wrap{gap:clamp(5px,1.8vw,8px);margin:14px 0}
+  body[class*="arkan-"] .otp-digit-box{width:clamp(34px,11vw,44px);min-width:0;height:46px;font-size:1.15rem;border-radius:10px}
+  body[class*="arkan-"] .form-options{flex-wrap:wrap;gap:10px}
+}
+@media(max-width:360px){
+  body[class*="arkan-"] .quick-auth-grid{grid-template-columns:minmax(0,1fr)}
+  body[class*="arkan-"] .top-header{gap:10px}
+  body[class*="arkan-"] .brand-title{font-size:1rem}
+  body[class*="arkan-"] .btn-admin-link{padding:6px 8px;font-size:.7rem}
+}
