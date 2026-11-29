@@ -20,6 +20,7 @@ This checklist distinguishes source-level checks from real browser acceptance te
 - [x] Password visibility, auth tabs, OTP digit normalization, and paste handling exist in the page/shared scripts.
 - [x] Removed fake login and registration success alerts from all 20 index pages.
 - [x] Removed fake Google-connection success alert from all 20 index pages.
+- [x] Removed fake CDN-upload alert from all 20 admin pages; style actions remain clearly preview-only.
 
 ## Admin — source-level
 - [x] Admin pages load the shared preview script.
