@@ -1,0 +1,51 @@
+# ARKAN Release QA Checklist
+
+This checklist distinguishes source-level checks from real browser acceptance tests.
+
+## Repository coverage
+- [x] 10 demo folders in RTL and 10 in LTR.
+- [x] Every demo has index, forgot-password, admin, register, verify-otp, and reset-password pages.
+- [x] Shared auth script is referenced by login and recovery pages.
+- [x] Shared admin script is referenced by admin pages.
+- [x] All 10 preview image files exist in the repository.
+- [x] Shared stylesheet includes mobile breakpoints and reduced-motion handling.
+
+## Authentication — source-level
+- [x] Login is intercepted by the shared script and explains that real sign-in requires an API.
+- [x] Registration validates fields and transitions to the demo OTP flow.
+- [x] OTP preview accepts the documented fixed code.
+- [x] OTP resend is identified as a preview and does not claim to send SMS.
+- [x] Recovery is local preview only; it does not update a real password.
+- [x] Google SSO is a placeholder requiring OAuth and a server callback.
+- [x] Password visibility, auth tabs, OTP digit normalization, and paste handling exist in the page/shared scripts.
+- [x] Removed fake login and registration success alerts from all 20 index pages.
+- [x] Removed fake Google-connection success alert from all 20 index pages.
+
+## Admin — source-level
+- [x] Admin pages load the shared preview script.
+- [x] Admin controls are documented as local/sample-only interactions.
+- [x] CSV export uses sample table content.
+- [x] Production authorization and audit logging are documented as backend responsibilities.
+
+## Visual — source-level
+- [x] All 20 login pages reference shared art-direction CSS.
+- [x] All 20 recovery pages reference shared art-direction CSS.
+- [x] Login and recovery pages reference matching demo preview images.
+- [x] Mobile breakpoints and reduced-motion handling exist.
+
+## Manual browser acceptance — NOT EXECUTED
+These checks require a real browser and are not passed by repository inspection:
+- [ ] Open all 20 login pages and inspect image loading and image crop.
+- [ ] Repeat at desktop, tablet, and narrow mobile widths.
+- [ ] Click every auth tab, password visibility control, OTP action, recovery link, and admin link.
+- [ ] Submit invalid/valid demo values and verify messages and no false-success state.
+- [ ] Complete OTP preview with the documented code.
+- [ ] Complete recovery steps and back navigation.
+- [ ] Test admin controls and CSV download.
+- [ ] Inspect console/network for JavaScript errors, missing files, blocked images, and 404 responses.
+- [ ] Verify external fonts/icons/images on the target hosting/network.
+
+## Release limitation
+No automated browser runner is available in this work session. Browser rendering, external image availability, real-device behavior, console output, and end-to-end click testing remain unverified. Do not claim these checks passed until manually executed.
+
+The fixed OTP, local admin settings, and authentication outcomes are previews. A production backend and security review are required before real accounts use this UI.
