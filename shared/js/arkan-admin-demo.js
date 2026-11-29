@@ -179,10 +179,56 @@
       applyRange('radiusRange', '--radius', 'radiusValText', 'px'));
   });
 
+  document.addEventListener('input', event => {
+    if (event.target.id !== 'userSearchInput') return;
+    const query = event.target.value.trim().toLocaleLowerCase();
+    document.querySelectorAll('#userTableBody tr').forEach(row => {
+      row.hidden = !row.textContent.toLocaleLowerCase().includes(query);
+    });
+  });
+
   document.addEventListener('click', event => {
     const button = event.target.closest('button');
     if (!button) return;
     const buttonLabel = (button.textContent || '').trim().toLowerCase();
+
+    if (button.id === 'btnOpenFieldModal') {
+      event.preventDefault(); event.stopImmediatePropagation();
+      const modal = document.getElementById('fieldModal');
+      if (modal) {
+        modal.classList.add('open');
+        document.getElementById('modalFieldName')?.focus();
+      }
+      return;
+    }
+    if (button.id === 'btnCloseModal' || button.id === 'btnCancelModal') {
+      event.preventDefault(); event.stopImmediatePropagation();
+      document.getElementById('fieldModal')?.classList.remove('open');
+      return;
+    }
+    if (/فیلتر|filter/.test(buttonLabel)) {
+      event.preventDefault(); event.stopImmediatePropagation();
+      document.getElementById('userSearchInput')?.focus();
+      notify('جستجوی کاربران', 'برای فیلتر کردن ردیف‌های نمونه، نام، ایمیل یا IP را در کادر جستجو وارد کنید.');
+      return;
+    }
+    if (/^(هفتگی|ماهانه|سالیانه|weekly|monthly|yearly)$/.test(buttonLabel)) {
+      event.preventDefault(); event.stopImmediatePropagation();
+      const controls = button.parentElement;
+      controls?.querySelectorAll('button').forEach(item => {
+        const active = item === button;
+        item.setAttribute('aria-pressed', String(active));
+        item.style.background = active ? 'rgba(139,92,246,0.2)' : '';
+        item.style.borderColor = active ? '#159b83' : '';
+      });
+      notify('بازه نمودار انتخاب شد', 'نمودار و مقادیر آن داده‌های نمونه ثابت هستند؛ این انتخاب فقط حالت نمایشی کنترل را تغییر می‌دهد.');
+      return;
+    }
+    if (button.parentElement?.textContent.includes('...') && /^(‹|›|<|>|[۰-۹0-9]+)$/.test(buttonLabel)) {
+      event.preventDefault(); event.stopImmediatePropagation();
+      notify('صفحه‌بندی نمایشی', 'این پنل فقط چهار ردیف نمونه دارد؛ شماره صفحه‌ها داده واقعی دیگری بارگذاری نمی‌کنند.');
+      return;
+    }
     if (/اعمال استایل|apply style/.test(buttonLabel)) {
       event.preventDefault(); event.stopImmediatePropagation();
       notify(

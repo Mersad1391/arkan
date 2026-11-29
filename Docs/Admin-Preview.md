@@ -8,7 +8,10 @@ The admin panel is a static front-end demonstration. It does not manage real use
 - Authentication method toggles and appearance settings can be saved in the current browser using localStorage.
 - Discard removes the saved preview configuration and reloads the page defaults.
 - Added registration fields are inserted into the current page using safe DOM text nodes.
-- The user search filters the sample rows.
+- The user search filters the visible sample rows by name, email, or other row text.
+- The custom-field modal opens and closes; submitted fields are added to the current page preview.
+- Chart period controls update their selected state but the chart data remains illustrative and static.
+- Pagination controls explain that only the sample rows are available; no additional pages are fetched.
 - Session export downloads a CSV generated from the visible sample table.
 - Block, unblock, and end-session controls only change the visual status of sample rows.
 - Role/access editing is a placeholder.
