@@ -239,3 +239,14 @@ body.arkan-forgot-beauty .demo-photo-art{background:#21131c!important}
   body[class*="arkan-"] .brand-title{font-size:1rem}
   body[class*="arkan-"] .btn-admin-link{padding:6px 8px;font-size:.7rem}
 }
+
+
+/* Final image visibility safeguard: the photographic panel must never hide its image. */
+body[class*="arkan-"] .auth-container .brand-hero-panel.demo-photo-panel > img.demo-photo{
+  display:block!important;visibility:visible!important;opacity:1!important;
+  position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+  min-height:100%!important;max-width:none!important;object-fit:cover!important;
+  object-position:center!important;z-index:0!important;
+}
+body[class*="arkan-"] .auth-container .brand-hero-panel.demo-photo-panel{background:#101522!important}
+body.arkan-motion .auth-container .brand-hero-panel.demo-photo-panel > img.demo-photo{display:none!important}
