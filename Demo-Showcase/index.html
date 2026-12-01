@@ -58,6 +58,31 @@ body{font-family:Vazirmatn,sans-serif}
 @media(max-width:700px){.hero-copy{font-size:12px}.demo-mark{height:112px}.demo-content{padding:16px}.section-head h2{font-size:25px}}
 @media(max-width:540px){.demo-mark{height:104px}.demo p{min-height:0}}
 
+
+/* Final catalog visual system */
+.demo-mark{isolation:isolate}
+.demo-mark:before{width:220px;height:220px;right:calc(50% - 110px);top:calc(50% - 110px);border-color:color-mix(in srgb,var(--accent),transparent 82%);opacity:.7}
+.demo-mark:after{width:280px;height:280px;left:calc(50% - 140px);bottom:calc(50% - 140px);border-color:color-mix(in srgb,var(--accent),transparent 88%);opacity:.55}
+.demo-mark-symbol{width:76px;height:76px;border-radius:25px;transform:none;box-shadow:0 16px 38px color-mix(in srgb,var(--accent),transparent 84%),inset 0 1px 0 #ffffff20}
+.demo-mark-symbol .ui-icon{width:38px;height:38px;stroke-width:1.65;filter:drop-shadow(0 3px 8px color-mix(in srgb,var(--accent),transparent 60%))}
+.demo:hover .demo-mark-symbol{transform:translateY(-3px) scale(1.06)}
+.trust-icon,.feature .feature-icon{width:38px;height:38px;flex-basis:38px;border-radius:13px;box-shadow:inset 0 1px 0 #ffffff18,0 8px 22px #0002}
+.trust-icon .ui-icon,.feature-icon .ui-icon{width:20px;height:20px;stroke-width:1.7}
+.trust-item{font-size:11px}
+.feature b{font-size:11px}.feature small{font-size:9px;line-height:1.8}
+#about.about-panel{position:relative;overflow:hidden;min-height:100%;padding:30px;background:radial-gradient(circle at 100% 0%,#9b83ff20,transparent 42%),linear-gradient(145deg,#1b2337,#101521);border:1px solid #a78bfa55;box-shadow:0 18px 48px #0003}
+#about.about-panel:before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:linear-gradient(180deg,#c7b7ff,#59d6df)}
+#about .notice-tag{display:inline-flex;align-items:center;gap:8px;font-size:10px;letter-spacing:1.2px}
+#about .notice-tag .ui-icon{width:16px;height:16px}
+#about h3{font-size:22px;margin:14px 0 12px;color:#f5f2ff}
+#about p{font-size:12px;line-height:2.25;color:#b5bfd1}
+#about .about-note{margin-top:17px!important;padding-top:15px;border-top:1px solid #ffffff20;color:#d1d9e8}
+#about>a{display:inline-flex;align-items:center;gap:8px;margin-top:22px;padding:10px 15px;border:1px solid #a78bfa55;border-radius:11px;background:#a78bfa12;color:#d6ccff}
+.about-facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.about-facts span{padding:7px 10px;border:1px solid #ffffff16;border-radius:9px;background:#ffffff06;color:#aebbd0;font-size:9px}
+.about-facts b{color:#e4ddff;font-size:10px}
+@media(max-width:700px){.demo-mark-symbol{width:68px;height:68px}.demo-mark-symbol .ui-icon{width:34px;height:34px}#about.about-panel{padding:23px}}
+
 </style>
 </head>
 <body>
@@ -96,7 +121,7 @@ body{font-family:Vazirmatn,sans-serif}
 </section>
 <section class="wrap lower" id="features"><div class="lower-grid">
 <div class="info-panel"><span class="section-kicker">ONE SYSTEM · MANY IDENTITIES</span><h3>یک ساختار آشنا برای همه تجربه‌ها</h3><p>دموهای آرکان از یک الگوی پایه مشترک پیروی می‌کنند؛ هویت بصری، رنگ، تصویر و محتوای هر نسخه متناسب با حوزه کاربرد آن تنظیم شده است.</p><div class="feature-list"><div class="feature"><i class="feature-icon"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrows"></use></svg></i><span><b>دو جهت نوشتار</b><small>نسخه فارسی RTL و انگلیسی LTR</small></span></div><div class="feature"><i class="feature-icon"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-layers"></use></svg></i><span><b>صفحات مکمل</b><small>ورود، بازیابی رمز و پنل مدیریت</small></span></div><div class="feature"><i class="feature-icon"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-phone"></use></svg></i><span><b>طراحی واکنش‌گرا</b><small>چیدمان سازگار با موبایل و دسکتاپ</small></span></div><div class="feature"><i class="feature-icon"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-code"></use></svg></i><span><b>قابل سفارشی‌سازی</b><small>ساختار HTML، CSS و JavaScript</small></span></div></div></div>
-<aside class="notice about-panel" id="about"><div><span class="notice-tag">ABOUT ARKAN · AUTH UI KIT</span><h3>درباره آرکان</h3><p>آرکان یک مجموعه رابط کاربری احراز هویت برای وب‌سایت‌ها و محصولات دیجیتال است؛ شامل تجربه‌های ورود، ثبت‌نام و بازیابی رمز عبور با ده هویت بصری و نسخه‌های فارسی و انگلیسی.</p><p class="about-note">ساختار پروژه با HTML، CSS و JavaScript آماده شخصی‌سازی است. اتصال واقعی پیامک، ایمیل، ورود امن و ذخیره‌سازی اطلاعات به بک‌اند و API نیاز دارد.</p></div><a href="#demos">مشاهده و انتخاب دموها ←</a></aside>
+<aside class="notice about-panel" id="about" aria-labelledby="aboutTitle"><div><span class="notice-tag"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-shield"></use></svg> ABOUT ARKAN · AUTH UI KIT</span><h3 id="aboutTitle">درباره آرکان</h3><p>آرکان یک کیت رابط کاربری احراز هویت برای وب‌سایت‌ها، پنل‌های سازمانی و محصولات دیجیتال است. این مجموعه شامل ۱۰ هویت بصری مستقل و ۲۰ نسخه فارسی و انگلیسی برای صفحات ورود، ثبت‌نام و بازیابی رمز عبور است.</p><p class="about-note">تمام دموها با HTML، CSS و JavaScript ساخته شده‌اند و برای شخصی‌سازی آماده‌اند. این محصول قالب فرانت‌اند است؛ اتصال واقعی پیامک، ایمیل، ورود گوگل، مدیریت نشست‌ها و ذخیره امن کاربران به بک‌اند و API نیاز دارد.</p><div class="about-facts"><span><b>۱۰</b> دمو</span><span><b>۲۰</b> نسخه RTL و LTR</span><span><b>بدون وابستگی</b> به فریم‌ورک</span></div></div><a href="#demos">مشاهده و انتخاب دموها <span aria-hidden="true">←</span></a></aside>
 </div></section>
 </main>
 <footer class="footer"><div class="wrap footer-inner"><div class="footer-brand"><img src="../assets/brand/arkan-logo.svg" alt=""><b>ARKAN</b><span>Authentication Experience Kit</span></div><span>© 2026 ARKAN · طراحی و توسعه نودینو</span></div></footer>
