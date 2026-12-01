@@ -25,6 +25,20 @@ for (const language of languages) {
       if ((page === 'index.html' || page === 'forgot-password.html') && !read(file).includes('../../shared/js/arkan-auth-flow.js')) {
         errors.push('Missing shared auth script: ' + file);
       }
+
+      const pageHtml = read(file);
+      const localRefs = [...pageHtml.matchAll(/(?:src|href)=["']([^"']+)["']/gi)].map((match) => match[1]);
+      for (const reference of localRefs) {
+        if (/^(?:https?:|data:|mailto:|tel:|#|javascript:)/i.test(reference)) continue;
+        const cleanReference = reference.split(/[?#]/)[0];
+        if (!cleanReference) continue;
+        const resolved = path.resolve(root, path.dirname(file), cleanReference);
+        if (!resolved.startsWith(root + path.sep) && resolved !== root) {
+          errors.push('Reference escapes project root: ' + file + ' -> ' + reference);
+        } else if (!fs.existsSync(resolved)) {
+          errors.push('Broken local reference: ' + file + ' -> ' + reference);
+        }
+      }
     }
 
     const indexPath = base + 'index.html';
