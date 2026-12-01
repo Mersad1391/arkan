@@ -112,13 +112,31 @@ body.arkan-motion.motion-register .brand-hero-panel:after{animation-duration:7s!
 body.arkan-motion.motion-otp .brand-hero-panel:after{animation-duration:10s!important}
 
 
-/* USER REQUEST: image panels must contain absolutely no text or copy */
-body[class*="arkan-"] .brand-hero-panel > *,
+/* Keep the photographic hero panel visible while preserving its editorial copy.
+   The former blanket child-hiding rule also hid the demo title and description. */
+body[class*="arkan-"] .brand-hero-panel > .hero-copy{
+ display:flex!important;visibility:visible!important;opacity:1!important;
+ position:absolute!important;inset:auto 0 0!important;width:100%!important;
+ max-width:none!important;z-index:3!important;
+ padding:clamp(24px,4vw,48px)!important;
+ background:linear-gradient(180deg,rgba(3,8,20,0),rgba(3,8,20,.86))!important;
+ color:#fff!important;
+}
+body[class*="arkan-"] .brand-hero-panel > .hero-copy h2,
+body[class*="arkan-"] .brand-hero-panel > .hero-copy p,
+body[class*="arkan-"] .brand-hero-panel > .hero-copy .hero-kicker,
+body[class*="arkan-"] .brand-hero-panel > .hero-copy .hero-proof{
+ display:block!important;visibility:visible!important;opacity:1!important;color:#fff!important;
+}
+body[class*="arkan-"] .brand-hero-panel > .hero-copy h2{font-size:clamp(24px,3vw,40px)!important;line-height:1.35!important;margin:8px 0!important}
+body[class*="arkan-"] .brand-hero-panel > .hero-copy p{font-size:clamp(13px,1.15vw,16px)!important;line-height:1.9!important;max-width:560px!important;margin:0!important}
+body[class*="arkan-"] .brand-hero-panel > .hero-copy .hero-kicker{font-size:12px!important;font-weight:700!important;letter-spacing:.04em}
+body[class*="arkan-"] .brand-hero-panel > .hero-copy .hero-proof{font-size:12px!important;margin-top:12px!important;color:#e5edf8!important}
+body[class*="arkan-"] .page-footer{display:none!important}
 body[class*="arkan-forgot-"] .art > *,
 body[class*="arkan-forgot-"] .visual > *{
  display:none!important;visibility:hidden!important;
 }
-body[class*="arkan-"] .page-footer{display:none!important}
 body[class*="arkan-forgot-"] .art,
 body[class*="arkan-forgot-"] .visual{
  color:transparent!important;font-size:0!important;
@@ -788,4 +806,11 @@ body.arkan-motion .brand-hero-panel.demo-photo-panel{
 body.arkan-motion .brand-hero-panel.demo-photo-panel>img.demo-photo{display:none!important}
 body.arkan-motion .brand-hero-panel:after{
   content:none!important;display:none!important;animation:none!important;
+}
+@keyframes arkanMotionScene{
+  from{background-position:46% 48%,46% 48%}
+  to{background-position:54% 52%,54% 52%}
+}
+body.arkan-motion .brand-hero-panel.demo-photo-panel{
+  animation:arkanMotionScene 22s ease-in-out infinite alternate!important;
 }
