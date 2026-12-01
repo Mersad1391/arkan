@@ -770,3 +770,11 @@ body[class*="arkan-"] .hero-copy{direction:inherit!important}
  body[class*="arkan-"] .hero-copy .hero-proof{display:none!important}
  body[class*="arkan-"] .auth-container>.brand-hero-panel.demo-photo-panel{height:220px!important;min-height:220px!important}
 }
+
+/* Localized editorial copy: RTL Persian hero copy and LTR English hero copy. */
+html[dir="rtl"] body[class*="arkan-"] .brand-hero-panel .hero-copy{
+ direction:rtl!important;text-align:right!important;align-items:flex-start!important;
+}
+html[dir="ltr"] body[class*="arkan-"] .brand-hero-panel .hero-copy{
+ direction:ltr!important;text-align:left!important;align-items:flex-start!important;
+}
