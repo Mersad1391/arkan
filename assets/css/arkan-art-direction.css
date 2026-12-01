@@ -778,3 +778,14 @@ html[dir="rtl"] body[class*="arkan-"] .brand-hero-panel .hero-copy{
 html[dir="ltr"] body[class*="arkan-"] .brand-hero-panel .hero-copy{
  direction:ltr!important;text-align:left!important;align-items:flex-start!important;
 }
+
+/* Motion demo: replace the old rotating globe/ball with a full-panel abstract motion artwork. */
+body.arkan-motion .brand-hero-panel.demo-photo-panel{
+  background-image:linear-gradient(125deg,rgba(5,12,30,.18),rgba(5,12,30,.58)),url("../images/demos/motion.svg")!important;
+  background-size:cover!important;background-position:center!important;
+  animation:arkanMotionScene 22s ease-in-out infinite alternate!important;
+}
+body.arkan-motion .brand-hero-panel.demo-photo-panel>img.demo-photo{display:none!important}
+body.arkan-motion .brand-hero-panel:after{
+  content:none!important;display:none!important;animation:none!important;
+}
