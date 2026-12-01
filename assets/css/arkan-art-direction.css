@@ -280,3 +280,43 @@ body.arkan-motion .brand-hero-panel.demo-photo-panel:after{content:none!importan
 }
 @media(max-width:920px){body[class*="arkan-"] .brand-hero-panel.demo-photo-panel{min-height:260px!important}}
 @media(prefers-reduced-motion:reduce){body.arkan-motion .brand-hero-panel.demo-photo-panel{animation:none!important}}
+
+
+/* -------------------------------------------------------------------------
+   ARKAN FINAL LOCAL ARTWORK PASS
+   All authentication panels use bundled SVG artwork; no remote image hosts.
+   Motion uses flowing light ribbons, not a globe or ball.
+   ------------------------------------------------------------------------- */
+body.arkan-medical .brand-hero-panel.demo-photo-panel{background:linear-gradient(145deg,#073b36aa,#061a20aa),url("../images/demos/medical.svg") center/cover no-repeat!important}
+body.arkan-creative .brand-hero-panel.demo-photo-panel{background:linear-gradient(145deg,#20104455,#07132355),url("../images/demos/creative.svg") center/cover no-repeat!important}
+body.arkan-corporate .brand-hero-panel.demo-photo-panel{background:linear-gradient(145deg,#2c211455,#17130d44),url("../images/demos/corporate.svg") center/cover no-repeat!important}
+body.arkan-commerce .brand-hero-panel.demo-photo-panel{background:linear-gradient(145deg,#38190933,#1b0c0633),url("../images/demos/commerce.svg") center/cover no-repeat!important}
+body.arkan-motion .brand-hero-panel.demo-photo-panel{background:linear-gradient(145deg,#07142b22,#08091d22),url("../images/demos/motion.svg") center/cover no-repeat!important}
+body.arkan-education .brand-hero-panel.demo-photo-panel{background:linear-gradient(145deg,#0d2a4c22,#071a3333),url("../images/demos/education.svg") center/cover no-repeat!important}
+body.arkan-fintech .brand-hero-panel.demo-photo-panel{background:linear-gradient(145deg,#052e2a22,#061b1b33),url("../images/demos/fintech.svg") center/cover no-repeat!important}
+body.arkan-estate .brand-hero-panel.demo-photo-panel{background:linear-gradient(145deg,#33231422,#1a120b33),url("../images/demos/estate.svg") center/cover no-repeat!important}
+body.arkan-saas .brand-hero-panel.demo-photo-panel{background:linear-gradient(145deg,#111b4522,#0a102c33),url("../images/demos/saas.svg") center/cover no-repeat!important}
+body.arkan-beauty .brand-hero-panel.demo-photo-panel{background:linear-gradient(145deg,#3b173022,#1c0c1a33),url("../images/demos/beauty.svg") center/cover no-repeat!important}
+body[class*="arkan-"] .brand-hero-panel.demo-photo-panel>img.demo-photo{display:none!important}
+body.arkan-motion .brand-hero-panel.demo-photo-panel:after{content:none!important;display:none!important;animation:none!important}
+body[class*="arkan-"] .brand-hero-panel.demo-photo-panel{background-color:#0b1220!important;background-size:cover!important;background-position:center!important}
+@media(max-width:920px){body[class*="arkan-"] .brand-hero-panel.demo-photo-panel{min-height:260px!important}}
+/* Catalog icon system: crisp line work, luminous surfaces and consistent sizing. */
+.demo-mark{isolation:isolate}
+.demo-mark:before{width:220px;height:220px;right:calc(50% - 110px);top:calc(50% - 110px);border-color:color-mix(in srgb,var(--accent),transparent 82%);opacity:.7}
+.demo-mark:after{width:280px;height:280px;left:calc(50% - 140px);bottom:calc(50% - 140px);border-color:color-mix(in srgb,var(--accent),transparent 88%);opacity:.55}
+.demo-mark-symbol{width:76px;height:76px;border-radius:25px;transform:none;box-shadow:0 16px 38px color-mix(in srgb,var(--accent),transparent 84%),inset 0 1px 0 #ffffff20}
+.demo-mark-symbol .ui-icon{width:38px;height:38px;stroke-width:1.65;filter:drop-shadow(0 3px 8px color-mix(in srgb,var(--accent),transparent 60%))}
+.demo:hover .demo-mark-symbol{transform:translateY(-3px) scale(1.06)}
+.trust-icon,.feature .feature-icon{width:38px;height:38px;flex-basis:38px;border-radius:13px;box-shadow:inset 0 1px 0 #ffffff18,0 8px 22px #0002}
+.trust-icon .ui-icon,.feature-icon .ui-icon{width:20px;height:20px;stroke-width:1.7}
+.trust-item{font-size:11px}
+.feature b{font-size:11px}.feature small{font-size:9px;line-height:1.8}
+#about.about-panel{position:relative;overflow:hidden;min-height:100%;padding:30px;background:radial-gradient(circle at 100% 0%,#9b83ff20,transparent 42%),linear-gradient(145deg,#1b2337,#101521);border:1px solid #a78bfa55;box-shadow:0 18px 48px #0003}
+#about.about-panel:before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:linear-gradient(180deg,#c7b7ff,#59d6df)}
+#about .notice-tag{display:inline-flex;align-items:center;gap:8px;font-size:10px;letter-spacing:1.2px}
+#about h3{font-size:22px;margin:14px 0 12px;color:#f5f2ff}
+#about p{font-size:12px;line-height:2.25;color:#b5bfd1}
+#about .about-note{margin-top:17px!important;padding-top:15px;border-top:1px solid #ffffff20;color:#d1d9e8}
+#about>a{display:inline-flex;align-items:center;gap:8px;margin-top:22px;padding:10px 15px;border:1px solid #a78bfa55;border-radius:11px;background:#a78bfa12;color:#d6ccff}
+@media(max-width:700px){.demo-mark-symbol{width:68px;height:68px}.demo-mark-symbol .ui-icon{width:34px;height:34px}#about.about-panel{padding:23px}}
