@@ -31,7 +31,7 @@ for (const language of languages) {
     if (!exists(indexPath)) continue;
     const html = read(indexPath);
     const imageTag = (html.match(/<img class="demo-photo"[^>]*>/) || [])[0] || '';
-    const fallback = (imageTag.match(/this\\.src='([^']+)'/) || [])[1];
+    const fallback = (imageTag.match(/this\.src='([^']+)'/) || [])[1];
     if (!imageTag) errors.push('Missing hero image: ' + indexPath);
     if (!imageTag.includes('loading="eager"') || !imageTag.includes('fetchpriority="high"')) {
       warnings.push('Hero image priority attributes missing: ' + indexPath);
@@ -60,7 +60,7 @@ const catalogPath = 'Demo-Showcase/index.html';
 if (!exists(catalogPath)) errors.push('Missing demo catalog.');
 else {
   const catalog = read(catalogPath);
-  const cards = (catalog.match(/class="demo(?:\\s|")/g) || []).length;
+  const cards = (catalog.match(/class="demo(?:\s|")/g) || []).length;
   if (cards !== 10) errors.push('Expected 10 catalog demo cards; found ' + cards + '.');
   if (!catalog.includes('id="about"') || !catalog.includes('href="#about"')) errors.push('Catalog About section or navigation link is missing.');
 }
