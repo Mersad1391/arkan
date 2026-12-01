@@ -33,7 +33,8 @@ Use `RTL/` for Persian, Arabic, and other right-to-left languages; use `LTR/` fo
 
 ## Customization
 - Replace `assets/brand/arkan-logo.svg` with a logo you are licensed to use.
-- Replace files in `Demo-Showcase/previews/` while preserving filenames, or update the references.
+- Replace catalog thumbnails in `Demo-Showcase/previews/` while preserving filenames, or update the references.
+- Replace each demo's local image fallback in `assets/images/demos/`. The login pages use themed remote photographs first and automatically fall back to these bundled SVG illustrations if the photo host is unavailable. To use only locally hosted photographs, place optimized image files in `assets/images/demos/` and update each demo's `img.demo-photo` source and fallback.
 - Edit labels, headings, placeholders, and footer copy in the selected HTML pages.
 - Adjust shared theme variables and responsive rules in `assets/css/arkan-art-direction.css`.
 - Keep the shared scripts in `shared/js/` linked.
