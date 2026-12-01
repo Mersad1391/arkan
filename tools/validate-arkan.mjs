@@ -1,0 +1,81 @@
+import fs from 'node:fs';
+import path from 'node:path';
+
+const root = process.cwd();
+const languages = ['RTL', 'LTR'];
+const demos = [
+  '01-Medical', '02-Creative', '03-Corporate', '04-E-Commerce', '05-Motion',
+  '06-Education', '07-Fintech', '08-Real-Estate', '09-SaaS', '10-Beauty'
+];
+const routePages = ['index.html', 'forgot-password.html', 'admin.html', 'register.html', 'verify-otp.html', 'reset-password.html'];
+const errors = [];
+const warnings = [];
+const exists = (file) => fs.existsSync(path.join(root, file));
+const read = (file) => fs.readFileSync(path.join(root, file), 'utf8');
+
+for (const language of languages) {
+  for (const demo of demos) {
+    const base = language + '/' + demo + '/';
+    for (const page of routePages) {
+      const file = base + page;
+      if (!exists(file)) {
+        errors.push('Missing route: ' + file);
+        continue;
+      }
+      if (page !== 'admin.html' && !read(file).includes('../../shared/js/arkan-auth-flow.js')) {
+        errors.push('Missing shared auth script: ' + file);
+      }
+    }
+
+    const indexPath = base + 'index.html';
+    if (!exists(indexPath)) continue;
+    const html = read(indexPath);
+    const imageTag = (html.match(/<img class="demo-photo"[^>]*>/) || [])[0] || '';
+    const fallback = (imageTag.match(/this\\.src='([^']+)'/) || [])[1];
+    if (!imageTag) errors.push('Missing hero image: ' + indexPath);
+    if (!imageTag.includes('loading="eager"') || !imageTag.includes('fetchpriority="high"')) {
+      warnings.push('Hero image priority attributes missing: ' + indexPath);
+    }
+    if (!fallback) errors.push('Missing local image fallback: ' + indexPath);
+    else if (!exists(base + fallback.replace(/^\.\//, ''))) {
+      errors.push('Fallback path does not exist: ' + indexPath + ' -> ' + fallback);
+    }
+    if (!html.includes('class="hero-copy"')) errors.push('Missing hero copy: ' + indexPath);
+  }
+}
+
+const cssPath = 'assets/css/arkan-art-direction.css';
+if (!exists(cssPath)) errors.push('Missing shared art-direction stylesheet.');
+else {
+  const css = read(cssPath);
+  if ((css.match(/{/g) || []).length !== (css.match(/}/g) || []).length) errors.push('Unbalanced CSS braces.');
+  if (css.includes('body[class*="arkan-"] .brand-hero-panel > *,')) errors.push('Legacy rule still hides all hero panel children.');
+  if (!css.includes('@keyframes arkanMotionScene')) errors.push('Motion background animation keyframes are missing.');
+  if (!css.includes('body.arkan-motion .brand-hero-panel:after{\n  content:none!important;display:none!important;animation:none!important;')) {
+    errors.push('Legacy rotating motion sphere is not disabled.');
+  }
+}
+
+const catalogPath = 'Demo-Showcase/index.html';
+if (!exists(catalogPath)) errors.push('Missing demo catalog.');
+else {
+  const catalog = read(catalogPath);
+  const cards = (catalog.match(/class="demo(?:\\s|")/g) || []).length;
+  if (cards !== 10) errors.push('Expected 10 catalog demo cards; found ' + cards + '.');
+  if (!catalog.includes('id="about"') || !catalog.includes('href="#about"')) errors.push('Catalog About section or navigation link is missing.');
+}
+
+const fallbackFiles = demos.map((demo) => {
+  const names = ['medical.svg','creative.svg','corporate.svg','ecommerce.svg','motion.svg','education.svg','fintech.svg','real-estate.svg','saas.svg','beauty.svg'];
+  return 'assets/images/demos/' + names[demos.indexOf(demo)];
+});
+for (const file of fallbackFiles) if (!exists(file)) errors.push('Missing bundled fallback artwork: ' + file);
+
+console.log('ARKAN source validation');
+console.log('Demo variants checked: ' + (languages.length * demos.length));
+console.log('Route pages checked: ' + (languages.length * demos.length * routePages.length));
+console.log('Errors: ' + errors.length + ' | Warnings: ' + warnings.length);
+for (const warning of warnings) console.warn('WARN: ' + warning);
+for (const error of errors) console.error('FAIL: ' + error);
+if (errors.length) process.exitCode = 1;
+else console.log('PASS: repository structure and source-level checks passed.');
