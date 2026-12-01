@@ -31,7 +31,8 @@ This checklist distinguishes source-level checks from real browser acceptance te
 ## Visual — source-level
 - [x] All 20 login pages reference shared art-direction CSS.
 - [x] All 20 recovery pages reference shared art-direction CSS.
-- [x] Login and recovery pages reference matching demo preview images.
+- [x] All 20 login pages prioritize their hero images and include a matching local SVG fallback if the remote photograph cannot load.
+- [x] The Motion demo uses an abstract full-panel artwork; the previous rotating globe/ball treatment is disabled.
 - [x] Mobile breakpoints and reduced-motion handling exist.
 
 ## Manual browser acceptance — NOT EXECUTED
