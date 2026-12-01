@@ -460,3 +460,10 @@ body.arkan-beauty .brand-hero-panel.demo-photo-panel:before{background:linear-gr
  body.arkan-estate .glass-card{margin-inline:0}
 }
 @media(prefers-reduced-motion:reduce){body[class*="arkan-"] *,body[class*="arkan-"] *:before,body[class*="arkan-"] *:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* Predictable split direction: RTL forms on the left with the photo on the right,
+   matching the reference composition; field text direction remains localized. */
+html[dir="rtl"] body[class*="arkan-"] .auth-container{direction:ltr}
+html[dir="rtl"] body[class*="arkan-"] .glass-card{direction:rtl;text-align:right}
+html[dir="ltr"] body[class*="arkan-"] .auth-container{direction:ltr}
+html[dir="ltr"] body[class*="arkan-"] .glass-card{direction:ltr;text-align:left}
