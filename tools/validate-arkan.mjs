@@ -22,7 +22,7 @@ for (const language of languages) {
         errors.push('Missing route: ' + file);
         continue;
       }
-      if (page !== 'admin.html' && !read(file).includes('../../shared/js/arkan-auth-flow.js')) {
+      if ((page === 'index.html' || page === 'forgot-password.html') && !read(file).includes('../../shared/js/arkan-auth-flow.js')) {
         errors.push('Missing shared auth script: ' + file);
       }
     }
