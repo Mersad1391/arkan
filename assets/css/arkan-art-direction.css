@@ -250,3 +250,33 @@ body[class*="arkan-"] .auth-container .brand-hero-panel.demo-photo-panel > img.d
 }
 body[class*="arkan-"] .auth-container .brand-hero-panel.demo-photo-panel{background:#101522!important}
 body.arkan-motion .auth-container .brand-hero-panel.demo-photo-panel > img.demo-photo{display:none!important}
+
+
+/* ARKAN local artwork pass — no remote image host required for auth panels. */
+body[class*="arkan-"] .brand-hero-panel.demo-photo-panel{
+  position:relative!important;display:block!important;min-height:470px!important;
+  padding:0!important;overflow:hidden!important;background-color:#101522!important;
+  background-repeat:no-repeat!important;background-size:cover!important;background-position:center!important;
+}
+body.arkan-medical .brand-hero-panel.demo-photo-panel{background-image:linear-gradient(135deg,#062b25aa,#062b2522),url("../images/demos/medical.svg")!important}
+body.arkan-creative .brand-hero-panel.demo-photo-panel{background-image:linear-gradient(135deg,#160c35aa,#160c3518),url("../images/demos/creative.svg")!important}
+body.arkan-corporate .brand-hero-panel.demo-photo-panel{background-image:linear-gradient(135deg,#20180baa,#20180b18),url("../images/demos/corporate.svg")!important}
+body.arkan-commerce .brand-hero-panel.demo-photo-panel{background-image:linear-gradient(135deg,#35180899,#35180818),url("../images/demos/ecommerce.svg")!important}
+body.arkan-motion .brand-hero-panel.demo-photo-panel{
+  background-image:linear-gradient(135deg,#07152c66,#07152c08),url("../images/demos/motion.svg")!important;
+  background-size:cover,108% 108%!important;background-position:center,48% 52%!important;
+  animation:arkanMotionScene 18s ease-in-out infinite alternate!important;
+}
+body.arkan-education .brand-hero-panel.demo-photo-panel{background-image:linear-gradient(135deg,#10254a88,#10254a12),url("../images/demos/education.svg")!important}
+body.arkan-fintech .brand-hero-panel.demo-photo-panel{background-image:linear-gradient(135deg,#05291d88,#05291d12),url("../images/demos/fintech.svg")!important}
+body.arkan-estate .brand-hero-panel.demo-photo-panel{background-image:linear-gradient(135deg,#28180b88,#28180b12),url("../images/demos/real-estate.svg")!important}
+body.arkan-saas .brand-hero-panel.demo-photo-panel{background-image:linear-gradient(135deg,#11163b88,#11163b12),url("../images/demos/saas.svg")!important}
+body.arkan-beauty .brand-hero-panel.demo-photo-panel{background-image:linear-gradient(135deg,#35152888,#35152812),url("../images/demos/beauty.svg")!important}
+body[class*="arkan-"] .brand-hero-panel.demo-photo-panel > img.demo-photo{display:none!important}
+body.arkan-motion .brand-hero-panel.demo-photo-panel:after{content:none!important;display:none!important}
+@keyframes arkanMotionScene{
+  from{background-position:center,44% 48%}
+  to{background-position:center,56% 52%}
+}
+@media(max-width:920px){body[class*="arkan-"] .brand-hero-panel.demo-photo-panel{min-height:260px!important}}
+@media(prefers-reduced-motion:reduce){body.arkan-motion .brand-hero-panel.demo-photo-panel{animation:none!important}}
