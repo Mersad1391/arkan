@@ -940,7 +940,7 @@ body.arkan-motion:before{z-index:0!important}
   const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const palette=[211,222,238,254,270,282];
 
-  const starCount=()=>Math.min(520,Math.max(260,Math.floor((window.innerWidth*window.innerHeight)/5000)));
+  const starCount=()=>Math.min(1000,Math.max(420,Math.floor((window.innerWidth*window.innerHeight)/3000)));
   const makeStar=(spread=true)=>({
     x:(Math.random()*2.4)-1.2,
     y:(Math.random()*2.4)-1.2,
@@ -969,6 +969,86 @@ body.arkan-motion:before{z-index:0!important}
       x:centerX+star.x*width*.72*perspective,
       y:centerY+star.y*height*.72*perspective
     };
+  }
+
+  function drawSaturn(){
+    const scale=Math.min(1,Math.max(.58,Math.min(width,height)/850));
+    const radius=91*scale;
+    const x=width*(width<620?.79:.81);
+    const y=height*(width<620?.2:.245);
+    const tilt=-.28;
+
+    ctx.save();
+    ctx.translate(x,y);
+    ctx.rotate(tilt);
+
+    // حلقه‌ی دوردست زحل
+    ctx.beginPath();
+    ctx.ellipse(0,0,radius*1.82,radius*.57,0,Math.PI,Math.PI*2);
+    ctx.strokeStyle='rgba(190,174,151,.34)';
+    ctx.lineWidth=radius*.24;
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.ellipse(0,0,radius*1.78,radius*.55,0,0,Math.PI*2);
+    ctx.strokeStyle='rgba(218,198,166,.62)';
+    ctx.lineWidth=radius*.115;
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.ellipse(0,0,radius*1.52,radius*.46,0,0,Math.PI*2);
+    ctx.strokeStyle='rgba(111,124,151,.38)';
+    ctx.lineWidth=radius*.09;
+    ctx.stroke();
+
+    // بدنه‌ی سیاره با سایه‌روشن طبیعی
+    const planetRadius=radius*.72;
+    const sphere=ctx.createRadialGradient(-planetRadius*.38,-planetRadius*.42,planetRadius*.08,0,0,planetRadius*1.18);
+    sphere.addColorStop(0,'#f1dfbd');
+    sphere.addColorStop(.38,'#c7aa83');
+    sphere.addColorStop(.72,'#927b69');
+    sphere.addColorStop(1,'#3b4055');
+    ctx.beginPath();
+    ctx.arc(0,0,planetRadius,0,Math.PI*2);
+    ctx.fillStyle=sphere;
+    ctx.shadowColor='rgba(160,177,221,.24)';
+    ctx.shadowBlur=radius*.48;
+    ctx.fill();
+    ctx.shadowBlur=0;
+
+    // نوارهای ظریف جوی روی سطح زحل
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(0,0,planetRadius*.99,0,Math.PI*2);
+    ctx.clip();
+    for(let i=-3;i<=3;i++){
+      const bandY=i*planetRadius*.22;
+      ctx.beginPath();
+      ctx.ellipse(0,bandY,planetRadius*1.02,planetRadius*.105,0,0,Math.PI*2);
+      ctx.fillStyle=i%2===0?'rgba(246,224,190,.19)':'rgba(76,67,67,.13)';
+      ctx.fill();
+    }
+    const shade=ctx.createLinearGradient(-planetRadius,0,planetRadius,0);
+    shade.addColorStop(0,'rgba(12,18,35,.48)');
+    shade.addColorStop(.45,'rgba(12,18,35,0)');
+    shade.addColorStop(1,'rgba(12,18,35,.22)');
+    ctx.fillStyle=shade;
+    ctx.fillRect(-planetRadius,-planetRadius,planetRadius*2,planetRadius*2);
+    ctx.restore();
+
+    // بخش جلویی حلقه
+    ctx.beginPath();
+    ctx.ellipse(0,0,radius*1.82,radius*.57,0,0,Math.PI);
+    ctx.strokeStyle='rgba(225,204,173,.76)';
+    ctx.lineWidth=radius*.14;
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.ellipse(0,0,radius*1.48,radius*.45,0,0,Math.PI);
+    ctx.strokeStyle='rgba(122,139,170,.62)';
+    ctx.lineWidth=radius*.075;
+    ctx.stroke();
+
+    ctx.restore();
   }
 
   function draw(){
@@ -1001,6 +1081,7 @@ body.arkan-motion:before{z-index:0!important}
       ctx.fill();
       ctx.shadowBlur=0;
     }
+    drawSaturn();
     if(!reducedMotion) requestAnimationFrame(draw);
   }
 
