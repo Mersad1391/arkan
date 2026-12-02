@@ -49,6 +49,7 @@
     form.innerHTML = isFa
       ? '<div class="field"><label for="email">آدرس ایمیل</label><input id="email" name="email" type="email" autocomplete="email" required placeholder="name@example.com"></div><button type="submit">ادامه</button>'
       : '<div class="field"><label for="email">Email address</label><input id="email" name="email" type="email" autocomplete="email" required placeholder="name@example.com"></div><button type="submit">Continue</button>';
+    form.querySelector('input')?.focus();
   }
 
   function showRecoveryPasswordStep(form) {
@@ -57,6 +58,7 @@
     form.innerHTML = isFa
       ? '<div class="field"><label for="newPassword">رمز عبور جدید</label><input id="newPassword" type="password" minlength="8" autocomplete="new-password" required></div><div class="field"><label for="confirmPassword">تکرار رمز عبور</label><input id="confirmPassword" type="password" minlength="8" autocomplete="new-password" required></div><button type="submit">ثبت رمز جدید</button><p class="note">این صفحه صرفاً پیش‌نمایش رابط است؛ اعتبارسنجی توکن و ذخیره رمز به بک‌اند نیاز دارد.</p>'
       : '<div class="field"><label for="newPassword">New password</label><input id="newPassword" type="password" minlength="8" autocomplete="new-password" required></div><div class="field"><label for="confirmPassword">Confirm password</label><input id="confirmPassword" type="password" minlength="8" autocomplete="new-password" required></div><button type="submit">Save new password</button><p class="note">This is a UI preview. Token validation and password updates require a backend.</p>';
+    form.querySelector('#newPassword')?.focus();
   }
 
   function handleRecoverySubmit(event) {
@@ -75,6 +77,7 @@
         ? '<p class="desc">کد آزمایشی پنج‌رقمی را برای <strong></strong> وارد کنید.</p><div class="field"><label for="recoveryOtp">کد تأیید</label><input id="recoveryOtp" inputmode="numeric" autocomplete="one-time-code" maxlength="5" pattern="[0-9۰-۹٠-٩]{5}" required></div><p class="note">کد آزمایشی: <strong>۱۲۳۴۵</strong>. پیامک یا ایمیل واقعی ارسال نمی‌شود.</p><button type="submit">تأیید کد</button><button type="button" data-recovery-back>بازگشت</button>'
         : '<p class="desc">Enter the 5-digit demo code for <strong></strong>.</p><div class="field"><label for="recoveryOtp">Verification code</label><input id="recoveryOtp" inputmode="numeric" autocomplete="one-time-code" maxlength="5" pattern="[0-9۰-۹٠-٩]{5}" required></div><p class="note">Demo code: <strong>12345</strong>. No SMS or email is sent.</p><button type="submit">Verify code</button><button type="button" data-recovery-back>Back</button>';
       form.querySelector('strong').textContent = recoveryEmail;
+      form.querySelector('#recoveryOtp')?.focus();
       return;
     }
 
