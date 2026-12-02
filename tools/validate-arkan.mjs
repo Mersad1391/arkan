@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import vm from 'node:vm';
 
 const root = process.cwd();
 const languages = ['RTL', 'LTR'];
@@ -10,6 +11,14 @@ const demos = [
 const routePages = ['index.html', 'forgot-password.html', 'admin.html', 'register.html', 'verify-otp.html', 'reset-password.html'];
 const errors = [];
 const warnings = [];
+const checkedJavaScriptFiles = new Set();
+const validateJavaScript = (source, label) => {
+  try {
+    new vm.Script(source, { filename: label });
+  } catch (error) {
+    errors.push('JavaScript syntax error in ' + label + ': ' + error.message);
+  }
+};
 const exists = (file) => fs.existsSync(path.join(root, file));
 const read = (file) => fs.readFileSync(path.join(root, file), 'utf8');
 
@@ -30,6 +39,26 @@ for (const language of languages) {
       }
 
       const pageHtml = read(file);
+      const scriptTags = [...pageHtml.matchAll(/<script\\b([^>]*)>([\\s\\S]*?)<\\/script\\s*>/gi)];
+      for (let scriptIndex = 0; scriptIndex < scriptTags.length; scriptIndex += 1) {
+        const attributes = scriptTags[scriptIndex][1] || '';
+        const inlineSource = scriptTags[scriptIndex][2] || '';
+        const typeMatch = attributes.match(/\\btype=["']([^"']+)["']/i);
+        const scriptType = (typeMatch?.[1] || '').toLowerCase();
+        if (scriptType && !/(?:java|ecma)script|module/.test(scriptType)) continue;
+        const srcMatch = attributes.match(/\\bsrc=["']([^"']+)["']/i);
+        if (srcMatch) {
+          const scriptReference = srcMatch[1];
+          if (/^(?:https?:|data:|\\/\\/)/i.test(scriptReference)) continue;
+          const scriptPath = path.resolve(root, path.dirname(file), scriptReference.split(/[?#]/)[0]);
+          if (scriptPath.startsWith(root + path.sep) && fs.existsSync(scriptPath) && scriptPath.endsWith('.js') && !checkedJavaScriptFiles.has(scriptPath)) {
+            checkedJavaScriptFiles.add(scriptPath);
+            validateJavaScript(fs.readFileSync(scriptPath, 'utf8'), path.relative(root, scriptPath));
+          }
+        } else if (inlineSource.trim()) {
+          validateJavaScript(inlineSource, file + ' inline script #' + (scriptIndex + 1));
+        }
+      }
       const localRefs = [...pageHtml.matchAll(/(?:src|href)=["']([^"']+)["']/gi)].map((match) => match[1]);
       for (const reference of localRefs) {
         if (/^(?:https?:|data:|mailto:|tel:|#|javascript:)/i.test(reference)) continue;
