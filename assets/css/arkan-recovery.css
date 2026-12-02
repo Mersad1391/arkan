@@ -4,8 +4,8 @@ body[class*="arkan-forgot-"]{
   align-items:center;
   justify-content:center;
 }
-body[class*="arkan-forgot-"] .frame,
-body[class*="arkan-forgot-"] .layout{
+body[class*="arkan-forgot-"] .frame:not(.auth-container),
+body[class*="arkan-forgot-"] .layout:not(.auth-container){
   width:min(1040px,calc(100vw - 40px));
   margin:0 auto;
 }
@@ -51,8 +51,8 @@ body[class*="arkan-forgot-"] .toast{
 }
 @media(max-width:720px){
   body[class*="arkan-forgot-"]{padding:14px!important}
-  body[class*="arkan-forgot-"] .frame,
-  body[class*="arkan-forgot-"] .layout{
+  body[class*="arkan-forgot-"] .frame:not(.auth-container),
+  body[class*="arkan-forgot-"] .layout:not(.auth-container){
     width:100%;
     min-height:0;
     grid-template-columns:minmax(0,1fr);
@@ -61,7 +61,7 @@ body[class*="arkan-forgot-"] .toast{
   body[class*="arkan-forgot-"] .content{
     padding:clamp(22px,6vw,32px);
   }
-  body[class*="arkan-forgot-"] .art,
+  body[class*="arkan-forgot-"] .art:not(.brand-hero-panel),
   body[class*="arkan-forgot-"] .visual{
     min-height:190px;
     grid-row:1;
@@ -187,4 +187,113 @@ body.arkan-forgot-motion .toast{
   body.arkan-forgot-motion:before,
   body.arkan-forgot-motion:after{animation:none!important}
   body[class*="arkan-forgot-"] #recover button{transition:none!important}
+}
+
+
+/* Recovery pages reuse the exact demo shell, card and hero styles from the
+   corresponding sign-in page. The form content remains recovery-specific. */
+body[class*="arkan-forgot-"] .auth-container{
+  position:relative;
+  z-index:10;
+}
+body[class*="arkan-forgot-"] .auth-container > .glass-card{
+  min-width:0;
+}
+body[class*="arkan-forgot-"] .glass-card > .brand{
+  color:var(--ad-ink,#172033);
+  margin:0 0 30px;
+}
+body[class*="arkan-forgot-"] .glass-card .mark{
+  background:var(--ad-primary,#6478df);
+}
+body[class*="arkan-forgot-"] .glass-card .kicker{
+  color:var(--ad-primary,#6478df);
+}
+body[class*="arkan-forgot-"] .glass-card h1{
+  color:var(--ad-ink,#172033);
+}
+body[class*="arkan-forgot-"] .glass-card .desc{
+  color:var(--ad-muted,#64748b);
+}
+body[class*="arkan-forgot-"] .glass-card .field label{
+  color:var(--ad-ink,#172033);
+}
+body[class*="arkan-forgot-"] .glass-card .field input{
+  background:var(--ad-input,#f8fafc);
+  border-color:var(--ad-line,#e2e8f0);
+  color:var(--ad-ink,#172033);
+}
+body[class*="arkan-forgot-"] .glass-card #recover button{
+  background:linear-gradient(125deg,var(--ad-primary,#6478df),var(--ad-secondary,#38bdf8));
+}
+body[class*="arkan-forgot-"] .glass-card .back{
+  color:var(--ad-primary,#6478df);
+}
+body[class*="arkan-forgot-"] .glass-card .note{
+  border-color:var(--ad-line,#e2e8f0);
+  color:var(--ad-muted,#64748b);
+  background:var(--ad-input,#f8fafc);
+}
+
+/* Education recovery keeps the same calm academic palette with its animated,
+   image-free background treatment as the sign-in page. */
+body.arkan-forgot-education{
+  background:
+    radial-gradient(ellipse at 18% 22%,rgba(73,154,126,.25),transparent 42%),
+    radial-gradient(ellipse at 82% 78%,rgba(201,170,103,.18),transparent 40%),
+    linear-gradient(135deg,#071d19 0%,#0d3029 52%,#071b18 100%)!important;
+  color:#f4f3e8!important;
+}
+body.arkan-forgot-education:before,
+body.arkan-forgot-education:after{
+  content:"";
+  position:fixed;
+  pointer-events:none;
+  z-index:0;
+}
+body.arkan-forgot-education:before{
+  width:min(72vw,760px);
+  aspect-ratio:1;
+  border:1px solid rgba(202,177,119,.18);
+  border-radius:50%;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  box-shadow:0 0 0 34px rgba(202,177,119,.035),0 0 0 82px rgba(202,177,119,.025);
+  animation:arkan-education-recovery-orbit 42s linear infinite;
+}
+body.arkan-forgot-education:after{
+  inset:0;
+  background:
+    radial-gradient(2px 2px at 12% 18%,rgba(231,219,177,.65),transparent 70%),
+    radial-gradient(2px 2px at 84% 26%,rgba(231,219,177,.5),transparent 70%),
+    radial-gradient(1.5px 1.5px at 72% 82%,rgba(231,219,177,.55),transparent 70%),
+    radial-gradient(1.5px 1.5px at 22% 76%,rgba(231,219,177,.4),transparent 70%);
+  opacity:.65;
+  animation:arkan-education-recovery-glow 8s ease-in-out infinite alternate;
+}
+body.arkan-forgot-education .auth-container{z-index:2}
+body.arkan-forgot-education .auth-container > .glass-card{
+  background:rgba(248,247,237,.96)!important;
+  border-color:rgba(202,177,119,.35)!important;
+  box-shadow:0 30px 90px rgba(0,0,0,.38)!important;
+}
+body.arkan-forgot-education .glass-card .brand,
+body.arkan-forgot-education .glass-card h1,
+body.arkan-forgot-education .glass-card .field label{color:#173b32!important}
+body.arkan-forgot-education .glass-card .desc,
+body.arkan-forgot-education .glass-card .note{color:#647b70!important}
+body.arkan-forgot-education .glass-card .mark,
+body.arkan-forgot-education .glass-card #recover button{
+  background:linear-gradient(120deg,#176c58,#b18a4d)!important;
+}
+@keyframes arkan-education-recovery-orbit{
+  to{transform:translate(-50%,-50%) rotate(360deg)}
+}
+@keyframes arkan-education-recovery-glow{
+  from{opacity:.35}to{opacity:.78}
+}
+@media(prefers-reduced-motion:reduce){
+  body.arkan-forgot-education:before,
+  body.arkan-forgot-education:after{animation:none!important}
 }
