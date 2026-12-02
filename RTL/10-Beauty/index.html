@@ -720,7 +720,19 @@
     </div>
 
     <!-- ستون دوم: معرفی برند آرکان -->
-    <div class="brand-hero-panel demo-photo-panel"><img class="demo-photo" src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=2000&q=92" alt="Beauty studio" loading="eager" decoding="async" fetchpriority="high" onerror="this.onerror=null;this.src='../../assets/images/demos/beauty.svg'"><div class="hero-copy"><span class="hero-kicker">زیبایی با تجربه‌ای شخصی</span><h2>وارد دنیای مراقبت شوید</h2><p>رزروها، خدمات منتخب و حساب کاربری شما در یک محیط دلنشین</p><span class="hero-proof"><span class="material-symbols-outlined">verified_user</span> تجربه امن با آرکان</span></div></div>
+    <div class="brand-hero-panel demo-photo-panel">
+      <img class="demo-photo" src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=2000&q=92" alt="" aria-hidden="true" loading="eager" decoding="async" onerror="this.onerror=null;this.src='../../assets/images/demos/beauty.svg'">
+      <div class="hero-copy">
+        <span class="hero-kicker beauty-login-message">تجربه‌ای دلنشین در دنیای زیبایی</span>
+        <h2 class="beauty-login-message">سلام دوست من!</h2>
+        <p class="beauty-login-message">برای استفاده از خدمات و مدیریت حساب کاربری خود، یک حساب بسازید.</p>
+        <button type="button" class="beauty-switch-button beauty-login-message" onclick="switchAuthMode('register')">ایجاد حساب</button>
+        <span class="hero-kicker beauty-register-message">به فضای اختصاصی زیبایی خوش آمدید</span>
+        <h2 class="beauty-register-message">خوش آمدید!</h2>
+        <p class="beauty-register-message">اگر از قبل حساب دارید، وارد شوید و تجربه خود را ادامه دهید.</p>
+        <button type="button" class="beauty-switch-button beauty-register-message" onclick="switchAuthMode('login')">ورود</button>
+      </div>
+    </div>
 
   </main>
 
@@ -735,6 +747,7 @@
     let otpSeconds = 119;
 
     function switchAuthMode(mode) {
+      document.body.classList.toggle('beauty-register-mode', mode === 'register');
       const tabLogin = document.getElementById('tabLogin');
       const tabOtp = document.getElementById('tabOtp');
       const tabRegister = document.getElementById('tabRegister');
