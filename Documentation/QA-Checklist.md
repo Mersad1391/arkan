@@ -33,7 +33,7 @@ This checklist distinguishes source-level checks from real browser acceptance te
 - [x] All 20 recovery pages reference shared art-direction CSS.
 - [x] All 20 login pages prioritize their hero images and include a matching local SVG fallback if the remote photograph cannot load.
 - [x] Hero copy is layered over the image with a dark readability gradient; the old blanket CSS rule that hid all hero children has been removed.
-- [x] The Motion demo uses an abstract full-panel artwork; the previous rotating globe/ball treatment is disabled.
+- [x] The Motion demo uses the current planet-and-orbit animation system with separate login, registration, and OTP motion keyframes.
 - [x] Mobile breakpoints and reduced-motion handling exist.
 
 ## Repeatable source validation
@@ -41,7 +41,7 @@ Run the following command from the extracted ARKAN project root (Node.js require
 ```bash
 node tools/validate-arkan.mjs
 ```
-The script checks all 20 login variants, 120 route files, hero image fallbacks, shared stylesheet safeguards, the Motion artwork override, and catalog structure. It does not replace manual browser testing or verify remote image-host availability.
+The script checks all 20 demo variants, all 120 route files, shared authentication and admin-preview script references, hero image fallbacks, shared stylesheet safeguards, current Motion keyframes/selectors, and catalog structure. It does not replace manual browser testing or verify remote image-host availability.
 
 ## Manual browser acceptance — NOT EXECUTED
 These checks require a real browser and are not passed by repository inspection:
