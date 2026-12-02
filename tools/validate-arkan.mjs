@@ -39,17 +39,17 @@ for (const language of languages) {
       }
 
       const pageHtml = read(file);
-      const scriptTags = [...pageHtml.matchAll(/<script\\b([^>]*)>([\\s\\S]*?)<\\/script\\s*>/gi)];
+      const scriptTags = [...pageHtml.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi)];
       for (let scriptIndex = 0; scriptIndex < scriptTags.length; scriptIndex += 1) {
         const attributes = scriptTags[scriptIndex][1] || '';
         const inlineSource = scriptTags[scriptIndex][2] || '';
-        const typeMatch = attributes.match(/\\btype=["']([^"']+)["']/i);
+        const typeMatch = attributes.match(/\btype=["']([^"']+)["']/i);
         const scriptType = (typeMatch?.[1] || '').toLowerCase();
         if (scriptType && !/(?:java|ecma)script|module/.test(scriptType)) continue;
-        const srcMatch = attributes.match(/\\bsrc=["']([^"']+)["']/i);
+        const srcMatch = attributes.match(/\bsrc=["']([^"']+)["']/i);
         if (srcMatch) {
           const scriptReference = srcMatch[1];
-          if (/^(?:https?:|data:|\\/\\/)/i.test(scriptReference)) continue;
+          if (/^(?:https?:|data:|\/\/)/i.test(scriptReference)) continue;
           const scriptPath = path.resolve(root, path.dirname(file), scriptReference.split(/[?#]/)[0]);
           if (scriptPath.startsWith(root + path.sep) && fs.existsSync(scriptPath) && scriptPath.endsWith('.js') && !checkedJavaScriptFiles.has(scriptPath)) {
             checkedJavaScriptFiles.add(scriptPath);
