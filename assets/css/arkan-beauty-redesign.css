@@ -801,3 +801,19 @@ body.arkan-beauty:not(.arkan-forgot-beauty) .auth-container.layout-beauty>.glass
     max-width:100%!important;
   }
 }
+
+/* Center the label inside the outlined switch button on the pink panel. */
+body.arkan-beauty:not(.arkan-forgot-beauty) .brand-hero-panel .beauty-switch-button{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  align-self:center!important;
+  box-sizing:border-box!important;
+  margin:0 auto!important;
+  padding:0 20px!important;
+  text-align:center!important;
+  text-indent:0!important;
+  line-height:1.35!important;
+  white-space:nowrap!important;
+  vertical-align:middle!important;
+}
