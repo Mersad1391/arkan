@@ -1,0 +1,277 @@
+/* ARKAN — Independent redesigns: Creative, Motion, Education.
+   Loaded only by the six RTL/LTR demo pages. Authentication markup and IDs stay intact. */
+
+/* Shared responsive foundation */
+body.arkan-creative, body.arkan-motion, body.arkan-education {
+  min-height:100vh !important;
+  display:flex !important;
+  flex-direction:column !important;
+  justify-content:flex-start !important;
+  overflow-x:hidden !important;
+}
+body.arkan-creative .top-header, body.arkan-motion .top-header, body.arkan-education .top-header {
+  width:min(1320px, calc(100% - 64px)) !important;
+  max-width:1320px !important;
+  margin:0 auto !important;
+  padding:22px 0 12px !important;
+  flex-shrink:0;
+}
+body.arkan-creative .brand-logo-img, body.arkan-motion .brand-logo-img, body.arkan-education .brand-logo-img {
+  width:44px !important;height:44px !important;border-radius:14px !important;
+}
+body.arkan-creative .brand-title, body.arkan-motion .brand-title, body.arkan-education .brand-title {font-size:1.04rem !important}
+body.arkan-creative .btn-admin-link, body.arkan-motion .btn-admin-link, body.arkan-education .btn-admin-link {
+  padding:10px 15px !important;border-radius:12px !important;font-weight:700 !important;
+}
+body.arkan-creative .auth-container, body.arkan-motion .auth-container, body.arkan-education .auth-container {
+  width:min(1320px, calc(100% - 64px)) !important;
+  max-width:1320px !important;
+  min-height:0 !important;
+  margin:24px auto 54px !important;
+  padding:0 !important;
+  display:grid !important;
+  grid-template-columns:minmax(0, .92fr) minmax(0, 1.08fr) !important;
+  gap:clamp(24px,4vw,58px) !important;
+  align-items:stretch !important;
+}
+body.arkan-creative .auth-container > .glass-card,
+body.arkan-motion .auth-container > .glass-card,
+body.arkan-education .auth-container > .glass-card {
+  position:relative !important;inset:auto !important;order:1 !important;
+  width:100% !important;max-width:560px !important;min-width:0 !important;
+  height:auto !important;min-height:0 !important;align-self:center !important;
+  justify-self:stretch !important;margin:0 !important;
+  padding:clamp(26px,3.2vw,44px) !important;
+  border-radius:26px !important;backdrop-filter:blur(20px);
+}
+body.arkan-creative .brand-hero-panel.demo-photo-panel,
+body.arkan-motion .brand-hero-panel.demo-photo-panel,
+body.arkan-education .brand-hero-panel.demo-photo-panel {
+  position:relative !important;inset:auto !important;order:2 !important;
+  display:block !important;grid-column:2 !important;
+  width:100% !important;height:auto !important;min-height:590px !important;
+  align-self:stretch !important;justify-self:stretch !important;
+  padding:0 !important;margin:0 !important;overflow:hidden !important;
+  border-radius:30px !important;isolation:isolate !important;
+}
+body.arkan-creative .auth-container > .glass-card {grid-column:1 !important;grid-row:1 !important}
+body.arkan-motion .auth-container > .glass-card {grid-column:1 !important;grid-row:1 !important}
+body.arkan-education .auth-container > .glass-card {grid-column:1 !important;grid-row:1 !important}
+body.arkan-creative .brand-hero-panel.demo-photo-panel > img.demo-photo,
+body.arkan-motion .brand-hero-panel.demo-photo-panel > img.demo-photo,
+body.arkan-education .brand-hero-panel.demo-photo-panel > img.demo-photo {
+  position:absolute !important;inset:0 !important;z-index:-2 !important;
+  display:block !important;width:100% !important;height:100% !important;
+  min-height:100% !important;object-fit:cover !important;border-radius:inherit !important;
+}
+body.arkan-creative .hero-copy, body.arkan-motion .hero-copy, body.arkan-education .hero-copy {
+  position:absolute !important;z-index:3 !important;inset:auto 0 0 !important;
+  width:100% !important;max-width:none !important;padding:clamp(28px,4vw,58px) !important;
+  margin:0 !important;text-align:start !important;
+}
+body.arkan-creative .hero-kicker, body.arkan-motion .hero-kicker, body.arkan-education .hero-kicker {
+  display:inline-flex !important;align-items:center;gap:8px;
+  padding:8px 13px !important;border-radius:999px !important;
+  font-size:.78rem !important;font-weight:800 !important;letter-spacing:0 !important;
+}
+body.arkan-creative .hero-copy h2, body.arkan-motion .hero-copy h2, body.arkan-education .hero-copy h2 {
+  max-width:620px !important;margin:18px 0 12px !important;
+  font-size:clamp(2rem,4vw,3.65rem) !important;line-height:1.28 !important;
+  font-weight:900 !important;letter-spacing:-.04em !important;
+}
+body.arkan-creative .hero-copy p, body.arkan-motion .hero-copy p, body.arkan-education .hero-copy p {
+  max-width:490px !important;font-size:1rem !important;line-height:2 !important;margin:0 !important;
+}
+body.arkan-creative .hero-proof, body.arkan-motion .hero-proof, body.arkan-education .hero-proof {
+  display:inline-flex !important;align-items:center;gap:8px;margin-top:24px !important;
+  padding:10px 14px !important;border-radius:12px !important;font-size:.8rem !important;font-weight:700 !important;
+}
+body.arkan-creative .tab-pills, body.arkan-motion .tab-pills, body.arkan-education .tab-pills {
+  display:grid !important;grid-template-columns:repeat(3,minmax(0,1fr)) !important;
+  gap:6px !important;padding:6px !important;margin:0 0 30px !important;border-radius:15px !important;
+}
+body.arkan-creative .tab-pill, body.arkan-motion .tab-pill, body.arkan-education .tab-pill {
+  min-width:0 !important;min-height:46px !important;padding:9px 6px !important;
+  border-radius:11px !important;font-size:.76rem !important;line-height:1.45 !important;
+}
+body.arkan-creative .form-group, body.arkan-motion .form-group, body.arkan-education .form-group {margin-bottom:20px !important}
+body.arkan-creative .form-group label, body.arkan-motion .form-group label, body.arkan-education .form-group label {font-size:.84rem !important;margin-bottom:9px !important}
+body.arkan-creative .input-wrapper input, body.arkan-motion .input-wrapper input, body.arkan-education .input-wrapper input {
+  min-height:54px !important;border-radius:13px !important;font-size:.9rem !important;
+}
+body.arkan-creative .btn-submit, body.arkan-motion .btn-submit, body.arkan-education .btn-submit {
+  min-height:54px !important;border-radius:13px !important;font-weight:800 !important;
+}
+body.arkan-creative .quick-auth-grid, body.arkan-motion .quick-auth-grid, body.arkan-education .quick-auth-grid {gap:10px !important}
+body.arkan-creative .btn-quick, body.arkan-motion .btn-quick, body.arkan-education .btn-quick {min-height:48px !important;border-radius:12px !important}
+body.arkan-creative .form-options, body.arkan-motion .form-options, body.arkan-education .form-options {gap:12px !important;flex-wrap:wrap}
+body.arkan-creative .divider-text, body.arkan-motion .divider-text, body.arkan-education .divider-text {margin:22px 0 !important}
+body.arkan-creative .otp-digit-box, body.arkan-motion .otp-digit-box, body.arkan-education .otp-digit-box {border-radius:12px !important}
+body.arkan-creative .top-header .brand-title, body.arkan-motion .top-header .brand-title, body.arkan-education .top-header .brand-title {color:inherit !important}
+body.arkan-creative .top-header .badge, body.arkan-motion .top-header .badge, body.arkan-education .top-header .badge {font-size:.67rem !important}
+@media(max-width:900px) {
+  body.arkan-creative .auth-container, body.arkan-motion .auth-container, body.arkan-education .auth-container {
+    grid-template-columns:minmax(0,1fr) !important;gap:20px !important;margin-top:16px !important;
+  }
+  body.arkan-creative .auth-container > .glass-card, body.arkan-motion .auth-container > .glass-card, body.arkan-education .auth-container > .glass-card {
+    grid-column:1 !important;grid-row:2 !important;max-width:680px !important;justify-self:center !important;
+  }
+  body.arkan-creative .brand-hero-panel.demo-photo-panel, body.arkan-motion .brand-hero-panel.demo-photo-panel, body.arkan-education .brand-hero-panel.demo-photo-panel {
+    grid-column:1 !important;grid-row:1 !important;min-height:300px !important;height:300px !important;
+  }
+  body.arkan-creative .hero-copy, body.arkan-motion .hero-copy, body.arkan-education .hero-copy {padding:26px !important}
+  body.arkan-creative .hero-copy h2, body.arkan-motion .hero-copy h2, body.arkan-education .hero-copy h2 {font-size:2rem !important}
+}
+@media(max-width:560px) {
+  body.arkan-creative .top-header, body.arkan-motion .top-header, body.arkan-education .top-header {width:calc(100% - 32px) !important;padding-top:16px !important}
+  body.arkan-creative .auth-container, body.arkan-motion .auth-container, body.arkan-education .auth-container {width:calc(100% - 28px) !important;margin-bottom:28px !important}
+  body.arkan-creative .auth-container > .glass-card, body.arkan-motion .auth-container > .glass-card, body.arkan-education .auth-container > .glass-card {padding:22px 18px !important;border-radius:20px !important}
+  body.arkan-creative .brand-hero-panel.demo-photo-panel, body.arkan-motion .brand-hero-panel.demo-photo-panel, body.arkan-education .brand-hero-panel.demo-photo-panel {height:250px !important;min-height:250px !important;border-radius:22px !important}
+  body.arkan-creative .btn-admin-link span:last-child, body.arkan-motion .btn-admin-link span:last-child, body.arkan-education .btn-admin-link span:last-child {display:none}
+  body.arkan-creative .tab-pill, body.arkan-motion .tab-pill, body.arkan-education .tab-pill {font-size:.68rem !important;gap:3px !important}
+  body.arkan-creative .tab-pill .material-symbols-outlined, body.arkan-motion .tab-pill .material-symbols-outlined, body.arkan-education .tab-pill .material-symbols-outlined {font-size:16px !important}
+}
+
+/* 02 — CREATIVE: warm editorial art studio, paper, ink and expressive color */
+body.arkan-creative {
+  --ad-primary:#7254d8;--ad-secondary:#ef795d;--ad-ink:#26223a;--ad-muted:#77718a;
+  --ad-card:#fffefa;--ad-input:#f7f4ee;--ad-input-focus:#fff;
+  --ad-line:#e9e2d8;--ad-tab-bg:#f3efe9;--ad-tab-active-bg:#fff;
+  --ad-tab-active-ink:#342b52;--ad-glow:rgba(114,84,216,.16);
+  color:#26223a !important;
+  background:
+    radial-gradient(ellipse at 12% 18%,rgba(255,195,126,.38),transparent 30%),
+    radial-gradient(ellipse at 88% 82%,rgba(190,174,255,.34),transparent 32%),
+    #f5f0e8 !important;
+}
+body.arkan-creative .top-header .brand-title, body.arkan-creative .top-header .brand-title span:first-child {color:#28233a !important}
+body.arkan-creative .btn-admin-link {background:#fffefa !important;color:#40345f !important;border:1px solid #e6deef !important;box-shadow:0 6px 22px #42345e0d}
+body.arkan-creative .auth-container > .glass-card {
+  background:#fffefa !important;border:1px solid #e7dfd4 !important;
+  box-shadow:0 28px 80px rgba(68,49,32,.12) !important;
+}
+body.arkan-creative .brand-hero-panel.demo-photo-panel {
+  background:#28213d !important;box-shadow:0 28px 80px rgba(51,39,69,.2) !important;
+  transform:rotate(-.5deg);
+}
+body.arkan-creative .brand-hero-panel.demo-photo-panel > img.demo-photo {opacity:.78 !important;filter:saturate(.88) contrast(1.05)}
+body.arkan-creative .brand-hero-panel.demo-photo-panel::before {
+  content:"" !important;position:absolute !important;inset:0 !important;z-index:0 !important;
+  background:linear-gradient(180deg,rgba(32,23,52,.02) 10%,rgba(32,23,52,.92) 100%) !important;
+}
+body.arkan-creative .brand-hero-panel.demo-photo-panel::after {
+  content:"✳" !important;position:absolute;z-index:1;top:8%;left:8%;
+  width:90px;height:90px;display:grid;place-items:center;border-radius:28px;
+  color:#fff8e9;font-size:56px;background:rgba(245,190,126,.2);
+  border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(10px);
+  transform:rotate(-12deg);animation:creative-stamp 8s ease-in-out infinite;
+}
+body.arkan-creative .hero-kicker {background:rgba(255,255,255,.15) !important;color:#ffe1b8 !important;border:1px solid rgba(255,255,255,.28)}
+body.arkan-creative .hero-copy h2 {color:#fffaf2 !important}
+body.arkan-creative .hero-copy p {color:rgba(255,250,242,.78) !important}
+body.arkan-creative .hero-proof {background:rgba(255,255,255,.12) !important;color:#fff !important;border:1px solid rgba(255,255,255,.2)}
+body.arkan-creative .tab-pill.active, body.arkan-creative .btn-submit {
+  background:linear-gradient(115deg,#7254d8,#a27ce9) !important;color:#fff !important;
+}
+body.arkan-creative .input-wrapper input {color:#28233a !important}
+@keyframes creative-stamp {0%,100%{transform:translateY(0) rotate(-12deg)}50%{transform:translateY(-13px) rotate(5deg)}}
+
+/* 05 — MOTION: kinetic digital laboratory with animated rings and light trails */
+body.arkan-motion {
+  --ad-primary:#b7ff5a;--ad-secondary:#52d8d0;--ad-ink:#f4f8ff;--ad-muted:#9baac0;
+  --ad-card:rgba(12,19,34,.92);--ad-input:rgba(5,12,25,.86);--ad-input-focus:rgba(10,22,39,.98);
+  --ad-line:rgba(127,166,205,.24);--ad-tab-bg:rgba(255,255,255,.055);
+  --ad-tab-active-bg:rgba(183,255,90,.13);--ad-tab-active-ink:#eaffce;
+  --ad-glow:rgba(183,255,90,.15);color:#f4f8ff !important;
+  background:radial-gradient(ellipse at 50% 0%,#18304a 0%,#08111f 46%,#050914 100%) !important;
+}
+body.arkan-motion::before {
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.22;
+  background-image:linear-gradient(rgba(114,160,197,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(114,160,197,.12) 1px,transparent 1px);
+  background-size:42px 42px;mask-image:linear-gradient(to bottom,#000,transparent 90%);
+}
+body.arkan-motion .top-header {position:relative;z-index:2}
+body.arkan-motion .top-header .brand-title, body.arkan-motion .top-header .brand-title span:first-child {color:#f4f8ff !important}
+body.arkan-motion .btn-admin-link {background:rgba(14,26,44,.8) !important;color:#d9e8fa !important;border:1px solid rgba(142,188,222,.2) !important}
+body.arkan-motion .auth-container {position:relative;z-index:1}
+body.arkan-motion .auth-container > .glass-card {
+  color:#f4f8ff !important;background:linear-gradient(155deg,rgba(19,31,51,.96),rgba(8,15,28,.96)) !important;
+  border:1px solid rgba(151,192,226,.22) !important;
+  box-shadow:0 30px 90px rgba(0,0,0,.48),inset 0 1px rgba(255,255,255,.06) !important;
+}
+body.arkan-motion .brand-hero-panel.demo-photo-panel {
+  background:#07111e !important;border:1px solid rgba(113,225,210,.32) !important;
+  box-shadow:0 30px 90px rgba(0,0,0,.55),0 0 70px rgba(82,216,208,.12) !important;
+}
+body.arkan-motion .brand-hero-panel.demo-photo-panel > img.demo-photo {
+  opacity:.22 !important;filter:grayscale(1) hue-rotate(135deg) saturate(1.8) !important;
+  animation:motion-image-drift 28s ease-in-out infinite alternate !important;
+}
+body.arkan-motion .brand-hero-panel.demo-photo-panel::before {
+  content:"" !important;position:absolute !important;inset:0 !important;z-index:0 !important;
+  background:radial-gradient(circle at 50% 36%,rgba(82,216,208,.17),transparent 36%),linear-gradient(150deg,rgba(5,12,23,.08),rgba(5,12,23,.9)) !important;
+}
+body.arkan-motion .brand-hero-panel.demo-photo-panel::after {
+  content:"";position:absolute;z-index:1;top:14%;left:50%;width:min(54vw,360px);aspect-ratio:1;
+  border:1px solid rgba(183,255,90,.58);border-radius:50%;
+  box-shadow:0 0 0 22px rgba(82,216,208,.045),0 0 0 58px rgba(82,216,208,.035),inset 0 0 45px rgba(82,216,208,.1);
+  transform:translateX(-50%) rotateX(68deg);animation:motion-orbit 14s linear infinite;
+}
+body.arkan-motion .hero-copy {z-index:3 !important}
+body.arkan-motion .hero-kicker {background:rgba(183,255,90,.1) !important;color:#cfff8b !important;border:1px solid rgba(183,255,90,.3)}
+body.arkan-motion .hero-copy h2 {color:#f4f8ff !important}
+body.arkan-motion .hero-copy p {color:#aebdd0 !important}
+body.arkan-motion .hero-proof {background:rgba(82,216,208,.1) !important;color:#a6f5e8 !important;border:1px solid rgba(82,216,208,.24)}
+body.arkan-motion .tab-pill {color:#aebdd0 !important}
+body.arkan-motion .tab-pill.active, body.arkan-motion .btn-submit {background:linear-gradient(110deg,#b7ff5a,#52d8d0) !important;color:#07111e !important}
+body.arkan-motion .form-group label, body.arkan-motion .checkbox-label {color:#dce7f5 !important}
+body.arkan-motion .input-wrapper input {color:#f4f8ff !important}
+body.arkan-motion .input-wrapper input::placeholder {color:#7e91aa !important}
+body.arkan-motion .btn-quick {background:rgba(255,255,255,.045) !important;color:#dce7f5 !important;border:1px solid rgba(151,192,226,.2) !important}
+@keyframes motion-orbit {from{transform:translateX(-50%) rotateX(68deg) rotate(0)}to{transform:translateX(-50%) rotateX(68deg) rotate(360deg)}}
+@keyframes motion-image-drift {from{transform:scale(1.05) translate3d(-1%,0,0)}to{transform:scale(1.2) translate3d(1%,1%,0)}}
+
+/* 06 — EDUCATION: calm academic campus, editorial learning platform */
+body.arkan-education {
+  --ad-primary:#167b62;--ad-secondary:#e4a94f;--ad-ink:#1d302b;--ad-muted:#718078;
+  --ad-card:#fffefa;--ad-input:#f5f7f2;--ad-input-focus:#fff;
+  --ad-line:#dfe8df;--ad-tab-bg:#eef3ed;--ad-tab-active-bg:#fff;
+  --ad-tab-active-ink:#1e4638;--ad-glow:rgba(22,123,98,.14);
+  color:#1d302b !important;
+  background:
+    radial-gradient(ellipse at 85% 12%,rgba(226,190,119,.23),transparent 30%),
+    radial-gradient(ellipse at 8% 85%,rgba(127,185,158,.18),transparent 34%),
+    #f4f5ef !important;
+}
+body.arkan-education .top-header .brand-title, body.arkan-education .top-header .brand-title span:first-child {color:#1d302b !important}
+body.arkan-education .btn-admin-link {background:#fffefa !important;color:#285d4b !important;border:1px solid #dfe8df !important}
+body.arkan-education .auth-container > .glass-card {
+  background:#fffefa !important;border:1px solid #dfe8df !important;
+  box-shadow:0 26px 72px rgba(31,67,48,.11) !important;
+}
+body.arkan-education .brand-hero-panel.demo-photo-panel {
+  background:#174c3e !important;box-shadow:0 26px 72px rgba(31,67,48,.16) !important;
+}
+body.arkan-education .brand-hero-panel.demo-photo-panel > img.demo-photo {
+  opacity:.72 !important;filter:saturate(.78) contrast(1.06) !important;
+}
+body.arkan-education .brand-hero-panel.demo-photo-panel::before {
+  content:"" !important;position:absolute !important;inset:0 !important;z-index:0 !important;
+  background:linear-gradient(180deg,rgba(12,50,39,.02) 12%,rgba(12,50,39,.9) 100%) !important;
+}
+body.arkan-education .brand-hero-panel.demo-photo-panel::after {
+  content:"LEARN  /  GROW  /  LEAD";position:absolute;z-index:1;top:34px;right:34px;
+  padding:10px 14px;border:1px solid rgba(255,255,255,.34);border-radius:8px;
+  color:#fff;font-size:.66rem;font-weight:800;letter-spacing:.18em;
+  background:rgba(255,255,255,.12);backdrop-filter:blur(10px);
+}
+body.arkan-education .hero-kicker {background:rgba(226,190,119,.18) !important;color:#f6d99d !important;border:1px solid rgba(246,217,157,.34)}
+body.arkan-education .hero-copy h2 {color:#fffdf4 !important}
+body.arkan-education .hero-copy p {color:rgba(255,253,244,.8) !important}
+body.arkan-education .hero-proof {background:rgba(255,255,255,.12) !important;color:#fffdf4 !important;border:1px solid rgba(255,255,255,.22)}
+body.arkan-education .tab-pill.active, body.arkan-education .btn-submit {background:linear-gradient(115deg,#167b62,#279879) !important;color:#fff !important}
+body.arkan-education .input-wrapper input {color:#1d302b !important}
+@media(prefers-reduced-motion:reduce) {
+  body.arkan-creative .brand-hero-panel::after, body.arkan-motion .brand-hero-panel::after,
+  body.arkan-motion .brand-hero-panel > img.demo-photo {animation:none !important}
+}
