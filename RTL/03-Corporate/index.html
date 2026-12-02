@@ -495,6 +495,122 @@
 @media(max-width:920px){.brand-hero-panel.demo-photo-panel{min-height:260px!important}.brand-hero-panel.demo-photo-panel .demo-photo{min-height:260px}}
 @media(prefers-reduced-motion:reduce){.brand-hero-panel.demo-photo-panel.demo-photo-motion .demo-photo{animation:none}}
 </style>
+
+<style id="arkan-corporate-formal-navy">
+:root{
+ --bg-color:#081426;--card-bg:#101f35;--card-border:rgba(148,173,204,.2);
+ --primary:#b9a477;--accent-cyan:#d4c49d;--text-main:#f3f6fb;--text-muted:#a8b6c9;
+ --input-bg:#0a1729;--input-border:rgba(148,173,204,.25);
+}
+html,body{min-height:100%;background:#081426!important;color:#f3f6fb!important}
+body.arkan-corporate{
+ background:radial-gradient(ellipse at 50% -20%,#193252 0%,#0b1a2e 46%,#071326 100%)!important;
+}
+body.arkan-corporate::before{
+ content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.18;
+ background-image:linear-gradient(rgba(167,190,218,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(167,190,218,.08) 1px,transparent 1px);
+ background-size:48px 48px;mask-image:linear-gradient(to bottom,#000,transparent 85%);
+}
+body.arkan-corporate .top-header,body.arkan-corporate .auth-container,body.arkan-corporate .page-footer{position:relative;z-index:1}
+body.arkan-corporate .brand-title,body.arkan-corporate .brand-title span:first-child{color:#f3f6fb!important}
+body.arkan-corporate .brand-logo-img{border-color:rgba(185,164,119,.42);box-shadow:0 0 18px rgba(185,164,119,.12)}
+body.arkan-corporate .btn-admin-link{
+ color:#d5dfec!important;background:rgba(16,31,53,.8)!important;
+ border-color:rgba(148,173,204,.25)!important;
+}
+body.arkan-corporate .auth-container{
+ grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr)!important;
+ max-width:1120px!important;gap:34px!important;align-items:stretch!important;
+}
+body.arkan-corporate .glass-card{
+ background:linear-gradient(155deg,rgba(20,39,65,.98),rgba(12,27,47,.98))!important;
+ border:1px solid rgba(148,173,204,.22)!important;border-radius:22px!important;
+ box-shadow:0 28px 80px rgba(0,0,0,.32)!important;
+ backdrop-filter:blur(18px);
+}
+body.arkan-corporate .tab-pills{background:#0b1a2e!important;border-color:rgba(148,173,204,.17)!important}
+body.arkan-corporate .tab-pill{color:#a8b6c9!important}
+body.arkan-corporate .tab-pill.active{
+ background:linear-gradient(135deg,#a68e5d,#c6b487)!important;color:#101d30!important;
+ box-shadow:0 5px 16px rgba(185,164,119,.18)!important;
+}
+body.arkan-corporate .form-group label,body.arkan-corporate .checkbox-label{color:#c4cfdd!important}
+body.arkan-corporate .input-wrapper input,body.arkan-corporate .otp-digit-box{
+ background:#09182b!important;border-color:rgba(148,173,204,.26)!important;color:#f3f6fb!important;
+}
+body.arkan-corporate .input-wrapper input:focus,body.arkan-corporate .otp-digit-box:focus{
+ border-color:#b9a477!important;box-shadow:0 0 0 3px rgba(185,164,119,.12)!important;
+}
+body.arkan-corporate .input-icon-right,body.arkan-corporate .password-toggle-btn{color:#9eafc5!important}
+body.arkan-corporate .forgot-link{color:#d4c49d!important}
+body.arkan-corporate .btn-submit{
+ background:linear-gradient(135deg,#a68e5d,#c6b487)!important;color:#101d30!important;
+ box-shadow:0 8px 22px rgba(0,0,0,.2)!important;
+}
+body.arkan-corporate .btn-quick{
+ background:rgba(255,255,255,.035)!important;border-color:rgba(148,173,204,.22)!important;color:#e3eaf3!important;
+}
+body.arkan-corporate .divider-text span{background:#142640!important;color:#9eafc5!important}
+body.arkan-corporate .divider-text::before{background:rgba(148,173,204,.18)!important}
+body.arkan-corporate .brand-hero-panel.corporate-info-panel{
+ display:flex!important;position:relative!important;overflow:hidden!important;
+ min-height:100%!important;padding:clamp(30px,4vw,52px)!important;
+ align-items:flex-start!important;justify-content:center!important;flex-direction:column!important;
+ border-radius:22px!important;border:1px solid rgba(148,173,204,.22)!important;
+ color:#f3f6fb!important;
+ background:linear-gradient(155deg,#142b49 0%,#0d1e34 58%,#0a192d 100%)!important;
+ box-shadow:0 28px 80px rgba(0,0,0,.28)!important;
+}
+body.arkan-corporate .brand-hero-panel.corporate-info-panel::before{
+ content:"";position:absolute;inset:18px;border:1px solid rgba(185,164,119,.18);
+ border-radius:15px;pointer-events:none;
+}
+body.arkan-corporate .brand-hero-panel.corporate-info-panel::after{
+ content:"";position:absolute;width:270px;height:270px;left:-100px;top:-110px;
+ border:1px solid rgba(185,164,119,.22);border-radius:50%;
+ box-shadow:0 0 0 28px rgba(185,164,119,.035),0 0 0 58px rgba(185,164,119,.025);
+ pointer-events:none;
+}
+body.arkan-corporate .corporate-info-panel .hero-copy{position:relative!important;z-index:2!important;max-width:440px!important}
+body.arkan-corporate .corporate-info-panel .hero-kicker{
+ display:inline-flex!important;padding:8px 13px!important;border-radius:7px!important;
+ color:#d8c69b!important;background:rgba(185,164,119,.09)!important;
+ border:1px solid rgba(185,164,119,.25)!important;font-size:.75rem!important;letter-spacing:.08em;
+}
+body.arkan-corporate .corporate-info-panel .hero-heading{
+ margin:24px 0 16px!important;color:#f5f7fb!important;font-size:clamp(1.7rem,2.6vw,2.35rem)!important;
+ line-height:1.55!important;font-weight:850!important;
+}
+body.arkan-corporate .corporate-info-panel .hero-heading span.gradient-txt{
+ background:linear-gradient(120deg,#d9c99f,#aebfd3)!important;
+ -webkit-background-clip:text!important;-webkit-text-fill-color:transparent!important;
+}
+body.arkan-corporate .corporate-info-panel .hero-description{
+ color:#b5c2d2!important;line-height:2.1!important;font-size:.92rem!important;
+}
+body.arkan-corporate .corporate-info-panel .feature-badge-row{gap:11px!important;margin-top:24px!important}
+body.arkan-corporate .corporate-info-panel .feature-pill{
+ background:rgba(255,255,255,.035)!important;border:1px solid rgba(148,173,204,.15)!important;
+ border-radius:12px!important;backdrop-filter:blur(8px);
+}
+body.arkan-corporate .corporate-info-panel .feature-pill-icon{
+ color:#d4c49d!important;background:rgba(185,164,119,.1)!important;
+}
+body.arkan-corporate .corporate-info-panel .feature-pill-text h4{color:#eaf0f7!important}
+body.arkan-corporate .corporate-info-panel .feature-pill-text p{color:#a8b6c9!important}
+body.arkan-corporate .page-footer{color:#8293aa!important;border-color:rgba(148,173,204,.12)!important}
+@media(max-width:920px){
+ body.arkan-corporate .auth-container{grid-template-columns:1fr!important;max-width:540px!important}
+ body.arkan-corporate .brand-hero-panel.corporate-info-panel{min-height:300px!important;order:2!important}
+ body.arkan-corporate .glass-card{order:1!important}
+}
+@media(max-width:560px){
+ body.arkan-corporate .top-header{padding:16px 18px!important}
+ body.arkan-corporate .auth-container{padding:0 16px 24px!important;width:100%!important}
+ body.arkan-corporate .glass-card{padding:24px 18px!important}
+ body.arkan-corporate .brand-hero-panel.corporate-info-panel{padding:30px!important}
+}
+</style>
 </head>
 <body class="arkan-corporate">
 
@@ -726,7 +842,7 @@
     </div>
 
     <!-- ستون دوم: معرفی برند آرکان -->
-    <div class="brand-hero-panel demo-photo-panel"><img class="demo-photo" src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=2000&q=92" alt="Corporate access" loading="eager" decoding="async" fetchpriority="high" onerror="this.onerror=null;this.src='../../assets/images/demos/corporate.svg'"><div class="hero-copy"><span class="hero-kicker">محیط سازمانی</span><h2>یک نقطه ورود برای کل سازمان</h2><p>مدیریت دسترسی تیم‌ها و سرویس‌های سازمانی در یک محیط یکپارچه</p><span class="hero-proof"><span class="material-symbols-outlined">verified_user</span> تجربه امن با آرکان</span></div></div>
+    <div class="brand-hero-panel corporate-info-panel"><div class="hero-copy"><span class="hero-kicker">سامانه سازمانی آرکان</span><h2 class="hero-heading">مدیریت یکپارچه <span class="gradient-txt">هویت و دسترسی</span></h2><p class="hero-description">یک بستر رسمی و متمرکز برای مدیریت دسترسی کارکنان، سرویس‌ها و حساب‌های سازمانی.</p><div class="feature-badge-row"><div class="feature-pill"><span class="feature-pill-icon material-symbols-outlined">verified_user</span><div class="feature-pill-text"><h4>امنیت سازمانی</h4><p>کنترل متمرکز دسترسی‌ها</p></div></div><div class="feature-pill"><span class="feature-pill-icon material-symbols-outlined">admin_panel_settings</span><div class="feature-pill-text"><h4>مدیریت یکپارچه</h4><p>مدیریت ساده کاربران و سرویس‌ها</p></div></div><div class="feature-pill"><span class="feature-pill-icon material-symbols-outlined">business</span><div class="feature-pill-text"><h4>مناسب کسب‌وکارها</h4><p>تجربه‌ای حرفه‌ای برای محیط‌های کاری</p></div></div></div></div></div>
 
   </main>
 
