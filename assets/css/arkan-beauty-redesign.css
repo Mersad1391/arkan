@@ -709,3 +709,78 @@ body.arkan-beauty:not(.arkan-forgot-beauty) .beauty-switch-button{
 @media(max-width:760px){
  body.arkan-beauty:not(.arkan-forgot-beauty) .auth-container.layout-beauty>.glass-card .beauty-form-intro{margin-bottom:18px!important}
 }
+
+/* Beauty auth final fixes: unambiguous password field and truly centered submit action. */
+body.arkan-beauty:not(.arkan-forgot-beauty) .auth-container.layout-beauty>.glass-card #formLogin,
+body.arkan-beauty:not(.arkan-forgot-beauty) .auth-container.layout-beauty>.glass-card #formRegister{
+  width:100%!important;
+}
+body.arkan-beauty:not(.arkan-forgot-beauty) .auth-container.layout-beauty>.glass-card .btn-submit{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  align-self:center!important;
+  float:none!important;
+  width:180px!important;
+  min-width:180px!important;
+  max-width:100%!important;
+  min-height:48px!important;
+  margin:14px auto 0!important;
+  padding:10px 18px!important;
+  box-sizing:border-box!important;
+  text-align:center!important;
+  white-space:nowrap!important;
+  direction:rtl!important;
+  line-height:1.45!important;
+}
+body.arkan-beauty:not(.arkan-forgot-beauty) .auth-container.layout-beauty>.glass-card .input-wrapper{
+  position:relative!important;
+  width:100%!important;
+}
+body.arkan-beauty:not(.arkan-forgot-beauty) .auth-container.layout-beauty>.glass-card .input-wrapper input{
+  width:100%!important;
+  box-sizing:border-box!important;
+  color:#382630!important;
+  -webkit-text-fill-color:#382630!important;
+}
+body.arkan-beauty:not(.arkan-forgot-beauty) .auth-container.layout-beauty>.glass-card .input-wrapper input::placeholder{
+  color:#75616b!important;
+  opacity:1!important;
+  -webkit-text-fill-color:#75616b!important;
+}
+body.arkan-beauty:not(.arkan-forgot-beauty) .auth-container.layout-beauty>.glass-card .password-toggle-btn{
+  position:absolute!important;
+  left:10px!important;
+  right:auto!important;
+  top:50%!important;
+  z-index:3!important;
+  display:grid!important;
+  place-items:center!important;
+  width:30px!important;
+  height:30px!important;
+  margin:0!important;
+  padding:0!important;
+  transform:translateY(-50%)!important;
+  color:#98536f!important;
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+  cursor:pointer!important;
+}
+body.arkan-beauty:not(.arkan-forgot-beauty) .auth-container.layout-beauty>.glass-card #loginPassword,
+body.arkan-beauty:not(.arkan-forgot-beauty) .auth-container.layout-beauty>.glass-card #regPassword{
+  padding-left:48px!important;
+  padding-right:15px!important;
+  text-align:left!important;
+  letter-spacing:.08em!important;
+}
+body.arkan-beauty:not(.arkan-forgot-beauty) .auth-container.layout-beauty>.glass-card .password-toggle-btn .material-symbols-outlined{
+  font-size:21px!important;
+  line-height:1!important;
+}
+@media(max-width:600px){
+  body.arkan-beauty:not(.arkan-forgot-beauty) .auth-container.layout-beauty>.glass-card .btn-submit{
+    width:min(180px,100%)!important;
+    min-width:0!important;
+  }
+}
