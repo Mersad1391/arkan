@@ -930,3 +930,14 @@ body.arkan-forgot-creative{overflow-x:hidden!important}
 body.arkan-forgot-creative > main.frame.arkan-vault-panel{position:relative!important;z-index:3!important;overflow:visible!important}
 body.arkan-forgot-creative .arkan-vault-frame{inset:-17px}
 @media(max-width:600px){body.arkan-forgot-creative .arkan-vault-frame{inset:-10px}}
+
+/* Remove the old CSS background-pattern rain; the JS objects provide the actual snowfall. */
+body.arkan-forgot-creative{
+  background-image:
+    radial-gradient(ellipse at 15% 18%,rgba(101,74,150,.28),transparent 36%),
+    radial-gradient(ellipse at 88% 80%,rgba(196,154,85,.2),transparent 34%),
+    linear-gradient(135deg,#100b1b,#211735 55%,#100b1b)!important;
+  background-size:auto!important;
+  background-position:0 0!important;
+  animation:none!important;
+}
