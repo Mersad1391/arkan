@@ -514,6 +514,32 @@ conic-gradient(from 25deg at 50% 50%,transparent 0 17%,rgba(34,66,113,.12) 25%,t
 .page-footer{display:none!important}
 @media(max-width:600px){.top-header{padding:14px 16px!important}.top-header .brand-logo-img{width:36px;height:36px}.top-header .brand-title{font-size:1rem}.btn-admin-link{font-size:.72rem;padding:7px 9px}.auth-container.layout-motion{width:calc(100% - 24px)!important;min-height:100svh!important;padding:76px 0 22px!important}.auth-container .glass-card{border-radius:20px!important}.auth-container .tab-pill{font-size:.72rem;padding:9px 5px}.auth-container .tab-pill .material-symbols-outlined{font-size:16px!important}}
 @media(prefers-reduced-motion:reduce){body.arkan-motion:before{animation:none!important}}
+
+/* Final galaxy layout: full-viewport starfield, centered auth card */
+body.arkan-motion .auth-container.layout-motion{
+  display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
+  width:100%!important;max-width:none!important;min-height:100svh!important;height:auto!important;
+  margin:0!important;padding:0 18px!important;gap:0!important;grid-template-columns:none!important;
+  position:relative!important;z-index:5!important;
+}
+body.arkan-motion .auth-container.layout-motion>.glass-card{
+  display:block!important;position:relative!important;order:0!important;grid-column:auto!important;grid-row:auto!important;
+  justify-self:auto!important;align-self:center!important;width:min(560px,100%)!important;max-width:560px!important;
+  margin:0 auto!important;z-index:6!important;
+}
+body.arkan-motion #arkan-starfield{z-index:2!important;display:block!important}
+body.arkan-motion .top-header{z-index:7!important}
+body.arkan-motion:before{z-index:0!important}
+@media(max-width:900px){
+  body.arkan-motion .auth-container.layout-motion{display:flex!important;grid-template-columns:none!important;min-height:100svh!important;padding:78px 14px 24px!important}
+  body.arkan-motion .auth-container.layout-motion>.glass-card{grid-column:auto!important;grid-row:auto!important;width:min(560px,100%)!important}
+}
+@media(max-width:600px){
+  body.arkan-motion .auth-container.layout-motion{padding:76px 12px 20px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  body.arkan-motion #arkan-starfield{opacity:.55}
+}
 </style>
 </head>
 <body class="arkan-motion motion-login">
@@ -909,34 +935,78 @@ conic-gradient(from 25deg at 50% 50%,transparent 0 17%,rgba(34,66,113,.12) 25%,t
   document.body.prepend(canvas);
   const ctx=canvas.getContext('2d',{alpha:true});
   if(!ctx)return;
-  let w=0,h=0,cx=0,cy=0,stars=[];
-  const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const COUNT=Math.min(155,Math.max(75,Math.floor((window.innerWidth*window.innerHeight)/9000)));
-  const makeStar=(initial=false)=>({x:Math.random()*2-1,y:Math.random()*2-1,z:initial?Math.random()*950+50:950,hue:[218,232,258,275][Math.floor(Math.random()*4)]});
-  function resize(){const dpr=Math.min(window.devicePixelRatio||1,2);w=window.innerWidth;h=window.innerHeight;cx=w/2;cy=h/2;canvas.width=Math.floor(w*dpr);canvas.height=Math.floor(h*dpr);canvas.style.width=w+'px';canvas.style.height=h+'px';ctx.setTransform(dpr,0,0,dpr,0,0);stars=Array.from({length:COUNT},()=>makeStar(true));}
-  function frame(){
-    ctx.clearRect(0,0,w,h);
-    for(const s of stars){
-      const oldX=cx+(s.x/s.z)*Math.min(w,h)*.82;
-      const oldY=cy+(s.y/s.z)*Math.min(w,h)*.82;
-      s.z-=reduce?0.45:3.4;
-      if(s.z<3){Object.assign(s,makeStar());continue;}
-      const scale=Math.min(w,h)*.82;
-      const x=cx+(s.x/s.z)*scale,y=cy+(s.y/s.z)*scale;
-      const depth=1-s.z/1000;
-      const radius=Math.min(1.9,Math.max(.35,depth*1.65));
-      const alpha=Math.min(.48,depth*.62);
-      ctx.beginPath();ctx.moveTo(oldX,oldY);ctx.lineTo(x,y);
-      ctx.strokeStyle='hsla('+s.hue+',48%,66%,'+(alpha*.34)+')';
-      ctx.lineWidth=Math.max(.35,radius*.48);ctx.stroke();
-      ctx.beginPath();ctx.arc(x,y,radius,0,Math.PI*2);
-      ctx.fillStyle='hsla('+s.hue+',48%,72%,'+alpha+')';
-      ctx.shadowBlur=radius*2.2;ctx.shadowColor='hsla('+s.hue+',45%,58%,.28)';ctx.fill();ctx.shadowBlur=0;
-    }
-    if(!reduce)requestAnimationFrame(frame);
+
+  let width=0,height=0,centerX=0,centerY=0,stars=[];
+  const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const palette=[211,222,238,254,270,282];
+
+  const starCount=()=>Math.min(520,Math.max(260,Math.floor((window.innerWidth*window.innerHeight)/5000)));
+  const makeStar=(spread=true)=>({
+    x:(Math.random()*2.4)-1.2,
+    y:(Math.random()*2.4)-1.2,
+    z:spread?Math.random()*850+150:1000,
+    hue:palette[Math.floor(Math.random()*palette.length)],
+    size:Math.random()*.8+.35
+  });
+
+  function resize(){
+    const dpr=Math.min(window.devicePixelRatio||1,2);
+    width=window.innerWidth;
+    height=window.innerHeight;
+    centerX=width/2;
+    centerY=height/2;
+    canvas.width=Math.floor(width*dpr);
+    canvas.height=Math.floor(height*dpr);
+    canvas.style.width=width+'px';
+    canvas.style.height=height+'px';
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    stars=Array.from({length:starCount()},()=>makeStar(true));
   }
+
+  function project(star){
+    const perspective=1000/star.z;
+    return {
+      x:centerX+star.x*width*.72*perspective,
+      y:centerY+star.y*height*.72*perspective
+    };
+  }
+
+  function draw(){
+    ctx.clearRect(0,0,width,height);
+    for(const star of stars){
+      const previous=project(star);
+      star.z-=reducedMotion ? 0.18 : 2.7;
+      if(star.z<82){
+        Object.assign(star,makeStar(false));
+        continue;
+      }
+
+      const current=project(star);
+      const depth=1-star.z/1000;
+      const radius=Math.min(2.2,Math.max(.35,(depth*1.8+star.size*.35)));
+      const opacity=Math.min(.58,Math.max(.08,depth*.7));
+
+      ctx.beginPath();
+      ctx.moveTo(previous.x,previous.y);
+      ctx.lineTo(current.x,current.y);
+      ctx.strokeStyle='hsla('+star.hue+',52%,68%,'+(opacity*.42)+')';
+      ctx.lineWidth=Math.max(.35,radius*.58);
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.arc(current.x,current.y,radius,0,Math.PI*2);
+      ctx.fillStyle='hsla('+star.hue+',54%,73%,'+opacity+')';
+      ctx.shadowBlur=radius*2.4;
+      ctx.shadowColor='hsla('+star.hue+',52%,62%,.32)';
+      ctx.fill();
+      ctx.shadowBlur=0;
+    }
+    if(!reducedMotion) requestAnimationFrame(draw);
+  }
+
   window.addEventListener('resize',resize,{passive:true});
-  resize();frame();
+  resize();
+  draw();
 })();
 </script>
 </body>
