@@ -21,6 +21,7 @@ const validateJavaScript = (source, label) => {
 };
 const exists = (file) => fs.existsSync(path.join(root, file));
 const read = (file) => fs.readFileSync(path.join(root, file), 'utf8');
+const hasClass = (source, className) => [...source.matchAll(/\bclass=["']([^"']+)["']/gi)].some((match) => match[1].split(/\s+/).includes(className));
 
 for (const language of languages) {
   for (const demo of demos) {
@@ -82,7 +83,7 @@ for (const language of languages) {
     if (imageFreeDemos.has(demo)) {
       // These demos intentionally use CSS/animated visual compositions instead of a hero photograph.
       if (imageTag) warnings.push('Unexpected hero photograph in intentionally image-free demo: ' + indexPath);
-      if (!html.includes('class="auth-container"') || !html.includes('class="glass-card"')) {
+      if (!hasClass(html, 'auth-container') || !hasClass(html, 'glass-card')) {
         errors.push('Missing authentication layout in image-free demo: ' + indexPath);
       }
     } else {
