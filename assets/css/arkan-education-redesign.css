@@ -1,0 +1,73 @@
+/* ARKAN Education demo — academic editorial split layout (indigo / champagne) */
+body.arkan-education{
+  --primary:#5266a8;--accent-cyan:#d6a85f;--card-border:#d9dfef;
+  --text-main:#25304a;--text-muted:#778098;
+  min-height:100vh!important;background:#f3f5fa!important;color:#25304a!important;
+  background-image:radial-gradient(circle at 12% 15%,rgba(214,168,95,.12),transparent 28%),linear-gradient(135deg,#f7f8fc,#edf0f7)!important;
+}
+body.arkan-education::before,body.arkan-education::after{display:none!important;content:none!important}
+body.arkan-education .top-header{width:min(1180px,calc(100% - 48px))!important;margin:0 auto!important;color:#25304a!important}
+body.arkan-education .top-header .brand-title,body.arkan-education .top-header .brand-title span:first-child{color:#25304a!important}
+body.arkan-education .btn-admin-link{color:#5266a8!important;background:#fff!important;border:1px solid #dce2f0!important}
+body.arkan-education .auth-container.layout-education{
+ display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+ align-items:stretch!important;gap:0!important;width:min(1120px,calc(100% - 48px))!important;
+ max-width:1120px!important;min-height:610px!important;margin:34px auto 42px!important;
+ padding:0!important;border:1px solid #e1e5ef!important;border-radius:26px!important;
+ overflow:hidden!important;background:#fff!important;box-shadow:0 28px 80px rgba(40,54,94,.12)!important;
+}
+body.arkan-education .auth-container.layout-education>.glass-card{
+ grid-column:1!important;grid-row:1!important;order:0!important;width:100%!important;max-width:none!important;
+ min-width:0!important;padding:54px 52px!important;border:0!important;border-radius:0!important;
+ background:#fff!important;box-shadow:none!important;backdrop-filter:none!important;
+}
+html[dir="ltr"] body.arkan-education .auth-container.layout-education>.glass-card{grid-column:2!important}
+body.arkan-education .auth-container.layout-education>.brand-hero-panel.demo-photo-panel{
+ grid-column:2!important;grid-row:1!important;order:0!important;display:block!important;position:relative!important;
+ width:100%!important;height:100%!important;min-height:610px!important;margin:0!important;padding:0!important;
+ overflow:hidden!important;border:0!important;border-radius:0!important;background:#26375f!important;box-shadow:none!important;
+}
+html[dir="ltr"] body.arkan-education .auth-container.layout-education>.brand-hero-panel.demo-photo-panel{grid-column:1!important}
+body.arkan-education .brand-hero-panel.demo-photo-panel>.demo-photo{
+ display:block!important;position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+ min-height:100%!important;object-fit:cover!important;object-position:center!important;opacity:1!important;filter:none!important;
+}
+body.arkan-education .brand-hero-panel.demo-photo-panel::before{
+ content:""!important;position:absolute!important;inset:0!important;z-index:1!important;
+ background:linear-gradient(180deg,rgba(23,36,72,.12) 5%,rgba(23,36,72,.82) 100%)!important;
+}
+body.arkan-education .brand-hero-panel.demo-photo-panel::after{
+ content:"LEARN  •  DISCOVER  •  ACHIEVE"!important;position:absolute!important;z-index:2!important;
+ top:28px!important;right:28px!important;left:auto!important;padding:10px 14px!important;
+ border:1px solid rgba(255,255,255,.42)!important;border-radius:999px!important;
+ color:#fff!important;font-size:.68rem!important;letter-spacing:.14em!important;background:rgba(255,255,255,.12)!important;
+}
+html[dir="ltr"] body.arkan-education .brand-hero-panel.demo-photo-panel::after{right:auto!important;left:28px!important}
+body.arkan-education .brand-hero-panel>.hero-copy{
+ position:absolute!important;z-index:3!important;inset:auto 0 0!important;display:flex!important;
+ flex-direction:column!important;align-items:flex-start!important;justify-content:flex-end!important;
+ width:100%!important;max-width:none!important;margin:0!important;padding:52px!important;text-align:start!important;
+}
+body.arkan-education .hero-copy .hero-kicker{color:#f3d9a8!important;background:rgba(255,255,255,.12)!important;border:1px solid rgba(243,217,168,.38)!important}
+body.arkan-education .hero-copy h2{color:#fff!important;font-size:2rem!important;line-height:1.55!important}
+body.arkan-education .hero-copy p{color:rgba(255,255,255,.88)!important;max-width:390px!important;line-height:2!important}
+body.arkan-education .hero-copy .hero-proof{color:#fff!important;background:rgba(255,255,255,.13)!important;border:1px solid rgba(255,255,255,.25)!important}
+body.arkan-education .tab-pill.active,body.arkan-education .btn-submit{background:linear-gradient(120deg,#5266a8,#7185c3)!important;color:#fff!important}
+body.arkan-education .tab-pill{border-radius:10px!important}
+body.arkan-education .input-wrapper input{background:#f7f8fc!important;border:1px solid #dce2ef!important;color:#25304a!important}
+body.arkan-education .input-wrapper input:focus{border-color:#7185c3!important;box-shadow:0 0 0 3px rgba(82,102,168,.1)!important}
+body.arkan-education .page-footer{color:#8790a4!important;border-color:#e4e8f0!important}
+@media(max-width:850px){
+ body.arkan-education .auth-container.layout-education{grid-template-columns:1fr!important;width:calc(100% - 32px)!important;min-height:0!important;margin:22px auto 32px!important}
+ body.arkan-education .auth-container.layout-education>.brand-hero-panel.demo-photo-panel{grid-column:1!important;grid-row:1!important;height:260px!important;min-height:260px!important}
+ body.arkan-education .auth-container.layout-education>.glass-card{grid-column:1!important;grid-row:2!important;padding:36px 30px!important}
+ html[dir="ltr"] body.arkan-education .auth-container.layout-education>.glass-card{grid-column:1!important}
+ body.arkan-education .brand-hero-panel>.hero-copy{padding:28px!important}
+ body.arkan-education .hero-copy h2{font-size:1.55rem!important}
+}
+@media(max-width:520px){
+ body.arkan-education .top-header{width:calc(100% - 28px)!important}
+ body.arkan-education .auth-container.layout-education{width:calc(100% - 22px)!important;border-radius:20px!important}
+ body.arkan-education .auth-container.layout-education>.glass-card{padding:28px 20px!important}
+ body.arkan-education .auth-container.layout-education>.brand-hero-panel.demo-photo-panel{height:220px!important;min-height:220px!important}
+}
