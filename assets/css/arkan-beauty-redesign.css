@@ -662,3 +662,50 @@ body.arkan-beauty:not(.arkan-forgot-beauty) .page-footer{color:#987b87!important
  body.arkan-beauty:not(.arkan-forgot-beauty) .brand-hero-panel .hero-copy{padding:18px!important}
 }
 @media(prefers-reduced-motion:reduce){body.arkan-beauty:not(.arkan-forgot-beauty) .brand-hero-panel.demo-photo-panel{transition:none!important}}
+
+
+/* Final reference alignment: keep only the elements visible in the supplied
+   login/register reference. The existing OTP implementation remains untouched. */
+body.arkan-beauty:not(.arkan-forgot-beauty) .auth-container.layout-beauty>.glass-card>.tab-pills,
+body.arkan-beauty:not(.arkan-forgot-beauty) .auth-container.layout-beauty>.glass-card .divider-text,
+body.arkan-beauty:not(.arkan-forgot-beauty) .auth-container.layout-beauty>.glass-card .quick-auth-grid{
+ display:none!important;
+}
+body.arkan-beauty:not(.arkan-forgot-beauty) .auth-container.layout-beauty>.glass-card #formLogin .form-options{
+ display:flex!important;justify-content:flex-end!important;align-items:center!important;
+ margin:7px 0 14px!important;
+}
+body.arkan-beauty:not(.arkan-forgot-beauty) .auth-container.layout-beauty>.glass-card #formLogin .checkbox-label,
+body.arkan-beauty:not(.arkan-forgot-beauty) .auth-container.layout-beauty>.glass-card #formRegister .checkbox-label{
+ display:none!important;
+}
+body.arkan-beauty:not(.arkan-forgot-beauty) .auth-container.layout-beauty>.glass-card #formRegister .form-options{
+ display:none!important;
+}
+body.arkan-beauty:not(.arkan-forgot-beauty) .auth-container.layout-beauty>.glass-card .beauty-form-intro{
+ margin-bottom:24px!important;
+}
+body.arkan-beauty:not(.arkan-forgot-beauty) .auth-container.layout-beauty>.glass-card .beauty-form-intro h1{
+ font-size:1.85rem!important;letter-spacing:-.02em!important;
+}
+body.arkan-beauty:not(.arkan-forgot-beauty) .auth-container.layout-beauty>.glass-card .beauty-form-intro p{
+ font-size:.82rem!important;
+}
+body.arkan-beauty:not(.arkan-forgot-beauty) .auth-container.layout-beauty>.glass-card .beauty-social-row span{
+ width:34px!important;height:34px!important;border-radius:7px!important;font-size:13px!important;
+}
+body.arkan-beauty:not(.arkan-forgot-beauty) .auth-container.layout-beauty>.glass-card .form-group{
+ margin-bottom:15px!important;
+}
+body.arkan-beauty:not(.arkan-forgot-beauty) .auth-container.layout-beauty>.glass-card .input-wrapper input{
+ min-height:49px!important;font-size:.88rem!important;padding:12px 15px!important;
+}
+body.arkan-beauty:not(.arkan-forgot-beauty) .auth-container.layout-beauty>.glass-card .btn-submit{
+ min-height:46px!important;width:145px!important;font-size:.84rem!important;
+}
+body.arkan-beauty:not(.arkan-forgot-beauty) .beauty-switch-button{
+ min-width:138px!important;min-height:44px!important;font-size:.82rem!important;
+}
+@media(max-width:760px){
+ body.arkan-beauty:not(.arkan-forgot-beauty) .auth-container.layout-beauty>.glass-card .beauty-form-intro{margin-bottom:18px!important}
+}
