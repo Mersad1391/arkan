@@ -865,3 +865,63 @@ body.arkan-beauty:not(.arkan-forgot-beauty) .brand-hero-panel.demo-photo-panel>.
     min-height:190px!important;
   }
 }
+
+
+/* Beauty panel correction: retain the switch copy and buttons, with a plain
+   blush surface and softly rounded corners (no decorative artwork). */
+body.arkan-beauty:not(.arkan-forgot-beauty) .brand-hero-panel.demo-photo-panel{
+  background:#f3b4ca!important;
+  background-image:none!important;
+  border:0!important;
+  border-radius:32px!important;
+  box-shadow:none!important;
+  overflow:hidden!important;
+}
+body.arkan-beauty:not(.arkan-forgot-beauty) .brand-hero-panel.demo-photo-panel::before,
+body.arkan-beauty:not(.arkan-forgot-beauty) .brand-hero-panel.demo-photo-panel::after{
+  content:none!important;
+  display:none!important;
+  background:none!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+body.arkan-beauty:not(.arkan-forgot-beauty) .brand-hero-panel.demo-photo-panel .hero-copy{
+  display:flex!important;
+  position:absolute!important;
+  inset:0!important;
+  z-index:2!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:100%!important;
+  max-width:none!important;
+  margin:0!important;
+  padding:36px!important;
+  text-align:center!important;
+}
+body.arkan-beauty:not(.arkan-forgot-beauty) .brand-hero-panel.demo-photo-panel .hero-copy h2,
+body.arkan-beauty:not(.arkan-forgot-beauty) .brand-hero-panel.demo-photo-panel .hero-copy p{
+  color:#713d55!important;
+}
+body.arkan-beauty:not(.arkan-forgot-beauty) .brand-hero-panel.demo-photo-panel .hero-kicker{
+  color:#713d55!important;
+  background:rgba(255,255,255,.35)!important;
+  border:1px solid rgba(113,61,85,.18)!important;
+}
+body.arkan-beauty:not(.arkan-forgot-beauty) .brand-hero-panel.demo-photo-panel .beauty-switch-button{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  color:#713d55!important;
+  background:rgba(255,255,255,.32)!important;
+  border:1px solid rgba(113,61,85,.4)!important;
+  border-radius:12px!important;
+}
+@media(max-width:760px){
+  body.arkan-beauty:not(.arkan-forgot-beauty) .brand-hero-panel.demo-photo-panel{
+    border-radius:22px!important;
+  }
+  body.arkan-beauty:not(.arkan-forgot-beauty) .brand-hero-panel.demo-photo-panel .hero-copy{
+    padding:18px!important;
+  }
+}
