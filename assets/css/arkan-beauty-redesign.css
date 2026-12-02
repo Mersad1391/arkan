@@ -817,3 +817,21 @@ body.arkan-beauty:not(.arkan-forgot-beauty) .brand-hero-panel .beauty-switch-but
   white-space:nowrap!important;
   vertical-align:middle!important;
 }
+
+/* Single-action panel state: show exactly one switch button and its matching copy. */
+body.arkan-beauty:not(.arkan-forgot-beauty) .brand-hero-panel .hero-copy .beauty-login-message,
+body.arkan-beauty:not(.arkan-forgot-beauty) .brand-hero-panel .hero-copy .beauty-register-message{
+  display:none!important;
+}
+body.arkan-beauty:not(.arkan-forgot-beauty):not(.beauty-register-mode) .brand-hero-panel .hero-copy .beauty-login-message:not(.beauty-switch-button){
+  display:block!important;
+}
+body.arkan-beauty:not(.arkan-forgot-beauty):not(.beauty-register-mode) .brand-hero-panel .hero-copy .beauty-login-message.beauty-switch-button{
+  display:inline-flex!important;
+}
+body.arkan-beauty:not(.arkan-forgot-beauty).beauty-register-mode .brand-hero-panel .hero-copy .beauty-register-message:not(.beauty-switch-button){
+  display:block!important;
+}
+body.arkan-beauty:not(.arkan-forgot-beauty).beauty-register-mode .brand-hero-panel .hero-copy .beauty-register-message.beauty-switch-button{
+  display:inline-flex!important;
+}
