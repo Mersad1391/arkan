@@ -1060,5 +1060,30 @@ main.auth-container.layout-motion>.glass-card{
   resize();frame(0);
 })();
 </script>
+
+<style id="arkan-motion-final-card-center">
+/* Final override: center the authentication card against the viewport, independent of RTL/LTR layout. */
+html body.arkan-motion main.auth-container.layout-motion > .glass-card{
+  position:fixed!important;
+  left:50%!important;
+  right:auto!important;
+  top:50%!important;
+  bottom:auto!important;
+  width:min(540px,calc(100vw - 32px))!important;
+  max-width:540px!important;
+  max-height:calc(100svh - 112px)!important;
+  overflow-y:auto!important;
+  margin:0!important;
+  transform:translate(-50%,-50%)!important;
+  z-index:20!important;
+}
+@media(max-width:600px){
+ html body.arkan-motion main.auth-container.layout-motion > .glass-card{
+   width:calc(100vw - 24px)!important;
+   max-height:calc(100svh - 100px)!important;
+ }
+}
+</style>
+
 </body>
 </html>
