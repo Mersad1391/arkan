@@ -777,7 +777,9 @@ body.arkan-beauty .beauty-switch-button:hover {
 }
 body.arkan-beauty .beauty-register-message {display:none !important}
 body.arkan-beauty.beauty-register-mode .beauty-login-message {display:none !important}
-body.arkan-beauty.beauty-register-mode .beauty-register-message {display:flex !important}
+body.arkan-beauty.beauty-register-mode .beauty-register-message {display:block !important}
+body.arkan-beauty.beauty-register-mode .beauty-register-message.hero-kicker,
+body.arkan-beauty.beauty-register-mode .beauty-register-message.beauty-switch-button {display:inline-flex !important}
 body.arkan-beauty .page-footer {
   color:#987b87 !important;
   border-color:#f0dce4 !important;
