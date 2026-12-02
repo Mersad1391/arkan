@@ -584,246 +584,81 @@ body.arkan-forgot-beauty.arkan-forgot-beauty > main.frame > .form{
 }
 
 
-/* Beauty auth switch — sliding welcome panel inspired by the approved reference.
-   Scoped to the Beauty login/register pages only. */
-body.arkan-beauty:not(.arkan-forgot-beauty) .auth-container.layout-beauty {
-  position:relative !important;
-  display:block !important;
-  width:min(820px,calc(100% - 48px)) !important;
-  max-width:820px !important;
-  min-height:650px !important;
-  margin:28px auto 42px !important;
-  padding:0 !important;
-  overflow:visible !important;
+
+/* Beauty demo: reference-matched split auth card with a sliding blush panel. */
+body.arkan-beauty:not(.arkan-forgot-beauty) .auth-container.layout-beauty{
+ position:relative!important;display:block!important;width:min(760px,calc(100% - 40px))!important;
+ max-width:760px!important;min-height:470px!important;margin:28px auto 42px!important;padding:0!important;
 }
-body.arkan-beauty:not(.arkan-forgot-beauty) .auth-container.layout-beauty > .glass-card {
-  position:relative !important;
-  z-index:1 !important;
-  display:flex !important;
-  flex-direction:column !important;
-  justify-content:center !important;
-  width:100% !important;
-  max-width:none !important;
-  min-height:650px !important;
-  height:auto !important;
-  margin:0 !important;
-  padding:34px clamp(24px,3.2vw,42px) !important;
-  overflow:hidden !important;
-  border-radius:28px !important;
-  background:#fff !important;
-  border:1px solid #f0d9e1 !important;
-  box-shadow:0 26px 78px rgba(111,65,81,.15) !important;
+body.arkan-beauty:not(.arkan-forgot-beauty) .auth-container.layout-beauty>.glass-card{
+ position:relative!important;z-index:1!important;display:block!important;width:100%!important;
+ max-width:none!important;min-height:470px!important;margin:0!important;padding:28px 34px!important;
+ overflow:hidden!important;border-radius:18px!important;background:#fff!important;
+ border:1px solid #f1dce4!important;box-shadow:0 16px 38px rgba(90,49,66,.18)!important;
 }
-body.arkan-beauty:not(.arkan-forgot-beauty) .auth-container.layout-beauty > .glass-card > .tab-pills,
-body.arkan-beauty:not(.arkan-forgot-beauty) .auth-container.layout-beauty > .glass-card > form {
-  width:calc(50% - 30px) !important;
-  max-width:none !important;
-  margin-inline-start:0 !important;
-  margin-inline-end:auto !important;
+body.arkan-beauty:not(.arkan-forgot-beauty) .auth-container.layout-beauty>.glass-card>.tab-pills{display:none!important}
+body.arkan-beauty:not(.arkan-forgot-beauty) .auth-container.layout-beauty>.glass-card>form,
+body.arkan-beauty:not(.arkan-forgot-beauty) .auth-container.layout-beauty>.glass-card>#formOtp{
+ position:relative!important;width:44%!important;max-width:none!important;margin:0!important;
+ padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important;
 }
-html[dir="rtl"] body.arkan-beauty:not(.arkan-forgot-beauty) .auth-container.layout-beauty > .glass-card > .tab-pills,
-html[dir="rtl"] body.arkan-beauty:not(.arkan-forgot-beauty) .auth-container.layout-beauty > .glass-card > form {
-  margin-inline-start:0 !important;
-  margin-inline-end:auto !important;
+html[dir="rtl"] body.arkan-beauty:not(.arkan-forgot-beauty) .auth-container.layout-beauty>.glass-card>form,
+html[dir="rtl"] body.arkan-beauty:not(.arkan-forgot-beauty) .auth-container.layout-beauty>.glass-card>#formOtp{margin-left:auto!important;margin-right:0!important}
+html[dir="ltr"] body.arkan-beauty:not(.arkan-forgot-beauty) .auth-container.layout-beauty>.glass-card>form,
+html[dir="ltr"] body.arkan-beauty:not(.arkan-forgot-beauty) .auth-container.layout-beauty>.glass-card>#formOtp{margin-left:0!important;margin-right:auto!important}
+html[dir="rtl"] body.arkan-beauty:not(.arkan-forgot-beauty).beauty-register-mode .auth-container.layout-beauty>.glass-card>form,
+html[dir="ltr"] body.arkan-beauty:not(.arkan-forgot-beauty).beauty-register-mode .auth-container.layout-beauty>.glass-card>form{margin-left:0!important;margin-right:auto!important}
+html[dir="ltr"] body.arkan-beauty:not(.arkan-forgot-beauty).beauty-register-mode .auth-container.layout-beauty>.glass-card>form{margin-left:auto!important;margin-right:0!important}
+body.arkan-beauty:not(.arkan-forgot-beauty) .beauty-form-intro{text-align:center;margin:0 0 16px}
+body.arkan-beauty:not(.arkan-forgot-beauty) .beauty-form-intro h1{font-size:1.42rem;font-weight:850;color:#33232b;margin:0 0 12px}
+body.arkan-beauty:not(.arkan-forgot-beauty) .beauty-form-intro p{font-size:.66rem;line-height:1.8;color:#9a818c;margin:8px 0 0}
+body.arkan-beauty:not(.arkan-forgot-beauty) .beauty-social-row{display:flex;justify-content:center;gap:8px;direction:ltr}
+body.arkan-beauty:not(.arkan-forgot-beauty) .beauty-social-row span{width:25px;height:25px;display:grid;place-items:center;border:1px solid #eee3e8;border-radius:6px;color:#62545b;background:#fff;font:700 10px Arial,sans-serif}
+body.arkan-beauty:not(.arkan-forgot-beauty) .form-group{margin-bottom:9px!important}
+body.arkan-beauty:not(.arkan-forgot-beauty) .form-group label{display:none!important}
+body.arkan-beauty:not(.arkan-forgot-beauty) .input-wrapper input{min-height:38px!important;padding:8px 12px!important;border:0!important;border-radius:7px!important;background:#f2f1f2!important;color:#49343e!important;font-size:.72rem!important;box-shadow:none!important}
+body.arkan-beauty:not(.arkan-forgot-beauty) .input-wrapper input:focus{outline:1px solid #d88eaa!important;background:#fff!important}
+body.arkan-beauty:not(.arkan-forgot-beauty) .input-icon-right{display:none!important}
+body.arkan-beauty:not(.arkan-forgot-beauty) .password-toggle-btn{color:#a76c84!important}
+body.arkan-beauty:not(.arkan-forgot-beauty) .form-options{margin:4px 0 12px!important;font-size:.67rem!important}
+body.arkan-beauty:not(.arkan-forgot-beauty) .checkbox-label{display:none!important}
+body.arkan-beauty:not(.arkan-forgot-beauty) .forgot-link{font-size:.68rem!important;color:#a95e7d!important}
+body.arkan-beauty:not(.arkan-forgot-beauty) .btn-submit{min-height:38px!important;width:112px!important;margin:10px auto 0!important;padding:8px 16px!important;border-radius:7px!important;background:linear-gradient(135deg,#d98eaa,#bd6387)!important;box-shadow:0 5px 13px rgba(189,99,135,.2)!important;font-size:.72rem!important}
+body.arkan-beauty:not(.arkan-forgot-beauty) .btn-submit .material-symbols-outlined{display:none!important}
+body.arkan-beauty:not(.arkan-forgot-beauty) .divider-text{margin:12px 0!important}
+body.arkan-beauty:not(.arkan-forgot-beauty) .quick-auth-grid{gap:6px!important}
+body.arkan-beauty:not(.arkan-forgot-beauty) .btn-quick{min-height:32px!important;padding:5px!important;font-size:.62rem!important;border-radius:7px!important}
+body.arkan-beauty:not(.arkan-forgot-beauty) .brand-hero-panel.demo-photo-panel{
+ position:absolute!important;z-index:4!important;top:0!important;bottom:0!important;left:0!important;right:auto!important;
+ width:50%!important;height:100%!important;min-height:470px!important;margin:0!important;padding:0!important;
+ overflow:hidden!important;border:0!important;border-radius:18px 150px 150px 18px!important;
+ background:linear-gradient(145deg,#e7b4c5 0%,#d98eaa 52%,#c36f91 100%)!important;
+ box-shadow:0 14px 32px rgba(175,99,129,.2)!important;transition:transform .78s cubic-bezier(.22,.8,.25,1),border-radius .78s ease!important;
 }
-html[dir="ltr"] body.arkan-beauty:not(.arkan-forgot-beauty) .auth-container.layout-beauty > .glass-card > .tab-pills,
-html[dir="ltr"] body.arkan-beauty:not(.arkan-forgot-beauty) .auth-container.layout-beauty > .glass-card > form {
-  margin-inline-start:auto !important;
-  margin-inline-end:0 !important;
-}
-html[dir="rtl"] body.arkan-beauty:not(.arkan-forgot-beauty).beauty-register-mode .auth-container.layout-beauty > .glass-card > .tab-pills,
-html[dir="rtl"] body.arkan-beauty:not(.arkan-forgot-beauty).beauty-register-mode .auth-container.layout-beauty > .glass-card > form {
-  margin-inline-start:auto !important;
-  margin-inline-end:0 !important;
-}
-html[dir="ltr"] body.arkan-beauty:not(.arkan-forgot-beauty).beauty-register-mode .auth-container.layout-beauty > .glass-card > .tab-pills,
-html[dir="ltr"] body.arkan-beauty:not(.arkan-forgot-beauty).beauty-register-mode .auth-container.layout-beauty > .glass-card > form {
-  margin-inline-start:0 !important;
-  margin-inline-end:auto !important;
-}
-body.arkan-beauty:not(.arkan-forgot-beauty) .auth-container.layout-beauty > .glass-card > .tab-pills {
-  display:grid !important;
-  grid-template-columns:repeat(3,minmax(0,1fr)) !important;
-  gap:4px !important;
-  padding:5px !important;
-  margin-bottom:22px !important;
-  border-radius:13px !important;
-}
-body.arkan-beauty:not(.arkan-forgot-beauty) .auth-container.layout-beauty > .glass-card > .tab-pills .tab-pill {
-  min-width:0 !important;
-  min-height:43px !important;
-  padding:7px 3px !important;
-  font-size:.68rem !important;
-  line-height:1.45 !important;
-  gap:3px !important;
-}
-body.arkan-beauty:not(.arkan-forgot-beauty) .auth-container.layout-beauty > .glass-card > form .form-group {
-  margin-bottom:15px !important;
-}
-body.arkan-beauty:not(.arkan-forgot-beauty) .auth-container.layout-beauty > .glass-card > form .input-wrapper input {
-  min-height:48px !important;
-}
-body.arkan-beauty:not(.arkan-forgot-beauty) .auth-container.layout-beauty > .glass-card > form .btn-submit {
-  min-height:49px !important;
-}
-body.arkan-beauty:not(.arkan-forgot-beauty) .brand-hero-panel.demo-photo-panel {
-  position:absolute !important;
-  z-index:4 !important;
-  top:0 !important;
-  bottom:0 !important;
-  left:0 !important;
-  right:auto !important;
-  width:50% !important;
-  height:100% !important;
-  min-height:650px !important;
-  margin:0 !important;
-  padding:0 !important;
-  overflow:hidden !important;
-  border:0 !important;
-  border-radius:28px !important;
-  background:linear-gradient(145deg,#d9a8b5 0%,#bd718b 52%,#9f596f 100%) !important;
-  box-shadow:0 22px 58px rgba(154,83,108,.24) !important;
-  transform:translateX(0);
-  transition:transform .82s cubic-bezier(.22,.8,.25,1),border-radius .82s ease !important;
-  will-change:transform;
-}
-html[dir="ltr"] body.arkan-beauty:not(.arkan-forgot-beauty) .brand-hero-panel.demo-photo-panel {
-  left:auto !important;
-  right:0 !important;
-}
-html[dir="rtl"] body.arkan-beauty:not(.arkan-forgot-beauty).beauty-register-mode .brand-hero-panel.demo-photo-panel {
-  transform:translateX(100%) !important;
-}
-html[dir="ltr"] body.arkan-beauty:not(.arkan-forgot-beauty).beauty-register-mode .brand-hero-panel.demo-photo-panel {
-  transform:translateX(-100%) !important;
-}
-body.arkan-beauty:not(.arkan-forgot-beauty) .brand-hero-panel.demo-photo-panel > img.demo-photo {
-  display:none !important;
-}
-body.arkan-beauty:not(.arkan-forgot-beauty) .brand-hero-panel.demo-photo-panel::before {
-  content:"" !important;
-  position:absolute !important;
-  inset:0 !important;
-  z-index:0 !important;
-  background:
-    radial-gradient(circle at 82% 18%,rgba(255,255,255,.22),transparent 30%),
-    linear-gradient(145deg,rgba(255,255,255,.08),rgba(92,43,65,.2)) !important;
-}
-body.arkan-beauty:not(.arkan-forgot-beauty) .brand-hero-panel.demo-photo-panel::after {
-  content:"" !important;
-  position:absolute !important;
-  width:290px !important;
-  height:290px !important;
-  top:50% !important;
-  left:50% !important;
-  z-index:0 !important;
-  border:1px solid rgba(255,255,255,.26) !important;
-  border-radius:50% !important;
-  box-shadow:0 0 0 28px rgba(255,255,255,.055),0 0 0 58px rgba(255,255,255,.035) !important;
-  transform:translate(-50%,-50%) !important;
-}
-body.arkan-beauty:not(.arkan-forgot-beauty) .brand-hero-panel .hero-copy {
-  position:absolute !important;
-  z-index:2 !important;
-  inset:0 !important;
-  display:flex !important;
-  flex-direction:column !important;
-  align-items:center !important;
-  justify-content:center !important;
-  width:100% !important;
-  max-width:none !important;
-  padding:clamp(24px,3vw,42px) !important;
-  margin:0 !important;
-  text-align:center !important;
-}
-body.arkan-beauty:not(.arkan-forgot-beauty) .brand-hero-panel .hero-kicker {
-  margin-bottom:18px !important;
-  color:#fff !important;
-  background:rgba(255,255,255,.13) !important;
-  border:1px solid rgba(255,255,255,.34) !important;
-}
-body.arkan-beauty:not(.arkan-forgot-beauty) .brand-hero-panel .hero-copy h2 {
-  max-width:330px !important;
-  margin:0 0 12px !important;
-  color:#fff !important;
-  font-size:clamp(1.7rem,2.6vw,2.25rem) !important;
-  line-height:1.55 !important;
-}
-body.arkan-beauty:not(.arkan-forgot-beauty) .brand-hero-panel .hero-copy p {
-  max-width:300px !important;
-  margin:0 0 24px !important;
-  color:rgba(255,255,255,.86) !important;
-  font-size:.88rem !important;
-  line-height:2 !important;
-}
-body.arkan-beauty:not(.arkan-forgot-beauty) .beauty-switch-button {
-  min-width:132px !important;
-  min-height:43px !important;
-  padding:9px 22px !important;
-  border:1px solid rgba(255,255,255,.82) !important;
-  border-radius:11px !important;
-  color:#fff !important;
-  background:rgba(255,255,255,.08) !important;
-  font:inherit !important;
-  font-size:.82rem !important;
-  font-weight:800 !important;
-  cursor:pointer !important;
-  transition:background .25s ease,transform .25s ease,box-shadow .25s ease !important;
-}
-body.arkan-beauty:not(.arkan-forgot-beauty) .beauty-switch-button:hover {
-  background:rgba(255,255,255,.2) !important;
-  transform:translateY(-2px) !important;
-  box-shadow:0 8px 22px rgba(67,30,46,.16) !important;
-}
-body.arkan-beauty:not(.arkan-forgot-beauty) .beauty-register-message {display:none !important}
-body.arkan-beauty:not(.arkan-forgot-beauty).beauty-register-mode .beauty-login-message {display:none !important}
-body.arkan-beauty:not(.arkan-forgot-beauty).beauty-register-mode .beauty-register-message {display:block !important}
+html[dir="ltr"] body.arkan-beauty:not(.arkan-forgot-beauty) .brand-hero-panel.demo-photo-panel{left:auto!important;right:0!important;border-radius:150px 18px 18px 150px!important}
+html[dir="rtl"] body.arkan-beauty:not(.arkan-forgot-beauty).beauty-register-mode .brand-hero-panel.demo-photo-panel{transform:translateX(100%)!important;border-radius:150px 18px 18px 150px!important}
+html[dir="ltr"] body.arkan-beauty:not(.arkan-forgot-beauty).beauty-register-mode .brand-hero-panel.demo-photo-panel{transform:translateX(-100%)!important;border-radius:18px 150px 150px 18px!important}
+body.arkan-beauty:not(.arkan-forgot-beauty) .brand-hero-panel.demo-photo-panel::before{content:""!important;position:absolute!important;inset:0!important;background:radial-gradient(circle at 75% 20%,rgba(255,255,255,.2),transparent 35%),linear-gradient(145deg,rgba(255,255,255,.06),rgba(112,49,75,.12))!important}
+body.arkan-beauty:not(.arkan-forgot-beauty) .brand-hero-panel.demo-photo-panel::after{content:""!important;position:absolute!important;width:230px!important;height:230px!important;left:50%!important;top:50%!important;border:1px solid rgba(255,255,255,.25)!important;border-radius:50%!important;box-shadow:0 0 0 24px rgba(255,255,255,.055),0 0 0 48px rgba(255,255,255,.035)!important;transform:translate(-50%,-50%)!important}
+body.arkan-beauty:not(.arkan-forgot-beauty) .brand-hero-panel .hero-copy{position:absolute!important;inset:0!important;z-index:2!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;width:100%!important;max-width:none!important;margin:0!important;padding:28px!important;text-align:center!important}
+body.arkan-beauty:not(.arkan-forgot-beauty) .brand-hero-panel .hero-kicker{color:#fff!important;background:rgba(255,255,255,.13)!important;border:1px solid rgba(255,255,255,.34)!important;font-size:.62rem!important;margin-bottom:12px!important}
+body.arkan-beauty:not(.arkan-forgot-beauty) .brand-hero-panel .hero-copy h2{color:#fff!important;font-size:1.55rem!important;line-height:1.5!important;margin:0 0 9px!important}
+body.arkan-beauty:not(.arkan-forgot-beauty) .brand-hero-panel .hero-copy p{color:rgba(255,255,255,.9)!important;font-size:.68rem!important;line-height:1.9!important;max-width:250px!important;margin:0 0 18px!important}
+body.arkan-beauty:not(.arkan-forgot-beauty) .beauty-switch-button{min-width:105px!important;min-height:34px!important;padding:6px 18px!important;border:1px solid rgba(255,255,255,.8)!important;border-radius:7px!important;color:#fff!important;background:rgba(255,255,255,.08)!important;font:inherit!important;font-size:.68rem!important;font-weight:800!important;cursor:pointer!important}
+body.arkan-beauty:not(.arkan-forgot-beauty) .beauty-register-message{display:none!important}
+body.arkan-beauty:not(.arkan-forgot-beauty).beauty-register-mode .beauty-login-message{display:none!important}
+body.arkan-beauty:not(.arkan-forgot-beauty).beauty-register-mode .beauty-register-message{display:block!important}
 body.arkan-beauty:not(.arkan-forgot-beauty).beauty-register-mode .beauty-register-message.hero-kicker,
-body.arkan-beauty:not(.arkan-forgot-beauty).beauty-register-mode .beauty-register-message.beauty-switch-button {display:inline-flex !important}
-body.arkan-beauty:not(.arkan-forgot-beauty) .page-footer {
-  color:#987b87 !important;
-  border-color:#f0dce4 !important;
+body.arkan-beauty:not(.arkan-forgot-beauty).beauty-register-mode .beauty-register-message.beauty-switch-button{display:inline-flex!important}
+body.arkan-beauty:not(.arkan-forgot-beauty) .page-footer{color:#987b87!important;border-color:#f0dce4!important}
+@media(max-width:760px){
+ body.arkan-beauty:not(.arkan-forgot-beauty) .auth-container.layout-beauty{width:calc(100% - 24px)!important;min-height:0!important;margin:18px auto 28px!important}
+ body.arkan-beauty:not(.arkan-forgot-beauty) .auth-container.layout-beauty>.glass-card{min-height:0!important;padding:24px 18px!important}
+ body.arkan-beauty:not(.arkan-forgot-beauty) .auth-container.layout-beauty>.glass-card>form,
+ body.arkan-beauty:not(.arkan-forgot-beauty) .auth-container.layout-beauty>.glass-card>#formOtp{width:100%!important}
+ body.arkan-beauty:not(.arkan-forgot-beauty) .brand-hero-panel.demo-photo-panel{position:relative!important;inset:auto!important;display:block!important;width:100%!important;height:190px!important;min-height:190px!important;transform:none!important;border-radius:18px 18px 90px 18px!important}
+ html[dir="ltr"] body.arkan-beauty:not(.arkan-forgot-beauty) .brand-hero-panel.demo-photo-panel{border-radius:18px 18px 18px 90px!important}
+ body.arkan-beauty:not(.arkan-forgot-beauty).beauty-register-mode .brand-hero-panel.demo-photo-panel{border-radius:18px 18px 90px 18px!important}
+ body.arkan-beauty:not(.arkan-forgot-beauty) .brand-hero-panel .hero-copy{padding:18px!important}
 }
-@media(max-width:760px) {
-  body.arkan-beauty:not(.arkan-forgot-beauty) .auth-container.layout-beauty {
-    display:flex !important;
-    flex-direction:column !important;
-    width:calc(100% - 28px) !important;
-    min-height:0 !important;
-    margin:14px auto 28px !important;
-    gap:0 !important;
-  }
-  body.arkan-beauty:not(.arkan-forgot-beauty) .brand-hero-panel.demo-photo-panel {
-    position:relative !important;
-    inset:auto !important;
-    order:0 !important;
-    width:100% !important;
-    height:220px !important;
-    min-height:220px !important;
-    border-radius:22px 22px 0 0 !important;
-    transform:none !important;
-  }
-  body.arkan-beauty:not(.arkan-forgot-beauty) .auth-container.layout-beauty > .glass-card {
-    order:1 !important;
-    min-height:0 !important;
-    padding:24px 20px !important;
-    border-radius:0 0 22px 22px !important;
-  }
-  body.arkan-beauty:not(.arkan-forgot-beauty) .auth-container.layout-beauty > .glass-card > .tab-pills,
-  body.arkan-beauty:not(.arkan-forgot-beauty) .auth-container.layout-beauty > .glass-card > form,
-  html[dir="rtl"] body.arkan-beauty:not(.arkan-forgot-beauty) .auth-container.layout-beauty > .glass-card > .tab-pills,
-  html[dir="rtl"] body.arkan-beauty:not(.arkan-forgot-beauty) .auth-container.layout-beauty > .glass-card > form,
-  html[dir="ltr"] body.arkan-beauty:not(.arkan-forgot-beauty) .auth-container.layout-beauty > .glass-card > .tab-pills,
-  html[dir="ltr"] body.arkan-beauty:not(.arkan-forgot-beauty) .auth-container.layout-beauty > .glass-card > form {
-    width:100% !important;
-    margin-inline:0 !important;
-  }
-  body.arkan-beauty:not(.arkan-forgot-beauty) .brand-hero-panel .hero-copy {padding:20px !important}
-  body.arkan-beauty:not(.arkan-forgot-beauty) .brand-hero-panel .hero-copy h2 {font-size:1.5rem !important}
-  body.arkan-beauty:not(.arkan-forgot-beauty) .brand-hero-panel .hero-copy p {margin-bottom:13px !important;font-size:.78rem !important}
-  body.arkan-beauty:not(.arkan-forgot-beauty) .brand-hero-panel .hero-kicker {margin-bottom:8px !important}
-  body.arkan-beauty:not(.arkan-forgot-beauty) .brand-hero-panel::after {width:190px !important;height:190px !important}
-}
-@media(prefers-reduced-motion:reduce) {
-  body.arkan-beauty:not(.arkan-forgot-beauty) .brand-hero-panel.demo-photo-panel {transition:none !important}
-}
+@media(prefers-reduced-motion:reduce){body.arkan-beauty:not(.arkan-forgot-beauty) .brand-hero-panel.demo-photo-panel{transition:none!important}}
