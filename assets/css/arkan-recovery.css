@@ -706,3 +706,38 @@ body[class*="arkan-forgot-"] .toast{
   body[class*="arkan-forgot-"] *::before,
   body[class*="arkan-forgot-"] *::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}
 }
+
+
+/* Contrast corrections for the Education recovery page. */
+body.arkan-forgot-education > main.layout,
+body.arkan-forgot-education > main.frame{
+  background:rgba(248,247,237,.97)!important;
+  border-color:rgba(202,177,119,.4)!important;
+  box-shadow:0 30px 90px rgba(0,0,0,.38)!important;
+}
+body.arkan-forgot-education > main.layout > .content,
+body.arkan-forgot-education > main.frame > .form{
+  color:#173b32!important;
+}
+body.arkan-forgot-education .brand,
+body.arkan-forgot-education h1,
+body.arkan-forgot-education .field label{
+  color:#173b32!important;
+}
+body.arkan-forgot-education .kicker,
+body.arkan-forgot-education .eyebrow{color:#28765f!important}
+body.arkan-forgot-education .desc,
+body.arkan-forgot-education .note{color:#647b70!important}
+body.arkan-forgot-education #recover input{
+  color:#173b32!important;
+  background:#fff!important;
+  border-color:#d8e5dc!important;
+}
+body.arkan-forgot-education #recover button{
+  color:#fff!important;
+  background:linear-gradient(120deg,#176c58,#b18a4d)!important;
+}
+body.arkan-forgot-education .note{
+  background:#eef4ed!important;
+  border-color:#dce8dc!important;
+}
