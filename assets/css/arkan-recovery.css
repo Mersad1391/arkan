@@ -901,3 +901,24 @@ body.arkan-forgot-creative .toast{
   body.arkan-forgot-creative:after{animation:none!important}
 }
 
+
+
+/* Falling gold coins and banknote-like ribbons behind the Creative recovery card. */
+body.arkan-forgot-creative{
+  background-image:
+    radial-gradient(ellipse at 15% 18%,rgba(101,74,150,.28),transparent 36%),
+    radial-gradient(ellipse at 88% 80%,rgba(196,154,85,.2),transparent 34%),
+    radial-gradient(circle,rgba(244,214,150,.58) 0 2px,rgba(166,125,57,.48) 3px 5px,transparent 6px),
+    linear-gradient(125deg,transparent 0 38%,rgba(244,220,167,.34) 39% 43%,transparent 44% 100%),
+    linear-gradient(35deg,transparent 0 42%,rgba(255,246,218,.22) 43% 46%,transparent 47% 100%),
+    linear-gradient(135deg,#100b1b,#211735 55%,#100b1b)!important;
+  background-size:auto,auto,46px 58px,68px 92px,54px 76px,auto!important;
+  background-position:0 0,0 0,12px -40px,30px -80px,8px -20px,0 0!important;
+  animation:arkan-recovery-treasure-rain 17s linear infinite!important;
+}
+@keyframes arkan-recovery-treasure-rain{
+  to{background-position:0 0,0 0,92px 850px,-90px 900px,110px 760px,0 0}
+}
+@media(prefers-reduced-motion:reduce){
+  body.arkan-forgot-creative{animation:none!important}
+}
