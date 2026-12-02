@@ -523,19 +523,24 @@
     <!-- ستون اول: کارت احراز هویت -->
     <div class="glass-card">
       
-      <!-- تب‌های جابجایی سه‌گانه -->
+      <div class="creative-auth-heading">
+        <h1>به آرکان خوش آمدید</h1>
+        <p>برای ادامه، روش ورود یا ساخت حساب خود را انتخاب کنید.</p>
+      </div>
+
+      <!-- روش‌های ورود و ثبت‌نام -->
       <div class="tab-pills">
         <button type="button" class="tab-pill active" id="tabLogin" onclick="switchAuthMode('login')">
           <span class="material-symbols-outlined" style="font-size:18px;">key</span>
-          <span>ورود با رمز عبور</span>
+          <span>ورود با رمز</span>
         </button>
         <button type="button" class="tab-pill" id="tabOtp" onclick="switchAuthMode('otp')">
           <span class="material-symbols-outlined" style="font-size:18px;">sms</span>
-          <span>ورود با پیامک (OTP)</span>
+          <span>ورود پیامکی</span>
         </button>
         <button type="button" class="tab-pill" id="tabRegister" onclick="switchAuthMode('register')">
           <span class="material-symbols-outlined" style="font-size:18px;">person_add</span>
-          <span>ایجاد حساب جدید</span>
+          <span>ثبت‌نام</span>
         </button>
       </div>
 
