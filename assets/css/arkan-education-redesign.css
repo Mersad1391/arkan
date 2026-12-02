@@ -71,3 +71,18 @@ body.arkan-education .page-footer{color:#8790a4!important;border-color:#e4e8f0!i
  body.arkan-education .auth-container.layout-education>.glass-card{padding:28px 20px!important}
  body.arkan-education .auth-container.layout-education>.brand-hero-panel.demo-photo-panel{height:220px!important;min-height:220px!important}
 }
+
+
+/* Education visual direction: violet, lavender and soft gold */
+body.arkan-education{
+ --primary:#7546d8!important;--accent-cyan:#9b6cf0!important;--card-border:#e5dcf7!important;
+ background-color:#f6f1ff!important;
+ background-image:radial-gradient(circle at 12% 18%,rgba(174,142,255,.22),transparent 30%),linear-gradient(135deg,#fbf8ff,#f0eaff)!important;
+}
+body.arkan-education .auth-container.layout-education{box-shadow:0 28px 80px rgba(80,48,145,.16)!important;border-color:#e8e0f6!important}
+body.arkan-education .auth-container.layout-education>.brand-hero-panel.demo-photo-panel{background:#39256f!important}
+body.arkan-education .brand-hero-panel.demo-photo-panel::before{background:linear-gradient(180deg,rgba(42,27,83,.06) 8%,rgba(38,24,76,.88) 100%)!important}
+body.arkan-education .hero-copy .hero-kicker{color:#f4dba9!important;border-color:rgba(244,219,169,.48)!important}
+body.arkan-education .tab-pill.active,body.arkan-education .btn-submit{background:linear-gradient(120deg,#9a62ef,#5427a8)!important;box-shadow:0 8px 22px rgba(111,65,191,.22)!important}
+body.arkan-education .input-wrapper input:focus{border-color:#9a62ef!important;box-shadow:0 0 0 3px rgba(154,98,239,.13)!important}
+body.arkan-education .btn-admin-link{color:#59348f!important;border-color:#e2d6f7!important}
