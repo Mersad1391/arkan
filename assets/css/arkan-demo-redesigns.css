@@ -593,3 +593,30 @@ body.arkan-creative .auth-container > .glass-card .forgot-link{color:#7954b8!imp
   body.arkan-creative,body.arkan-creative::before,body.arkan-creative::after{animation:none!important}
 }
 
+
+
+/* Creative treasure snowfall + jeweled frame (RTL/LTR). */
+body.arkan-creative::before,body.arkan-creative::after{content:none!important;display:none!important;animation:none!important}
+body.arkan-creative{overflow-x:hidden!important}
+.arkan-treasure-rain{position:fixed;inset:0;z-index:1;overflow:hidden;pointer-events:none;contain:strict}
+.arkan-falling-treasure{position:absolute;left:var(--left);top:-90px;display:block;opacity:.78;animation:arkan-gentle-fall var(--duration) linear var(--delay) infinite;will-change:transform;filter:drop-shadow(0 5px 8px rgba(0,0,0,.24))}
+.arkan-falling-note{width:42px;height:24px;border:1px solid rgba(255,230,164,.95);border-radius:4px;background:linear-gradient(135deg,#d9bd78,#f6e5ad 48%,#b48a45);box-shadow:inset 0 0 0 2px rgba(255,255,255,.26);color:#654a22;text-align:center;line-height:1}
+.arkan-falling-note i{position:absolute;inset:4px;border:1px solid rgba(100,70,30,.4);border-radius:2px}
+.arkan-falling-note b{font:700 6px Arial,sans-serif;position:absolute;left:4px;top:8px;letter-spacing:.5px}
+.arkan-falling-note em{font:700 7px Arial,sans-serif;position:absolute;right:4px;bottom:5px;font-style:normal}
+.arkan-falling-coin{width:25px;height:25px;border:2px solid #f5df9e;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#fff0bd,#c99c4e 70%);color:#795723;font:bold 12px Georgia,serif;box-shadow:inset 0 0 0 2px rgba(255,255,255,.35)}
+.arkan-falling-diamond{width:19px;height:25px;background:linear-gradient(135deg,#fff8d8,#c5a4f0 48%,#8d6abb);clip-path:polygon(50% 0,100% 35%,50% 100%,0 35%);filter:drop-shadow(0 0 5px rgba(230,204,255,.65))}
+.arkan-falling-diamond i{position:absolute;inset:0;background:linear-gradient(45deg,transparent 48%,rgba(255,255,255,.75) 49% 52%,transparent 53%)}
+@keyframes arkan-gentle-fall{0%{transform:translate3d(0,-5vh,0) rotate(0deg) scale(var(--scale));opacity:0}8%{opacity:.78}50%{transform:translate3d(var(--drift),52vh,0) rotate(calc(var(--spin)*.48)) scale(var(--scale));opacity:.72}92%{opacity:.55}100%{transform:translate3d(calc(var(--drift)*-0.35),112vh,0) rotate(var(--spin)) scale(var(--scale));opacity:0}}
+body.arkan-creative .arkan-vault-panel{position:relative!important;z-index:3!important;overflow:visible!important}
+.arkan-vault-frame{position:absolute;inset:-17px;z-index:8;pointer-events:none;border:1px solid rgba(232,202,137,.78);border-radius:inherit;box-shadow:0 0 0 4px rgba(221,184,111,.08),0 0 22px rgba(219,184,119,.15)}
+.arkan-frame-diamond{position:absolute;width:18px;height:24px;background:linear-gradient(135deg,#fff7d5,#c5a3f0 50%,#9368bf);clip-path:polygon(50% 0,100% 36%,50% 100%,0 36%);filter:drop-shadow(0 0 5px rgba(239,213,163,.65))}
+.arkan-frame-diamond.top-left{top:-12px;left:18%}.arkan-frame-diamond.top-right{top:-12px;right:18%}
+.arkan-frame-diamond.bottom-left{bottom:-12px;left:18%}.arkan-frame-diamond.bottom-right{bottom:-12px;right:18%}
+.arkan-frame-note{position:absolute;width:36px;height:21px;border:1px solid #f4dda3;border-radius:3px;background:linear-gradient(135deg,#f8e9b9,#bd914c);box-shadow:0 3px 9px #0003;display:grid;place-items:center;color:#795a2d}
+.arkan-frame-note i{position:absolute;inset:3px;border:1px solid #98743d88;border-radius:2px}
+.arkan-frame-note b{font:10px Georgia,serif;z-index:1}
+.arkan-frame-note.top-a{top:-10px;left:39%;transform:rotate(-8deg)}.arkan-frame-note.top-b{top:-10px;right:39%;transform:rotate(8deg)}
+.arkan-frame-note.bottom-a{bottom:-10px;left:39%;transform:rotate(8deg)}.arkan-frame-note.bottom-b{bottom:-10px;right:39%;transform:rotate(-8deg)}
+@media(max-width:600px){.arkan-vault-frame{inset:-10px}.arkan-frame-note{width:28px;height:17px}.arkan-frame-diamond{width:14px;height:19px}.arkan-falling-note{width:32px;height:19px}}
+@media(prefers-reduced-motion:reduce){.arkan-falling-treasure{animation:none!important;display:none!important}}
