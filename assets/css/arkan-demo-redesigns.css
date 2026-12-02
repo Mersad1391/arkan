@@ -1513,3 +1513,12 @@ body.arkan-creative[dir="ltr"] .creative-auth-heading,
 html[dir="ltr"] body.arkan-creative .creative-auth-heading{
   text-align:left!important;
 }
+
+
+/* Creative: keep SMS access in quick-auth buttons only, not in the top method tabs. */
+body.arkan-creative .auth-container>.glass-card #tabOtp{
+  display:none!important;
+}
+body.arkan-creative .auth-container>.glass-card .tab-pills{
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+}
