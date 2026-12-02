@@ -973,12 +973,14 @@ body.arkan-motion:before{z-index:0!important}
 
   function drawSaturn(){
     const scale=Math.min(1,Math.max(.58,Math.min(width,height)/850));
-    const radius=91*scale;
+    const radius=78*scale;
     const x=width*(width<620?.79:.81);
     const y=height*(width<620?.2:.245);
     const tilt=-.28;
 
     ctx.save();
+    ctx.globalAlpha=.38;
+    ctx.filter='blur(1.15px)';
     ctx.translate(x,y);
     ctx.rotate(tilt);
 
@@ -1053,6 +1055,7 @@ body.arkan-motion:before{z-index:0!important}
 
   function draw(){
     ctx.clearRect(0,0,width,height);
+    drawSaturn();
     for(const star of stars){
       const previous=project(star);
       star.z-=reducedMotion ? 0.18 : 2.7;
@@ -1063,25 +1066,24 @@ body.arkan-motion:before{z-index:0!important}
 
       const current=project(star);
       const depth=1-star.z/1000;
-      const radius=Math.min(2.2,Math.max(.35,(depth*1.8+star.size*.35)));
-      const opacity=Math.min(.58,Math.max(.08,depth*.7));
+      const radius=Math.min(2.8,Math.max(.5,(depth*2.15+star.size*.48)));
+      const opacity=Math.min(.94,Math.max(.16,depth*.92));
 
       ctx.beginPath();
       ctx.moveTo(previous.x,previous.y);
       ctx.lineTo(current.x,current.y);
-      ctx.strokeStyle='hsla('+star.hue+',52%,68%,'+(opacity*.42)+')';
-      ctx.lineWidth=Math.max(.35,radius*.58);
+      ctx.strokeStyle='hsla('+star.hue+',68%,82%,'+(opacity*.72)+')';
+      ctx.lineWidth=Math.max(.5,radius*.72);
       ctx.stroke();
 
       ctx.beginPath();
       ctx.arc(current.x,current.y,radius,0,Math.PI*2);
-      ctx.fillStyle='hsla('+star.hue+',54%,73%,'+opacity+')';
-      ctx.shadowBlur=radius*2.4;
-      ctx.shadowColor='hsla('+star.hue+',52%,62%,.32)';
+      ctx.fillStyle='hsla('+star.hue+',72%,88%,'+opacity+')';
+      ctx.shadowBlur=radius*3.1;
+      ctx.shadowColor='hsla('+star.hue+',76%,78%,.62)';
       ctx.fill();
       ctx.shadowBlur=0;
     }
-    drawSaturn();
     if(!reducedMotion) requestAnimationFrame(draw);
   }
 
