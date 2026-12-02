@@ -774,3 +774,176 @@ body.arkan-creative .arkan-falling-diamond .diamond-glint{
 @media(prefers-reduced-motion:reduce){
   body.arkan-creative .arkan-treasure-rain{display:none!important}
 }
+
+
+/* CREATIVE — final luxury treasure atelier art direction */
+body.arkan-creative{
+  --creative-night:#171326;
+  --creative-night-2:#211a35;
+  --creative-gold:#d9b879;
+  --creative-gold-light:#f6e5b7;
+  --creative-lilac:#a88bd8;
+  --creative-ink:#f7f2ff;
+  color:var(--creative-ink)!important;
+  background:
+    radial-gradient(ellipse at 16% 12%,rgba(126,91,177,.32),transparent 34%),
+    radial-gradient(ellipse at 88% 82%,rgba(190,144,76,.18),transparent 30%),
+    radial-gradient(ellipse at 52% 48%,rgba(70,49,102,.24),transparent 52%),
+    linear-gradient(135deg,#100d1c 0%,#1a1428 48%,#100d1d 100%)!important;
+  background-attachment:fixed!important;
+}
+body.arkan-creative:before{
+  content:""!important;display:block!important;position:fixed!important;inset:0!important;z-index:0!important;pointer-events:none!important;
+  opacity:.22!important;
+  background-image:linear-gradient(115deg,transparent 0 49.7%,rgba(226,198,142,.15) 50%,transparent 50.3%),linear-gradient(25deg,transparent 0 49.7%,rgba(255,255,255,.07) 50%,transparent 50.3%)!important;
+  background-size:76px 76px,112px 112px!important;
+  mask-image:radial-gradient(ellipse at center,#000 0%,transparent 78%)!important;
+}
+body.arkan-creative .top-header{z-index:5!important}
+body.arkan-creative .top-header .brand-title,
+body.arkan-creative .top-header .brand-title span:first-child{color:#fff7e8!important}
+body.arkan-creative .top-header .badge{color:#e8d6b1!important;background:#d9b8791c!important;border:1px solid #d9b87945!important}
+body.arkan-creative .btn-admin-link{
+  color:#f8edda!important;background:linear-gradient(145deg,#2c2340,#1d172c)!important;
+  border:1px solid #d5b87966!important;box-shadow:0 8px 24px #0004,inset 0 1px #fff2!important;
+}
+body.arkan-creative .auth-container{z-index:2!important}
+body.arkan-creative .brand-hero-panel.demo-photo-panel{
+  transform:none!important;border:1px solid #d9b87955!important;
+  box-shadow:0 32px 90px #0008,0 0 0 7px #d9b8790b!important;
+  background:linear-gradient(145deg,#30233f,#15101f)!important;
+}
+body.arkan-creative .brand-hero-panel.demo-photo-panel>img.demo-photo{
+  opacity:.52!important;filter:saturate(.72) contrast(1.12) brightness(.78)!important;
+}
+body.arkan-creative .brand-hero-panel.demo-photo-panel:before{
+  z-index:0!important;background:linear-gradient(180deg,#160f2705 8%,#160f27b8 62%,#120d20f5 100%)!important;
+}
+body.arkan-creative .brand-hero-panel.demo-photo-panel:after{
+  content:"✧"!important;top:8%!important;left:8%!important;width:78px!important;height:78px!important;
+  color:#fff4d8!important;font-size:48px!important;border-radius:22px!important;
+  border:1px solid #f4dfad88!important;background:linear-gradient(145deg,#f6e5b733,#9b75c044)!important;
+  box-shadow:0 12px 35px #0005,inset 0 1px #fff8!important;
+}
+body.arkan-creative .hero-kicker{
+  color:#f4dfb1!important;background:#d9b8791c!important;border:1px solid #e6ca8b66!important;
+}
+body.arkan-creative .hero-copy h2{color:#fff8ed!important;text-shadow:0 3px 24px #0008!important}
+body.arkan-creative .hero-copy p{color:#e5dced!important}
+body.arkan-creative .hero-proof{
+  color:#f5e8ca!important;background:#fff1d711!important;border:1px solid #e7d09a55!important;
+}
+body.arkan-creative .auth-container>.glass-card{
+  color:#f8f2ff!important;
+  background:linear-gradient(150deg,rgba(42,32,59,.97),rgba(24,18,37,.98))!important;
+  border:1px solid #d7b97888!important;
+  outline:1px solid #fff2!important;outline-offset:5px!important;
+  box-shadow:0 32px 90px #0009,0 0 0 10px #d9b8790d,0 0 55px #a88bd822,inset 0 1px #fff2!important;
+}
+body.arkan-creative .auth-container>.glass-card:before{
+  content:""!important;position:absolute!important;inset:9px!important;z-index:0!important;
+  border:1px solid #d9b87930!important;border-radius:19px!important;pointer-events:none!important;
+}
+body.arkan-creative .auth-container>.glass-card>*{position:relative;z-index:1}
+body.arkan-creative .auth-container>.glass-card .tab-pills{
+  background:#100d1e!important;border:1px solid #d9b87935!important;
+  box-shadow:inset 0 2px 9px #0005!important;
+}
+body.arkan-creative .auth-container>.glass-card .tab-pill{color:#c9bdd9!important}
+body.arkan-creative .auth-container>.glass-card .tab-pill.active{
+  color:#21182c!important;background:linear-gradient(120deg,#f0d99f,#bd9859)!important;
+  box-shadow:0 5px 18px #d4b16a3d,inset 0 1px #fff9!important;
+}
+body.arkan-creative .auth-container>.glass-card .form-group label,
+body.arkan-creative .auth-container>.glass-card .checkbox-label,
+body.arkan-creative .auth-container>.glass-card .form-options{color:#eee4f6!important}
+body.arkan-creative .auth-container>.glass-card input{
+  color:#fff9ef!important;background:#120f20!important;border:1px solid #d9c49b44!important;
+  box-shadow:inset 0 2px 8px #0004!important;
+}
+body.arkan-creative .auth-container>.glass-card input::placeholder{color:#9e91ae!important}
+body.arkan-creative .auth-container>.glass-card input:focus{
+  border-color:#e4c47f!important;box-shadow:0 0 0 3px #d9b87922,inset 0 2px 8px #0004!important;
+}
+body.arkan-creative .auth-container>.glass-card .forgot-link{color:#e7c982!important}
+body.arkan-creative .auth-container>.glass-card .btn-submit{
+  color:#21182a!important;background:linear-gradient(110deg,#f0d99f,#c29a59)!important;
+  border:1px solid #f7e7bd!important;box-shadow:0 12px 28px #b58b4b38,inset 0 1px #fff9!important;
+}
+body.arkan-creative .auth-container>.glass-card .btn-quick{
+  color:#f3e8d2!important;background:#ffffff08!important;border:1px solid #d9b87955!important;
+}
+body.arkan-creative .auth-container>.glass-card .divider-text{color:#b7a9c8!important}
+body.arkan-creative .auth-container>.glass-card .input-icon-right,
+body.arkan-creative .auth-container>.glass-card .password-toggle-btn{color:#bba9d1!important}
+body.arkan-creative .arkan-vault-panel{position:relative!important;isolation:isolate!important;perspective:1000px!important;overflow:visible!important}
+body.arkan-creative .arkan-vault-frame{
+  inset:-22px!important;z-index:8!important;overflow:visible!important;
+  border:1px solid #e7ca8a!important;border-radius:inherit!important;
+  background:linear-gradient(135deg,#fff3c90b,transparent 35%,#fff3c908 72%,transparent)!important;
+  box-shadow:0 0 0 3px #d8b97816,0 0 0 7px #fff1,0 0 30px #d5b66b2b,inset 0 0 18px #fff1!important;
+}
+body.arkan-creative .arkan-vault-frame:before,
+body.arkan-creative .arkan-vault-frame:after{
+  content:""!important;position:absolute!important;left:8%!important;right:8%!important;height:1px!important;
+  background:linear-gradient(90deg,transparent,#a77c43,#fff0c8,#c39a5a,transparent)!important;
+  box-shadow:0 0 9px #f4dfad99!important;
+}
+body.arkan-creative .arkan-vault-frame:before{top:5px!important}
+body.arkan-creative .arkan-vault-frame:after{bottom:5px!important}
+body.arkan-creative .arkan-gem-svg{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 3px 5px #0006)}
+body.arkan-creative .arkan-frame-diamond{
+  position:absolute!important;width:43px!important;height:52px!important;display:block!important;
+  filter:drop-shadow(0 0 11px #b9eaff99) drop-shadow(0 5px 7px #0008)!important;
+  animation:arkan-gem-shimmer 5.8s ease-in-out infinite!important;
+}
+body.arkan-creative .arkan-frame-diamond.top-left{top:-25px!important;left:12%!important}
+body.arkan-creative .arkan-frame-diamond.top-right{top:-25px!important;right:12%!important;animation-delay:-1.7s!important}
+body.arkan-creative .arkan-frame-diamond.bottom-left{bottom:-25px!important;left:12%!important;animation-delay:-3.1s!important}
+body.arkan-creative .arkan-frame-diamond.bottom-right{bottom:-25px!important;right:12%!important;animation-delay:-4.4s!important}
+body.arkan-creative .arkan-frame-edge-gem{
+  position:absolute!important;width:20px!important;height:25px!important;display:block!important;
+  filter:drop-shadow(0 0 8px #b9eaffaa)!important;
+}
+body.arkan-creative .arkan-frame-edge-gem.top-mid{top:-13px!important;left:50%!important;transform:translateX(-50%)!important}
+body.arkan-creative .arkan-frame-edge-gem.bottom-mid{bottom:-13px!important;left:50%!important;transform:translateX(-50%)!important}
+body.arkan-creative .arkan-frame-edge-gem.left-mid{left:-11px!important;top:50%!important;transform:translateY(-50%)!important}
+body.arkan-creative .arkan-frame-edge-gem.right-mid{right:-11px!important;top:50%!important;transform:translateY(-50%)!important}
+body.arkan-creative .arkan-frame-note{
+  width:52px!important;height:31px!important;border:1px solid #e6d39e!important;
+  border-radius:4px!important;background:linear-gradient(135deg,#e5efdc,#faf2d9 48%,#a9c49e)!important;
+  box-shadow:0 5px 13px #0007,inset 0 0 0 2px #63876544!important;color:#315d3b!important;
+}
+body.arkan-creative .arkan-frame-note.top-a{top:-16px!important;left:31%!important}
+body.arkan-creative .arkan-frame-note.top-b{top:-16px!important;right:31%!important}
+body.arkan-creative .arkan-frame-note.bottom-a{bottom:-16px!important;left:31%!important}
+body.arkan-creative .arkan-frame-note.bottom-b{bottom:-16px!important;right:31%!important}
+body.arkan-creative .arkan-frame-note.left-a{left:-27px!important;top:44%!important}
+body.arkan-creative .arkan-frame-note.right-a{right:-27px!important;top:44%!important}
+body.arkan-creative .arkan-frame-note b{font-size:17px!important}
+body.arkan-creative .arkan-falling-treasure{filter:drop-shadow(0 7px 9px #0008)!important}
+body.arkan-creative .arkan-falling-diamond{width:34px!important;height:42px!important;display:block!important}
+body.arkan-creative .arkan-falling-diamond .arkan-gem-svg{filter:drop-shadow(0 0 9px #c7eaffbb)!important}
+body.arkan-creative .arkan-falling-note{border-color:#e6d39e!important;background:linear-gradient(135deg,#e5efdc,#faf2d9 48%,#a9c49e)!important}
+body.arkan-creative .arkan-falling-coin{filter:drop-shadow(0 4px 6px #0007)!important}
+body.arkan-creative .page-footer{position:relative;z-index:2;color:#b8a9c9!important}
+@keyframes arkan-gem-shimmer{
+  0%,100%{filter:drop-shadow(0 0 8px #b9eaff77) drop-shadow(0 4px 5px #0007)}
+  50%{filter:drop-shadow(0 0 17px #e6f8ffdd) drop-shadow(0 5px 7px #0007)}
+}
+@media(max-width:900px){
+  body.arkan-creative .auth-container>.glass-card{grid-row:2!important}
+  body.arkan-creative .arkan-vault-frame{inset:-16px!important}
+}
+@media(max-width:600px){
+  body.arkan-creative .arkan-vault-frame{inset:-11px!important}
+  body.arkan-creative .arkan-frame-diamond{width:29px!important;height:36px!important}
+  body.arkan-creative .arkan-frame-note{width:36px!important;height:22px!important}
+  body.arkan-creative .arkan-frame-note.left-a,body.arkan-creative .arkan-frame-note.right-a{display:none!important}
+  body.arkan-creative .arkan-frame-edge-gem{width:14px!important;height:18px!important}
+  body.arkan-creative .arkan-falling-note{width:49px!important;height:28px!important}
+  body.arkan-creative .arkan-falling-diamond{width:27px!important;height:34px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  body.arkan-creative .arkan-frame-diamond{animation:none!important}
+}
