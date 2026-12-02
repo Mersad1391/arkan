@@ -947,3 +947,19 @@ body.arkan-creative .page-footer{position:relative;z-index:2;color:#b8a9c9!impor
 @media(prefers-reduced-motion:reduce){
   body.arkan-creative .arkan-frame-diamond{animation:none!important}
 }
+
+
+/* SVG gem geometry must remain unclipped by legacy CSS gemstone masks. */
+body.arkan-creative .arkan-frame-diamond,
+body.arkan-creative .arkan-frame-edge-gem,
+body.arkan-creative .arkan-falling-diamond{
+  clip-path:none!important;background:none!important;
+}
+body.arkan-creative .arkan-frame-diamond:after{content:none!important;display:none!important}
+body.arkan-creative .arkan-gem-svg{overflow:visible!important;clip-path:none!important}
+body.arkan-forgot-creative .arkan-frame-diamond,
+body.arkan-forgot-creative .arkan-frame-edge-gem{
+  clip-path:none!important;background:none!important;
+}
+body.arkan-forgot-creative .arkan-frame-diamond:after{content:none!important;display:none!important}
+body.arkan-forgot-creative .arkan-gem-svg{overflow:visible!important;clip-path:none!important}
