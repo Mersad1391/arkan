@@ -484,17 +484,36 @@
 .brand-arkan{display:inline-flex!important;align-items:center!important;gap:10px!important;text-decoration:none!important;font-weight:850!important;letter-spacing:1.2px!important}.brand-arkan img{width:38px!important;height:38px!important;object-fit:contain!important;flex:0 0 38px!important}.brand-arkan strong{display:inline!important;background:none!important;color:inherit!important;font:inherit!important;padding:0!important}
 </style>
 
-<style id="arkan-editorial-photography">.brand-hero-panel{background-image:linear-gradient(115deg,rgba(8,13,24,.38),rgba(8,13,24,.66)),url("https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1800&q=85");background-size:cover;background-position:center;background-repeat:no-repeat;color:#fff}.brand-hero-panel .visual-copy,.brand-hero-panel .side-copy,.brand-hero-panel .promo,.brand-hero-panel .artcopy,.brand-hero-panel .hero-heading,.brand-hero-panel .hero-description{position:relative;z-index:2}.brand-hero-panel .brand,.brand-hero-panel .brand-arkan,.brand-hero-panel .brand-link{position:relative;z-index:3}</style>
 <style id="arkan-demo-theme">:root{--primary:#4f9cff;--accent-cyan:#8bd0ff;--card-border:#4f9cff55}.brand-hero-panel{background-image:linear-gradient(115deg,rgba(8,13,24,.34),rgba(8,13,24,.72)),url("https://images.unsplash.com/photo-1535223289827-42f1e9919769?auto=format&fit=crop&w=1800&q=85")!important;background-size:cover!important;background-position:center!important;background-repeat:no-repeat!important}.tab-pill.active,.btn-submit{background:linear-gradient(135deg,#4f9cff,#8bd0ff)!important}.hero-tag,.feature-pill-icon{border-color:#4f9cff66!important}.hero-heading span.gradient-txt{background:linear-gradient(135deg,#4f9cff,#8bd0ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent}</style>
 <link rel="stylesheet" href="../../assets/css/arkan-art-direction.css">
   <link rel="stylesheet" href="../../assets/css/arkan-demo-redesigns.css">
-<style id="arkan-demo-photo-panel">
-.brand-hero-panel.demo-photo-panel{padding:0!important;min-height:470px;align-self:stretch;position:relative;overflow:hidden;border-radius:24px;background:#111827!important;display:block!important}
-.brand-hero-panel.demo-photo-panel .demo-photo{display:block;width:100%;height:100%;min-height:470px;object-fit:cover;object-position:center;border-radius:inherit}
-.brand-hero-panel.demo-photo-panel.demo-photo-motion .demo-photo{animation:arkan-globe-spin 42s linear infinite;transform-origin:center}
-@keyframes arkan-globe-spin{from{transform:scale(1.12) rotate(0deg)}to{transform:scale(1.12) rotate(360deg)}}
-@media(max-width:920px){.brand-hero-panel.demo-photo-panel{min-height:260px!important}.brand-hero-panel.demo-photo-panel .demo-photo{min-height:260px}}
-@media(prefers-reduced-motion:reduce){.brand-hero-panel.demo-photo-panel.demo-photo-motion .demo-photo{animation:none}}
+
+<style id="arkan-motion-galaxy-warp">
+html,body{min-height:100%;background:#02030a!important}
+body.arkan-motion{position:relative;isolation:isolate;min-height:100vh;display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:center!important;overflow-x:hidden!important;overflow-y:auto!important;background:
+radial-gradient(ellipse at 50% 48%,rgba(30,21,75,.22) 0%,transparent 42%),
+radial-gradient(ellipse at 18% 22%,rgba(20,65,112,.18) 0%,transparent 36%),
+radial-gradient(ellipse at 82% 76%,rgba(82,25,92,.16) 0%,transparent 38%),
+#02030a!important}
+body.arkan-motion:before{content:"";position:fixed;inset:-25%;z-index:-2;pointer-events:none;background:
+radial-gradient(ellipse at 50% 50%,transparent 18%,rgba(3,5,16,.25) 44%,#02030a 75%),
+conic-gradient(from 25deg at 50% 50%,transparent 0 18%,rgba(30,73,125,.09) 24%,transparent 34% 58%,rgba(110,40,130,.08) 67%,transparent 78%);filter:blur(30px);animation:arkan-nebula-drift 24s ease-in-out infinite alternate}
+@keyframes arkan-nebula-drift{from{transform:rotate(-7deg) scale(1)}to{transform:rotate(8deg) scale(1.12)}}
+#arkan-starfield{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.top-header{position:absolute!important;top:0;left:0;right:0;width:100%;z-index:5;padding:20px 34px!important}
+.auth-container.layout-motion{position:relative;z-index:2;width:min(100% - 32px,560px)!important;max-width:560px!important;margin:auto!important;padding:72px 0 34px!important;display:block!important}
+.auth-container .glass-card{width:100%;padding:clamp(22px,4vw,38px)!important;background:rgba(8,12,25,.82)!important;border:1px solid rgba(115,155,255,.3)!important;border-radius:26px!important;backdrop-filter:blur(24px) saturate(135%)!important;box-shadow:0 25px 90px rgba(0,0,0,.68),0 0 55px rgba(79,156,255,.13),inset 0 1px rgba(255,255,255,.08)!important}
+.auth-container .tab-pills{background:rgba(255,255,255,.045)!important;border-color:rgba(160,180,255,.12)!important}
+.auth-container .tab-pill.active{background:linear-gradient(120deg,#5b4bdb,#1686b8)!important;box-shadow:0 5px 24px rgba(70,105,235,.35)!important}
+.auth-container .btn-submit{background:linear-gradient(110deg,#5b4bdb,#1686b8)!important;box-shadow:0 8px 26px rgba(49,113,220,.3)!important}
+.auth-container .btn-submit:hover{box-shadow:0 10px 34px rgba(49,113,220,.48)!important}
+.auth-container .input-wrapper input{background:rgba(2,7,18,.78)!important;border-color:rgba(143,164,218,.2)!important}
+.auth-container .input-wrapper input:focus{border-color:#6d8dff!important;box-shadow:0 0 0 3px rgba(109,141,255,.13)!important}
+.auth-container .forgot-link{color:#8cbaff!important}
+.brand-hero-panel{display:none!important}
+.page-footer{display:none!important}
+@media(max-width:600px){.top-header{padding:14px 16px!important}.top-header .brand-logo-img{width:36px;height:36px}.top-header .brand-title{font-size:1rem}.btn-admin-link{font-size:.72rem;padding:7px 9px}.auth-container.layout-motion{width:calc(100% - 24px)!important;padding:76px 0 22px!important}.auth-container .glass-card{border-radius:20px!important}.auth-container .tab-pill{font-size:.72rem;padding:9px 5px}.auth-container .tab-pill .material-symbols-outlined{font-size:16px!important}}
+@media(prefers-reduced-motion:reduce){body.arkan-motion:before{animation:none!important}}
 </style>
 </head>
 <body class="arkan-motion motion-login">
@@ -727,9 +746,7 @@
     </div>
 
     <!-- ستون دوم: معرفی برند آرکان -->
-    <div class="brand-hero-panel demo-photo-panel demo-photo-motion"><img class="demo-photo" src="https://images.unsplash.com/photo-1614730321146-b6fa6a46bcb4?auto=format&fit=crop&w=2000&q=92" alt="Motion interface" loading="eager" decoding="async" fetchpriority="high" onerror="this.onerror=null;this.src='../../assets/images/demos/motion.svg'"><div class="hero-copy"><span class="hero-kicker">نسل تازه تجربه دیجیتال</span><h2>ورود به دنیایی پویا</h2><p>تجربه‌ای مدرن با رابطی زنده، روان و واکنش‌گرا</p><span class="hero-proof"><span class="material-symbols-outlined">verified_user</span> تجربه امن با آرکان</span></div></div>
-
-  </main>
+    </main>
 
   <!-- فوتر صفحه -->
   <footer class="page-footer">
@@ -883,5 +900,43 @@
   </script>
 
 <script src="../../shared/js/arkan-auth-flow.js"></script>
+
+<script id="arkan-motion-starfield">
+(()=> {
+  const canvas=document.createElement('canvas');
+  canvas.id='arkan-starfield';
+  canvas.setAttribute('aria-hidden','true');
+  document.body.prepend(canvas);
+  const ctx=canvas.getContext('2d',{alpha:true});
+  if(!ctx)return;
+  let w=0,h=0,cx=0,cy=0,stars=[];
+  const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const COUNT=Math.min(260,Math.max(120,Math.floor((window.innerWidth*window.innerHeight)/5200)));
+  const makeStar=(initial=false)=>({x:(Math.random()*2-1),y:(Math.random()*2-1),z:initial?Math.random()*950+50:950,px:0,py:0,hue:Math.random()>.82?205:Math.random()>.5?225:260});
+  function resize(){const dpr=Math.min(window.devicePixelRatio||1,2);w=window.innerWidth;h=window.innerHeight;cx=w/2;cy=h/2;canvas.width=Math.floor(w*dpr);canvas.height=Math.floor(h*dpr);canvas.style.width=w+'px';canvas.style.height=h+'px';ctx.setTransform(dpr,0,0,dpr,0,0);stars=Array.from({length:COUNT},()=>makeStar(true));}
+  function frame(){
+    ctx.clearRect(0,0,w,h);
+    for(const s of stars){
+      const oldZ=s.z;
+      const oldX=cx+(s.x/oldZ)*Math.min(w,h)*.82;
+      const oldY=cy+(s.y/oldZ)*Math.min(w,h)*.82;
+      s.z-=reduce?1.1:12.5;
+      if(s.z<3){Object.assign(s,makeStar());continue;}
+      const scale=Math.min(w,h)*.82;
+      const x=cx+(s.x/s.z)*scale,y=cy+(s.y/s.z)*scale;
+      const radius=Math.min(3.2,Math.max(.45,(1-s.z/1000)*2.8));
+      const alpha=Math.min(1,(1-s.z/1000)*1.25);
+      ctx.beginPath();ctx.moveTo(oldX,oldY);ctx.lineTo(x,y);
+      ctx.strokeStyle='hsla('+s.hue+',95%,82%,'+(alpha*.68)+')';
+      ctx.lineWidth=radius*.72;ctx.stroke();
+      ctx.beginPath();ctx.arc(x,y,radius,0,Math.PI*2);
+      ctx.fillStyle='hsla('+s.hue+',100%,94%,'+alpha+')';ctx.shadowBlur=radius*5;ctx.shadowColor='rgba(115,160,255,.9)';ctx.fill();ctx.shadowBlur=0;
+    }
+    if(!reduce)requestAnimationFrame(frame);
+  }
+  window.addEventListener('resize',resize,{passive:true});
+  resize();frame();
+})();
+</script>
 </body>
 </html>
