@@ -86,13 +86,13 @@ for (const language of languages) {
         errors.push('Missing authentication layout in image-free demo: ' + indexPath);
       }
     } else {
-      const fallback = (imageTag.match(/this\\.src='([^']+)'/) || [])[1];
+      const fallback = (imageTag.match(/this\.src='([^']+)'/) || [])[1];
       if (!imageTag) errors.push('Missing hero image: ' + indexPath);
       if (!imageTag.includes('loading="eager"') || !imageTag.includes('fetchpriority="high"')) {
         warnings.push('Hero image priority attributes missing: ' + indexPath);
       }
       if (!fallback) errors.push('Missing local image fallback: ' + indexPath);
-      else if (!exists(base + fallback.replace(/^\\.\\//, ''))) {
+      else if (!exists(base + fallback.replace(/^\.\//, ''))) {
         errors.push('Fallback path does not exist: ' + indexPath + ' -> ' + fallback);
       }
       if (!html.includes('class="hero-copy"')) errors.push('Missing hero copy: ' + indexPath);
