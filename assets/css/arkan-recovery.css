@@ -922,3 +922,11 @@ body.arkan-forgot-creative{
 @media(prefers-reduced-motion:reduce){
   body.arkan-forgot-creative{animation:none!important}
 }
+
+
+/* Creative recovery: replace decorative pseudo-pattern with real slow falling objects. */
+body.arkan-forgot-creative:before,body.arkan-forgot-creative:after{content:none!important;display:none!important;animation:none!important}
+body.arkan-forgot-creative{overflow-x:hidden!important}
+body.arkan-forgot-creative > main.frame.arkan-vault-panel{position:relative!important;z-index:3!important;overflow:visible!important}
+body.arkan-forgot-creative .arkan-vault-frame{inset:-17px}
+@media(max-width:600px){body.arkan-forgot-creative .arkan-vault-frame{inset:-10px}}
