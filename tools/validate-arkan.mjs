@@ -64,9 +64,17 @@ else {
   const css = read(cssPath);
   if ((css.match(/{/g) || []).length !== (css.match(/}/g) || []).length) errors.push('Unbalanced CSS braces.');
   if (css.includes('body[class*="arkan-"] .brand-hero-panel > *,')) errors.push('Legacy rule still hides all hero panel children.');
-  if (!css.includes('@keyframes arkanMotionScene')) errors.push('Motion background animation keyframes are missing.');
-  if (!css.includes('body.arkan-motion .brand-hero-panel:after{\n  content:none!important;display:none!important;animation:none!important;')) {
-    errors.push('Legacy rotating motion sphere is not disabled.');
+  const motionKeyframes = ['arkanPlanetSpin', 'arkanOrbitLogin', 'arkanOrbitRegister', 'arkanOrbitOtp'];
+  for (const keyframe of motionKeyframes) {
+    if (!css.includes('@keyframes ' + keyframe)) {
+      errors.push('Missing Motion animation keyframes: ' + keyframe);
+    }
+  }
+  if (!css.includes('animation: arkanPlanetSpin') ||
+      !css.includes('animation: arkanOrbitLogin') ||
+      !css.includes('animation: arkanOrbitRegister') ||
+      !css.includes('animation: arkanOrbitOtp')) {
+    errors.push('Motion planet/orbit animation selectors are incomplete.');
   }
 }
 
