@@ -1,0 +1,190 @@
+/* ARKAN shared password-recovery page polish. Keeps each demo's own palette. */
+body[class*="arkan-forgot-"]{
+  min-height:100svh;
+  align-items:center;
+  justify-content:center;
+}
+body[class*="arkan-forgot-"] .frame,
+body[class*="arkan-forgot-"] .layout{
+  width:min(1040px,calc(100vw - 40px));
+  margin:0 auto;
+}
+body[class*="arkan-forgot-"] .form,
+body[class*="arkan-forgot-"] .content{
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+body[class*="arkan-forgot-"] #recover{
+  width:100%;
+}
+body[class*="arkan-forgot-"] #recover .field{
+  width:100%;
+}
+body[class*="arkan-forgot-"] #recover input{
+  min-width:0;
+  max-width:100%;
+}
+body[class*="arkan-forgot-"] #recover button{
+  display:block;
+  width:100%;
+  min-height:52px;
+  cursor:pointer;
+  transition:filter .2s ease,transform .2s ease,box-shadow .2s ease;
+}
+body[class*="arkan-forgot-"] #recover button:hover{
+  filter:brightness(1.07);
+}
+body[class*="arkan-forgot-"] #recover button:focus-visible,
+body[class*="arkan-forgot-"] a.back:focus-visible{
+  outline:3px solid color-mix(in srgb,var(--a,#6478df) 45%,transparent);
+  outline-offset:3px;
+}
+body[class*="arkan-forgot-"] .back{
+  width:max-content;
+  max-width:100%;
+}
+body[class*="arkan-forgot-"] .toast{
+  z-index:100;
+  pointer-events:none;
+}
+@media(max-width:720px){
+  body[class*="arkan-forgot-"]{padding:14px!important}
+  body[class*="arkan-forgot-"] .frame,
+  body[class*="arkan-forgot-"] .layout{
+    width:100%;
+    min-height:0;
+    grid-template-columns:minmax(0,1fr);
+  }
+  body[class*="arkan-forgot-"] .form,
+  body[class*="arkan-forgot-"] .content{
+    padding:clamp(22px,6vw,32px);
+  }
+  body[class*="arkan-forgot-"] .art,
+  body[class*="arkan-forgot-"] .visual{
+    min-height:190px;
+    grid-row:1;
+  }
+}
+
+/* Motion recovery: full-screen animated galaxy, matching the Motion login demo. */
+body.arkan-forgot-motion{
+  position:relative;
+  isolation:isolate;
+  display:grid!important;
+  place-items:center!important;
+  min-height:100svh!important;
+  padding:78px 16px 24px!important;
+  overflow-x:hidden;
+  color:#f7f8ff!important;
+  background:
+    radial-gradient(ellipse at 50% 48%,rgba(27,36,86,.32),transparent 54%),
+    linear-gradient(145deg,#03040b 0%,#08091a 48%,#03040b 100%)!important;
+}
+body.arkan-forgot-motion:before,
+body.arkan-forgot-motion:after{
+  content:"";
+  position:fixed;
+  inset:-25%;
+  z-index:-1;
+  pointer-events:none;
+}
+body.arkan-forgot-motion:before{
+  background:
+    radial-gradient(ellipse 32% 22% at 18% 28%,rgba(38,88,160,.34),transparent 72%),
+    radial-gradient(ellipse 35% 20% at 76% 34%,rgba(115,43,145,.29),transparent 74%),
+    radial-gradient(ellipse 28% 18% at 54% 76%,rgba(24,105,143,.25),transparent 74%),
+    radial-gradient(ellipse 20% 14% at 88% 82%,rgba(87,39,127,.2),transparent 75%);
+  filter:blur(38px) saturate(145%);
+  animation:arkan-recovery-nebula 34s ease-in-out infinite alternate;
+}
+body.arkan-forgot-motion:after{
+  inset:-8%;
+  opacity:.75;
+  background-image:
+    radial-gradient(1px 1px at 7% 13%,#fff 98%,transparent),
+    radial-gradient(1.5px 1.5px at 18% 72%,#c9d8ff 98%,transparent),
+    radial-gradient(1px 1px at 29% 34%,#fff 98%,transparent),
+    radial-gradient(2px 2px at 41% 86%,#dce8ff 98%,transparent),
+    radial-gradient(1px 1px at 53% 19%,#fff 98%,transparent),
+    radial-gradient(1.5px 1.5px at 66% 61%,#c6d7ff 98%,transparent),
+    radial-gradient(1px 1px at 78% 27%,#fff 98%,transparent),
+    radial-gradient(2px 2px at 91% 78%,#e0e8ff 98%,transparent),
+    radial-gradient(1px 1px at 84% 48%,#fff 98%,transparent),
+    radial-gradient(1px 1px at 12% 91%,#d5e2ff 98%,transparent);
+  background-size:370px 310px;
+  animation:arkan-recovery-stars 65s linear infinite;
+}
+@keyframes arkan-recovery-nebula{
+  from{transform:translate3d(-1.5%,1%,0) rotate(-4deg) scale(1)}
+  to{transform:translate3d(1.5%,-1%,0) rotate(4deg) scale(1.12)}
+}
+@keyframes arkan-recovery-stars{
+  from{background-position:0 0}
+  to{background-position:370px 310px}
+}
+body.arkan-forgot-motion .frame,
+body.arkan-forgot-motion .layout{
+  position:relative;
+  z-index:2;
+  display:block!important;
+  width:min(540px,calc(100vw - 32px))!important;
+  min-height:0!important;
+  margin:0 auto!important;
+  overflow:visible!important;
+  background:linear-gradient(145deg,rgba(13,17,36,.91),rgba(7,10,24,.87))!important;
+  border:1px solid rgba(164,184,255,.22)!important;
+  border-radius:28px!important;
+  box-shadow:0 34px 100px rgba(0,0,0,.62),0 0 70px rgba(67,91,178,.17),inset 0 1px 0 rgba(255,255,255,.1)!important;
+  backdrop-filter:blur(30px) saturate(145%);
+  -webkit-backdrop-filter:blur(30px) saturate(145%);
+}
+body.arkan-forgot-motion .form,
+body.arkan-forgot-motion .content{
+  padding:clamp(25px,5vw,42px)!important;
+}
+body.arkan-forgot-motion .art,
+body.arkan-forgot-motion .visual{
+  display:none!important;
+}
+body.arkan-forgot-motion .mark{
+  background:linear-gradient(135deg,#6255c8,#2d9cac)!important;
+  box-shadow:0 0 24px rgba(84,112,220,.35);
+}
+body.arkan-forgot-motion .kicker,
+body.arkan-forgot-motion .eyebrow{
+  color:#aab8f2!important;
+}
+body.arkan-forgot-motion #recover input{
+  background:rgba(3,7,20,.76)!important;
+  border-color:rgba(153,170,220,.22)!important;
+  color:#fff!important;
+}
+body.arkan-forgot-motion #recover button{
+  background:linear-gradient(110deg,#5b4fc0 0%,#397bc2 54%,#2d9cac 100%)!important;
+  box-shadow:0 9px 28px rgba(54,91,190,.3);
+}
+body.arkan-forgot-motion .back{color:#d8e1ff!important}
+body.arkan-forgot-motion .note{
+  border-color:rgba(165,180,228,.18)!important;
+  color:#aebbdc!important;
+  background:rgba(255,255,255,.035)!important;
+}
+body.arkan-forgot-motion .toast{
+  background:#101a31!important;
+  color:#fff!important;
+  border:1px solid rgba(164,184,255,.2);
+}
+@media(max-width:600px){
+  body.arkan-forgot-motion{padding:78px 12px 20px!important}
+  body.arkan-forgot-motion .frame,
+  body.arkan-forgot-motion .layout{width:calc(100vw - 24px)!important}
+  body.arkan-forgot-motion .form,
+  body.arkan-forgot-motion .content{padding:24px 19px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  body.arkan-forgot-motion:before,
+  body.arkan-forgot-motion:after{animation:none!important}
+  body[class*="arkan-forgot-"] #recover button{transition:none!important}
+}
