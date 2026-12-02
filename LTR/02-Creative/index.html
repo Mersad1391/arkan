@@ -523,11 +523,16 @@
     <!-- ستون اول: کارت احراز هویت -->
     <div class="glass-card">
       
-      <!-- تب‌های جابجایی سه‌گانه -->
+      <div class="creative-auth-heading">
+        <h1>Welcome to ARKAN</h1>
+        <p>Choose how you would like to sign in or create your account.</p>
+      </div>
+
+      <!-- Sign-in and registration methods -->
       <div class="tab-pills">
         <button type="button" class="tab-pill active" id="tabLogin" onclick="switchAuthMode('login')">
           <span class="material-symbols-outlined" style="font-size:18px;">key</span>
-          <span>Password sign-in</span>
+          <span>Password</span>
         </button>
         <button type="button" class="tab-pill" id="tabOtp" onclick="switchAuthMode('otp')">
           <span class="material-symbols-outlined" style="font-size:18px;">sms</span>
