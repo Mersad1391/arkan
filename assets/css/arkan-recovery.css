@@ -62,7 +62,7 @@ body[class*="arkan-forgot-"] .toast{
     padding:clamp(22px,6vw,32px);
   }
   body[class*="arkan-forgot-"] .art:not(.brand-hero-panel),
-  body[class*="arkan-forgot-"] .visual{
+  body[class*="arkan-forgot-"] .visual:not(.brand-hero-panel){
     min-height:190px;
     grid-row:1;
   }
@@ -272,7 +272,32 @@ body.arkan-forgot-education:after{
   opacity:.65;
   animation:arkan-education-recovery-glow 8s ease-in-out infinite alternate;
 }
-body.arkan-forgot-education .auth-container{z-index:2}
+body.arkan-forgot-education .auth-container{
+  z-index:2;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:min(540px,calc(100vw - 32px))!important;
+  max-width:540px!important;
+  min-height:0!important;
+  margin:0 auto!important;
+  padding:0!important;
+  gap:0!important;
+  overflow:visible!important;
+  border:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+body.arkan-forgot-education .brand-hero-panel{display:none!important}
+body.arkan-forgot-education .auth-container > .glass-card{
+  order:1!important;
+  width:100%!important;
+  max-width:540px!important;
+  border-radius:24px!important;
+  border:1px solid rgba(202,177,119,.35)!important;
+  padding:clamp(25px,5vw,42px)!important;
+}
 body.arkan-forgot-education .auth-container > .glass-card{
   background:rgba(248,247,237,.96)!important;
   border-color:rgba(202,177,119,.35)!important;
