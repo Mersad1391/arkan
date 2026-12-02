@@ -835,3 +835,33 @@ body.arkan-beauty:not(.arkan-forgot-beauty).beauty-register-mode .brand-hero-pan
 body.arkan-beauty:not(.arkan-forgot-beauty).beauty-register-mode .brand-hero-panel .hero-copy .beauty-register-message.beauty-switch-button{
   display:inline-flex!important;
 }
+
+
+/* Plain blush panel: remove the decorative artwork, image, gradients and curved frame. */
+body.arkan-beauty:not(.arkan-forgot-beauty) .brand-hero-panel.demo-photo-panel{
+  background:#f3b4ca!important;
+  background-image:none!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  overflow:hidden!important;
+}
+body.arkan-beauty:not(.arkan-forgot-beauty) .brand-hero-panel.demo-photo-panel::before,
+body.arkan-beauty:not(.arkan-forgot-beauty) .brand-hero-panel.demo-photo-panel::after{
+  content:none!important;
+  display:none!important;
+  background:none!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+body.arkan-beauty:not(.arkan-forgot-beauty) .brand-hero-panel.demo-photo-panel>.demo-photo,
+body.arkan-beauty:not(.arkan-forgot-beauty) .brand-hero-panel.demo-photo-panel>.hero-copy{
+  display:none!important;
+}
+@media(max-width:760px){
+  body.arkan-beauty:not(.arkan-forgot-beauty) .brand-hero-panel.demo-photo-panel{
+    border-radius:0!important;
+    height:190px!important;
+    min-height:190px!important;
+  }
+}
