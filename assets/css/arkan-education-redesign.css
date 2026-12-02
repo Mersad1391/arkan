@@ -170,3 +170,12 @@ body.arkan-education .page-footer{
     padding:28px 20px!important;
   }
 }
+
+
+/* Final requested desktop order: photo on the left, authentication form on the right in RTL and LTR. */
+@media(min-width:851px){
+  body.arkan-education .auth-container.layout-education>.brand-hero-panel.demo-photo-panel{grid-column:1!important;grid-row:1!important}
+  body.arkan-education .auth-container.layout-education>.glass-card{grid-column:2!important;grid-row:1!important}
+  html[dir="ltr"] body.arkan-education .auth-container.layout-education>.brand-hero-panel.demo-photo-panel{grid-column:1!important}
+  html[dir="ltr"] body.arkan-education .auth-container.layout-education>.glass-card{grid-column:2!important}
+}
