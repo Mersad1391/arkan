@@ -803,3 +803,101 @@ body.arkan-forgot-creative .toast{background:#302343!important;color:#fff!import
   0%,100%{transform:translateY(0) rotate(-5deg);filter:drop-shadow(0 0 20px #d7bdff99)}
   50%{transform:translateY(-14px) rotate(5deg);filter:drop-shadow(0 0 32px #f2dcaecc)}
 }
+
+
+/* CREATIVE RECOVERY — readable ivory panel, diamond-cut frame and falling treasure */
+body.arkan-forgot-creative{
+  position:relative!important;
+  isolation:isolate!important;
+  overflow-x:hidden!important;
+  color:#f8f3ff!important;
+  background-color:#100b1b!important;
+  background-image:
+    radial-gradient(ellipse at 15% 18%,rgba(101,74,150,.28),transparent 36%),
+    radial-gradient(ellipse at 88% 80%,rgba(196,154,85,.2),transparent 34%),
+    linear-gradient(135deg,#100b1b,#211735 55%,#100b1b)!important;
+}
+body.arkan-forgot-creative:before,
+body.arkan-forgot-creative:after{
+  z-index:0!important;
+}
+body.arkan-forgot-creative:before{
+  opacity:.26!important;
+  animation:arkan-creative-diamond-float 7s ease-in-out infinite;
+}
+body.arkan-forgot-creative:after{
+  opacity:.38!important;
+}
+body.arkan-forgot-creative > main.frame{
+  position:relative!important;
+  z-index:2!important;
+  isolation:isolate!important;
+  overflow:visible!important;
+  width:min(560px,calc(100vw - 40px))!important;
+  min-height:560px!important;
+  aspect-ratio:1/1!important;
+  display:flex!important;
+  align-items:stretch!important;
+  justify-content:center!important;
+  background:linear-gradient(145deg,#fffefa 0%,#f7f0ff 58%,#fff9e9 100%)!important;
+  border:1px solid rgba(226,194,126,.95)!important;
+  outline:1px solid rgba(255,255,255,.42)!important;
+  outline-offset:6px!important;
+  box-shadow:0 30px 90px rgba(0,0,0,.48),0 0 0 12px rgba(213,177,103,.1),0 0 48px rgba(174,132,232,.24),inset 0 0 0 1px #fff!important;
+}
+body.arkan-forgot-creative > main.frame:before{
+  content:"";position:absolute;inset:-14px;z-index:-1;pointer-events:none;border-radius:inherit;
+  border:1px solid rgba(236,207,147,.7);
+  clip-path:polygon(0 0,18% 0,21% 3%,79% 3%,82% 0,100% 0,100% 18%,97% 21%,97% 79%,100% 82%,100% 100%,82% 100%,79% 97%,21% 97%,18% 100%,0 100%,0 82%,3% 79%,3% 21%,0 18%);
+  filter:drop-shadow(0 0 10px rgba(238,207,143,.6));
+}
+body.arkan-forgot-creative > main.frame:after{
+  content:"✦";position:absolute;top:-23px;right:27px;z-index:4;
+  display:grid;place-items:center;width:44px;height:44px;border-radius:13px;
+  color:#fff7df;font-size:23px;background:linear-gradient(145deg,#d9bd7a,#8962bc);
+  border:1px solid #fff0c8;box-shadow:0 7px 25px rgba(205,167,94,.42);
+  transform:rotate(45deg);
+}
+body.arkan-forgot-creative > main.frame > .form.glass-card{
+  position:relative!important;z-index:1!important;
+  display:flex!important;flex-direction:column!important;justify-content:center!important;
+  width:100%!important;min-height:560px!important;height:auto!important;
+  padding:clamp(28px,5.5vw,48px)!important;
+  color:#292039!important;background:transparent!important;
+  border:0!important;box-shadow:none!important;
+}
+body.arkan-forgot-creative .brand,
+body.arkan-forgot-creative .brand *,
+body.arkan-forgot-creative h1,
+body.arkan-forgot-creative .field label{color:#292039!important}
+body.arkan-forgot-creative .kicker{color:#7954b8!important}
+body.arkan-forgot-creative .desc{color:#756b83!important}
+body.arkan-forgot-creative .field input{
+  color:#292039!important;background:#fff!important;border:1px solid #ded2e9!important;
+}
+body.arkan-forgot-creative .field input::placeholder{color:#968aa2!important}
+body.arkan-forgot-creative #recover button{
+  color:#fff!important;background:linear-gradient(110deg,#7954b8,#b58a43)!important;
+  box-shadow:0 10px 28px rgba(121,84,184,.3)!important;
+}
+body.arkan-forgot-creative .back{color:#7954b8!important}
+body.arkan-forgot-creative .note{
+  color:#756b83!important;background:#f7f2fa!important;border-color:#e6ddeb!important;
+}
+body.arkan-forgot-creative .toast{
+  color:#fff!important;background:#302343!important;border:1px solid #c49a5566!important;
+}
+@media(max-width:600px){
+  body.arkan-forgot-creative > main.frame{
+    width:min(480px,calc(100vw - 28px))!important;min-height:480px!important;
+    aspect-ratio:auto!important;border-radius:23px!important;
+  }
+  body.arkan-forgot-creative > main.frame > .form.glass-card{
+    min-height:480px!important;padding:28px 24px!important;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  body.arkan-forgot-creative:before,
+  body.arkan-forgot-creative:after{animation:none!important}
+}
+
