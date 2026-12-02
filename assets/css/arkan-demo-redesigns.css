@@ -963,3 +963,96 @@ body.arkan-forgot-creative .arkan-frame-edge-gem{
 }
 body.arkan-forgot-creative .arkan-frame-diamond:after{content:none!important;display:none!important}
 body.arkan-forgot-creative .arkan-gem-svg{overflow:visible!important;clip-path:none!important}
+
+
+/* CREATIVE AUTH CONTRAST HOTFIX — keep every form label and helper readable. */
+body.arkan-creative .auth-container > .glass-card,
+body.arkan-creative .auth-container > .glass-card form,
+body.arkan-creative .auth-container > .glass-card form *{
+  color:#f4edf9!important;
+}
+body.arkan-creative .auth-container > .glass-card .tab-pill{
+  color:#d8cce5!important;
+}
+body.arkan-creative .auth-container > .glass-card .tab-pill.active{
+  color:#241a2c!important;
+}
+body.arkan-creative .auth-container > .glass-card .form-group > label,
+body.arkan-creative .auth-container > .glass-card .form-options,
+body.arkan-creative .auth-container > .glass-card .checkbox-label,
+body.arkan-creative .auth-container > .glass-card .otp-timer-bar,
+body.arkan-creative .auth-container > .glass-card #otpStepVerify label{
+  color:#f4edf9!important;
+  opacity:1!important;
+  text-shadow:0 1px 2px #09061188!important;
+}
+body.arkan-creative .auth-container > .glass-card .form-options .forgot-link,
+body.arkan-creative .auth-container > .glass-card .forgot-link{
+  color:#f0d18a!important;
+  text-decoration:underline!important;
+  text-decoration-color:#f0d18a66!important;
+  text-underline-offset:3px!important;
+}
+body.arkan-creative .auth-container > .glass-card input:not([type="checkbox"]):not(.otp-digit-box){
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+  caret-color:#f0d18a!important;
+  background:#100d1c!important;
+}
+body.arkan-creative .auth-container > .glass-card input::placeholder{
+  color:#b9adc8!important;
+  -webkit-text-fill-color:#b9adc8!important;
+  opacity:1!important;
+}
+body.arkan-creative .auth-container > .glass-card .input-icon-right,
+body.arkan-creative .auth-container > .glass-card .password-toggle-btn,
+body.arkan-creative .auth-container > .glass-card .material-symbols-outlined{
+  color:#d9c9ed!important;
+  -webkit-text-fill-color:initial!important;
+}
+body.arkan-creative .auth-container > .glass-card .btn-submit,
+body.arkan-creative .auth-container > .glass-card .btn-submit *,
+body.arkan-creative .auth-container > .glass-card .tab-pill.active,
+body.arkan-creative .auth-container > .glass-card .tab-pill.active *{
+  color:#241a2c!important;
+  -webkit-text-fill-color:#241a2c!important;
+}
+body.arkan-creative .auth-container > .glass-card .btn-quick,
+body.arkan-creative .auth-container > .glass-card .btn-quick *,
+body.arkan-creative .auth-container > .glass-card .divider-text,
+body.arkan-creative .auth-container > .glass-card .divider-text span{
+  color:#eee4f6!important;
+}
+body.arkan-creative .auth-container > .glass-card #otpStepVerify > div:first-child{
+  color:#f4edf9!important;
+  background:#100d1c!important;
+  border-color:#d9b87955!important;
+}
+body.arkan-creative .auth-container > .glass-card #otpStepVerify > div:first-child b{
+  color:#fff!important;
+}
+body.arkan-creative .auth-container > .glass-card .otp-digit-box{
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+  background:#100d1c!important;
+  border:1px solid #d9b87977!important;
+}
+body.arkan-creative .auth-container > .glass-card button:not(.btn-submit):not(.tab-pill):not(.btn-quick){
+  color:#f0d18a!important;
+}
+body.arkan-creative .auth-container > .glass-card button:disabled{
+  color:#a99bb8!important;
+  opacity:1!important;
+}
+body.arkan-creative .auth-container > .glass-card .checkbox-label input{
+  accent-color:#d9b879!important;
+}
+body.arkan-creative .auth-container > .glass-card .divider-text span{
+  background:#211a35!important;
+}
+@media(max-width:600px){
+  body.arkan-creative .auth-container > .glass-card{padding:24px 20px!important}
+  body.arkan-creative .auth-container > .glass-card .form-group > label,
+  body.arkan-creative .auth-container > .glass-card .checkbox-label,
+  body.arkan-creative .auth-container > .glass-card .form-options{font-size:.84rem!important}
+}
