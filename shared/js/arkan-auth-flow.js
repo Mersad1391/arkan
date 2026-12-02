@@ -302,3 +302,16 @@
     }
   });
 })();
+
+
+/* Load the English-only presentation layer on LTR demo pages. */
+(() => {
+  if (!document.documentElement || document.documentElement.dir !== "ltr") return;
+  const activeScript = document.currentScript;
+  const source = activeScript && activeScript.src
+    ? new URL("arkan-ltr-localization.js", activeScript.src).href
+    : "../../shared/js/arkan-ltr-localization.js";
+  const localizationScript = document.createElement("script");
+  localizationScript.src = source;
+  document.head.appendChild(localizationScript);
+})();
