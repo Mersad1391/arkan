@@ -31,7 +31,8 @@ This checklist distinguishes source-level checks from real browser acceptance te
 ## Visual — source-level
 - [x] All 20 login pages reference shared art-direction CSS.
 - [x] All 20 recovery pages reference shared art-direction CSS.
-- [x] All 20 login pages prioritize their hero images and include a matching local SVG fallback if the remote photograph cannot load.
+- [x] The 14 image-led login pages (7 demos × RTL/LTR) include a hero photograph and matching local SVG fallback.
+- [x] Corporate, Motion, and Education (6 pages across RTL/LTR) use intentional image-free CSS/animated visual compositions.
 - [x] Hero copy is layered over the image with a dark readability gradient; the old blanket CSS rule that hid all hero children has been removed.
 - [x] Motion login, registration, and OTP use the current planet-and-orbit keyframes; the recovery page retains its separate slow photo rotation. Reduced-motion handling is present.
 - [x] Mobile breakpoints and reduced-motion handling exist.
@@ -45,7 +46,8 @@ The script checks all 20 demo variants, all 120 route files, shared authenticati
 
 ## Manual browser acceptance — NOT EXECUTED
 These checks require a real browser and are not passed by repository inspection:
-- [ ] Open all 20 login pages and inspect image loading and image crop.
+- [ ] Open all 14 image-led login pages and inspect image loading and image crop.
+- [ ] Open the 6 image-free Corporate, Motion, and Education login pages and inspect their visual compositions.
 - [ ] Repeat at desktop, tablet, and narrow mobile widths.
 - [ ] Click every auth tab, password visibility control, OTP action, recovery link, and admin link.
 - [ ] Submit invalid/valid demo values and verify messages and no false-success state.
