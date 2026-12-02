@@ -784,3 +784,20 @@ body.arkan-beauty:not(.arkan-forgot-beauty) .auth-container.layout-beauty>.glass
     min-width:0!important;
   }
 }
+
+/* Structural correction: the form must occupy only its own half of the split card.
+   A 100% form width places it underneath the absolutely positioned blush panel. */
+body.arkan-beauty:not(.arkan-forgot-beauty) .auth-container.layout-beauty>.glass-card #formLogin,
+body.arkan-beauty:not(.arkan-forgot-beauty) .auth-container.layout-beauty>.glass-card #formRegister{
+  display:block;
+  width:42%!important;
+  max-width:42%!important;
+  box-sizing:border-box!important;
+}
+@media(max-width:760px){
+  body.arkan-beauty:not(.arkan-forgot-beauty) .auth-container.layout-beauty>.glass-card #formLogin,
+  body.arkan-beauty:not(.arkan-forgot-beauty) .auth-container.layout-beauty>.glass-card #formRegister{
+    width:100%!important;
+    max-width:100%!important;
+  }
+}
