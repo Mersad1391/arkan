@@ -33,7 +33,7 @@ This checklist distinguishes source-level checks from real browser acceptance te
 - [x] All 20 recovery pages reference shared art-direction CSS.
 - [x] All 20 login pages prioritize their hero images and include a matching local SVG fallback if the remote photograph cannot load.
 - [x] Hero copy is layered over the image with a dark readability gradient; the old blanket CSS rule that hid all hero children has been removed.
-- [x] The Motion demo uses the current planet-and-orbit animation system with separate login, registration, and OTP motion keyframes.
+- [x] Motion login, registration, and OTP use the current planet-and-orbit keyframes; the recovery page retains its separate slow photo rotation. Reduced-motion handling is present.
 - [x] Mobile breakpoints and reduced-motion handling exist.
 
 ## Repeatable source validation
