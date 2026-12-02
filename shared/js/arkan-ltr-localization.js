@@ -156,6 +156,9 @@
     let node;
     while ((node = walker.nextNode())) translateNode(node);
     const elements = [root, ...root.querySelectorAll("*")];
+    for (const icon of root.querySelectorAll(".btn-submit .material-symbols-outlined")) {
+      if (icon.textContent.trim() === "arrow_back") icon.textContent = "arrow_forward";
+    }
     for (const element of elements) {
       for (const attribute of ["placeholder", "title", "alt", "aria-label"]) {
         if (element.hasAttribute && element.hasAttribute(attribute)) {
@@ -184,7 +187,6 @@
       "html[dir='ltr'] .input-icon-right{left:14px!important;right:auto!important}",
       "html[dir='ltr'] .input-wrapper input{padding-left:46px!important;padding-right:48px!important;text-align:left!important;direction:ltr!important}",
       "html[dir='ltr'] .password-toggle-btn{right:10px!important;left:auto!important}",
-      "html[dir='ltr'] .btn-submit .material-symbols-outlined{transform:scaleX(-1)}",
       "html[dir='ltr'] .otp-digits-wrap,html[dir='ltr'] .otp-digit-box{direction:ltr!important}",
       "html[dir='ltr'] .feature-pill-text,html[dir='ltr'] .feature-pill-text h4,html[dir='ltr'] .feature-pill-text p{text-align:left!important}",
       "html[dir='ltr'] .admin-sidebar{left:0!important;right:auto!important;border-left:0!important;border-right:1px solid var(--card-border)!important}",
