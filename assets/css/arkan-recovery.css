@@ -941,3 +941,39 @@ body.arkan-forgot-creative{
   background-position:0 0!important;
   animation:none!important;
 }
+
+
+/* CREATIVE TREASURE POLISH — detailed USD banknotes, faceted diamonds and physics-driven fall */
+body.arkan-creative .arkan-treasure-rain{position:fixed!important;inset:0!important;z-index:1!important;overflow:hidden!important;pointer-events:none!important;contain:strict!important}
+body.arkan-creative .arkan-falling-treasure{position:absolute!important;left:0!important;top:0!important;display:block!important;will-change:transform!important;filter:drop-shadow(0 7px 8px rgba(0,0,0,.24))!important}
+body.arkan-creative .arkan-falling-note{width:66px;height:34px;padding:3px;border:1px solid #d5c18b;border-radius:3px;background:linear-gradient(135deg,#d9e8c8,#f5f2d9 48%,#b5cda8)!important;box-shadow:inset 0 0 0 1px #fff9,inset 0 0 0 3px #4c805766,0 4px 12px #0003;color:#315d3b!important;overflow:hidden}
+body.arkan-creative .arkan-falling-note .note-inner{position:relative;display:block;width:100%;height:100%;border:1px solid #63876a;border-radius:2px;background:repeating-linear-gradient(45deg,#d9e8c8 0 3px,#edf0dc 3px 6px)}
+body.arkan-creative .arkan-falling-note .note-seal{position:absolute;left:4px;top:3px;width:17px;height:17px;display:grid;place-items:center;border:1px solid #56805b;border-radius:50%;font:700 12px Georgia,serif;background:radial-gradient(circle,#f5f2d9,#b6d0ad);color:#315d3b}
+body.arkan-creative .arkan-falling-note b{position:absolute;right:5px;top:1px;font:800 17px Georgia,serif;color:#315d3b}
+body.arkan-creative .arkan-falling-note small{position:absolute;left:24px;bottom:2px;font:4px Arial,sans-serif;letter-spacing:.25px;color:#315d3b}
+body.arkan-creative .arkan-falling-note i{position:absolute;inset:2px;border:1px solid #668b6b66;border-radius:1px}
+body.arkan-creative .arkan-falling-coin{width:29px;height:29px;border:2px solid #f8e6a9;border-radius:50%;padding:2px;background:conic-gradient(from 25deg,#9b6b28,#fff0b0,#c18b37,#fff1b8,#9b6b28)!important;box-shadow:0 3px 10px #0004,inset 0 0 0 1px #fff9}
+body.arkan-creative .arkan-falling-coin .coin-inner{width:100%;height:100%;display:grid;place-items:center;border:1px solid #a87b36;border-radius:50%;background:radial-gradient(circle at 35% 25%,#fff5c8,#d6aa52 62%,#9d702f);font:700 17px Georgia,serif;color:#79531f;text-shadow:0 1px #fff8}
+body.arkan-creative .arkan-falling-diamond{width:27px;height:34px;position:relative;filter:drop-shadow(0 0 7px #d8c3ffbb) drop-shadow(0 4px 5px #0005)}
+body.arkan-creative .arkan-falling-diamond .diamond-crown{position:absolute;inset:0;background:linear-gradient(135deg,#fff 0%,#d9f7ff 23%,#8bc9e9 48%,#f8e8ff 70%,#9873d5 100%);clip-path:polygon(25% 0,75% 0,100% 34%,50% 100%,0 34%)}
+body.arkan-creative .arkan-falling-diamond .diamond-facet{position:absolute;inset:1px;background:linear-gradient(65deg,transparent 0 28%,#fff9 29% 32%,transparent 33% 63%,#fff8 64% 67%,transparent 68%),linear-gradient(180deg,#fff8,transparent 45%,#7654b966);clip-path:polygon(25% 0,75% 0,100% 34%,50% 100%,0 34%)}
+body.arkan-creative .arkan-vault-panel{position:relative!important;z-index:3!important;overflow:visible!important}
+body.arkan-creative .arkan-vault-frame{position:absolute!important;inset:-19px!important;z-index:8!important;pointer-events:none!important;border:1px solid rgba(226,198,133,.92)!important;border-radius:inherit!important;box-shadow:0 0 0 4px #d5b66b18,0 0 25px #caa65a35!important}
+body.arkan-creative .arkan-frame-diamond{position:absolute;width:24px;height:30px;background:linear-gradient(135deg,#fff 0%,#e6faff 24%,#8ec9e8 47%,#f8eaff 70%,#9c76d5 100%);clip-path:polygon(25% 0,75% 0,100% 34%,50% 100%,0 34%);filter:drop-shadow(0 0 7px #d7c0ffbb)}
+body.arkan-creative .arkan-frame-diamond:after{content:"";position:absolute;inset:1px;background:linear-gradient(65deg,transparent 0 28%,#fff 29% 32%,transparent 33% 63%,#fff9 64% 67%,transparent 68%);clip-path:inherit}
+body.arkan-creative .arkan-frame-diamond.top-left{top:-16px;left:14%}
+body.arkan-creative .arkan-frame-diamond.top-right{top:-16px;right:14%}
+body.arkan-creative .arkan-frame-diamond.bottom-left{bottom:-16px;left:14%}
+body.arkan-creative .arkan-frame-diamond.bottom-right{bottom:-16px;right:14%}
+body.arkan-creative .arkan-frame-note{position:absolute;width:43px;height:25px;padding:2px;border:1px solid #e8d39b;border-radius:3px;background:linear-gradient(135deg,#dce9cf,#f6f0d7 48%,#b4cda6);box-shadow:0 4px 10px #0003;color:#315d3b;display:flex;align-items:center;justify-content:space-around;overflow:hidden}
+body.arkan-creative .arkan-frame-note i{position:absolute;inset:3px;border:1px solid #66896b;border-radius:2px}
+body.arkan-creative .arkan-frame-note b{z-index:1;font:700 13px Georgia,serif}
+body.arkan-creative .arkan-frame-note small{z-index:1;font:700 7px Georgia,serif}
+body.arkan-creative .arkan-frame-note.top-a{top:-13px;left:35%;transform:rotate(-8deg)}
+body.arkan-creative .arkan-frame-note.top-b{top:-13px;right:35%;transform:rotate(8deg)}
+body.arkan-creative .arkan-frame-note.bottom-a{bottom:-13px;left:35%;transform:rotate(8deg)}
+body.arkan-creative .arkan-frame-note.bottom-b{bottom:-13px;right:35%;transform:rotate(-8deg)}
+body.arkan-creative .arkan-frame-note.left-a{left:-22px;top:46%;transform:rotate(-90deg)}
+body.arkan-creative .arkan-frame-note.right-a{right:-22px;top:46%;transform:rotate(90deg)}
+@media(max-width:600px){body.arkan-creative .arkan-vault-frame{inset:-11px!important}body.arkan-creative .arkan-frame-diamond{width:17px;height:22px}body.arkan-creative .arkan-frame-note{width:34px;height:20px}body.arkan-creative .arkan-frame-note.left-a,body.arkan-creative .arkan-frame-note.right-a{display:none}body.arkan-creative .arkan-falling-note{transform-origin:center}}
+@media(prefers-reduced-motion:reduce){body.arkan-creative .arkan-treasure-rain{display:none!important}}
