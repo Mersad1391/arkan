@@ -539,3 +539,46 @@ body[class*="arkan-forgot-"] .note{
     padding:21px!important;
   }
 }
+
+
+/* Keep Beauty recovery in sync with the shared responsive recovery layout. */
+body.arkan-forgot-beauty.arkan-forgot-beauty > main.layout,
+body.arkan-forgot-beauty.arkan-forgot-beauty > main.frame{
+  display:flex!important;
+  flex-direction:column!important;
+  justify-content:center!important;
+  width:min(560px,calc(100vw - 40px))!important;
+  min-height:560px!important;
+  height:auto!important;
+  aspect-ratio:1 / 1!important;
+  overflow:auto!important;
+  background:#fff!important;
+  border:1px solid #f4dce6!important;
+  border-radius:28px!important;
+  box-shadow:0 28px 80px rgba(172,105,135,.16)!important;
+}
+body.arkan-forgot-beauty.arkan-forgot-beauty > main.layout > .content,
+body.arkan-forgot-beauty.arkan-forgot-beauty > main.frame > .form{
+  display:flex!important;
+  flex:1 0 auto!important;
+  flex-direction:column!important;
+  justify-content:center!important;
+  width:100%!important;
+  min-height:560px!important;
+  height:auto!important;
+  padding:clamp(28px,5.5vw,48px)!important;
+  background:transparent!important;
+}
+@media(max-width:600px){
+  body.arkan-forgot-beauty.arkan-forgot-beauty > main.layout,
+  body.arkan-forgot-beauty.arkan-forgot-beauty > main.frame{
+    width:min(480px,calc(100vw - 28px))!important;
+    min-height:480px!important;
+    aspect-ratio:auto!important;
+  }
+  body.arkan-forgot-beauty.arkan-forgot-beauty > main.layout > .content,
+  body.arkan-forgot-beauty.arkan-forgot-beauty > main.frame > .form{
+    min-height:480px!important;
+    padding:28px 24px!important;
+  }
+}
