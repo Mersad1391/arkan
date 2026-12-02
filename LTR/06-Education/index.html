@@ -572,6 +572,118 @@
     }
   </style>
 
+
+  <style id="arkan-education-no-image-motion">
+    /* Image-free animated academic background: no remote image dependencies. */
+    html, body { min-height:100%; }
+    body.arkan-education {
+      position:relative !important;
+      isolation:isolate !important;
+      overflow-x:hidden !important;
+      background:#092b26 !important;
+      background-image:linear-gradient(135deg,#092b26 0%,#10483c 48%,#102d38 100%) !important;
+    }
+    body.arkan-education::before {
+      content:"" !important;
+      position:fixed !important;
+      inset:-18% !important;
+      z-index:0 !important;
+      pointer-events:none !important;
+      background:
+        radial-gradient(ellipse at 18% 24%,rgba(62,190,143,.34),transparent 34%),
+        radial-gradient(ellipse at 82% 28%,rgba(226,177,91,.22),transparent 30%),
+        radial-gradient(ellipse at 72% 82%,rgba(40,132,151,.28),transparent 36%),
+        radial-gradient(ellipse at 28% 78%,rgba(20,103,79,.32),transparent 34%);
+      background-size:150% 150%;
+      animation:arkan-education-glow 24s ease-in-out infinite alternate !important;
+    }
+    body.arkan-education::after {
+      content:"" !important;
+      position:fixed !important;
+      z-index:0 !important;
+      pointer-events:none !important;
+      width:min(62vw,720px) !important;
+      aspect-ratio:1 !important;
+      top:8% !important;
+      left:-18% !important;
+      border:1px solid rgba(226,190,119,.20) !important;
+      border-radius:50% !important;
+      background:repeating-radial-gradient(circle,transparent 0 58px,rgba(226,190,119,.055) 59px 60px,transparent 61px 116px) !important;
+      box-shadow:0 0 0 34px rgba(255,255,255,.018),0 0 0 92px rgba(255,255,255,.014),inset 0 0 90px rgba(75,190,148,.08) !important;
+      animation:arkan-education-orbit 48s linear infinite !important;
+    }
+    body.arkan-education > .top-header,
+    body.arkan-education > .page-footer { position:relative !important; z-index:3 !important; }
+    body.arkan-education > .top-header .brand-title,
+    body.arkan-education > .top-header .brand-title span:first-child { color:#fffdf4 !important; }
+    body.arkan-education > .top-header .btn-admin-link {
+      color:#f5f2e8 !important;
+      background:rgba(255,255,255,.08) !important;
+      border-color:rgba(255,255,255,.2) !important;
+      backdrop-filter:blur(12px) !important;
+    }
+    body.arkan-education > .auth-container.layout-education {
+      position:relative !important;
+      z-index:2 !important;
+      display:grid !important;
+      grid-template-columns:minmax(0,560px) !important;
+      place-content:center !important;
+      place-items:center !important;
+      flex:1 0 auto !important;
+      width:100% !important;
+      max-width:none !important;
+      min-height:0 !important;
+      margin:0 auto !important;
+      padding:34px 20px !important;
+      gap:0 !important;
+    }
+    body.arkan-education > .auth-container.layout-education > .glass-card {
+      grid-column:1 !important;
+      grid-row:1 !important;
+      width:100% !important;
+      max-width:560px !important;
+      justify-self:center !important;
+      color:#1d302b !important;
+      background:rgba(255,255,250,.97) !important;
+      border:1px solid rgba(255,255,255,.82) !important;
+      box-shadow:0 30px 100px rgba(0,0,0,.34),0 0 0 8px rgba(255,255,255,.035) !important;
+      backdrop-filter:blur(22px) !important;
+      animation:arkan-education-card-in .75s cubic-bezier(.2,.8,.2,1) both !important;
+    }
+    body.arkan-education > .auth-container.layout-education > .brand-hero-panel.demo-photo-panel { display:none !important; }
+    body.arkan-education > .page-footer {
+      color:rgba(255,255,255,.78) !important;
+      border-top:1px solid rgba(255,255,255,.14) !important;
+      background:rgba(5,28,25,.12) !important;
+    }
+    @keyframes arkan-education-glow {
+      0% { transform:translate3d(-2%,0,0) scale(1); filter:hue-rotate(0deg); }
+      100% { transform:translate3d(2%,1.5%,0) scale(1.08); filter:hue-rotate(12deg); }
+    }
+    @keyframes arkan-education-orbit {
+      from { transform:rotate(0deg) translate3d(0,0,0); }
+      to { transform:rotate(360deg) translate3d(0,0,0); }
+    }
+    @keyframes arkan-education-card-in {
+      from { opacity:0; transform:translateY(18px) scale(.985); }
+      to { opacity:1; transform:translateY(0) scale(1); }
+    }
+    @media(max-width:600px) {
+      body.arkan-education > .top-header { padding:14px 16px !important; }
+      body.arkan-education > .auth-container.layout-education { padding:22px 14px !important; }
+      body.arkan-education > .auth-container.layout-education > .glass-card {
+        padding:24px 18px !important;
+        border-radius:20px !important;
+      }
+      body.arkan-education::after { width:105vw !important; left:-48% !important; top:18% !important; }
+    }
+    @media(prefers-reduced-motion:reduce) {
+      body.arkan-education::before,
+      body.arkan-education::after,
+      body.arkan-education > .auth-container.layout-education > .glass-card { animation:none !important; }
+    }
+  </style>
+
 </head>
 <body class="arkan-education">
 
