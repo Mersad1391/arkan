@@ -180,7 +180,7 @@
     style.id = "arkan-ltr-polish";
     style.textContent = [
       "html[dir='ltr'],html[dir='ltr'] body{direction:ltr!important;text-align:left!important}",
-      "html[dir='ltr'] body,html[dir='ltr'] body button,html[dir='ltr'] body input,html[dir='ltr'] body select,html[dir='ltr'] body textarea,html[dir='ltr'] body label,html[dir='ltr'] body p,html[dir='ltr'] body h1,html[dir='ltr'] body h2,html[dir='ltr'] body h3,html[dir='ltr'] body h4,html[dir='ltr'] body span:not(.material-symbols-outlined),html[dir='ltr'] body a{font-family:Inter,Arial,sans-serif!important}",
+      "html[dir='ltr'] body *:not(.material-symbols-outlined){font-family:Inter,Arial,sans-serif!important}",
       "html[dir='ltr'] .material-symbols-outlined{font-family:'Material Symbols Outlined'!important;direction:ltr!important}",
       "html[dir='ltr'] .top-header,html[dir='ltr'] .header-links,html[dir='ltr'] .form-options,html[dir='ltr'] .quick-auth-grid,html[dir='ltr'] .feature-pill,html[dir='ltr'] .brand-title{direction:ltr!important}",
       "html[dir='ltr'] .glass-card,html[dir='ltr'] .brand-hero-panel,html[dir='ltr'] .hero-copy,html[dir='ltr'] .form-group,html[dir='ltr'] .form-group label,html[dir='ltr'] .checkbox-label{text-align:left!important}",
