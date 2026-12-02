@@ -383,3 +383,103 @@ body.arkan-education .auth-container.layout-education > .brand-hero-panel.demo-p
   body.arkan-motion .auth-container.layout-motion > .brand-hero-panel.demo-photo-panel::after,
   body.arkan-motion .auth-container.layout-motion > .brand-hero-panel.demo-photo-panel > img.demo-photo {animation:none !important}
 }
+
+
+/* 02 CREATIVE — Diamond & treasure art direction */
+body.arkan-creative{
+  --ad-primary:#b68a42;--ad-secondary:#8c63d8;--ad-ink:#211b31;--ad-muted:#756b83;
+  background:
+    radial-gradient(ellipse at 12% 18%,rgba(153,112,224,.22),transparent 34%),
+    radial-gradient(ellipse at 88% 78%,rgba(213,166,83,.17),transparent 32%),
+    linear-gradient(135deg,#100d1c 0%,#211735 52%,#100d1c 100%)!important;
+  color:#f8f3ff!important;
+}
+body.arkan-creative .top-header .brand-title,
+body.arkan-creative .top-header .brand-title span:first-child{color:#fff!important}
+body.arkan-creative .brand-logo-img{border-color:#c49a55!important;box-shadow:0 0 24px #c49a5540!important}
+body.arkan-creative .btn-admin-link{
+  color:#eadfcf!important;background:#ffffff0b!important;border-color:#c49a5555!important;
+}
+body.arkan-creative .auth-container.layout-creative{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)!important;gap:34px!important}
+body.arkan-creative .auth-container.layout-creative>.glass-card{
+  background:linear-gradient(145deg,#fffefa,#f5efff)!important;
+  border:1px solid #d6bd8b!important;border-radius:26px!important;
+  box-shadow:0 28px 90px #05030d80,0 0 45px #a77be51c!important;
+  color:#211b31!important;
+}
+body.arkan-creative .brand-hero-panel.demo-photo-panel{
+  position:relative!important;isolation:isolate!important;overflow:hidden!important;
+  min-height:520px!important;border-radius:30px!important;
+  background:
+    radial-gradient(circle at 50% 40%,#7656a9 0%,#35244f 38%,#171126 78%)!important;
+  border:1px solid #d2b16b80!important;
+  box-shadow:0 30px 90px #05030d80,inset 0 0 80px #d8b46b16!important;
+  transform:none!important;
+}
+body.arkan-creative .brand-hero-panel.demo-photo-panel>.demo-photo{display:none!important}
+body.arkan-creative .brand-hero-panel.demo-photo-panel:before{
+  content:"";position:absolute;z-index:0;left:50%;top:42%;width:min(46%,280px);aspect-ratio:1;
+  transform:translate(-50%,-50%) rotate(45deg);
+  background:linear-gradient(135deg,#fff9df 0 10%,#c9b9ff 10% 23%,#7658b6 23% 38%,#f8e9b9 38% 51%,#a78be2 51% 66%,#f8f3dc 66% 79%,#5f468e 79%);
+  clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);
+  filter:drop-shadow(0 0 24px #d7bdffb0) drop-shadow(0 24px 28px #05020c99);
+  animation:arkan-creative-diamond-float 6s ease-in-out infinite;
+}
+body.arkan-creative .brand-hero-panel.demo-photo-panel:after{
+  content:"✦      ◈      ✧";position:absolute;z-index:0;inset:0;
+  display:flex;align-items:flex-start;justify-content:space-around;padding-top:9%;
+  color:#f4dca3;font-size:clamp(22px,3vw,38px);letter-spacing:1.6em;
+  text-shadow:0 0 18px #f4dca399;opacity:.8;
+  animation:arkan-creative-treasure-glow 4.5s ease-in-out infinite alternate;
+}
+body.arkan-creative .hero-copy{position:absolute!important;z-index:2!important;inset:auto 8% 7%!important}
+body.arkan-creative .hero-copy h2{color:#fff8e9!important;text-shadow:0 2px 18px #08051080}
+body.arkan-creative .hero-copy p{color:#e0d5ed!important}
+body.arkan-creative .hero-kicker{
+  color:#f3d89d!important;background:#d7b66b20!important;border:1px solid #e8cb8a66!important;
+}
+body.arkan-creative .hero-proof{background:#ffffff12!important;border-color:#ffffff30!important;color:#fff!important}
+body.arkan-creative .tab-pills{background:#eee7f6!important;border-color:#e1d6ee!important}
+body.arkan-creative .tab-pill{color:#716780!important}
+body.arkan-creative .tab-pill.active{
+  background:linear-gradient(120deg,#7654b8,#a986d8)!important;color:#fff!important;
+  box-shadow:0 8px 22px #7654b84a!important;
+}
+body.arkan-creative .form-group label{color:#62566f!important}
+body.arkan-creative .input-wrapper input{
+  color:#261e36!important;background:#faf8fc!important;border-color:#e2d9e9!important;
+}
+body.arkan-creative .input-wrapper input:focus{border-color:#a889d0!important;box-shadow:0 0 0 4px #a889d026!important}
+body.arkan-creative .input-icon-right{color:#887b99!important}
+body.arkan-creative .password-toggle-btn{color:#887b99!important}
+body.arkan-creative .forgot-link{color:#8964bc!important}
+body.arkan-creative .btn-submit{
+  position:relative!important;overflow:hidden!important;
+  background:linear-gradient(110deg,#8b68c4,#b58a43)!important;color:#fff!important;
+  box-shadow:0 10px 26px #8b68c43d!important;
+}
+body.arkan-creative .btn-submit:after{
+  content:"◆";font-size:13px;color:#ffe7a8;margin-inline-start:8px;
+  text-shadow:0 0 10px #fff2c6;
+}
+body.arkan-creative .btn-quick{color:#4b405d!important;background:#f8f5fb!important;border-color:#e6ddeb!important}
+body.arkan-creative .divider-text span{background:#fffefa!important;color:#82768e!important}
+body.arkan-creative .page-footer{color:#c6b8d5!important;border-color:#ffffff18!important}
+@keyframes arkan-creative-diamond-float{
+  0%,100%{translate:0 0;rotate:-5deg;filter:drop-shadow(0 0 20px #d7bdff99)}
+  50%{translate:0 -16px;rotate:5deg;filter:drop-shadow(0 0 34px #f2dcaecc)}
+}
+@keyframes arkan-creative-treasure-glow{from{opacity:.42;transform:translateY(0)}to{opacity:.95;transform:translateY(10px)}}
+@media(max-width:900px){
+ body.arkan-creative .auth-container.layout-creative{grid-template-columns:minmax(0,1fr)!important}
+ body.arkan-creative .auth-container.layout-creative>.brand-hero-panel.demo-photo-panel{grid-row:1!important;min-height:330px!important;height:330px!important}
+ body.arkan-creative .auth-container.layout-creative>.glass-card{grid-row:2!important}
+}
+@media(max-width:560px){
+ body.arkan-creative .brand-hero-panel.demo-photo-panel{min-height:270px!important;height:270px!important}
+ body.arkan-creative .auth-container.layout-creative>.glass-card{padding:22px 18px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ body.arkan-creative .brand-hero-panel.demo-photo-panel:before,
+ body.arkan-creative .brand-hero-panel.demo-photo-panel:after{animation:none!important}
+}
