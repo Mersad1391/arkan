@@ -322,3 +322,96 @@ body.arkan-forgot-education .glass-card #recover button{
   body.arkan-forgot-education:before,
   body.arkan-forgot-education:after{animation:none!important}
 }
+
+
+/* Universal image-free minimalist recovery layout for all ten demos. */
+body[class*="arkan-forgot-"]{
+  display:grid!important;
+  place-items:center!important;
+  min-height:100svh!important;
+  padding:28px 16px!important;
+}
+body[class*="arkan-forgot-"] > .frame,
+body[class*="arkan-forgot-"] > .layout,
+body[class*="arkan-forgot-"] .auth-container{
+  display:block!important;
+  width:min(480px,100%)!important;
+  min-height:0!important;
+  margin:0 auto!important;
+  overflow:visible!important;
+  border-radius:26px!important;
+}
+body[class*="arkan-forgot-"] > .frame,
+body[class*="arkan-forgot-"] > .layout{
+  background:var(--panel,var(--surface,#fff))!important;
+  border:1px solid var(--line,#e8ebf0)!important;
+  box-shadow:0 24px 70px rgba(20,25,40,.12)!important;
+}
+body[class*="arkan-forgot-"] .auth-container > .form,
+body[class*="arkan-forgot-"] .auth-container > .content,
+body[class*="arkan-forgot-"] > .layout > .content,
+body[class*="arkan-forgot-"] > .frame > .form{
+  width:100%!important;
+  min-width:0!important;
+  min-height:0!important;
+  padding:clamp(25px,6vw,42px)!important;
+  display:flex!important;
+  flex-direction:column!important;
+  justify-content:center!important;
+}
+body[class*="arkan-forgot-"] .auth-container > aside,
+body[class*="arkan-forgot-"] > .layout > aside,
+body[class*="arkan-forgot-"] > .frame > aside{
+  display:none!important;
+}
+body[class*="arkan-forgot-"] .brand{margin-bottom:28px!important}
+body[class*="arkan-forgot-"] h1{letter-spacing:-.4px}
+body[class*="arkan-forgot-"] #recover input{
+  height:54px;
+  border-radius:13px;
+  padding-inline:15px;
+}
+body[class*="arkan-forgot-"] #recover button{
+  min-height:54px;
+  border-radius:13px;
+  font-weight:800;
+  box-shadow:0 8px 22px color-mix(in srgb,var(--a,#6478df) 22%,transparent);
+}
+body[class*="arkan-forgot-"] .note{
+  border-radius:12px;
+  line-height:1.9;
+}
+body.arkan-forgot-beauty{
+  --a:#d98eaa;
+  --bg:#fff7fa;
+  --panel:#ffffff;
+  --surface:#ffffff;
+  --line:#f3dce5;
+  --ink:#493743;
+  --muted:#987f8c;
+  background:
+    radial-gradient(ellipse at 12% 10%,rgba(246,202,218,.55),transparent 38%),
+    radial-gradient(ellipse at 90% 88%,rgba(255,224,234,.9),transparent 42%),
+    linear-gradient(135deg,#fff9fb 0%,#fff0f5 52%,#fffafd 100%)!important;
+  color:#493743!important;
+}
+body.arkan-forgot-beauty > .layout,
+body.arkan-forgot-beauty > .frame{
+  border-color:#f4dce6!important;
+  box-shadow:0 28px 80px rgba(172,105,135,.16)!important;
+}
+body.arkan-forgot-beauty .kicker,
+body.arkan-forgot-beauty .eyebrow{color:#c77998!important}
+body.arkan-forgot-beauty #recover button{
+  background:linear-gradient(120deg,#e7a9bf,#c9799a)!important;
+  color:#fff!important;
+}
+body.arkan-forgot-beauty .mark{
+  background:linear-gradient(135deg,#e7a9bf,#c9799a)!important;
+}
+@media(max-width:560px){
+  body[class*="arkan-forgot-"]{padding:14px!important}
+  body[class*="arkan-forgot-"] > .frame,
+  body[class*="arkan-forgot-"] > .layout,
+  body[class*="arkan-forgot-"] .auth-container{width:100%!important}
+}
