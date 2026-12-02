@@ -1,0 +1,4 @@
+﻿PROJECT STRUCTURE
+Root: C:\Users\Mersad\Desktop\befarma\arkan-html-template
+Generated: 12/01/2026 20:42:59
+
