@@ -559,7 +559,7 @@
               <span class="material-symbols-outlined" style="font-size:20px;">lock</span>
             </span>
             <input type="password" id="loginPassword" placeholder="••••••••••••" dir="ltr" required>
-            <button type="button" class="password-toggle-btn" onclick="togglePasswordVisibility('loginPassword', 'eyeIconLogin')" title="نمایش/پنهان رمز">
+            <button type="button" class="password-toggle-btn" onclick="togglePasswordVisibility('loginPassword', 'eyeIconLogin')" title="Show or hide password">
               <span class="material-symbols-outlined" id="eyeIconLogin" style="font-size:20px;">visibility</span>
             </button>
           </div>
@@ -620,7 +620,7 @@
               <span class="input-icon-right">
                 <span class="material-symbols-outlined" style="font-size:20px;">smartphone</span>
               </span>
-              <input type="tel" id="otpPhoneInput" placeholder="۰۹۱۲۳۴۵۶۷۸۹" dir="ltr" pattern="09[0-9]{9}" maxlength="11" required>
+              <input type="tel" id="otpPhoneInput" placeholder="+1 202 555 0148" dir="ltr" pattern="09[0-9]{9}" maxlength="11" required>
             </div>
           </div>
 
@@ -631,7 +631,7 @@
 
           <div style="text-align:center; margin-top:16px;">
             <button type="button" onclick="switchAuthMode('login')" style="background:none; border:none; color:var(--text-muted); font-size:0.8rem; cursor:pointer;">
-              ← بازگشت به ورود با Password
+              ← Back to password sign in
             </button>
           </div>
         </form>
@@ -640,7 +640,7 @@
         <form id="otpStepVerify" style="display:none;" onsubmit="handleVerifyOtp(event)">
           
           <div style="display:flex; justify-content:space-between; align-items:center; background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08); border-radius:12px; padding:10px 14px; margin-bottom:16px; font-size:0.78rem;">
-            <span>Sent to: <b id="displayOtpPhone" style="color:#fff; font-family:monospace; direction:ltr; display:inline-block;">۰۹۱۲۳۴۵۶۷۸۹</b></span>
+            <span>Sent to: <b id="displayOtpPhone" style="color:#fff; font-family:monospace; direction:ltr; display:inline-block;">+1 202 555 0148</b></span>
             <button type="button" onclick="changeOtpPhone()" style="background:none; border:none; color:var(--accent-cyan); cursor:pointer; font-size:0.75rem;">Edit number</button>
           </div>
 
@@ -656,7 +656,7 @@
           </div>
 
           <div class="otp-timer-bar">
-            <span>Time remaining: <b id="otpTimerCountdown" style="color:var(--primary); font-family:monospace;">۰۱:۵۹</b></span>
+            <span>Time remaining: <b id="otpTimerCountdown" style="color:var(--primary); font-family:monospace;">01:59</b></span>
             <button type="button" id="btnResendOtp" onclick="resendOtpCode()" disabled style="background:none; border:none; color:var(--text-muted); cursor:pointer; font-size:0.75rem;">Resend code</button>
           </div>
 
@@ -693,18 +693,18 @@
             <span class="input-icon-right">
               <span class="material-symbols-outlined" style="font-size:20px;">phone_iphone</span>
             </span>
-            <input type="tel" id="regPhone" placeholder="۰۹۱۲۳۴۵۶۷۸۹" dir="ltr" required>
+            <input type="tel" id="regPhone" placeholder="+1 202 555 0148" dir="ltr" required>
           </div>
         </div>
 
         <div class="form-group">
-          <label for="regPassword">Password امن</label>
+          <label for="regPassword">Password</label>
           <div class="input-wrapper">
             <span class="input-icon-right">
               <span class="material-symbols-outlined" style="font-size:20px;">lock</span>
             </span>
             <input type="password" id="regPassword" placeholder="At least 8 characters" dir="ltr" required>
-            <button type="button" class="password-toggle-btn" onclick="togglePasswordVisibility('regPassword', 'eyeIconRegister')" title="نمایش/پنهان رمز">
+            <button type="button" class="password-toggle-btn" onclick="togglePasswordVisibility('regPassword', 'eyeIconRegister')" title="Show or hide password">
               <span class="material-symbols-outlined" id="eyeIconRegister" style="font-size:20px;">visibility</span>
             </button>
           </div>
@@ -836,13 +836,12 @@
       const timerText = document.getElementById('otpTimerCountdown');
       const m = Math.floor(otpSeconds / 60);
       const s = otpSeconds % 60;
-      const farsiDigits = ['۰','۱','۲','۳','۴','۵','۶','۷','۸','۹'];
-      const formatNum = (num) => String(num).padStart(2, '0').split('').map(d => farsiDigits[d]).join('');
+      const formatNum = (num) => String(num).padStart(2, '0');
       timerText.textContent = `${formatNum(m)}:${formatNum(s)}`;
     }
 
     function resendOtpCode() {
-      alert('کد تایید جدید با موفقیت پیامک شد.');
+      alert('A new demo verification code has been sent.');
       document.querySelectorAll('.otp-digit-box').forEach(d => d.value = '');
       startOtpTimer();
       document.querySelector('.otp-digit-box')?.focus();
@@ -873,10 +872,10 @@
       boxes.forEach(b => code += b.value.trim());
 
       if (code.length < 5) {
-        alert('لطفاً کد ۵ رقمی را کامل وارد نمایید.');
+        alert('Please enter the complete 5-digit code.');
         return;
       }
-      alert('کد یکبار مصرف تایید شد. خوش آمدید!');
+      alert('Demo code verified. Welcome!');
     }
   </script>
 
