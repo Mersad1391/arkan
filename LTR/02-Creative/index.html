@@ -502,9 +502,9 @@
   <!-- هدر بالای صفحه -->
   <header class="top-header">
     <a href="index.html" class="brand-link">
-      <img src="../../assets/brand/arkan-logo.svg" alt="لوگوی آرکان" class="brand-logo-img">
+      <img src="../../assets/brand/arkan-logo.svg" alt="ARKAN logo" class="brand-logo-img">
       <div class="brand-title">
-        <span>آرکـان (ARKAN)</span>
+        <span>ARKAN</span>
         <span class="badge">Enterprise</span>
       </div>
     </a>
@@ -512,7 +512,7 @@
     <div class="header-links">
       <a href="admin.html" class="btn-admin-link">
         <span class="material-symbols-outlined" style="font-size:18px;">dashboard</span>
-        <span>کنسول مدیریت ادمین</span>
+        <span>Admin Console</span>
       </a>
     </div>
   </header>
@@ -570,7 +570,7 @@
             <input type="checkbox" checked style="accent-color: var(--primary);">
             <span>Remember me</span>
           </label>
-          <a href="forgot-password.html" class="forgot-link">فراموشی Password؟</a>
+          <a href="forgot-password.html" class="forgot-link">Forgot password?</a>
         </div>
 
         <button type="submit" class="btn-submit">
@@ -823,7 +823,7 @@
         otpSeconds--;
         if (otpSeconds <= 0) {
           clearInterval(otpCountdownInterval);
-          timerText.textContent = '۰۰:۰۰';
+          timerText.textContent = '00:00';
           resendBtn.disabled = false;
           resendBtn.style.color = 'var(--accent-cyan)';
         } else {
