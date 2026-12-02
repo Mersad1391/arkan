@@ -977,3 +977,121 @@ body.arkan-creative .arkan-frame-note.left-a{left:-22px;top:46%;transform:rotate
 body.arkan-creative .arkan-frame-note.right-a{right:-22px;top:46%;transform:rotate(90deg)}
 @media(max-width:600px){body.arkan-creative .arkan-vault-frame{inset:-11px!important}body.arkan-creative .arkan-frame-diamond{width:17px;height:22px}body.arkan-creative .arkan-frame-note{width:34px;height:20px}body.arkan-creative .arkan-frame-note.left-a,body.arkan-creative .arkan-frame-note.right-a{display:none}body.arkan-creative .arkan-falling-note{transform-origin:center}}
 @media(prefers-reduced-motion:reduce){body.arkan-creative .arkan-treasure-rain{display:none!important}}
+
+
+/* FINAL CREATIVE FINISH — layered gemstone bezel and detailed US-dollar rain */
+body.arkan-creative .auth-container>.glass-card::after,
+body.arkan-forgot-creative>main.frame::after{content:none!important;display:none!important}
+body.arkan-creative .arkan-vault-panel{isolation:isolate!important;perspective:900px!important}
+body.arkan-creative .arkan-vault-frame{
+  inset:-20px!important;border:1px solid #e8d39b!important;
+  background:linear-gradient(135deg,#fff5d022,transparent 28%,#fff5d012 70%,transparent)!important;
+  box-shadow:0 0 0 2px #b58b4b22,0 0 0 5px #f7e7bd12,0 0 28px #d5b66b35,inset 0 0 16px #fff3!important;
+}
+body.arkan-creative .arkan-vault-frame:before,
+body.arkan-creative .arkan-vault-frame:after{
+  content:"";position:absolute;left:8%;right:8%;height:1px;
+  background:linear-gradient(90deg,transparent,#e9d39b,#fff8df,#c29a5b,transparent);
+  box-shadow:0 0 8px #f5dfad88;
+}
+body.arkan-creative .arkan-vault-frame:before{top:5px}
+body.arkan-creative .arkan-vault-frame:after{bottom:5px}
+body.arkan-creative .arkan-frame-edge-gem{
+  position:absolute;width:12px;height:16px;
+  background:linear-gradient(135deg,#fff,#e1faff 28%,#83c8e7 52%,#f8eaff 75%,#9a70d0);
+  clip-path:polygon(25% 0,75% 0,100% 34%,50% 100%,0 34%);
+  filter:drop-shadow(0 0 5px #c6a9ffcc);
+}
+body.arkan-creative .arkan-frame-edge-gem.top-mid{top:-8px;left:50%;transform:translateX(-50%)}
+body.arkan-creative .arkan-frame-edge-gem.bottom-mid{bottom:-8px;left:50%;transform:translateX(-50%)}
+body.arkan-creative .arkan-frame-edge-gem.left-mid{left:-7px;top:50%;transform:translateY(-50%)}
+body.arkan-creative .arkan-frame-edge-gem.right-mid{right:-7px;top:50%;transform:translateY(-50%)}
+body.arkan-creative .arkan-frame-diamond{
+  width:27px!important;height:34px!important;
+  background:linear-gradient(135deg,#fff 0%,#e6faff 20%,#85c9e8 43%,#f9edff 65%,#8d68c4 100%)!important;
+  filter:drop-shadow(0 0 8px #d7c0ffdd) drop-shadow(0 3px 4px #0005)!important;
+}
+body.arkan-creative .arkan-frame-note{
+  width:46px!important;height:27px!important;
+  background:linear-gradient(135deg,#e8f0d9,#f8f2d9 48%,#b5cda6)!important;
+  border:1px solid #f1dfaa!important;
+  box-shadow:0 0 0 1px #63876555 inset,0 4px 12px #0004,0 0 10px #f1dfaa44!important;
+}
+body.arkan-creative .arkan-frame-note b{font-size:15px!important}
+body.arkan-creative .arkan-frame-note small{font-size:7px!important;letter-spacing:.2px}
+body.arkan-creative .arkan-falling-treasure{transform-style:preserve-3d;backface-visibility:visible}
+body.arkan-creative .arkan-falling-note{
+  width:66px!important;height:35px!important;padding:3px!important;
+  border:1px solid #d5c18b!important;border-radius:3px!important;
+  background:linear-gradient(135deg,#d9e8c8,#f5f2d9 48%,#b5cda8)!important;
+  box-shadow:inset 0 0 0 1px #fff9,inset 0 0 0 3px #4c805766,0 5px 13px #0004!important;
+  color:#315d3b!important;overflow:hidden!important;
+}
+body.arkan-creative .arkan-falling-note .note-inner{
+  position:relative;display:block;width:100%;height:100%;
+  border:1px solid #63876a;border-radius:2px;
+  background:repeating-linear-gradient(45deg,#d9e8c8 0 3px,#edf0dc 3px 6px);
+}
+body.arkan-creative .arkan-falling-note .note-seal{
+  position:absolute;left:4px;top:3px;width:18px;height:18px;
+  display:grid;place-items:center;border:1px solid #56805b;border-radius:50%;
+  font:700 12px Georgia,serif;background:radial-gradient(circle,#f5f2d9,#b6d0ad);color:#315d3b;
+}
+body.arkan-creative .arkan-falling-note b{
+  position:absolute;right:5px;top:0;font:800 17px Georgia,serif;color:#315d3b;
+}
+body.arkan-creative .arkan-falling-note small{
+  position:absolute;left:24px;bottom:5px;font:4px Arial,sans-serif;letter-spacing:.18px;color:#315d3b;
+}
+body.arkan-creative .arkan-falling-note .note-serial{
+  position:absolute;right:3px;bottom:1px;font:4px Arial,sans-serif;color:#315d3b;letter-spacing:.2px;
+}
+body.arkan-creative .arkan-falling-note i{
+  position:absolute;inset:2px;border:1px solid #668b6b66;border-radius:1px;
+}
+body.arkan-creative .arkan-falling-coin{
+  width:30px!important;height:30px!important;padding:2px!important;
+  border:2px solid #f8e6a9!important;border-radius:50%!important;
+  background:conic-gradient(from 25deg,#9b6b28,#fff0b0,#c18b37,#fff1b8,#9b6b28)!important;
+  box-shadow:0 3px 10px #0005,inset 0 0 0 1px #fff9!important;
+}
+body.arkan-creative .arkan-falling-coin .coin-inner{
+  position:relative;width:100%;height:100%;display:grid;place-items:center;
+  border:1px solid #a87b36;border-radius:50%;
+  background:radial-gradient(circle at 35% 25%,#fff5c8,#d6aa52 62%,#9d702f);
+}
+body.arkan-creative .arkan-falling-coin .coin-inner b{
+  font:700 17px Georgia,serif;color:#79531f;text-shadow:0 1px #fff9;
+}
+body.arkan-creative .arkan-falling-coin .coin-inner i{
+  position:absolute;inset:3px;border:1px dotted #8f672d99;border-radius:50%;
+}
+body.arkan-creative .arkan-falling-diamond{
+  width:27px!important;height:35px!important;position:relative;
+  filter:drop-shadow(0 0 8px #d8c3ffcc) drop-shadow(0 4px 5px #0005)!important;
+}
+body.arkan-creative .arkan-falling-diamond .diamond-crown{
+  position:absolute;inset:0;
+  background:linear-gradient(135deg,#fff 0%,#d9f7ff 23%,#8bc9e9 48%,#f8e8ff 70%,#9873d5 100%);
+  clip-path:polygon(25% 0,75% 0,100% 34%,50% 100%,0 34%);
+}
+body.arkan-creative .arkan-falling-diamond .diamond-facet{
+  position:absolute;inset:1px;
+  background:linear-gradient(65deg,transparent 0 28%,#fff 29% 32%,transparent 33% 63%,#fff9 64% 67%,transparent 68%),linear-gradient(180deg,#fff9,transparent 45%,#7654b966);
+  clip-path:polygon(25% 0,75% 0,100% 34%,50% 100%,0 34%);
+}
+body.arkan-creative .arkan-falling-diamond .diamond-glint{
+  position:absolute;top:4px;left:9px;width:4px;height:4px;border-radius:50%;
+  background:#fff;box-shadow:0 0 9px 3px #fff9;
+}
+@media(max-width:600px){
+  body.arkan-creative .arkan-vault-frame{inset:-12px!important}
+  body.arkan-creative .arkan-frame-diamond{width:18px!important;height:23px!important}
+  body.arkan-creative .arkan-frame-note{width:34px!important;height:21px!important}
+  body.arkan-creative .arkan-frame-note.left-a,body.arkan-creative .arkan-frame-note.right-a{display:none!important}
+  body.arkan-creative .arkan-frame-edge-gem{width:9px;height:12px}
+  body.arkan-creative .arkan-falling-note{width:54px!important;height:30px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  body.arkan-creative .arkan-treasure-rain{display:none!important}
+}
