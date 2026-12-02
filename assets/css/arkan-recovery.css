@@ -798,3 +798,8 @@ body.arkan-forgot-creative .note{
 }
 body.arkan-forgot-creative .toast{background:#302343!important;color:#fff!important;border:1px solid #c49a5566}
 @media(prefers-reduced-motion:reduce){body.arkan-forgot-creative:before{animation:none!important}}
+
+@keyframes arkan-creative-diamond-float{
+  0%,100%{transform:translateY(0) rotate(-5deg);filter:drop-shadow(0 0 20px #d7bdff99)}
+  50%{transform:translateY(-14px) rotate(5deg);filter:drop-shadow(0 0 32px #f2dcaecc)}
+}
