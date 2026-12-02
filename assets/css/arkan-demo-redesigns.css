@@ -1348,3 +1348,168 @@ body.arkan-creative .auth-container>.glass-card .quick-auth-grid{
   body.arkan-creative .auth-container>.glass-card .tab-pill{min-height:64px!important;font-size:10.5px!important}
   body.arkan-creative .auth-container>.glass-card .tab-pill .material-symbols-outlined{font-size:19px!important}
 }
+
+
+/* CREATIVE AUTH PALETTE — warm ivory, plum and restrained champagne */
+body.arkan-creative .auth-container>.glass-card{
+  background:linear-gradient(155deg,#fffdf8 0%,#f7f0e7 100%)!important;
+  color:#30263a!important;
+  border:1px solid #d8c29a!important;
+  box-shadow:0 24px 65px #08051070,0 0 0 1px #ffffff55,inset 0 1px #fff!important;
+}
+body.arkan-creative .auth-container>.glass-card form,
+body.arkan-creative .auth-container>.glass-card form *{
+  color:#30263a!important;
+}
+body.arkan-creative .creative-auth-heading h1{
+  color:#30213c!important;
+}
+body.arkan-creative .creative-auth-heading p{
+  color:#766b7b!important;
+}
+body.arkan-creative .auth-container>.glass-card .tab-pills{
+  background:#eee7f0!important;
+  border:1px solid #ddd0df!important;
+  box-shadow:inset 0 1px 4px #3924470d!important;
+}
+body.arkan-creative .auth-container>.glass-card .tab-pill{
+  color:#66566e!important;
+  background:transparent!important;
+  border-color:transparent!important;
+}
+body.arkan-creative .auth-container>.glass-card .tab-pill .material-symbols-outlined{
+  color:#987e9e!important;
+}
+body.arkan-creative .auth-container>.glass-card .tab-pill:hover:not(.active){
+  background:#fff9f0!important;
+  border-color:#dfcda9!important;
+}
+body.arkan-creative .auth-container>.glass-card .tab-pill.active{
+  background:linear-gradient(145deg,#493453,#30213c)!important;
+  border-color:#b99a65!important;
+  color:#fffaf2!important;
+  box-shadow:0 5px 14px #30213c2b,inset 0 1px #ffffff30!important;
+}
+body.arkan-creative .auth-container>.glass-card .tab-pill.active,
+body.arkan-creative .auth-container>.glass-card .tab-pill.active *{
+  color:#fffaf2!important;
+  -webkit-text-fill-color:#fffaf2!important;
+}
+body.arkan-creative .auth-container>.glass-card .tab-pill.active .material-symbols-outlined{
+  color:#f0d7a5!important;
+}
+body.arkan-creative .auth-container>.glass-card .form-group>label,
+body.arkan-creative .auth-container>.glass-card #otpStepVerify label{
+  color:#493b50!important;
+  text-shadow:none!important;
+}
+body.arkan-creative .auth-container>.glass-card .input-wrapper input,
+body.arkan-creative .auth-container>.glass-card input:not([type="checkbox"]):not([type="radio"]):not(.otp-digit-box){
+  background:#fffefa!important;
+  color:#30263a!important;
+  -webkit-text-fill-color:#30263a!important;
+  border:1px solid #d9cbdc!important;
+  box-shadow:0 2px 8px #30213c0b,inset 0 1px #fff!important;
+}
+body.arkan-creative .auth-container>.glass-card input::placeholder{
+  color:#938797!important;
+  -webkit-text-fill-color:#938797!important;
+}
+body.arkan-creative .auth-container>.glass-card input:focus{
+  border-color:#aa8b5a!important;
+  box-shadow:0 0 0 3px #d9bd8750!important;
+}
+body.arkan-creative .auth-container>.glass-card .input-icon-right,
+body.arkan-creative .auth-container>.glass-card .input-icon-right *,
+body.arkan-creative .auth-container>.glass-card .password-toggle-btn,
+body.arkan-creative .auth-container>.glass-card .password-toggle-btn *{
+  color:#80678a!important;
+  -webkit-text-fill-color:#80678a!important;
+}
+body.arkan-creative .auth-container>.glass-card .form-options,
+body.arkan-creative .auth-container>.glass-card .checkbox-label,
+body.arkan-creative .auth-container>.glass-card .checkbox-label span{
+  color:#62566a!important;
+}
+body.arkan-creative .auth-container>.glass-card .forgot-link,
+body.arkan-creative .auth-container>.glass-card .form-options .forgot-link{
+  color:#79548a!important;
+  text-decoration-color:#79548a66!important;
+}
+body.arkan-creative .auth-container>.glass-card .btn-submit{
+  background:linear-gradient(110deg,#493453,#30213c)!important;
+  border:1px solid #b99a65!important;
+  color:#fffaf2!important;
+  -webkit-text-fill-color:#fffaf2!important;
+  box-shadow:0 7px 18px #30213c2b,inset 0 1px #ffffff30!important;
+}
+body.arkan-creative .auth-container>.glass-card .btn-submit *,
+body.arkan-creative .auth-container>.glass-card .btn-submit .material-symbols-outlined{
+  color:#fffaf2!important;
+  -webkit-text-fill-color:#fffaf2!important;
+}
+body.arkan-creative .auth-container>.glass-card .btn-quick{
+  background:#fffefa!important;
+  border:1px solid #ded3df!important;
+  color:#493b50!important;
+  -webkit-text-fill-color:#493b50!important;
+}
+body.arkan-creative .auth-container>.glass-card .btn-quick *,
+body.arkan-creative .auth-container>.glass-card .btn-quick span{
+  color:#493b50!important;
+  -webkit-text-fill-color:#493b50!important;
+}
+body.arkan-creative .auth-container>.glass-card .divider-text,
+body.arkan-creative .auth-container>.glass-card .divider-text span{
+  color:#887b8d!important;
+  -webkit-text-fill-color:#887b8d!important;
+}
+body.arkan-creative .auth-container>.glass-card .divider-text span{
+  background:#f7f0e7!important;
+}
+body.arkan-creative .auth-container>.glass-card #otpStepPhone>div:first-child,
+body.arkan-creative .auth-container>.glass-card #otpStepVerify>div:first-child{
+  color:#493b50!important;
+  background:#f1eaf2!important;
+  border:1px solid #dfd0e0!important;
+}
+body.arkan-creative .auth-container>.glass-card #otpStepPhone>div:first-child *,
+body.arkan-creative .auth-container>.glass-card #otpStepVerify>div:first-child *{
+  color:#493b50!important;
+  -webkit-text-fill-color:#493b50!important;
+}
+body.arkan-creative .auth-container>.glass-card #otpStepPhone>div:first-child .material-symbols-outlined{
+  color:#88699a!important;
+}
+body.arkan-creative .auth-container>.glass-card #otpStepVerify>div:first-child b{
+  color:#76548a!important;
+}
+body.arkan-creative .auth-container>.glass-card .otp-timer-bar,
+body.arkan-creative .auth-container>.glass-card .otp-timer-bar *{
+  color:#75677b!important;
+}
+body.arkan-creative .auth-container>.glass-card .otp-digit-box{
+  background:#fffefa!important;
+  color:#30263a!important;
+  -webkit-text-fill-color:#30263a!important;
+  border:1px solid #d9cbdc!important;
+}
+body.arkan-creative .auth-container>.glass-card button:not(.btn-submit):not(.tab-pill):not(.btn-quick){
+  color:#79548a!important;
+}
+body.arkan-creative .auth-container>.glass-card button:disabled{
+  color:#aaa0ac!important;
+}
+body.arkan-creative .auth-container>.glass-card .checkbox-label input{
+  accent-color:#493453!important;
+}
+body.arkan-creative .auth-container>.glass-card input:-webkit-autofill,
+body.arkan-creative .auth-container>.glass-card input:-webkit-autofill:hover,
+body.arkan-creative .auth-container>.glass-card input:-webkit-autofill:focus{
+  -webkit-text-fill-color:#30263a!important;
+  box-shadow:0 0 0 1000px #fffefa inset!important;
+}
+body.arkan-creative[dir="ltr"] .creative-auth-heading,
+html[dir="ltr"] body.arkan-creative .creative-auth-heading{
+  text-align:left!important;
+}
