@@ -1,3 +1,3 @@
-# SaaS Demo
+# Automotive Demo
 
-English LTR SaaS authentication demo.
+English LTR automotive authentication demo for car dealerships and automotive platforms.
