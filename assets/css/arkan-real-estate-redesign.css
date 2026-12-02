@@ -287,3 +287,99 @@ body:has(>.admin-sidebar) .admin-toast{color:#20352a!important}
   body:has(>.admin-sidebar) .dashboard-two-cols{grid-template-columns:1fr!important}
   body:has(>.admin-sidebar) .header-actions{flex-wrap:wrap!important}
 }
+
+
+/* ARKAN Real Estate — champagne / ivory luxury direction */
+body.arkan-estate{
+  --estate-ink:#29251f!important;
+  --estate-muted:#82786d!important;
+  --estate-green:#a77b45!important;
+  --estate-green-deep:#76522e!important;
+  --estate-sage:#f2e9dc!important;
+  --estate-cream:#faf7f1!important;
+  --estate-line:#e9dfd1!important;
+  --estate-gold:#b68b55!important;
+  color:#29251f!important;
+  background:
+    radial-gradient(ellipse at 8% 12%,rgba(226,207,177,.34),transparent 35%),
+    radial-gradient(ellipse at 94% 88%,rgba(236,225,209,.56),transparent 36%),
+    #faf7f1!important;
+}
+body.arkan-estate .top-header{border-color:#e9dfd1!important}
+body.arkan-estate .brand-title{color:#30271f!important}
+body.arkan-estate .brand-title .badge{background:#f1e5d3!important;color:#8a653d!important;border-color:#e5d3ba!important}
+body.arkan-estate .btn-admin-link{color:#76552f!important;background:#fffaf3!important;border:1px solid #dfc9aa!important;box-shadow:0 5px 16px rgba(89,63,34,.06)!important}
+body.arkan-estate .btn-admin-link:hover{background:#f5eadb!important}
+body.arkan-estate .glass-card{background:rgba(255,255,255,.96)!important;border:1px solid #eadfce!important;box-shadow:0 24px 70px rgba(91,67,41,.10)!important}
+body.arkan-estate .tab-pills{background:#f5efe6!important;border:1px solid #eee3d5!important}
+body.arkan-estate .tab-pill{color:#817568!important}
+body.arkan-estate .tab-pill.active{color:#fff!important;background:linear-gradient(135deg,#9c7040,#c6a16d)!important;box-shadow:0 7px 18px rgba(153,108,58,.2)!important}
+body.arkan-estate .form-group label{color:#4d4032!important}
+body.arkan-estate .input-wrapper input{color:#30271f!important;background:#fffdf9!important;border:1px solid #e8ddce!important}
+body.arkan-estate .input-wrapper input::placeholder{color:#b0a394!important}
+body.arkan-estate .input-wrapper input:focus{border-color:#b58a55!important;box-shadow:0 0 0 4px rgba(181,138,85,.13)!important}
+body.arkan-estate .input-icon-right,body.arkan-estate .password-toggle-btn{color:#a18a70!important}
+body.arkan-estate .password-toggle-btn:hover{color:#8b6336!important;background:#f6eee3!important}
+body.arkan-estate .form-options,body.arkan-estate .checkbox-label{color:#82776a!important}
+body.arkan-estate .forgot-link{color:#946b3e!important}
+body.arkan-estate .btn-submit{color:#fff!important;background:linear-gradient(135deg,#896037,#bd945d)!important;box-shadow:0 12px 25px rgba(137,96,55,.2)!important}
+body.arkan-estate .btn-submit:hover{box-shadow:0 15px 30px rgba(137,96,55,.27)!important}
+body.arkan-estate .divider-text:before{background:#eee5d9!important}
+body.arkan-estate .divider-text span{background:#fff!important;color:#a29687!important}
+body.arkan-estate .btn-quick{color:#5d5145!important;background:#fffdf9!important;border-color:#e8ddce!important}
+body.arkan-estate .btn-quick:hover{background:#f8f0e5!important;border-color:#d8c3a6!important}
+body.arkan-estate .otp-digit-box{color:#493a2b!important;background:#fffdf9!important;border-color:#e5d8c6!important}
+body.arkan-estate .otp-digit-box:focus{border-color:#b58a55!important;box-shadow:0 0 0 4px rgba(181,138,85,.12)!important}
+body.arkan-estate .otp-timer-bar{color:#8e806f!important}
+body.arkan-estate .brand-hero-panel{background:#4b3b2b!important;box-shadow:0 24px 60px rgba(73,54,34,.18)!important}
+body.arkan-estate .brand-hero-panel .demo-photo{filter:saturate(.88) contrast(1.02)!important}
+body.arkan-estate .brand-hero-panel:before{background:linear-gradient(115deg,rgba(32,24,17,.14),rgba(32,24,17,.62))!important}
+body.arkan-estate .brand-hero-panel:after{border-color:rgba(255,244,226,.5)!important}
+body.arkan-estate .hero-kicker{color:#f0d7b4!important}
+body.arkan-estate .hero-kicker:before{background:#e5c28f!important}
+body.arkan-estate .hero-copy h2{color:#fffaf2!important}
+body.arkan-estate .hero-copy p{color:rgba(255,248,237,.82)!important}
+body.arkan-estate .hero-proof{color:#fff8ec!important;background:rgba(255,249,239,.13)!important;border-color:rgba(255,249,239,.28)!important}
+body.arkan-estate .page-footer{color:#938576!important}
+body.arkan-estate .page-footer a{color:#946b3e!important}
+
+/* Recovery pages share the same warm ivory and champagne palette */
+body.arkan-forgot-estate{background:#faf7f1!important;color:#29251f!important}
+body.arkan-forgot-estate h1{color:#30271f!important}
+body.arkan-forgot-estate .brand{color:#30271f!important}
+body.arkan-forgot-estate .eyebrow,body.arkan-forgot-estate .kicker{color:#9a7144!important}
+body.arkan-forgot-estate .desc,body.arkan-forgot-estate .note{color:#82786d!important}
+body.arkan-forgot-estate .field label{color:#4d4032!important}
+body.arkan-forgot-estate #recover input{background:#fffdf9!important;color:#30271f!important;border-color:#e8ddce!important}
+body.arkan-forgot-estate #recover input:focus{border-color:#b58a55!important;box-shadow:0 0 0 4px rgba(181,138,85,.12)!important}
+body.arkan-forgot-estate #recover button{background:linear-gradient(135deg,#896037,#bd945d)!important;color:#fff!important}
+body.arkan-forgot-estate .back{color:#946b3e!important}
+body.arkan-forgot-estate .toast{background:#493725!important;color:#fff!important}
+
+/* Admin dashboard: coordinated ivory, charcoal and champagne */
+body:has(>.admin-sidebar){background:#faf7f1!important;color:#30271f!important}
+body:has(>.admin-sidebar) .admin-sidebar{background:linear-gradient(180deg,#30271f,#493725)!important}
+body:has(>.admin-sidebar) .brand-info h2{color:#fffaf2!important}
+body:has(>.admin-sidebar) .brand-info span,body:has(>.admin-sidebar) .nav-label{color:#d8c8b3!important}
+body:has(>.admin-sidebar) .brand-crown-img{background:#c9a878!important;color:#34271a!important}
+body:has(>.admin-sidebar) .nav-item{color:#e5d8c8!important}
+body:has(>.admin-sidebar) .nav-item:hover,
+body:has(>.admin-sidebar) .nav-item.active{color:#fff!important;background:rgba(201,168,120,.2)!important}
+body:has(>.admin-sidebar) .top-bar h1{color:#30271f!important}
+body:has(>.admin-sidebar) .top-bar p,
+body:has(>.admin-sidebar) .stat-card-header,
+body:has(>.admin-sidebar) .stat-sub,
+body:has(>.admin-sidebar) .panel-title{color:#8a7d6d!important}
+body:has(>.admin-sidebar) .cluster-tag{color:#89643b!important;background:#f4eadb!important;border-color:#e8d8c2!important}
+body:has(>.admin-sidebar) .stat-card,
+body:has(>.admin-sidebar) .panel-box{background:#fff!important;border-color:#ece2d5!important;box-shadow:0 12px 34px rgba(73,54,34,.06)!important}
+body:has(>.admin-sidebar) .stat-val{color:#493725!important}
+body:has(>.admin-sidebar) .method-row{border-color:#eee5d9!important;background:#fcfaf6!important}
+body:has(>.admin-sidebar) input:not([type=checkbox]):not([type=range]),
+body:has(>.admin-sidebar) select,
+body:has(>.admin-sidebar) textarea{color:#30271f!important;background:#fffdf9!important;border-color:#e8ddce!important}
+body:has(>.admin-sidebar) .btn-outline-glass{color:#76552f!important;background:#fff!important;border-color:#e4d4bf!important}
+body:has(>.admin-sidebar) .btn-glow-primary{color:#fff!important;background:linear-gradient(135deg,#896037,#bd945d)!important;box-shadow:0 7px 18px rgba(137,96,55,.16)!important}
+body:has(>.admin-sidebar) .field-modal-content,
+body:has(>.admin-sidebar) .modal-content{background:#fff!important;color:#30271f!important}
+body:has(>.admin-sidebar) .admin-toast{color:#30271f!important}
