@@ -25,6 +25,9 @@ for (const language of languages) {
       if ((page === 'index.html' || page === 'forgot-password.html') && !read(file).includes('../../shared/js/arkan-auth-flow.js')) {
         errors.push('Missing shared auth script: ' + file);
       }
+      if (page === 'admin.html' && !read(file).includes('../../shared/js/arkan-admin-demo.js')) {
+        errors.push('Missing shared admin preview script: ' + file);
+      }
 
       const pageHtml = read(file);
       const localRefs = [...pageHtml.matchAll(/(?:src|href)=["']([^"']+)["']/gi)].map((match) => match[1]);
