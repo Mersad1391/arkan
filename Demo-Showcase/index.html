@@ -481,15 +481,12 @@ button,input{font-family:inherit}
   overflow:hidden;background:#eef1f7;
   border-bottom:1px solid var(--line);isolation:isolate;
 }
-.demo-cover iframe{
-  position:absolute;top:0;right:0;
-  width:1440px;height:900px;border:0;background:#fff;
-  transform:scale(.27);transform-origin:top right;
-  pointer-events:none;
-  transition:transform 1.6s var(--ease),filter .5s;
-  filter:saturate(1);
+.demo-preview-image{
+  position:absolute;inset:0;width:100%;height:100%;
+  display:block;object-fit:cover;object-position:center;
+  transform:translateZ(0);
 }
-.demo:hover .demo-cover iframe{transform:scale(.285);filter:saturate(1.2)}
+.demo:hover .demo-preview-image{filter:saturate(1.04)}
 .demo-cover::after{
   content:"";position:absolute;inset:0;pointer-events:none;z-index:1;
   background:linear-gradient(180deg,rgba(6,10,20,.02) 55%,rgba(6,10,20,.25) 100%);
@@ -889,6 +886,21 @@ body{background:#090d16}
   .demo-cover iframe{transform:scale(.265);transform-origin:top left;width:377.4%;height:377.4%}
 }
 
+
+/* Performance mode: keep the showcase visually rich without live demo frames. */
+@media(max-width:900px), (pointer:coarse){
+  .aurora{animation:none!important;filter:none!important;transform:none!important}
+  .topbar,.cover-num,.cover-mode,.showcase-overlay span{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+  .demo-sheen{display:none!important}
+  .demo,.showcase-card,.feature-card{transform:none!important;transition:box-shadow .18s ease,border-color .18s ease!important}
+  .demo-preview-image,.showcase-screen img{transition:none!important;transform:none!important}
+  .scroll-progress span{animation:none!important;box-shadow:none!important}
+  .demo:hover .demo-preview-image,.showcase-card:hover .showcase-screen img{transform:none!important}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}
+}
+
 </style>
 </head>
 <body>
@@ -1054,6 +1066,18 @@ var themes = {
   beauty:     { img:'../assets/images/demos/beauty.svg', url:'RTL/10-Beauty/index.html', tag:'۱۰ · زیبایی و لوکس', title:'فضای شخصی زیبایی و مراقبت', desc:'طراحی صورتی با قاب قوس‌دار و جزئیات ظریف', label:'زیبایی' }
 };
 
+var previewImages = {
+  '01':'../assets/images/medical-hero.webp',
+  '02':'../assets/images/creative-hero.webp',
+  '03':'../previews/corporate.jpg',
+  '04':'../assets/images/ecommerce-hero.webp',
+  '05':'../previews/motion.jpg',
+  '06':'../previews/education.jpg',
+  '07':'../assets/images/fintech-hero.webp',
+  '08':'../previews/real-estate.jpg',
+  '09':'../previews/saas.svg',
+  '10':'../previews/beauty.svg'
+};
 var demoData = [
   { id:'01', dir:'Medical',      cat:'business',   title:'آرکان | پزشکی و سلامت',                    desc:'فضایی آرام و قابل اعتماد با رنگ سبز کلینیکی برای مطب‌ها، کلینیک‌ها و خدمات سلامت دیجیتال.',  color:'#159b83', mode:'تم روشن · کلینیکی',            search:'پزشکی سلامت کلینیک دکتر medical' },
   { id:'02', dir:'Creative',     cat:'technology', title:'آرکان | خلاقانه و هنری',                   desc:'ترکیب عاجی، آلویی و یاسی با جزئیات شامپاینی؛ مناسب برندهای خلاق، استودیوها و محصولات هنری.', color:'#80546d', mode:'روشن · آلویی و یاسی',           search:'خلاقانه عاجی آلویی یاسی شامپاینی creative' },
@@ -1081,7 +1105,7 @@ var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
    ============================================================ */
 var grid = $('#demoGrid');
 demoData.forEach(function(d){
-  var art = document.createElement('article');
+  d.preview = previewImages[d.id];\n  var art = document.createElement('article');
   art.className = 'demo';
   art.setAttribute('data-category', d.cat);
   art.setAttribute('data-search', d.search);
@@ -1089,7 +1113,7 @@ demoData.forEach(function(d){
   art.innerHTML = ''
     + '<span class="demo-sheen" aria-hidden="true"></span>'
     + '<a class="demo-cover" href="../RTL/'+d.id+'-'+d.dir+'/index.html">'
-    +   '<iframe src="../RTL/'+d.id+'-'+d.dir+'/index.html" title="پیش‌نمایش '+d.title+'" loading="lazy" tabindex="-1"></iframe>'
+    +   '<img class="demo-preview-image" src="'+(d.preview||'../previews/creative.jpg')+'" alt="پیش‌نمایش '+d.title+'" loading="lazy" decoding="async" width="720" height="420">'
     +   '<span class="cover-num">'+toFa(+d.id)+'</span>'
     +   '<span class="cover-mode">'+d.mode+'</span>'
     + '</a>'
@@ -1231,7 +1255,7 @@ var filters = $$('.filter');
     setTheme(keys[(i+1)%keys.length]);
   }
   function restartAutoplay(){
-    if(reduced) return;
+    if(reduced || !window.matchMedia('(pointer:fine)').matches || document.hidden) return;
     clearInterval(autoplayTimer);
     autoplayTimer=setInterval(next,5000);
   }
@@ -1241,6 +1265,7 @@ var filters = $$('.filter');
   }
   setTheme('creative');
   restartAutoplay();
+  document.addEventListener('visibilitychange',function(){ if(document.hidden){clearInterval(autoplayTimer);} else {restartAutoplay();} });
 
   /* پارالاکس سه‌بعدی ملایم */
   if(card && !reduced && window.matchMedia('(pointer:fine)').matches){
