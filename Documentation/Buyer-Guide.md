@@ -36,7 +36,7 @@ Use RTL/ for Persian, Arabic, and other right-to-left languages; use LTR/ for En
 ## Customization
 - Replace assets/brand/arkan-logo.svg with a logo you are licensed to use.
 - Replace catalog thumbnails in Demo-Showcase/previews/ while preserving filenames, or update the references.
-- Replace each demo's local image artwork in assets/images/demos/. The Cars demo uses the bundled automotive hero image at assets/images/arkan-car-hero.jpg; keep that file at the same path or update both RTL/LTR references.
+- Replace each demo's local image artwork in assets/images/demos/. The Cars demo references an automotive hero image at assets/images/arkan-car-hero.jpg. Include this file in the release package at that exact path, or update both RTL/LTR references to the image you provide.
 - Edit labels, headings, placeholders, and footer copy in the selected HTML pages.
 - Adjust shared theme variables and responsive rules in assets/css/arkan-art-direction.css and demo-specific stylesheets.
 - Keep the shared scripts in shared/js/ linked.
