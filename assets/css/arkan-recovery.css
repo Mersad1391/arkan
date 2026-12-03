@@ -1241,3 +1241,28 @@ body.arkan-forgot-creative .arkan-frame-edge-gem{
 }
 body.arkan-forgot-creative .arkan-frame-diamond:after{content:none!important;display:none!important}
 body.arkan-forgot-creative .arkan-gem-svg{overflow:visible!important;clip-path:none!important}
+
+
+/* Motion recovery card: translucent glass, with animated nebula visible through it. */
+html body.arkan-forgot-motion .frame,
+html body.arkan-forgot-motion .layout {
+  background: linear-gradient(145deg, rgba(13,17,36,.52), rgba(7,10,24,.42)) !important;
+  border-color: rgba(164,184,255,.3) !important;
+  backdrop-filter: blur(22px) saturate(155%) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(155%) !important;
+  box-shadow: 0 34px 100px rgba(0,0,0,.48), 0 0 70px rgba(67,91,178,.17), inset 0 1px 0 rgba(255,255,255,.12) !important;
+}
+html body.arkan-forgot-motion .form {
+  background: transparent !important;
+}
+html body.arkan-forgot-motion #recover input {
+  background: rgba(3,7,20,.36) !important;
+  border-color: rgba(153,170,220,.3) !important;
+}
+@media (hover: none) and (pointer: coarse) {
+  html body.arkan-forgot-motion .frame,
+  html body.arkan-forgot-motion .layout {
+    backdrop-filter: blur(22px) saturate(155%) !important;
+    -webkit-backdrop-filter: blur(22px) saturate(155%) !important;
+  }
+}
