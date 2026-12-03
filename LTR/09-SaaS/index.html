@@ -536,7 +536,7 @@
       <form id="formLogin" onsubmit="return false;">
         
         <div class="form-group">
-          <label for="loginEmail">Email address or username</label>
+          <label for="loginEmail">Email address or mobile number</label>
           <div class="input-wrapper">
             <span class="input-icon-right">
               <span class="material-symbols-outlined" style="font-size:20px;">alternate_email</span>
@@ -563,7 +563,7 @@
             <input type="checkbox" checked style="accent-color: var(--primary);">
             <span>Remember me</span>
           </label>
-          <a href="forgot-password.html" class="forgot-link">فراموشی Password؟</a>
+          <a href="forgot-password.html" class="forgot-link">Forgot password?</a>
         </div>
 
         <button type="submit" class="btn-submit">
@@ -603,7 +603,7 @@
           <div style="background:rgba(139,92,246,0.12); border:1px solid rgba(139,92,246,0.25); border-radius:12px; padding:12px; margin-bottom:18px; display:flex; align-items:center; gap:10px;">
             <span class="material-symbols-outlined" style="color:#aab3ff; font-size:22px;">verified</span>
             <div style="font-size:0.78rem; color:#aab3ff; line-height:1.5;">
-              کد تایید ۵ رقمی ورود امن برای Mobile phone number شما پیامک خواهد شد.
+              A secure 5-digit verification code will be sent to your mobile number.
             </div>
           </div>
 
@@ -618,13 +618,13 @@
           </div>
 
           <button type="submit" class="btn-submit" style="margin-top:10px;">
-            <span>Continue</span>
+            <span>Send verification code</span>
             <span class="material-symbols-outlined" style="font-size:18px;">send</span>
           </button>
 
           <div style="text-align:center; margin-top:16px;">
             <button type="button" onclick="switchAuthMode('login')" style="background:none; border:none; color:var(--text-muted); font-size:0.8rem; cursor:pointer;">
-              ← بازگشت به ورود با Password
+              ← Back to password sign-in
             </button>
           </div>
         </form>
@@ -654,7 +654,7 @@
           </div>
 
           <button type="submit" class="btn-submit">
-            <span>تایید و ورود امن به سامانه</span>
+            <span>Verify and sign in</span>
             <span class="material-symbols-outlined" style="font-size:18px;">verified_user</span>
           </button>
 
@@ -676,7 +676,7 @@
             <span class="input-icon-right">
               <span class="material-symbols-outlined" style="font-size:20px;">person</span>
             </span>
-            <input type="text" id="regName" placeholder="مثال: آرش علوی" required>
+            <input type="text" id="regName" placeholder="Alex Morgan" required>
           </div>
         </div>
 
@@ -686,17 +686,17 @@
             <span class="input-icon-right">
               <span class="material-symbols-outlined" style="font-size:20px;">phone_iphone</span>
             </span>
-            <input type="tel" id="regPhone" placeholder="۰۹۱۲۳۴۵۶۷۸۹" dir="ltr" required>
+            <input type="tel" id="regPhone" placeholder="09123456789" dir="ltr" required>
           </div>
         </div>
 
         <div class="form-group">
-          <label for="regPassword">Password امن</label>
+          <label for="regPassword">Create a password</label>
           <div class="input-wrapper">
             <span class="input-icon-right">
               <span class="material-symbols-outlined" style="font-size:20px;">lock</span>
             </span>
-            <input type="password" id="regPassword" placeholder="حداقل ۸ نویسه ترکیبی" dir="ltr" required>
+            <input type="password" id="regPassword" placeholder="At least 8 characters" dir="ltr" required>
             <button type="button" class="password-toggle-btn" onclick="togglePasswordVisibility('regPassword', 'eyeIconRegister')" title="نمایش/پنهان رمز">
               <span class="material-symbols-outlined" id="eyeIconRegister" style="font-size:20px;">visibility</span>
             </button>
