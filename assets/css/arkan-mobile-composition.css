@@ -165,3 +165,118 @@
     display: none !important;
   }
 }
+
+
+/* Compact remember-me control: performance defaults must not stretch checkboxes. */
+body[class*="arkan-"] .form-options .checkbox-label {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 7px !important;
+  width: auto !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  font-size: .76rem !important;
+  line-height: 1.55 !important;
+}
+body[class*="arkan-"] .form-options .checkbox-label input[type="checkbox"] {
+  appearance: auto !important;
+  -webkit-appearance: checkbox !important;
+  display: inline-block !important;
+  flex: 0 0 15px !important;
+  width: 15px !important;
+  min-width: 15px !important;
+  max-width: 15px !important;
+  height: 15px !important;
+  min-height: 15px !important;
+  max-height: 15px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  accent-color: var(--primary, #6478df) !important;
+}
+body[class*="arkan-"] .form-options .checkbox-label span {
+  font-size: .76rem !important;
+  line-height: 1.55 !important;
+}
+
+/* Selected photo-led demos use a side image strip on wider phones.
+   Small phones keep the full-width image above the form for legibility. */
+@media (min-width: 560px) and (max-width: 760px) {
+  html body.arkan-commerce main.auth-container,
+  html body.arkan-estate main.auth-container,
+  html body.arkan-cars main.auth-container {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(148px, .42fr) !important;
+    align-items: stretch !important;
+    gap: 12px !important;
+  }
+  html body.arkan-commerce main.auth-container > .glass-card,
+  html body.arkan-estate main.auth-container > .glass-card,
+  html body.arkan-cars main.auth-container > .glass-card {
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    width: 100% !important;
+    align-self: stretch !important;
+  }
+  html body.arkan-commerce main.auth-container > .brand-hero-panel,
+  html body.arkan-estate main.auth-container > .brand-hero-panel,
+  html body.arkan-cars main.auth-container > .brand-hero-panel {
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 100% !important;
+    align-self: stretch !important;
+    border-radius: 18px !important;
+  }
+  html body.arkan-commerce .brand-hero-panel.demo-photo-panel > img.demo-photo,
+  html body.arkan-estate .brand-hero-panel.demo-photo-panel > img.demo-photo,
+  html body.arkan-cars .brand-hero-panel.demo-photo-panel > img.demo-photo {
+    height: 100% !important;
+    min-height: 100% !important;
+  }
+  html body.arkan-commerce .brand-hero-panel.demo-photo-panel .hero-copy,
+  html body.arkan-estate .brand-hero-panel.demo-photo-panel .hero-copy,
+  html body.arkan-cars .brand-hero-panel.demo-photo-panel .hero-copy {
+    padding: 12px 10px !important;
+  }
+  html body.arkan-commerce .brand-hero-panel.demo-photo-panel .hero-copy p,
+  html body.arkan-estate .brand-hero-panel.demo-photo-panel .hero-copy p,
+  html body.arkan-cars .brand-hero-panel.demo-photo-panel .hero-copy p,
+  html body.arkan-commerce .brand-hero-panel .hero-proof,
+  html body.arkan-estate .brand-hero-panel .hero-proof,
+  html body.arkan-cars .brand-hero-panel .hero-proof {
+    display: none !important;
+  }
+  html body.arkan-commerce .brand-hero-panel.demo-photo-panel .hero-copy h1,
+  html body.arkan-estate .brand-hero-panel.demo-photo-panel .hero-copy h1,
+  html body.arkan-cars .brand-hero-panel.demo-photo-panel .hero-copy h1,
+  html body.arkan-commerce .brand-hero-panel.demo-photo-panel .hero-copy h2,
+  html body.arkan-estate .brand-hero-panel.demo-photo-panel .hero-copy h2,
+  html body.arkan-cars .brand-hero-panel.demo-photo-panel .hero-copy h2 {
+    font-size: .9rem !important;
+    line-height: 1.6 !important;
+  }
+}
+
+/* Motion: translucent glass cards keep the animated nebula visible behind
+   login, registration and all auth states, including touch devices. */
+html body.arkan-motion main.auth-container.layout-motion > .glass-card {
+  background: linear-gradient(145deg, rgba(13,17,36,.54), rgba(7,10,24,.46)) !important;
+  border-color: rgba(164,184,255,.28) !important;
+  backdrop-filter: blur(20px) saturate(155%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(155%) !important;
+}
+html body.arkan-motion main.auth-container.layout-motion .tab-pills {
+  background: rgba(2,5,17,.34) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+}
+html body.arkan-motion main.auth-container.layout-motion .input-wrapper input {
+  background: rgba(3,7,20,.38) !important;
+}
+@media (hover: none) and (pointer: coarse) {
+  html body.arkan-motion main.auth-container.layout-motion > .glass-card {
+    backdrop-filter: blur(20px) saturate(155%) !important;
+    -webkit-backdrop-filter: blur(20px) saturate(155%) !important;
+  }
+}
