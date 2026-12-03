@@ -383,3 +383,78 @@ body:has(>.admin-sidebar) .btn-glow-primary{color:#fff!important;background:line
 body:has(>.admin-sidebar) .field-modal-content,
 body:has(>.admin-sidebar) .modal-content{background:#fff!important;color:#30271f!important}
 body:has(>.admin-sidebar) .admin-toast{color:#30271f!important}
+
+
+/* Mobile refinement v2 — Luxury / Real Estate auth layout (RTL/LTR). */
+@media(max-width:760px){
+  body.arkan-estate .top-header{
+    width:calc(100% - 28px)!important;max-width:100%!important;
+    margin:12px auto 0!important;padding:12px 14px!important;min-height:64px!important;
+    box-sizing:border-box!important;border-radius:16px!important;gap:10px!important;
+  }
+  body.arkan-estate .auth-container{
+    display:flex!important;flex-direction:column!important;align-items:stretch!important;
+    width:calc(100% - 28px)!important;max-width:560px!important;
+    margin:14px auto 22px!important;padding:0!important;gap:12px!important;
+  }
+  body.arkan-estate .brand-hero-panel{
+    order:0!important;position:relative!important;width:100%!important;
+    height:clamp(168px,48vw,205px)!important;min-height:0!important;max-height:205px!important;
+    margin:0!important;padding:0!important;box-sizing:border-box!important;
+    border-radius:20px!important;overflow:hidden!important;
+  }
+  body.arkan-estate .brand-hero-panel .demo-photo{
+    position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+    min-height:0!important;object-fit:cover!important;object-position:center 42%!important;
+    opacity:.82!important;border-radius:0!important;
+  }
+  body.arkan-estate .brand-hero-panel:after{
+    inset:9px!important;border-radius:13px!important;
+  }
+  body.arkan-estate .hero-copy{
+    position:absolute!important;inset:auto 0 0!important;z-index:3!important;
+    width:100%!important;max-width:none!important;padding:16px 18px!important;
+    box-sizing:border-box!important;
+  }
+  body.arkan-estate .hero-kicker{font-size:.64rem!important;margin-bottom:5px!important}
+  body.arkan-estate .hero-copy h2{
+    font-size:clamp(1.08rem,4.8vw,1.35rem)!important;line-height:1.45!important;
+    margin:0 0 4px!important;
+  }
+  body.arkan-estate .hero-copy p{
+    max-width:100%!important;font-size:.72rem!important;line-height:1.7!important;margin:0!important;
+  }
+  body.arkan-estate .hero-proof{display:none!important}
+  body.arkan-estate .glass-card{
+    order:1!important;width:100%!important;max-width:none!important;min-height:0!important;
+    margin:0!important;padding:23px 18px!important;box-sizing:border-box!important;
+    border-radius:21px!important;box-shadow:0 14px 36px rgba(91,67,41,.09)!important;
+  }
+  body.arkan-estate .tab-pills{
+    display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+    gap:5px!important;padding:4px!important;margin-bottom:18px!important;
+  }
+  body.arkan-estate .tab-pill{
+    display:flex!important;flex-direction:column!important;align-items:center!important;
+    justify-content:center!important;gap:4px!important;min-width:0!important;min-height:58px!important;
+    padding:7px 3px!important;font-size:.66rem!important;line-height:1.45!important;
+    white-space:normal!important;text-align:center!important;border-radius:10px!important;
+  }
+  body.arkan-estate .tab-pill .material-symbols-outlined{font-size:17px!important}
+  body.arkan-estate .form-group{margin-bottom:14px!important}
+  body.arkan-estate .input-wrapper input{
+    width:100%!important;min-height:50px!important;box-sizing:border-box!important;
+    font-size:16px!important;border-radius:11px!important;
+  }
+  body.arkan-estate .btn-submit{
+    width:100%!important;min-height:50px!important;border-radius:11px!important;
+  }
+  body.arkan-estate .quick-auth-grid{grid-template-columns:1fr!important;gap:9px!important}
+  body.arkan-estate .page-footer{padding:15px 12px!important;font-size:.72rem!important;line-height:1.8!important}
+}
+@media(max-width:390px){
+  body.arkan-estate .auth-container{width:calc(100% - 22px)!important}
+  body.arkan-estate .glass-card{padding:20px 14px!important}
+  body.arkan-estate .tab-pill{font-size:.61rem!important}
+  body.arkan-estate .hero-copy{padding:13px 15px!important}
+}
