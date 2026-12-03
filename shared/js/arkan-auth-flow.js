@@ -7,7 +7,7 @@
 (() => {
   const DEMO_OTP = '12345';
   const OTP_LENGTH = 5;
-  const isValidMobileNumber = value => /^(?:09\\d{9}|[1-9]\\d{7,14})$/.test(value);
+  const isValidMobileNumber = value => /^(?:09\d{9}|[1-9]\d{7,14})$/.test(value);
   document.addEventListener('DOMContentLoaded', () => {
     ['regPhone', 'otpPhoneInput'].forEach(id => {
       const input = document.getElementById(id);
@@ -148,7 +148,7 @@
         regPassword.setCustomValidity('');
       }
       if (regPhone) {
-        const validPhone = /^09\d{9}$/.test(regPhone.value);
+        const validPhone = isValidMobileNumber(regPhone.value);
         regPhone.setCustomValidity(validPhone ? '' : (document.documentElement.lang === 'fa'
           ? 'شماره همراه باید با ۰۹ شروع شود و ۱۱ رقم داشته باشد.'
           : 'Enter a valid mobile number (8–15 digits, including country code).'));
@@ -168,7 +168,7 @@
       event.stopImmediatePropagation();
       const phoneInput = document.getElementById('otpPhoneInput');
       if (phoneInput) phoneInput.value = normalizeDigits(phoneInput.value).replace(/\D/g, '');
-      if (phoneInput) phoneInput.setCustomValidity(/^09\d{9}$/.test(phoneInput.value) ? '' : (document.documentElement.lang === 'fa'
+      if (phoneInput) phoneInput.setCustomValidity(isValidMobileNumber(phoneInput.value) ? '' : (document.documentElement.lang === 'fa'
         ? 'شماره همراه معتبر وارد کنید.'
         : 'Enter a valid mobile number (8–15 digits, including country code).'));
       if (!form.reportValidity()) return;
