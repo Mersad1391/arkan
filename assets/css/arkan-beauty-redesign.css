@@ -949,3 +949,13 @@ body.arkan-beauty:not(.arkan-forgot-beauty).beauty-register-mode .brand-hero-pan
 @media(max-width:760px){
   body.arkan-beauty:not(.arkan-forgot-beauty) .brand-hero-panel.demo-photo-panel{border-radius:22px!important}
 }
+
+/* Beauty demo: softer, more pronounced rounding along the top of the blush panel. */
+body.arkan-beauty:not(.arkan-forgot-beauty) .brand-hero-panel.demo-photo-panel{
+  border-radius:96px 96px 32px 32px!important;
+}
+@media(max-width:760px){
+  body.arkan-beauty:not(.arkan-forgot-beauty) .brand-hero-panel.demo-photo-panel{
+    border-radius:48px 48px 22px 22px!important;
+  }
+}
