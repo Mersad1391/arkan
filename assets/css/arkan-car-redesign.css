@@ -138,3 +138,91 @@ body.arkan-cars-admin .material-symbols-outlined{--icon-accent:#ff7a2c}
  body.arkan-cars .car-photo-grid img{height:90px}
 }
 @media(prefers-reduced-motion:reduce){body.arkan-cars .car-photo-grid img{transition:none}}
+
+
+/* Final cleanup: keep the automotive hero focused on the car and copy */
+body.arkan-cars .car-photo-grid{
+  display:none!important;
+}
+body.arkan-cars .brand-hero-panel .hero-proof{
+  display:inline-flex!important;
+  padding:0!important;
+  margin-top:18px!important;
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+  color:#ffad75!important;
+}
+body.arkan-cars .brand-hero-panel .hero-proof .material-symbols-outlined{
+  display:none!important;
+}
+body.arkan-cars .brand-hero-panel .hero-kicker{
+  box-shadow:none!important;
+}
+
+/* Consistent readable foreground colors for every interactive hover/focus state */
+body.arkan-cars .tab-pill,
+body.arkan-cars .tab-pill:hover,
+body.arkan-cars .tab-pill:focus-visible,
+body.arkan-cars .tab-pill:active{
+  color:#f5f5f5!important;
+}
+body.arkan-cars .tab-pill.active,
+body.arkan-cars .tab-pill.active:hover,
+body.arkan-cars .tab-pill.active:focus-visible{
+  color:#fff!important;
+  background:linear-gradient(135deg,#ff4b00,#ff7900)!important;
+}
+body.arkan-cars .tab-pill .material-symbols-outlined,
+body.arkan-cars .tab-pill:hover .material-symbols-outlined,
+body.arkan-cars .tab-pill:focus-visible .material-symbols-outlined{
+  color:inherit!important;
+}
+body.arkan-cars .btn-quick,
+body.arkan-cars .btn-quick:hover,
+body.arkan-cars .btn-quick:focus-visible,
+body.arkan-cars .btn-quick:active{
+  color:#fff!important;
+  background:#24150e!important;
+  border-color:#ff5a00!important;
+}
+body.arkan-cars .btn-quick .material-symbols-outlined,
+body.arkan-cars .btn-quick:hover .material-symbols-outlined{
+  color:#ff9a4a!important;
+}
+body.arkan-cars .btn-admin-link,
+body.arkan-cars .btn-admin-link:hover,
+body.arkan-cars .btn-admin-link:focus-visible,
+body.arkan-cars .btn-admin-link:active{
+  color:#fff!important;
+  background:#21140e!important;
+  border-color:#ff5a00!important;
+}
+body.arkan-cars .btn-admin-link .material-symbols-outlined,
+body.arkan-cars .btn-admin-link:hover .material-symbols-outlined{
+  color:#ff9a4a!important;
+}
+body.arkan-cars .password-toggle-btn,
+body.arkan-cars .password-toggle-btn:hover,
+body.arkan-cars .password-toggle-btn:focus-visible,
+body.arkan-cars .password-toggle-btn:active{
+  color:#ffad75!important;
+  background:#ff5a001c!important;
+}
+body.arkan-cars .forgot-link,
+body.arkan-cars .forgot-link:hover,
+body.arkan-cars .forgot-link:focus-visible,
+body.arkan-cars .forgot-link:active{
+  color:#ffad75!important;
+}
+body.arkan-cars .btn-submit,
+body.arkan-cars .btn-submit:hover,
+body.arkan-cars .btn-submit:focus-visible,
+body.arkan-cars .btn-submit:active{
+  color:#fff!important;
+}
+body.arkan-cars button:focus-visible,
+body.arkan-cars a:focus-visible{
+  outline:2px solid #ff9a4a!important;
+  outline-offset:3px!important;
+}
