@@ -489,6 +489,243 @@
 <style>:root{--primary:#d66a9c;--accent-cyan:#f4a9ca;--card-border:#d66a9c55}.tab-pill.active,.btn-submit{background:linear-gradient(135deg,#d66a9c,#f4a9ca)!important}</style><link rel="stylesheet" href="../../assets/css/arkan-art-direction.css">
 <style id="arkan-demo-photo-panel">.brand-hero-panel.demo-photo-panel{padding:0!important;min-height:470px;align-self:stretch;position:relative;overflow:hidden;border-radius:24px;background:#111827!important;display:block!important}.brand-hero-panel.demo-photo-panel .demo-photo{display:block;width:100%;height:100%;min-height:470px;object-fit:cover;object-position:center;border-radius:inherit}.brand-hero-panel.demo-photo-panel.demo-photo-motion .demo-photo{animation:arkan-globe-spin 42s linear infinite;transform-origin:center}@keyframes arkan-globe-spin{from{transform:scale(1.12) rotate(0)}to{transform:scale(1.12) rotate(360deg)}}@media(max-width:920px){.brand-hero-panel.demo-photo-panel{min-height:260px!important}.brand-hero-panel.demo-photo-panel .demo-photo{min-height:260px}}@media(prefers-reduced-motion:reduce){.brand-hero-panel.demo-photo-panel.demo-photo-motion .demo-photo{animation:none}}</style>
 <link rel="stylesheet" href="../../assets/css/arkan-beauty-redesign.css">
+
+<style id="arkan-beauty-mobile-final">
+/* Final Beauty mobile composition: a true horizontal split card.
+   This page-level layer intentionally overrides legacy shared mobile stacking rules. */
+@media (max-width: 760px) {
+  html[dir="rtl"] body.arkan-beauty main.auth-container.layout-beauty,
+  html[dir="ltr"] body.arkan-beauty main.auth-container.layout-beauty {
+    display: grid !important;
+    grid-auto-flow: row !important;
+    grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr) !important;
+    grid-template-rows: minmax(0, 1fr) !important;
+    grid-template-areas: "panel form" !important;
+    direction: ltr !important;
+    align-items: stretch !important;
+    justify-content: stretch !important;
+    gap: 0 !important;
+    width: min(640px, calc(100vw - 20px)) !important;
+    max-width: 640px !important;
+    height: 380px !important;
+    min-height: 380px !important;
+    max-height: 380px !important;
+    margin: 12px auto 18px !important;
+    padding: 0 !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+    flex-direction: initial !important;
+  }
+  html[dir="ltr"] body.arkan-beauty main.auth-container.layout-beauty {
+    grid-template-areas: "form panel" !important;
+    grid-template-columns: minmax(0, 1.18fr) minmax(0, .82fr) !important;
+  }
+  html[dir="rtl"] body.arkan-beauty main.auth-container.layout-beauty > .glass-card,
+  html[dir="ltr"] body.arkan-beauty main.auth-container.layout-beauty > .glass-card {
+    grid-area: form !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-start !important;
+    direction: inherit !important;
+    text-align: start !important;
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    max-height: 100% !important;
+    margin: 0 !important;
+    padding: 13px 12px !important;
+    border-radius: 0 !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain !important;
+    scrollbar-width: thin !important;
+    box-sizing: border-box !important;
+    order: initial !important;
+  }
+  html[dir="rtl"] body.arkan-beauty main.auth-container.layout-beauty > .brand-hero-panel.demo-photo-panel,
+  html[dir="ltr"] body.arkan-beauty main.auth-container.layout-beauty > .brand-hero-panel.demo-photo-panel {
+    grid-area: panel !important;
+    position: relative !important;
+    inset: auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    max-height: 100% !important;
+    margin: 0 !important;
+    padding: 12px 8px !important;
+    overflow: hidden !important;
+    transform: none !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-sizing: border-box !important;
+    order: initial !important;
+  }
+  html[dir="rtl"] body.arkan-beauty main.auth-container.layout-beauty > .glass-card { direction: rtl !important; }
+  html[dir="ltr"] body.arkan-beauty main.auth-container.layout-beauty > .glass-card { direction: ltr !important; }
+
+  body.arkan-beauty main.auth-container.layout-beauty > .glass-card .tab-pills {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 4px !important;
+    width: 100% !important;
+    margin: 0 0 10px !important;
+    padding: 3px !important;
+    flex: 0 0 auto !important;
+  }
+  body.arkan-beauty main.auth-container.layout-beauty > .glass-card .tab-pill {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-width: 0 !important;
+    min-height: 36px !important;
+    padding: 5px 3px !important;
+    font-size: clamp(9px, 2.4vw, 11px) !important;
+    line-height: 1.35 !important;
+    text-align: center !important;
+    white-space: normal !important;
+    gap: 3px !important;
+  }
+  body.arkan-beauty main.auth-container.layout-beauty > .glass-card .tab-pill .material-symbols-outlined {
+    font-size: 14px !important;
+  }
+  body.arkan-beauty main.auth-container.layout-beauty > .glass-card .beauty-form-intro {
+    margin: 0 0 9px !important;
+  }
+  body.arkan-beauty main.auth-container.layout-beauty > .glass-card .beauty-form-intro h1 {
+    font-size: clamp(16px, 3.8vw, 20px) !important;
+    line-height: 1.4 !important;
+    margin: 0 !important;
+  }
+  body.arkan-beauty main.auth-container.layout-beauty > .glass-card .beauty-form-intro p,
+  body.arkan-beauty main.auth-container.layout-beauty > .glass-card .beauty-social-row,
+  body.arkan-beauty main.auth-container.layout-beauty > .glass-card .divider-text,
+  body.arkan-beauty main.auth-container.layout-beauty > .glass-card .quick-auth-grid {
+    display: none !important;
+  }
+  body.arkan-beauty main.auth-container.layout-beauty > .glass-card .form-group {
+    margin-bottom: 8px !important;
+  }
+  body.arkan-beauty main.auth-container.layout-beauty > .glass-card .form-group label {
+    display: block !important;
+    margin-bottom: 4px !important;
+    font-size: 11px !important;
+    line-height: 1.4 !important;
+  }
+  body.arkan-beauty main.auth-container.layout-beauty > .glass-card .input-wrapper input {
+    width: 100% !important;
+    min-height: 38px !important;
+    height: 38px !important;
+    padding-top: 6px !important;
+    padding-bottom: 6px !important;
+    font-size: 16px !important;
+  }
+  body.arkan-beauty main.auth-container.layout-beauty > .glass-card .form-options {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 5px 8px !important;
+    margin: 6px 0 !important;
+    font-size: 10px !important;
+  }
+  body.arkan-beauty main.auth-container.layout-beauty > .glass-card .btn-submit {
+    width: 100% !important;
+    min-height: 39px !important;
+    margin: 7px 0 0 !important;
+    padding: 7px 6px !important;
+    font-size: 11px !important;
+  }
+  body.arkan-beauty main.auth-container.layout-beauty > .brand-hero-panel.demo-photo-panel .demo-photo {
+    position: absolute !important;
+    inset: 0 !important;
+    z-index: 0 !important;
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 100% !important;
+    object-fit: cover !important;
+    object-position: center !important;
+    border-radius: 0 !important;
+  }
+  body.arkan-beauty main.auth-container.layout-beauty > .brand-hero-panel.demo-photo-panel::before {
+    content: "" !important;
+    position: absolute !important;
+    inset: 0 !important;
+    z-index: 1 !important;
+    background: linear-gradient(160deg, rgba(89, 29, 57, .2), rgba(89, 29, 57, .72)) !important;
+  }
+  body.arkan-beauty main.auth-container.layout-beauty > .brand-hero-panel.demo-photo-panel .hero-copy {
+    position: relative !important;
+    inset: auto !important;
+    z-index: 2 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 7px 3px !important;
+    margin: 0 !important;
+    text-align: center !important;
+    gap: 8px !important;
+  }
+  body.arkan-beauty main.auth-container.layout-beauty > .brand-hero-panel .hero-kicker {
+    max-width: 100% !important;
+    padding: 4px 5px !important;
+    font-size: clamp(9px, 2.3vw, 11px) !important;
+    line-height: 1.4 !important;
+  }
+  body.arkan-beauty main.auth-container.layout-beauty > .brand-hero-panel .hero-copy h2 {
+    margin: 0 !important;
+    font-size: clamp(15px, 3.8vw, 20px) !important;
+    line-height: 1.55 !important;
+    overflow-wrap: anywhere !important;
+  }
+  body.arkan-beauty main.auth-container.layout-beauty > .brand-hero-panel .hero-copy p {
+    display: none !important;
+  }
+  body.arkan-beauty main.auth-container.layout-beauty > .brand-hero-panel .beauty-switch-button,
+  body.arkan-beauty main.auth-container.layout-beauty > .brand-hero-panel .hero-copy .beauty-switch-button {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+    max-width: 150px !important;
+    min-width: 0 !important;
+    min-height: 39px !important;
+    padding: 6px 5px !important;
+    font-size: clamp(10px, 2.4vw, 12px) !important;
+    line-height: 1.4 !important;
+    white-space: normal !important;
+  }
+}
+@media (max-width: 390px) {
+  body.arkan-beauty main.auth-container.layout-beauty {
+    width: calc(100vw - 12px) !important;
+    height: 350px !important;
+    min-height: 350px !important;
+    max-height: 350px !important;
+  }
+  body.arkan-beauty main.auth-container.layout-beauty > .glass-card {
+    padding: 10px 8px !important;
+  }
+  body.arkan-beauty main.auth-container.layout-beauty > .brand-hero-panel.demo-photo-panel {
+    padding: 8px 5px !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.arkan-beauty main.auth-container.layout-beauty * {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
+</style>
 </head>
 <body class="arkan-beauty">
 
