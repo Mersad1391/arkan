@@ -628,3 +628,54 @@
     color:#9b8492!important;border-color:#f0e5eb!important;
   }
 }
+
+
+/* High-specificity last-resort overrides: the legacy inline theme blocks above
+   intentionally contained dark card backgrounds and were winning the cascade. */
+@media (max-width:760px) {
+  html, html body.arkan-corporate {
+    min-height:100%!important;
+    background:#f7f6f2!important;
+    color:#263246!important;
+  }
+  html body.arkan-corporate .auth-container.layout-corporate > .glass-card {
+    background:#fff!important;
+    color:#263246!important;
+    border:1px solid #e8e1d3!important;
+    box-shadow:0 16px 42px rgba(42,49,60,.09)!important;
+  }
+  html body.arkan-corporate .auth-container.layout-corporate > .corporate-info-panel {
+    background:linear-gradient(145deg,#fff 0%,#f5f1e8 100%)!important;
+    color:#263246!important;border-color:#e8dfca!important;
+  }
+  html body.arkan-beauty:not(.arkan-forgot-beauty) {
+    background:#fff8fb!important;color:#493541!important;
+  }
+  html body.arkan-beauty:not(.arkan-forgot-beauty) main.auth-container.layout-beauty > .glass-card {
+    background:#fff!important;
+    color:#493541!important;
+    border:1px solid #f0dce6!important;
+    box-shadow:0 16px 42px rgba(128,74,101,.10)!important;
+  }
+  html body.arkan-beauty:not(.arkan-forgot-beauty) main.auth-container.layout-beauty > .glass-card .tab-pills {
+    background:#fff5f9!important;border-color:#f2e1e9!important;
+  }
+  html body.arkan-beauty:not(.arkan-forgot-beauty) main.auth-container.layout-beauty > .glass-card .form-group label,
+  html body.arkan-beauty:not(.arkan-forgot-beauty) main.auth-container.layout-beauty > .glass-card .checkbox-label {
+    color:#715968!important;
+  }
+  html body.arkan-beauty:not(.arkan-forgot-beauty) main.auth-container.layout-beauty > .glass-card .input-wrapper input,
+  html body.arkan-beauty:not(.arkan-forgot-beauty) main.auth-container.layout-beauty > .glass-card .otp-digit-box {
+    background:#fff!important;border-color:#eadde4!important;color:#493541!important;
+  }
+
+  /* HTML hidden is the source of truth for all three authentication panels. */
+  html body.arkan-corporate #formLogin[hidden],
+  html body.arkan-corporate #formOtp[hidden],
+  html body.arkan-corporate #formRegister[hidden],
+  html body.arkan-beauty #formLogin[hidden],
+  html body.arkan-beauty #formOtp[hidden],
+  html body.arkan-beauty #formRegister[hidden] {
+    display:none!important;
+  }
+}
