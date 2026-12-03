@@ -1413,3 +1413,337 @@ body[class*="arkan-"] .btn-submit {
     transition-duration: .01ms !important;
   }
 }
+
+
+/* ==========================================================================
+   ARKAN RESPONSIVE REBUILD — REAL MARKUP TARGETS
+   Applies to all 10 RTL/LTR demo auth screens. The actual hero markup uses
+   .brand-hero-panel; do not require the optional .demo-photo-panel class.
+   ========================================================================== */
+
+body[class*="arkan-"] {
+  min-width: 320px;
+  min-height: 100vh;
+  min-height: 100svh;
+}
+
+body[class*="arkan-"] .auth-container {
+  width: min(100% - 48px, 1180px);
+  margin-inline: auto;
+}
+
+body[class*="arkan-"] .glass-card,
+body[class*="arkan-"] .brand-hero-panel {
+  min-width: 0;
+  max-width: 100%;
+}
+
+body[class*="arkan-"] .brand-hero-panel img,
+body[class*="arkan-"] .brand-hero-panel picture,
+body[class*="arkan-"] .brand-hero-panel svg {
+  max-width: 100%;
+}
+
+body[class*="arkan-"] .tab-pills,
+body[class*="arkan-"] .quick-auth-grid,
+body[class*="arkan-"] .form-options,
+body[class*="arkan-"] .otp-timer-bar {
+  min-width: 0;
+}
+
+body[class*="arkan-"] .tab-pill,
+body[class*="arkan-"] .btn-quick,
+body[class*="arkan-"] .form-options > *,
+body[class*="arkan-"] .otp-timer-bar > * {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 1024px) {
+  body[class*="arkan-"] .top-header {
+    width: min(100% - 48px, 900px) !important;
+    margin-inline: auto !important;
+    padding: 18px 0 12px !important;
+  }
+
+  body[class*="arkan-"] main.auth-container,
+  body[class*="arkan-"] .auth-container[class*="layout-"] {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    align-items: stretch !important;
+    justify-items: stretch !important;
+    width: min(100% - 48px, 680px) !important;
+    max-width: 680px !important;
+    min-height: 0 !important;
+    margin: 12px auto 36px !important;
+    padding: 0 !important;
+    gap: 22px !important;
+  }
+
+  body[class*="arkan-"] main.auth-container > .glass-card,
+  body[class*="arkan-"] .auth-container[class*="layout-"] > .glass-card {
+    order: 1 !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: clamp(24px, 4vw, 38px) !important;
+    border-radius: 24px !important;
+  }
+
+  body[class*="arkan-"] main.auth-container > .brand-hero-panel,
+  body[class*="arkan-"] .auth-container[class*="layout-"] > .brand-hero-panel {
+    order: 2 !important;
+    position: relative !important;
+    inset: auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    width: 100% !important;
+    max-width: none !important;
+    min-height: 230px !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: clamp(24px, 5vw, 42px) !important;
+    overflow: hidden !important;
+    border-radius: 24px !important;
+    text-align: start !important;
+  }
+
+  body[class*="arkan-"] .brand-hero-panel .hero-copy {
+    position: relative !important;
+    inset: auto !important;
+    width: 100% !important;
+    max-width: 620px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  body[class*="arkan-"] .brand-hero-panel .hero-heading,
+  body[class*="arkan-"] .brand-hero-panel .hero-copy h1,
+  body[class*="arkan-"] .brand-hero-panel .hero-copy h2 {
+    font-size: clamp(1.45rem, 4vw, 2.2rem) !important;
+    line-height: 1.55 !important;
+    overflow-wrap: anywhere;
+  }
+
+  body[class*="arkan-"] .brand-hero-panel .hero-copy p {
+    max-width: 58ch;
+    font-size: clamp(.88rem, 2vw, 1rem) !important;
+    line-height: 1.95 !important;
+  }
+
+  body[class*="arkan-"] .brand-hero-panel > img.demo-photo,
+  body[class*="arkan-"] .brand-hero-panel img.demo-photo {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+  }
+
+  body.arkan-saas .auth-container.layout-saas > .brand-hero-panel {
+    display: none !important;
+  }
+}
+
+@media (max-width: 680px) {
+  body[class*="arkan-"] {
+    justify-content: flex-start !important;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  body[class*="arkan-"] .top-header {
+    width: calc(100% - 32px) !important;
+    min-height: 58px;
+    padding: 12px 0 8px !important;
+    gap: 12px !important;
+  }
+
+  body[class*="arkan-"] .brand-link {
+    flex: 1 1 auto;
+    min-width: 0;
+    gap: 9px !important;
+  }
+
+  body[class*="arkan-"] .brand-logo-img {
+    width: 38px !important;
+    height: 38px !important;
+    flex: 0 0 38px !important;
+  }
+
+  body[class*="arkan-"] .brand-title {
+    min-width: 0;
+    font-size: clamp(.9rem, 3.8vw, 1.08rem) !important;
+    line-height: 1.4 !important;
+  }
+
+  body[class*="arkan-"] .btn-admin-link {
+    flex: 0 0 auto;
+    min-height: 40px;
+    padding: 8px 10px !important;
+    font-size: .72rem !important;
+    white-space: nowrap;
+  }
+
+  body[class*="arkan-"] main.auth-container,
+  body[class*="arkan-"] .auth-container[class*="layout-"] {
+    width: calc(100% - 32px) !important;
+    margin: 8px auto 24px !important;
+    gap: 16px !important;
+  }
+
+  body[class*="arkan-"] main.auth-container > .glass-card,
+  body[class*="arkan-"] .auth-container[class*="layout-"] > .glass-card {
+    padding: 22px 18px !important;
+    border-radius: 20px !important;
+  }
+
+  body[class*="arkan-"] .tab-pills {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 4px !important;
+    padding: 4px !important;
+    margin-bottom: 20px !important;
+  }
+
+  body[class*="arkan-"] .tab-pill {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    gap: 3px !important;
+    min-height: 58px !important;
+    padding: 7px 3px !important;
+    font-size: clamp(.65rem, 2.8vw, .76rem) !important;
+    line-height: 1.45 !important;
+    text-align: center !important;
+  }
+
+  body[class*="arkan-"] .tab-pill .material-symbols-outlined {
+    font-size: 18px !important;
+  }
+
+  body[class*="arkan-"] .form-group {
+    margin-bottom: 16px !important;
+  }
+
+  body[class*="arkan-"] .form-group label {
+    font-size: .82rem !important;
+    line-height: 1.7 !important;
+  }
+
+  body[class*="arkan-"] .input-wrapper input,
+  body[class*="arkan-"] .input-wrapper select,
+  body[class*="arkan-"] .input-wrapper textarea {
+    min-height: 50px !important;
+    font-size: 16px !important;
+  }
+
+  body[class*="arkan-"] .btn-submit,
+  body[class*="arkan-"] .btn-quick {
+    min-height: 50px !important;
+    font-size: .84rem !important;
+  }
+
+  body[class*="arkan-"] .form-options {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 10px 14px !important;
+    line-height: 1.7 !important;
+  }
+
+  body[class*="arkan-"] .quick-auth-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+
+  body[class*="arkan-"] .btn-quick {
+    padding: 10px 8px !important;
+    gap: 6px !important;
+    white-space: normal !important;
+  }
+
+  body[class*="arkan-"] .brand-hero-panel {
+    min-height: 190px !important;
+    padding: 22px !important;
+    border-radius: 20px !important;
+  }
+
+  body[class*="arkan-"] .brand-hero-panel .hero-heading,
+  body[class*="arkan-"] .brand-hero-panel .hero-copy h1,
+  body[class*="arkan-"] .brand-hero-panel .hero-copy h2 {
+    font-size: clamp(1.25rem, 6vw, 1.7rem) !important;
+    line-height: 1.55 !important;
+  }
+
+  body[class*="arkan-"] .brand-hero-panel .hero-copy p {
+    font-size: .84rem !important;
+    line-height: 1.9 !important;
+  }
+
+  body[class*="arkan-"] .otp-digits-wrap {
+    display: flex !important;
+    justify-content: center !important;
+    gap: clamp(5px, 2vw, 10px) !important;
+    flex-wrap: nowrap !important;
+  }
+
+  body[class*="arkan-"] .otp-digit-box {
+    width: clamp(38px, 10vw, 46px) !important;
+    height: 48px !important;
+    flex: 0 1 46px !important;
+    font-size: 1.1rem !important;
+  }
+
+  body[class*="arkan-"] .page-footer {
+    padding: 16px 12px !important;
+    font-size: .72rem !important;
+    line-height: 1.8 !important;
+  }
+}
+
+@media (max-width: 390px) {
+  body[class*="arkan-"] .top-header,
+  body[class*="arkan-"] main.auth-container,
+  body[class*="arkan-"] .auth-container[class*="layout-"] {
+    width: calc(100% - 24px) !important;
+  }
+
+  body[class*="arkan-"] .brand-title {
+    font-size: .84rem !important;
+  }
+
+  body[class*="arkan-"] .btn-admin-link {
+    padding: 7px 8px !important;
+    font-size: .66rem !important;
+  }
+
+  body[class*="arkan-"] main.auth-container > .glass-card,
+  body[class*="arkan-"] .auth-container[class*="layout-"] > .glass-card {
+    padding: 18px 13px !important;
+  }
+
+  body[class*="arkan-"] .tab-pill {
+    font-size: .63rem !important;
+  }
+
+  body[class*="arkan-"] .quick-auth-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  body[class*="arkan-"] .form-options {
+    align-items: flex-start !important;
+    flex-direction: column !important;
+  }
+}
+
+@media (max-width: 340px) {
+  body[class*="arkan-"] .btn-admin-link span:not(.material-symbols-outlined) {
+    display: none !important;
+  }
+
+  body[class*="arkan-"] .tab-pill {
+    font-size: .6rem !important;
+  }
+}
