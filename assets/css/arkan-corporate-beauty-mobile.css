@@ -499,3 +499,132 @@
     transition-duration: .01ms !important;
   }
 }
+
+
+/* Final mobile palette + auth visibility correction (2026-12-03).
+   Only affects the mobile auth screens; desktop art direction is preserved. */
+@media (max-width:760px) {
+  /* The active auth mode is controlled by switchAuthMode() via inline display.
+     Never force all three auth panels to display simultaneously. */
+  html body.arkan-corporate #formLogin[style*="display: none"],
+  html body.arkan-corporate #formOtp[style*="display: none"],
+  html body.arkan-corporate #formRegister[style*="display: none"],
+  html body.arkan-beauty:not(.arkan-forgot-beauty) #formLogin[style*="display: none"],
+  html body.arkan-beauty:not(.arkan-forgot-beauty) #formOtp[style*="display: none"],
+  html body.arkan-beauty:not(.arkan-forgot-beauty) #formRegister[style*="display: none"] {
+    display:none!important;
+  }
+
+  /* Corporate / luxury: restore the requested ivory-white and champagne palette. */
+  html body.arkan-corporate {
+    background:#f7f6f2!important;
+    background-image:radial-gradient(ellipse at 50% 0%,#fff 0%,#f7f6f2 72%)!important;
+    color:#263246!important;
+  }
+  html body.arkan-corporate::before { display:none!important; }
+  html body.arkan-corporate .brand-title,
+  html body.arkan-corporate .brand-title span:first-child { color:#263246!important; }
+  html body.arkan-corporate .btn-admin-link {
+    color:#5f6470!important;background:#fff!important;
+    border-color:#e8dfca!important;box-shadow:0 3px 12px rgba(32,40,52,.05)!important;
+  }
+  html body.arkan-corporate .glass-card {
+    background:#fff!important;border:1px solid #e8e1d3!important;
+    box-shadow:0 16px 42px rgba(42,49,60,.09)!important;
+    color:#263246!important;
+  }
+  html body.arkan-corporate .tab-pills {
+    background:#f6f4ef!important;border-color:#e9e3d8!important;
+  }
+  html body.arkan-corporate .tab-pill { color:#687386!important; }
+  html body.arkan-corporate .tab-pill.active {
+    background:linear-gradient(135deg,#b69b68,#dfc99b)!important;
+    color:#fff!important;box-shadow:0 4px 12px rgba(182,155,104,.2)!important;
+  }
+  html body.arkan-corporate .form-group label,
+  html body.arkan-corporate .checkbox-label { color:#586477!important; }
+  html body.arkan-corporate .input-wrapper input,
+  html body.arkan-corporate .otp-digit-box {
+    background:#fff!important;border-color:#dfe3e8!important;color:#263246!important;
+  }
+  html body.arkan-corporate .input-icon-right,
+  html body.arkan-corporate .password-toggle-btn { color:#8791a0!important; }
+  html body.arkan-corporate .forgot-link { color:#9b7d48!important; }
+  html body.arkan-corporate .divider-text span { background:#fff!important;color:#8992a0!important; }
+  html body.arkan-corporate .divider-text::before { background:#e8e9eb!important; }
+  html body.arkan-corporate .btn-quick {
+    color:#344054!important;background:#fff!important;border-color:#e5e0d6!important;
+  }
+  html body.arkan-corporate .brand-hero-panel.corporate-info-panel {
+    color:#263246!important;
+    background:linear-gradient(145deg,#fff 0%,#f5f1e8 100%)!important;
+    border-color:#e8dfca!important;box-shadow:0 14px 36px rgba(42,49,60,.07)!important;
+  }
+  html body.arkan-corporate .brand-hero-panel.corporate-info-panel::before {
+    border-color:rgba(182,155,104,.25)!important;
+  }
+  html body.arkan-corporate .corporate-info-panel .hero-kicker {
+    color:#8c7141!important;background:#f8f3e8!important;border-color:#e9dfc9!important;
+  }
+  html body.arkan-corporate .corporate-info-panel .hero-heading { color:#263246!important; }
+  html body.arkan-corporate .corporate-info-panel .hero-heading span.gradient-txt {
+    background:linear-gradient(120deg,#9b7d48,#c5a96f)!important;
+    -webkit-background-clip:text!important;-webkit-text-fill-color:transparent!important;
+  }
+  html body.arkan-corporate .corporate-info-panel .hero-description,
+  html body.arkan-corporate .corporate-info-panel .feature-pill-text p { color:#687386!important; }
+  html body.arkan-corporate .corporate-info-panel .feature-pill {
+    background:rgba(255,255,255,.82)!important;border-color:#e9e3d8!important;
+  }
+  html body.arkan-corporate .corporate-info-panel .feature-pill-text h4 { color:#344054!important; }
+  html body.arkan-corporate .corporate-info-panel .feature-pill-icon {
+    color:#9b7d48!important;background:#f7f0e2!important;
+  }
+  html body.arkan-corporate .page-footer {
+    color:#8992a0!important;border-color:#e8e9eb!important;
+  }
+
+  /* Beauty: white card and soft blush accents, not a dark/black surface. */
+  html body.arkan-beauty:not(.arkan-forgot-beauty) {
+    background:#fff8fb!important;color:#382b34!important;
+    background-image:radial-gradient(ellipse at 50% 0%,#fff 0%,#fff8fb 76%)!important;
+  }
+  html body.arkan-beauty:not(.arkan-forgot-beauty) .brand-title,
+  html body.arkan-beauty:not(.arkan-forgot-beauty) .brand-title span:first-child {
+    color:#493541!important;
+  }
+  html body.arkan-beauty:not(.arkan-forgot-beauty) .btn-admin-link {
+    color:#765365!important;background:#fff!important;border-color:#f0dce6!important;
+  }
+  html body.arkan-beauty:not(.arkan-forgot-beauty) .glass-card {
+    background:#fff!important;color:#493541!important;
+    border:1px solid #f0dce6!important;
+    box-shadow:0 16px 42px rgba(128,74,101,.10),0 0 24px rgba(214,106,156,.05)!important;
+  }
+  html body.arkan-beauty:not(.arkan-forgot-beauty) .tab-pills {
+    background:#fff5f9!important;border-color:#f2e1e9!important;
+  }
+  html body.arkan-beauty:not(.arkan-forgot-beauty) .tab-pill { color:#8b7180!important; }
+  html body.arkan-beauty:not(.arkan-forgot-beauty) .tab-pill.active {
+    background:linear-gradient(135deg,#d66a9c,#efabc8)!important;color:#fff!important;
+  }
+  html body.arkan-beauty:not(.arkan-forgot-beauty) .form-group label,
+  html body.arkan-beauty:not(.arkan-forgot-beauty) .checkbox-label { color:#715968!important; }
+  html body.arkan-beauty:not(.arkan-forgot-beauty) .input-wrapper input,
+  html body.arkan-beauty:not(.arkan-forgot-beauty) .otp-digit-box {
+    background:#fff!important;border-color:#eadde4!important;color:#493541!important;
+  }
+  html body.arkan-beauty:not(.arkan-forgot-beauty) .input-icon-right,
+  html body.arkan-beauty:not(.arkan-forgot-beauty) .password-toggle-btn { color:#a48697!important; }
+  html body.arkan-beauty:not(.arkan-forgot-beauty) .forgot-link { color:#bd5d8b!important; }
+  html body.arkan-beauty:not(.arkan-forgot-beauty) .divider-text span {
+    background:#fff!important;color:#a18b98!important;
+  }
+  html body.arkan-beauty:not(.arkan-forgot-beauty) .divider-text::before { background:#f0e5eb!important; }
+  html body.arkan-beauty:not(.arkan-forgot-beauty) .btn-quick {
+    color:#765365!important;background:#fff!important;border-color:#f0dce6!important;
+  }
+  html body.arkan-beauty:not(.arkan-forgot-beauty) .page-footer {
+    color:#9b8492!important;border-color:#f0e5eb!important;
+  }
+}
