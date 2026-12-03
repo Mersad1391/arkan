@@ -856,21 +856,27 @@ body.arkan-corporate .page-footer{color:#8293aa!important;border-color:rgba(148,
       const formRegister = document.getElementById('formRegister');
 
       [tabLogin, tabOtp, tabRegister].forEach(t => t.classList.remove('active'));
+      formLogin.hidden = true;
       formLogin.style.display = 'none';
+      formOtp.hidden = true;
       formOtp.style.display = 'none';
+      formRegister.hidden = true;
       formRegister.style.display = 'none';
 
       if (mode === 'login') {
         tabLogin.classList.add('active');
+        formLogin.hidden = false;
         formLogin.style.display = 'block';
       } else if (mode === 'otp') {
         tabOtp.classList.add('active');
+        formOtp.hidden = false;
         formOtp.style.display = 'block';
         document.getElementById('otpStepPhone').style.display = 'block';
         document.getElementById('otpStepVerify').style.display = 'none';
         document.getElementById('otpPhoneInput').focus();
       } else if (mode === 'register') {
         tabRegister.classList.add('active');
+        formRegister.hidden = false;
         formRegister.style.display = 'block';
       }
     }
@@ -987,5 +993,16 @@ body.arkan-corporate .page-footer{color:#8293aa!important;border-color:rgba(148,
   </script>
 
 <script src="../../shared/js/arkan-auth-flow.js"></script>
+<script>
+  // Initial auth state: show password login only; other modes remain truly hidden.
+  (function(){
+    const login=document.getElementById('formLogin');
+    const otp=document.getElementById('formOtp');
+    const register=document.getElementById('formRegister');
+    if(login){login.hidden=false;login.style.display='block';}
+    if(otp){otp.hidden=true;otp.style.display='none';}
+    if(register){register.hidden=true;register.style.display='none';}
+  })();
+ </script>
 </body>
 </html>
