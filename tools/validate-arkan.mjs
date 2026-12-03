@@ -125,8 +125,16 @@ const catalogPath = 'Demo-Showcase/index.html';
 if (!exists(catalogPath)) errors.push('Missing demo catalog.');
 else {
   const catalog = read(catalogPath);
-  const cards = (catalog.match(/class="demo(?:\s|")/g) || []).length;
-  if (cards !== 10) errors.push('Expected 10 catalog demo cards; found ' + cards + '.');
+  // Catalog cards are generated from demoData at runtime, so validate the data
+  // source and renderer instead of looking for static HTML article elements.
+  const dataMatch = catalog.match(/var demoData\s*=\s*\[([\s\S]*?)\n\];/);
+  const demoEntries = dataMatch ? [...dataMatch[1].matchAll(/\{\s*id:'(\d{2})'/g)].map((match) => match[1]) : [];
+  const uniqueDemoEntries = new Set(demoEntries);
+  const rendersDemoCards = /art\.className\s*=\s*['"]demo['"]/.test(catalog) && /grid\.appendChild\(art\)/.test(catalog);
+  if (demoEntries.length !== 10 || uniqueDemoEntries.size !== 10) {
+    errors.push('Expected 10 unique catalog demo data entries; found ' + uniqueDemoEntries.size + '.');
+  }
+  if (!rendersDemoCards) errors.push('Catalog demo card renderer is missing or incomplete.');
   if (!catalog.includes('id="about"') || !catalog.includes('href="#about"')) errors.push('Catalog About section or navigation link is missing.');
 }
 
