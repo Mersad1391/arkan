@@ -1079,3 +1079,70 @@ body.arkan-beauty:not(.arkan-forgot-beauty) .otp-digit-box:focus{
   body.arkan-beauty:not(.arkan-forgot-beauty) .beauty-social-row{gap:7px!important}
   body.arkan-beauty:not(.arkan-forgot-beauty) .beauty-social-row span{width:30px!important;height:30px!important}
 }
+
+
+/* Mobile split layout: keep the blush switch panel beside the form, like desktop. */
+@media(max-width:760px){
+  body.arkan-beauty:not(.arkan-forgot-beauty) .auth-container.layout-beauty{
+    display:flex!important;flex-direction:row!important;align-items:stretch!important;
+    direction:inherit!important;gap:0!important;width:calc(100% - 20px)!important;
+    max-width:560px!important;min-height:0!important;margin:14px auto 22px!important;
+  }
+  body.arkan-beauty:not(.arkan-forgot-beauty) .auth-container.layout-beauty>.glass-card{
+    order:1!important;flex:0 0 64%!important;width:64%!important;max-width:none!important;
+    min-width:0!important;min-height:0!important;margin:0!important;
+    padding:20px 12px!important;box-sizing:border-box!important;border-radius:18px!important;
+  }
+  body.arkan-beauty:not(.arkan-forgot-beauty) .auth-container.layout-beauty>.glass-card>form,
+  body.arkan-beauty:not(.arkan-forgot-beauty) .auth-container.layout-beauty>.glass-card>#formOtp{
+    width:100%!important;max-width:none!important;margin:0!important;min-width:0!important;
+  }
+  body.arkan-beauty:not(.arkan-forgot-beauty) .brand-hero-panel.demo-photo-panel{
+    order:2!important;position:relative!important;inset:auto!important;display:flex!important;
+    flex:0 0 36%!important;width:36%!important;min-width:0!important;max-width:36%!important;
+    height:auto!important;min-height:100%!important;max-height:none!important;
+    margin:0!important;padding:8px 4px!important;box-sizing:border-box!important;
+    transform:none!important;overflow:hidden!important;border-radius:18px!important;
+  }
+  html[dir="rtl"] body.arkan-beauty:not(.arkan-forgot-beauty) .brand-hero-panel.demo-photo-panel{
+    border-radius:0 18px 18px 0!important;
+  }
+  html[dir="ltr"] body.arkan-beauty:not(.arkan-forgot-beauty) .brand-hero-panel.demo-photo-panel{
+    border-radius:18px 0 0 18px!important;
+  }
+  body.arkan-beauty:not(.arkan-forgot-beauty) .brand-hero-panel .hero-copy{
+    position:relative!important;inset:auto!important;display:flex!important;
+    flex-direction:column!important;align-items:center!important;justify-content:center!important;
+    width:100%!important;max-width:100%!important;padding:8px 2px!important;
+    box-sizing:border-box!important;text-align:center!important;gap:5px!important;
+  }
+  body.arkan-beauty:not(.arkan-forgot-beauty) .brand-hero-panel .hero-kicker{
+    font-size:.55rem!important;line-height:1.4!important;padding:4px 5px!important;margin:0 0 3px!important;
+  }
+  body.arkan-beauty:not(.arkan-forgot-beauty) .brand-hero-panel .hero-copy h2{
+    font-size:clamp(.78rem,3.2vw,1.05rem)!important;line-height:1.55!important;
+    margin:0 0 5px!important;overflow-wrap:anywhere!important;
+  }
+  body.arkan-beauty:not(.arkan-forgot-beauty) .brand-hero-panel .hero-copy p{
+    display:none!important;
+  }
+  body.arkan-beauty:not(.arkan-forgot-beauty) .beauty-switch-button{
+    min-width:0!important;width:100%!important;max-width:100%!important;
+    min-height:38px!important;padding:6px 3px!important;font-size:.65rem!important;
+    line-height:1.5!important;white-space:normal!important;
+  }
+}
+@media(max-width:390px){
+  body.arkan-beauty:not(.arkan-forgot-beauty) .auth-container.layout-beauty{width:calc(100% - 14px)!important}
+  body.arkan-beauty:not(.arkan-forgot-beauty) .auth-container.layout-beauty>.glass-card{
+    flex-basis:63%!important;width:63%!important;padding:18px 9px!important;
+  }
+  body.arkan-beauty:not(.arkan-forgot-beauty) .brand-hero-panel.demo-photo-panel{
+    flex-basis:37%!important;width:37%!important;max-width:37%!important;
+  }
+  body.arkan-beauty:not(.arkan-forgot-beauty) .brand-hero-panel .hero-copy h2{font-size:.76rem!important}
+  body.arkan-beauty:not(.arkan-forgot-beauty) .beauty-switch-button{font-size:.61rem!important}
+  body.arkan-beauty:not(.arkan-forgot-beauty) .auth-container.layout-beauty>.glass-card .input-wrapper input{
+    padding:10px 8px!important;font-size:16px!important;
+  }
+}
