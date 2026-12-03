@@ -959,3 +959,45 @@ body.arkan-beauty:not(.arkan-forgot-beauty) .brand-hero-panel.demo-photo-panel{
     border-radius:48px 48px 22px 22px!important;
   }
 }
+
+/* Beauty refinement: round only the edge facing the form and strengthen the pink palette. */
+body.arkan-beauty:not(.arkan-forgot-beauty){
+  --beauty-pink:#ed78a2;
+  --beauty-pink-strong:#d94f83;
+  --beauty-pink-deep:#b9366b;
+  --beauty-blush:#ffeaf2;
+  --beauty-rosewash:#fbd2e1;
+  background:
+    radial-gradient(ellipse at 12% 12%,rgba(244,160,190,.68),transparent 34%),
+    radial-gradient(ellipse at 88% 84%,rgba(249,194,214,.92),transparent 38%),
+    linear-gradient(135deg,#fff3f7 0%,#ffe6ef 52%,#fff7fa 100%)!important;
+}
+body.arkan-beauty:not(.arkan-forgot-beauty) .brand-hero-panel.demo-photo-panel{
+  background:#e85f91!important;
+  background-color:#e85f91!important;
+}
+/* RTL: form is beside the panel's right edge. LTR: form is beside its left edge. */
+html[dir="rtl"] body.arkan-beauty:not(.arkan-forgot-beauty) .brand-hero-panel.demo-photo-panel{
+  border-radius:0 88px 88px 0!important;
+}
+html[dir="ltr"] body.arkan-beauty:not(.arkan-forgot-beauty) .brand-hero-panel.demo-photo-panel{
+  border-radius:88px 0 0 88px!important;
+}
+body.arkan-beauty:not(.arkan-forgot-beauty) .tab-pills{
+  background:#ffe3ed!important;
+  border-color:#f4bfd2!important;
+}
+body.arkan-beauty:not(.arkan-forgot-beauty) .tab-pill.active,
+body.arkan-beauty:not(.arkan-forgot-beauty) .btn-submit{
+  background:linear-gradient(120deg,#ed78a2 0%,#d94f83 100%)!important;
+}
+body.arkan-beauty:not(.arkan-forgot-beauty) .input-wrapper input:focus,
+body.arkan-beauty:not(.arkan-forgot-beauty) .otp-digit-box:focus{
+  border-color:#df6592!important;
+  box-shadow:0 0 0 4px rgba(223,101,146,.2)!important;
+}
+@media(max-width:760px){
+  body.arkan-beauty:not(.arkan-forgot-beauty) .brand-hero-panel.demo-photo-panel{
+    border-radius:0 0 42px 42px!important;
+  }
+}
