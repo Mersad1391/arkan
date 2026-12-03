@@ -14,9 +14,9 @@
       if (!input) return;
       input.removeAttribute('pattern');
       input.maxLength = 16;
-      input.placeholder = document.documentElement.lang === 'fa'
+      input.placeholder = input.dataset.placeholder || (document.documentElement.lang === 'fa'
         ? '+989123456789 یا 09123456789'
-        : '+1 555 123 4567';
+        : '+1 555 123 4567');
     });
   });
   let recoveryStep = 1;
