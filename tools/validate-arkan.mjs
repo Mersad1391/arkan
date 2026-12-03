@@ -77,7 +77,7 @@ for (const language of languages) {
     const indexPath = base + 'index.html';
     if (!exists(indexPath)) continue;
     const html = read(indexPath);
-    const imageFreeDemos = new Set(['03-Corporate', '05-Motion']);
+    const imageFreeDemos = new Set(['03-Corporate', '05-Motion', '10-Beauty']);
     const imageTag = (html.match(/<img class="demo-photo"[^>]*>/) || [])[0] || '';
 
     if (imageFreeDemos.has(demo)) {
