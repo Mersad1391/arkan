@@ -7,7 +7,7 @@ This checklist distinguishes source-level checks from real browser acceptance te
 - [x] Every demo has index, forgot-password, admin, register, verify-otp, and reset-password pages.
 - [x] Shared auth script is referenced by login and recovery pages.
 - [x] Shared admin script is referenced by admin pages.
-- [x] All 10 preview image files exist in the repository.
+- [x] All 10 preview artwork files exist in the repository.
 - [x] Shared stylesheet includes mobile breakpoints and reduced-motion handling.
 
 ## Authentication — source-level
@@ -31,18 +31,17 @@ This checklist distinguishes source-level checks from real browser acceptance te
 ## Visual — source-level
 - [x] All 20 login pages reference shared art-direction CSS.
 - [x] All 20 recovery pages reference shared art-direction CSS.
-- [x] The 14 image-led login pages (7 demos × RTL/LTR) include a hero photograph and matching local SVG fallback.
+- [x] The 14 image-led login pages include a hero image; the Cars demo uses a bundled local automotive image.
 - [x] Corporate, Motion, and Education (6 pages across RTL/LTR) use intentional image-free CSS/animated visual compositions.
-- [x] Hero copy is layered over the image with a dark readability gradient; the old blanket CSS rule that hid all hero children has been removed.
-- [x] Motion login, registration, and OTP use the current planet-and-orbit keyframes; the recovery page retains its separate slow photo rotation. Reduced-motion handling is present.
+- [x] Hero copy is layered over image-led compositions with readability treatment.
+- [x] Motion login, registration, and OTP use the current planet-and-orbit keyframes. Reduced-motion handling is present.
 - [x] Mobile breakpoints and reduced-motion handling exist.
 
 ## Repeatable source validation
 Run the following command from the extracted ARKAN project root (Node.js required):
-```bash
 node tools/validate-arkan.mjs
-```
-The script checks all 20 demo variants, all 120 route files, shared authentication and admin-preview script references, hero image fallbacks, shared stylesheet safeguards, current Motion keyframes/selectors, and catalog structure. It does not replace manual browser testing or verify remote image-host availability.
+
+The script checks all 20 demo variants, all 120 route files, shared authentication and admin-preview script references, hero image references/fallbacks, shared stylesheet safeguards, current Motion keyframes/selectors, and catalog structure. It does not replace manual browser testing or verify remote image-host availability.
 
 ## Manual browser acceptance — NOT EXECUTED
 These checks require a real browser and are not passed by repository inspection:
