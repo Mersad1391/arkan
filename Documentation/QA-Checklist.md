@@ -31,7 +31,7 @@ This checklist distinguishes source-level checks from real browser acceptance te
 ## Visual — source-level
 - [x] All 20 login pages reference shared art-direction CSS.
 - [x] All 20 recovery pages reference shared art-direction CSS.
-- [x] The 14 image-led login pages include a hero image; the Cars demo uses a bundled local automotive image.
+- [ ] The Cars demo hero image exists at assets/images/arkan-car-hero.jpg and loads in both RTL and LTR.
 - [x] Corporate, Motion, and Education (6 pages across RTL/LTR) use intentional image-free CSS/animated visual compositions.
 - [x] Hero copy is layered over image-led compositions with readability treatment.
 - [x] Motion login, registration, and OTP use the current planet-and-orbit keyframes. Reduced-motion handling is present.
