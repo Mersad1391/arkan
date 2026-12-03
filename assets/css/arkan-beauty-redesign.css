@@ -1480,3 +1480,180 @@ body.arkan-beauty:not(.arkan-forgot-beauty) .otp-digit-box:focus{
     padding:12px 6px!important;
   }
 }
+
+
+/* Beauty mobile landscape card v5: reduce the overall card height and keep both columns aligned. */
+@media(max-width:760px){
+  body.arkan-beauty:not(.arkan-forgot-beauty) .auth-container.layout-beauty{
+    display:grid!important;
+    grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr)!important;
+    grid-auto-flow:column!important;
+    align-items:stretch!important;
+    gap:0!important;
+    width:min(680px,calc(100vw - 20px))!important;
+    max-width:680px!important;
+    min-height:340px!important;
+    height:340px!important;
+    margin:12px auto 18px!important;
+    padding:0!important;
+    box-sizing:border-box!important;
+  }
+  body.arkan-beauty:not(.arkan-forgot-beauty) .auth-container.layout-beauty>.glass-card,
+  body.arkan-beauty:not(.arkan-forgot-beauty) .auth-container.layout-beauty>.brand-hero-panel.demo-photo-panel{
+    min-height:340px!important;
+    height:340px!important;
+    max-height:340px!important;
+    box-sizing:border-box!important;
+  }
+  body.arkan-beauty:not(.arkan-forgot-beauty) .auth-container.layout-beauty>.glass-card{
+    grid-column:1!important;
+    width:100%!important;
+    max-width:none!important;
+    min-width:0!important;
+    margin:0!important;
+    padding:12px 10px!important;
+    overflow-y:auto!important;
+    overflow-x:hidden!important;
+    overscroll-behavior:contain;
+    scrollbar-width:thin;
+    border-radius:14px!important;
+  }
+  body.arkan-beauty:not(.arkan-forgot-beauty) .auth-container.layout-beauty>.brand-hero-panel.demo-photo-panel{
+    grid-column:2!important;
+    position:relative!important;
+    inset:auto!important;
+    display:flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+    width:100%!important;
+    max-width:none!important;
+    min-width:0!important;
+    margin:0!important;
+    padding:12px 8px!important;
+    overflow:hidden!important;
+    transform:none!important;
+    border:0!important;
+  }
+  body.arkan-beauty:not(.arkan-forgot-beauty) .auth-container.layout-beauty>.glass-card .tab-pills{
+    display:grid!important;
+    grid-template-columns:repeat(3,minmax(0,1fr))!important;
+    gap:4px!important;
+    margin-bottom:9px!important;
+  }
+  body.arkan-beauty:not(.arkan-forgot-beauty) .auth-container.layout-beauty>.glass-card .tab-pill{
+    min-width:0!important;
+    min-height:34px!important;
+    padding:5px 3px!important;
+    font-size:clamp(.52rem,1.8vw,.68rem)!important;
+    line-height:1.35!important;
+    white-space:normal!important;
+  }
+  body.arkan-beauty:not(.arkan-forgot-beauty) .auth-container.layout-beauty>.glass-card .beauty-form-intro{
+    margin:0 0 8px!important;
+  }
+  body.arkan-beauty:not(.arkan-forgot-beauty) .auth-container.layout-beauty>.glass-card .beauty-form-intro h1{
+    font-size:1.05rem!important;
+    line-height:1.35!important;
+    margin:0!important;
+  }
+  body.arkan-beauty:not(.arkan-forgot-beauty) .auth-container.layout-beauty>.glass-card .beauty-form-intro p,
+  body.arkan-beauty:not(.arkan-forgot-beauty) .auth-container.layout-beauty>.glass-card .beauty-social-row,
+  body.arkan-beauty:not(.arkan-forgot-beauty) .auth-container.layout-beauty>.glass-card .divider-text,
+  body.arkan-beauty:not(.arkan-forgot-beauty) .auth-container.layout-beauty>.glass-card .quick-auth-grid{
+    display:none!important;
+  }
+  body.arkan-beauty:not(.arkan-forgot-beauty) .auth-container.layout-beauty>.glass-card .form-group{
+    margin-bottom:7px!important;
+  }
+  body.arkan-beauty:not(.arkan-forgot-beauty) .auth-container.layout-beauty>.glass-card .form-group label{
+    display:block!important;
+    margin-bottom:4px!important;
+    font-size:.66rem!important;
+    line-height:1.4!important;
+  }
+  body.arkan-beauty:not(.arkan-forgot-beauty) .auth-container.layout-beauty>.glass-card .input-wrapper input{
+    min-height:36px!important;
+    height:36px!important;
+    padding:6px 8px!important;
+    font-size:16px!important;
+  }
+  body.arkan-beauty:not(.arkan-forgot-beauty) .auth-container.layout-beauty>.glass-card .form-options{
+    gap:5px!important;
+    margin:5px 0!important;
+    font-size:.61rem!important;
+    flex-wrap:wrap!important;
+  }
+  body.arkan-beauty:not(.arkan-forgot-beauty) .auth-container.layout-beauty>.glass-card .btn-submit{
+    width:100%!important;
+    min-height:37px!important;
+    margin:6px 0 0!important;
+    padding:7px 5px!important;
+    font-size:.68rem!important;
+  }
+  body.arkan-beauty:not(.arkan-forgot-beauty) .brand-hero-panel.demo-photo-panel .demo-photo{
+    position:absolute!important;
+    inset:0!important;
+    width:100%!important;
+    height:100%!important;
+    min-height:100%!important;
+    object-fit:cover!important;
+  }
+  body.arkan-beauty:not(.arkan-forgot-beauty) .brand-hero-panel .hero-copy{
+    position:relative!important;
+    z-index:2!important;
+    display:flex!important;
+    flex-direction:column!important;
+    align-items:center!important;
+    justify-content:center!important;
+    width:100%!important;
+    max-width:100%!important;
+    padding:8px 3px!important;
+    margin:0!important;
+    text-align:center!important;
+    gap:8px!important;
+  }
+  body.arkan-beauty:not(.arkan-forgot-beauty) .brand-hero-panel .hero-kicker{
+    font-size:clamp(.55rem,1.8vw,.72rem)!important;
+    line-height:1.4!important;
+    padding:4px 5px!important;
+  }
+  body.arkan-beauty:not(.arkan-forgot-beauty) .brand-hero-panel .hero-copy h2{
+    font-size:clamp(.95rem,3.3vw,1.3rem)!important;
+    line-height:1.55!important;
+    margin:0!important;
+    overflow-wrap:anywhere!important;
+  }
+  body.arkan-beauty:not(.arkan-forgot-beauty) .brand-hero-panel .hero-copy p{
+    display:none!important;
+  }
+  body.arkan-beauty:not(.arkan-forgot-beauty) .beauty-switch-button{
+    width:100%!important;
+    max-width:160px!important;
+    min-width:0!important;
+    min-height:38px!important;
+    padding:6px 5px!important;
+    font-size:clamp(.62rem,1.9vw,.76rem)!important;
+    line-height:1.4!important;
+    white-space:normal!important;
+  }
+}
+@media(max-width:390px){
+  body.arkan-beauty:not(.arkan-forgot-beauty) .auth-container.layout-beauty{
+    width:calc(100vw - 12px)!important;
+    grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)!important;
+    min-height:320px!important;
+    height:320px!important;
+  }
+  body.arkan-beauty:not(.arkan-forgot-beauty) .auth-container.layout-beauty>.glass-card,
+  body.arkan-beauty:not(.arkan-forgot-beauty) .auth-container.layout-beauty>.brand-hero-panel.demo-photo-panel{
+    min-height:320px!important;
+    height:320px!important;
+    max-height:320px!important;
+  }
+  body.arkan-beauty:not(.arkan-forgot-beauty) .auth-container.layout-beauty>.glass-card{
+    padding:9px 7px!important;
+  }
+  body.arkan-beauty:not(.arkan-forgot-beauty) .brand-hero-panel.demo-photo-panel{
+    padding:8px 5px!important;
+  }
+}
