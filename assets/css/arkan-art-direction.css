@@ -1747,3 +1747,77 @@ body[class*="arkan-"] .otp-timer-bar > * {
     font-size: .6rem !important;
   }
 }
+
+
+/* ==========================================================================
+   ARKAN MOBILE ART DIRECTION — each demo keeps its own visual identity
+   ========================================================================= */
+@media(max-width:1024px){
+  body[class*="arkan-"] main.auth-container{grid-template-columns:minmax(0,1fr)!important}
+}
+@media(max-width:680px){
+  body[class*="arkan-"] main.auth-container{display:flex!important;flex-direction:column!important;gap:14px!important}
+  body[class*="arkan-"] main.auth-container>.glass-card{order:1!important;position:relative;z-index:2}
+  body[class*="arkan-"] main.auth-container>.brand-hero-panel{order:2!important;position:relative!important;min-height:0!important;height:auto!important;max-height:none!important;overflow:hidden!important}
+  body[class*="arkan-"] .brand-hero-panel .hero-tag{margin-bottom:10px!important}
+  body[class*="arkan-"] .brand-hero-panel .feature-pill{max-width:100%;overflow-wrap:anywhere}
+  body[class*="arkan-"] .brand-hero-panel .hero-copy{max-width:100%!important}
+  body[class*="arkan-"] .brand-hero-panel .demo-photo{display:block!important;width:100%!important;max-width:100%!important;height:150px!important;object-fit:cover!important;border-radius:14px!important}
+  body[class*="arkan-"] .glass-card{box-shadow:0 16px 42px rgba(0,0,0,.24)!important}
+  body[class*="arkan-"] .tab-pills{position:relative}
+  body[class*="arkan-"] .form-group label{letter-spacing:0}
+  body[class*="arkan-"] .input-wrapper input{min-width:0}
+  body[class*="arkan-"] .divider-text{margin-block:16px}
+  body[class*="arkan-"] .page-footer{margin-top:auto}
+  /* Medical: editorial photo banner leads, followed by a clean clinical form. */
+  body.arkan-medical main.auth-container>.brand-hero-panel{order:0!important;min-height:178px!important;padding:18px!important;background:linear-gradient(115deg,rgba(7,48,48,.94),rgba(10,100,86,.74))!important}
+  body.arkan-medical .brand-hero-panel .demo-photo{height:112px!important;object-position:center 38%;margin-bottom:12px}
+  body.arkan-medical main.auth-container>.glass-card{border-top:3px solid var(--primary)!important}
+  /* Creative: keep the form as the focal point; use a compact editorial identity card. */
+  body.arkan-creative main.auth-container>.brand-hero-panel{order:2!important;min-height:148px!important;background:linear-gradient(135deg,#25162d,#50334f)!important;border:1px solid rgba(218,177,201,.32)!important}
+  body.arkan-creative .brand-hero-panel .demo-photo{height:92px!important;filter:saturate(.78)}
+  body.arkan-creative main.auth-container>.glass-card{border-radius:26px 26px 18px 18px!important}
+  /* Corporate: no stock-photo block; a formal compact identity masthead. */
+  body.arkan-corporate main.auth-container>.brand-hero-panel{order:0!important;min-height:112px!important;padding:18px 20px!important;background:linear-gradient(110deg,#0b1b31,#1a3454)!important;border-inline-start:4px solid #b9a477!important}
+  body.arkan-corporate main.auth-container>.brand-hero-panel .hero-heading{font-size:1.18rem!important}
+  body.arkan-corporate main.auth-container>.brand-hero-panel .hero-copy p{display:none!important}
+  /* Commerce: image-led compact storefront header with the form directly beneath. */
+  body.arkan-commerce main.auth-container>.brand-hero-panel{order:0!important;min-height:190px!important;padding:0!important;background:#172033!important}
+  body.arkan-commerce .brand-hero-panel .demo-photo{height:190px!important;position:absolute!important;inset:0!important;opacity:.72;border-radius:0!important}
+  body.arkan-commerce .brand-hero-panel .hero-copy{position:relative!important;z-index:2!important;padding:20px!important;background:linear-gradient(90deg,rgba(7,12,22,.86),rgba(7,12,22,.18))!important}
+  body.arkan-commerce .brand-hero-panel .hero-heading{color:#fff!important}
+  /* Motion: full-bleed atmospheric form, no repeated secondary hero card. */
+  body.arkan-motion main.auth-container{max-width:520px!important}
+  body.arkan-motion main.auth-container>.glass-card{order:0!important;background:rgba(12,15,29,.88)!important;border:1px solid rgba(153,116,255,.32)!important;box-shadow:0 18px 55px rgba(67,45,145,.24)!important}
+  body.arkan-motion .top-header{background:rgba(8,10,20,.48);backdrop-filter:blur(12px)}
+  /* Education: compact course/learning badge above a roomy form. */
+  body.arkan-education main.auth-container>.brand-hero-panel{order:0!important;min-height:126px!important;padding:16px 18px!important;background:linear-gradient(125deg,#30215f,#5946a0)!important}
+  body.arkan-education .brand-hero-panel .demo-photo{width:72px!important;height:72px!important;float:inline-end; margin-inline-start:14px;border-radius:18px!important}
+  body.arkan-education .brand-hero-panel .hero-heading{font-size:1.15rem!important}
+  body.arkan-education .brand-hero-panel .hero-copy p{font-size:.76rem!important}
+  /* Fintech: high-contrast compact account-security banner. */
+  body.arkan-fintech main.auth-container>.brand-hero-panel{order:2!important;min-height:132px!important;padding:17px!important;background:linear-gradient(120deg,#0d241e,#123d31)!important;border-inline-start:3px solid #8be0b9!important}
+  body.arkan-fintech .brand-hero-panel .demo-photo{height:90px!important;object-position:center!important}
+  body.arkan-fintech main.auth-container>.glass-card{border-color:rgba(139,224,185,.3)!important}
+  /* Real estate: cinematic wide property image, then a floating login panel. */
+  body.arkan-estate main.auth-container>.brand-hero-panel{order:0!important;min-height:210px!important;padding:0!important;background:#29231a!important}
+  body.arkan-estate .brand-hero-panel .demo-photo{position:absolute!important;inset:0!important;height:100%!important;opacity:.74;border-radius:0!important}
+  body.arkan-estate .brand-hero-panel .hero-copy{position:relative!important;z-index:2!important;align-self:flex-end!important;padding:20px!important;background:linear-gradient(0deg,rgba(18,15,10,.88),transparent)!important}
+  body.arkan-estate main.auth-container>.glass-card{margin-top:-4px!important;border-color:rgba(196,164,111,.34)!important}
+  /* Cars: sporty compact image ribbon and orange-accented form. */
+  body.arkan-cars main.auth-container>.brand-hero-panel{order:2!important;min-height:160px!important;padding:0!important;background:#151515!important;border:1px solid rgba(255,90,0,.4)!important}
+  body.arkan-cars .brand-hero-panel .demo-photo{height:160px!important;opacity:.68;border-radius:0!important}
+  body.arkan-cars .brand-hero-panel .hero-copy{position:absolute!important;inset:auto 0 0!important;z-index:2;padding:15px!important;background:linear-gradient(0deg,rgba(0,0,0,.9),transparent)!important}
+  body.arkan-cars main.auth-container>.glass-card{border-top:3px solid #ff5a00!important}
+  /* Beauty: light, soft compact brand note instead of a large image panel. */
+  body.arkan-beauty main.auth-container>.brand-hero-panel{order:2!important;min-height:116px!important;padding:17px!important;background:linear-gradient(130deg,#4b263c,#77415e)!important;border:1px solid rgba(244,178,205,.28)!important}
+  body.arkan-beauty .brand-hero-panel .hero-heading{font-size:1.2rem!important}
+  body.arkan-beauty .brand-hero-panel .hero-copy p{font-size:.76rem!important}
+}
+@media(max-width:390px){
+  body[class*="arkan-"] main.auth-container>.glass-card{padding:17px 13px!important}
+  body.arkan-medical .brand-hero-panel .demo-photo{height:92px!important}
+  body.arkan-commerce main.auth-container>.brand-hero-panel{min-height:166px!important}
+  body.arkan-estate main.auth-container>.brand-hero-panel{min-height:178px!important}
+  body.arkan-cars main.auth-container>.brand-hero-panel{min-height:140px!important}
+}
