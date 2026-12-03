@@ -1,3 +1,4 @@
+@import url("./arkan-performance.css");
 /* ARKAN ADMIN — MOBILE-FIRST RESPONSIVE SYSTEM */
 .admin-sidebar{flex:0 0 280px;min-width:0}
 .admin-main{min-width:0;width:calc(100% - 280px);max-width:none}
