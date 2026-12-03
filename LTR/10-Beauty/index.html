@@ -627,6 +627,21 @@
     width:100%!important; padding:20px 15px!important;
   }
 }
+
+/* Restore Beauty auth tabs and let the active mode control form visibility. */
+@media (max-width:760px) {
+  body.arkan-beauty:not(.arkan-forgot-beauty) main.auth-container.layout-beauty > .glass-card > .tab-pills {
+    display:grid!important;
+    grid-template-columns:repeat(3,minmax(0,1fr))!important;
+    visibility:visible!important;
+    opacity:1!important;
+  }
+  body.arkan-beauty:not(.arkan-forgot-beauty) main.auth-container.layout-beauty > .glass-card > #formLogin[style*="display: none"],
+  body.arkan-beauty:not(.arkan-forgot-beauty) main.auth-container.layout-beauty > .glass-card > #formRegister[style*="display: none"],
+  body.arkan-beauty:not(.arkan-forgot-beauty) main.auth-container.layout-beauty > .glass-card > #formOtp[style*="display: none"] {
+    display:none!important;
+  }
+}
 </style>
 </head>
 <body class="arkan-beauty">
