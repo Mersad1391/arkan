@@ -547,27 +547,32 @@
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
 
-    .demo-cover img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      transition: transform 0.45s ease;
+    .demo-cover {
+      height: 230px;
+      background: #eef1f7;
+      isolation: isolate;
     }
 
-    .demo:hover .demo-cover img {
-      transform: scale(1.06);
+    .demo-cover iframe {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 1440px;
+      height: 880px;
+      border: 0;
+      background: #ffffff;
+      transform: scale(0.265);
+      transform-origin: top right;
+      pointer-events: none;
     }
 
     .demo-cover::after {
       content: "";
       position: absolute;
-      top: 0;
-      right: 0;
-      bottom: 0;
-      left: 0;
-      background: linear-gradient(180deg, rgba(6, 10, 20, 0.1) 35%, rgba(6, 10, 20, 0.78) 100%);
+      inset: 0;
+      background: linear-gradient(180deg, rgba(6, 10, 20, 0.02) 55%, rgba(6, 10, 20, 0.18) 100%);
       pointer-events: none;
+      z-index: 1;
     }
 
     .cover-num {
@@ -834,6 +839,8 @@
       .trust-item { justify-content: flex-start; }
       .feature-grid { grid-template-columns: 1fr; }
       .search-box { width: 100%; }
+      .demo-cover { height: 225px; }
+      .demo-cover iframe { transform: scale(0.25); }
     }
   </style>
 </head>
@@ -933,7 +940,7 @@
         <!-- 01 -->
         <article class="demo" data-category="business" data-search="پزشکی سلامت کلینیک دکتر medical">
           <a class="demo-cover" href="../RTL/01-Medical/index.html">
-            <img src="previews/medical.jpg" alt="دموی پزشکی">
+            <iframe src="../RTL/01-Medical/index.html" title="پیش‌نمایش فرم ورود و ثبت‌نام پزشکی" loading="lazy" tabindex="-1"></iframe>
             <span class="cover-num">۰۱</span>
             <span class="cover-mode">تم روشن · کلینیکی</span>
           </a>
@@ -954,7 +961,7 @@
         <!-- 02 -->
         <article class="demo" data-category="technology" data-search="خلاقانه شیشه ای گلس کریتیو creative">
           <a class="demo-cover" href="../RTL/02-Creative/index.html">
-            <img src="previews/creative.jpg" alt="دموی خلاقانه">
+            <iframe src="../RTL/02-Creative/index.html" title="پیش‌نمایش فرم ورود و ثبت‌نام خلاقانه" loading="lazy" tabindex="-1"></iframe>
             <span class="cover-num">۰۲</span>
             <span class="cover-mode">تم تیره · گلس‌مورفیسم</span>
           </a>
@@ -975,7 +982,7 @@
         <!-- 03 -->
         <article class="demo" data-category="business" data-search="شرکتی رسمی سازمان corporate">
           <a class="demo-cover" href="../RTL/03-Corporate/index.html">
-            <img src="previews/corporate.jpg" alt="دموی شرکتی">
+            <iframe src="../RTL/03-Corporate/index.html" title="پیش‌نمایش فرم ورود و ثبت‌نام شرکتی" loading="lazy" tabindex="-1"></iframe>
             <span class="cover-num">۰۳</span>
             <span class="cover-mode">تم روشن · رسمی</span>
           </a>
@@ -996,7 +1003,7 @@
         <!-- 04 -->
         <article class="demo" data-category="lifestyle" data-search="فروشگاهی تجارت آنلاین خرید shop ecommerce">
           <a class="demo-cover" href="../RTL/04-E-Commerce/index.html">
-            <img src="previews/ecommerce.jpg" alt="دموی فروشگاهی">
+            <iframe src="../RTL/04-E-Commerce/index.html" title="پیش‌نمایش فرم ورود و ثبت‌نام فروشگاهی" loading="lazy" tabindex="-1"></iframe>
             <span class="cover-num">۰۴</span>
             <span class="cover-mode">تم روشن · گرم</span>
           </a>
@@ -1017,7 +1024,7 @@
         <!-- 05 -->
         <article class="demo" data-category="technology" data-search="موشن انیمیشن پویا motion">
           <a class="demo-cover" href="../RTL/05-Motion/index.html">
-            <img src="previews/motion.jpg" alt="دموی موشن">
+            <iframe src="../RTL/05-Motion/index.html" title="پیش‌نمایش فرم ورود و ثبت‌نام انیمیشنی" loading="lazy" tabindex="-1"></iframe>
             <span class="cover-num">۰۵</span>
             <span class="cover-mode">تم تیره · انیمیشنی</span>
           </a>
@@ -1038,7 +1045,7 @@
         <!-- 06 -->
         <article class="demo" data-category="business" data-search="آموزش دانشگاه مدرسه دوره education">
           <a class="demo-cover" href="../RTL/06-Education/index.html">
-            <img src="previews/education.jpg" alt="دموی آموزشی">
+            <iframe src="../RTL/06-Education/index.html" title="پیش‌نمایش فرم ورود و ثبت‌نام آموزشی" loading="lazy" tabindex="-1"></iframe>
             <span class="cover-num">۰۶</span>
             <span class="cover-mode">تم روشن · آکادمیک</span>
           </a>
@@ -1059,7 +1066,7 @@
         <!-- 07 -->
         <article class="demo" data-category="technology" data-search="فین تک مالی بانک پرداخت fintech">
           <a class="demo-cover" href="../RTL/07-Fintech/index.html">
-            <img src="previews/fintech.jpg" alt="دموی فین‌تک">
+            <iframe src="../RTL/07-Fintech/index.html" title="پیش‌نمایش فرم ورود و ثبت‌نام مالی" loading="lazy" tabindex="-1"></iframe>
             <span class="cover-num">۰۷</span>
             <span class="cover-mode">تم تیره · ترمینال</span>
           </a>
@@ -1080,7 +1087,7 @@
         <!-- 08 -->
         <article class="demo" data-category="business" data-search="املاک مستغلات خانه معماری real estate">
           <a class="demo-cover" href="../RTL/08-Real-Estate/index.html">
-            <img src="previews/real-estate.jpg" alt="دموی املاک">
+            <iframe src="../RTL/08-Real-Estate/index.html" title="پیش‌نمایش فرم ورود و ثبت‌نام املاک" loading="lazy" tabindex="-1"></iframe>
             <span class="cover-num">۰۸</span>
             <span class="cover-mode">تم تیره · لوکس</span>
           </a>
@@ -1101,7 +1108,7 @@
         <!-- 09 -->
         <article class="demo" data-category="technology" data-search="نرم افزار سامانه ابری سرویس آنلاین مدیریت SaaS software platform">
           <a class="demo-cover" href="../RTL/09-SaaS/index.html">
-            <img src="../assets/images/demos/saas.svg" alt="دموی نرم‌افزار و سرویس ابری">
+            <iframe src="../RTL/09-SaaS/index.html" title="پیش‌نمایش فرم ورود و ثبت‌نام نرم‌افزار" loading="lazy" tabindex="-1"></iframe>
             <span class="cover-num">۰۹</span>
             <span class="cover-mode">تم تیره · نرم‌افزاری</span>
           </a>
@@ -1121,7 +1128,7 @@
         <!-- 10 -->
         <article class="demo" data-category="lifestyle" data-search="زیبایی لوکس آرایشی مراقبت پوست beauty">
           <a class="demo-cover" href="../RTL/10-Beauty/index.html">
-            <img src="../assets/images/demos/beauty.svg" alt="دموی زیبایی">
+            <iframe src="../RTL/10-Beauty/index.html" title="پیش‌نمایش فرم ورود و ثبت‌نام زیبایی" loading="lazy" tabindex="-1"></iframe>
             <span class="cover-num">۱۰</span>
             <span class="cover-mode">تم روشن · ظریف</span>
           </a>
