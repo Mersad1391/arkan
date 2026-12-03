@@ -46,10 +46,10 @@ body.arkan-cars .brand-hero-panel.demo-photo-panel{
 body.arkan-cars .brand-hero-panel.demo-photo-panel>.demo-photo{
   position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
   min-height:100%!important;object-fit:cover!important;object-position:center!important;
-  opacity:.72;z-index:-2!important;filter:saturate(1.12) contrast(1.08);
+  opacity:1;z-index:0!important;filter:saturate(1.12) contrast(1.08);
 }
 body.arkan-cars .brand-hero-panel.demo-photo-panel:before{
-  content:"";position:absolute;inset:0;z-index:-1;
+  content:"";position:absolute;inset:0;z-index:1;
   background:linear-gradient(180deg,rgba(0,0,0,.32),rgba(0,0,0,.52) 48%,rgba(0,0,0,.92))!important;
 }
 body.arkan-cars .brand-hero-panel .hero-copy{
