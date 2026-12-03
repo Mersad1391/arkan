@@ -1185,3 +1185,231 @@ body.arkan-forgot-beauty .demo-photo-art { background-image: url("../images/demo
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ==========================================================================
+   ARKAN MOBILE QUALITY & FIRST-PAINT PATCH
+   Shared by the RTL/LTR authentication and recovery layouts.
+   Keeps each demo's art direction while preventing mobile overflow and
+   reducing expensive visual effects on constrained devices.
+   ========================================================================== */
+
+/* Use an immediate Persian-capable fallback while the remote font is loading. */
+html,
+body[class*="arkan-"],
+body[class*="arkan-"] button,
+body[class*="arkan-"] input,
+body[class*="arkan-"] select,
+body[class*="arkan-"] textarea {
+  font-family: "Vazirmatn", Tahoma, Arial, sans-serif;
+  font-synthesis: none;
+  text-size-adjust: 100%;
+  -webkit-text-size-adjust: 100%;
+}
+
+body[class*="arkan-"] {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+body[class*="arkan-"] *,
+body[class*="arkan-"] *::before,
+body[class*="arkan-"] *::after {
+  min-width: 0;
+}
+
+body[class*="arkan-"] img,
+body[class*="arkan-"] video,
+body[class*="arkan-"] svg {
+  max-width: 100%;
+}
+
+body[class*="arkan-"] input,
+body[class*="arkan-"] textarea,
+body[class*="arkan-"] select {
+  max-width: 100%;
+  font: inherit;
+}
+
+body[class*="arkan-"] input[type="email"],
+body[class*="arkan-"] input[type="tel"],
+body[class*="arkan-"] input[type="url"],
+body[class*="arkan-"] input[type="password"],
+body[class*="arkan-"] input[inputmode="numeric"],
+body[class*="arkan-"] .otp-digit-box {
+  direction: ltr;
+  text-align: left;
+  unicode-bidi: plaintext;
+}
+
+body[class*="arkan-"] .brand-title,
+body[class*="arkan-"] .brand-title span,
+body[class*="arkan-"] .btn-admin-link,
+body[class*="arkan-"] .tab-pill,
+body[class*="arkan-"] .btn-submit {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 960px) {
+  body[class*="arkan-"] {
+    min-height: 100svh;
+    min-height: 100dvh;
+    justify-content: flex-start;
+  }
+
+  body[class*="arkan-"] .top-header {
+    width: calc(100% - 32px) !important;
+    max-width: 720px !important;
+    padding: 14px 0 8px !important;
+    gap: 10px !important;
+  }
+
+  body[class*="arkan-"] .auth-container,
+  body[class*="arkan-"] .auth-container[class*="layout-"] {
+    width: calc(100% - 32px) !important;
+    max-width: 600px !important;
+    margin: 8px auto 28px !important;
+    padding: 8px 0 24px !important;
+    gap: 16px !important;
+  }
+
+  body[class*="arkan-"] .auth-container > .glass-card,
+  body[class*="arkan-"] .auth-container[class*="layout-"] > .glass-card {
+    width: 100% !important;
+    max-width: 600px !important;
+    padding: clamp(20px, 4vw, 30px) !important;
+  }
+
+  body[class*="arkan-"] .auth-container > .brand-hero-panel.demo-photo-panel,
+  body[class*="arkan-"] .auth-container[class*="layout-"] > .brand-hero-panel.demo-photo-panel {
+    width: 100% !important;
+    max-width: 600px !important;
+    height: clamp(180px, 34vw, 250px) !important;
+    min-height: 180px !important;
+  }
+
+  /* Avoid costly backdrop filters on touch devices. */
+  body[class*="arkan-"] .glass-card,
+  body[class*="arkan-"] .brand-hero-panel,
+  body[class*="arkan-"] .btn-admin-link {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+}
+
+@media (max-width: 600px) {
+  body[class*="arkan-"] .top-header {
+    width: calc(100% - 24px) !important;
+    padding-top: 12px !important;
+  }
+
+  body[class*="arkan-"] .brand-link {
+    gap: 8px !important;
+    min-width: 0;
+  }
+
+  body[class*="arkan-"] .brand-logo-img {
+    width: 36px !important;
+    height: 36px !important;
+    flex: 0 0 36px;
+  }
+
+  body[class*="arkan-"] .brand-title {
+    font-size: .96rem !important;
+    gap: 5px !important;
+  }
+
+  body[class*="arkan-"] .btn-admin-link {
+    padding: 8px 10px !important;
+    font-size: .72rem !important;
+    white-space: nowrap;
+  }
+
+  body[class*="arkan-"] .auth-container,
+  body[class*="arkan-"] .auth-container[class*="layout-"] {
+    width: calc(100% - 24px) !important;
+    margin: 6px auto 20px !important;
+    gap: 12px !important;
+  }
+
+  body[class*="arkan-"] .auth-container > .glass-card,
+  body[class*="arkan-"] .auth-container[class*="layout-"] > .glass-card {
+    padding: 22px 16px !important;
+    border-radius: 18px !important;
+  }
+
+  body[class*="arkan-"] .tab-pills {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 3px !important;
+  }
+
+  body[class*="arkan-"] .tab-pill {
+    min-height: 42px;
+    padding: 8px 3px !important;
+    font-size: clamp(.66rem, 2.8vw, .76rem) !important;
+    line-height: 1.5;
+  }
+
+  body[class*="arkan-"] .form-group {
+    margin-bottom: 14px !important;
+  }
+
+  body[class*="arkan-"] .input-wrapper input,
+  body[class*="arkan-"] .btn-submit,
+  body[class*="arkan-"] .input-wrapper select {
+    min-height: 48px;
+  }
+
+  body[class*="arkan-"] .auth-container > .brand-hero-panel.demo-photo-panel {
+    height: 190px !important;
+    min-height: 190px !important;
+    border-radius: 16px !important;
+  }
+
+  body[class*="arkan-"] .auth-container > .brand-hero-panel > .hero-copy {
+    padding: 14px !important;
+  }
+
+  body[class*="arkan-"] .hero-copy h1,
+  body[class*="arkan-"] .hero-copy h2 {
+    font-size: clamp(1.05rem, 5vw, 1.4rem) !important;
+    line-height: 1.5 !important;
+  }
+
+  body[class*="arkan-"] .hero-copy p {
+    font-size: .78rem !important;
+    line-height: 1.8 !important;
+  }
+}
+
+@media (max-width: 380px) {
+  body[class*="arkan-"] .brand-title {
+    font-size: .86rem !important;
+  }
+
+  body[class*="arkan-"] .btn-admin-link {
+    padding: 7px 8px !important;
+    font-size: .68rem !important;
+  }
+
+  body[class*="arkan-"] .auth-container > .glass-card {
+    padding: 18px 13px !important;
+  }
+
+  body[class*="arkan-"] .otp-digit-box {
+    width: min(38px, 10vw) !important;
+    height: 44px !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body[class*="arkan-"] *,
+  body[class*="arkan-"] *::before,
+  body[class*="arkan-"] *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
