@@ -7,6 +7,18 @@
 (() => {
   const DEMO_OTP = '12345';
   const OTP_LENGTH = 5;
+  const isValidMobileNumber = value => /^(?:09\\d{9}|[1-9]\\d{7,14})$/.test(value);
+  document.addEventListener('DOMContentLoaded', () => {
+    ['regPhone', 'otpPhoneInput'].forEach(id => {
+      const input = document.getElementById(id);
+      if (!input) return;
+      input.removeAttribute('pattern');
+      input.maxLength = 16;
+      input.placeholder = document.documentElement.lang === 'fa'
+        ? '+989123456789 یا 09123456789'
+        : '+1 555 123 4567';
+    });
+  });
   let recoveryStep = 1;
   let recoveryEmail = '';
   let authPurpose = 'login';
@@ -139,7 +151,7 @@
         const validPhone = /^09\d{9}$/.test(regPhone.value);
         regPhone.setCustomValidity(validPhone ? '' : (document.documentElement.lang === 'fa'
           ? 'شماره همراه باید با ۰۹ شروع شود و ۱۱ رقم داشته باشد.'
-          : 'Enter an 11-digit mobile number starting with 09.'));
+          : 'Enter a valid mobile number (8–15 digits, including country code).'));
       }
       if (!form.reportValidity()) return;
       authPurpose = 'register';
@@ -158,7 +170,7 @@
       if (phoneInput) phoneInput.value = normalizeDigits(phoneInput.value).replace(/\D/g, '');
       if (phoneInput) phoneInput.setCustomValidity(/^09\d{9}$/.test(phoneInput.value) ? '' : (document.documentElement.lang === 'fa'
         ? 'شماره همراه معتبر وارد کنید.'
-        : 'Enter a valid 11-digit mobile number.'));
+        : 'Enter a valid mobile number (8–15 digits, including country code).'));
       if (!form.reportValidity()) return;
       const phone = phoneInput?.value.trim() || '';
       const shownPhone = document.getElementById('displayOtpPhone');
