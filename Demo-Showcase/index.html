@@ -1104,7 +1104,8 @@ var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
    ============================================================ */
 var grid = $('#demoGrid');
 demoData.forEach(function(d){
-  d.preview = previewImages[d.id];\n  var art = document.createElement('article');
+  d.preview = previewImages[d.id];
+  var art = document.createElement('article');
   art.className = 'demo';
   art.setAttribute('data-category', d.cat);
   art.setAttribute('data-search', d.search);
