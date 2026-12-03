@@ -1,11 +1,11 @@
 /* ARKAN mobile composition — consistent vertical rhythm across RTL/LTR demos.
    Loaded last by each auth page so legacy per-demo media queries cannot fight the layout. */
 @media (max-width: 760px) {
-  html body[class*="arkan-"] {
+  html body[class*="arkan-"]:not(.arkan-education) {
     min-height: 100svh !important;
   }
 
-  html body[class*="arkan-"] .top-header {
+  html body[class*="arkan-"]:not(.arkan-education) .top-header {
     flex: 0 0 auto !important;
     width: calc(100% - 28px) !important;
     max-width: 600px !important;
@@ -13,7 +13,7 @@
     padding: 12px 0 8px !important;
   }
 
-  html body[class*="arkan-"] main.auth-container {
+  html body[class*="arkan-"]:not(.arkan-education) main.auth-container {
     display: flex !important;
     flex-direction: column !important;
     align-items: stretch !important;
@@ -27,7 +27,7 @@
   }
 
   /* Same reading order on mobile: visual/brand panel first, auth form second. */
-  html body[class*="arkan-"] main.auth-container > .brand-hero-panel {
+  html body[class*="arkan-"]:not(.arkan-education) main.auth-container > .brand-hero-panel {
     order: 0 !important;
     position: relative !important;
     inset: auto !important;
@@ -44,7 +44,7 @@
     overflow: hidden !important;
   }
 
-  html body[class*="arkan-"] main.auth-container > .glass-card {
+  html body[class*="arkan-"]:not(.arkan-education) main.auth-container > .glass-card {
     order: 1 !important;
     position: relative !important;
     inset: auto !important;
@@ -60,7 +60,7 @@
   }
 
   /* Photo panels have a predictable crop and no accidental tall image flow. */
-  html body[class*="arkan-"] main.auth-container > .brand-hero-panel.demo-photo-panel {
+  html body[class*="arkan-"]:not(.arkan-education) main.auth-container > .brand-hero-panel.demo-photo-panel {
     display: block !important;
     height: clamp(184px, 43vw, 236px) !important;
     min-height: clamp(184px, 43vw, 236px) !important;
@@ -68,7 +68,7 @@
     isolation: isolate !important;
   }
 
-  html body[class*="arkan-"] .brand-hero-panel.demo-photo-panel > img.demo-photo {
+  html body[class*="arkan-"]:not(.arkan-education) .brand-hero-panel.demo-photo-panel > img.demo-photo {
     display: block !important;
     position: absolute !important;
     inset: 0 !important;
@@ -83,8 +83,8 @@
     border-radius: inherit !important;
   }
 
-  html body[class*="arkan-"] .brand-hero-panel.demo-photo-panel > .hero-copy,
-  html body[class*="arkan-"] .brand-hero-panel.demo-photo-panel .hero-copy {
+  html body[class*="arkan-"]:not(.arkan-education) .brand-hero-panel.demo-photo-panel > .hero-copy,
+  html body[class*="arkan-"]:not(.arkan-education) .brand-hero-panel.demo-photo-panel .hero-copy {
     position: absolute !important;
     inset: auto 0 0 !important;
     z-index: 2 !important;
@@ -95,15 +95,15 @@
     background: linear-gradient(0deg, rgba(7, 10, 20, .84), rgba(7, 10, 20, 0)) !important;
   }
 
-  html body[class*="arkan-"] .brand-hero-panel.demo-photo-panel .hero-copy h1,
-  html body[class*="arkan-"] .brand-hero-panel.demo-photo-panel .hero-copy h2,
-  html body[class*="arkan-"] .brand-hero-panel.demo-photo-panel .hero-heading {
+  html body[class*="arkan-"]:not(.arkan-education) .brand-hero-panel.demo-photo-panel .hero-copy h1,
+  html body[class*="arkan-"]:not(.arkan-education) .brand-hero-panel.demo-photo-panel .hero-copy h2,
+  html body[class*="arkan-"]:not(.arkan-education) .brand-hero-panel.demo-photo-panel .hero-heading {
     font-size: clamp(1.05rem, 4.4vw, 1.45rem) !important;
     line-height: 1.5 !important;
     margin-bottom: 4px !important;
   }
 
-  html body[class*="arkan-"] .brand-hero-panel.demo-photo-panel .hero-copy p {
+  html body[class*="arkan-"]:not(.arkan-education) .brand-hero-panel.demo-photo-panel .hero-copy p {
     font-size: .78rem !important;
     line-height: 1.7 !important;
     margin: 0 !important;
@@ -130,31 +130,38 @@
     margin-inline: auto !important;
   }
 
-  html body[class*="arkan-"] .page-footer {
+  html body[class*="arkan-"]:not(.arkan-education) .page-footer {
     margin-top: auto !important;
   }
 }
 
 @media (max-width: 420px) {
-  html body[class*="arkan-"] main.auth-container {
+  html body[class*="arkan-"]:not(.arkan-education) main.auth-container {
     width: calc(100% - 22px) !important;
     gap: 12px !important;
     margin-top: 6px !important;
   }
 
-  html body[class*="arkan-"] main.auth-container > .brand-hero-panel.demo-photo-panel {
+  html body[class*="arkan-"]:not(.arkan-education) main.auth-container > .brand-hero-panel.demo-photo-panel {
     height: 190px !important;
     min-height: 190px !important;
     border-radius: 16px !important;
   }
 
-  html body[class*="arkan-"] main.auth-container > .glass-card {
+  html body[class*="arkan-"]:not(.arkan-education) main.auth-container > .glass-card {
     border-radius: 18px !important;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html body[class*="arkan-"] main.auth-container > .brand-hero-panel.demo-photo-panel > img.demo-photo {
+  html body[class*="arkan-"]:not(.arkan-education) main.auth-container > .brand-hero-panel.demo-photo-panel > img.demo-photo {
     animation: none !important;
+  }
+}
+
+/* Preserve Creative's designed full-panel background instead of revealing its decorative fallback image. */
+@media (max-width: 760px) {
+  html body.arkan-creative main.auth-container > .brand-hero-panel.demo-photo-panel > img.demo-photo {
+    display: none !important;
   }
 }
