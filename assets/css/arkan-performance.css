@@ -1,0 +1,138 @@
+/* ARKAN shared performance + responsive safety layer.
+   Imported by the auth, recovery and admin style systems. Demo-specific art direction remains authoritative. */
+:root {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  font-synthesis: none;
+}
+html {
+  max-width: 100%;
+  overflow-x: clip;
+  scroll-padding-top: 1rem;
+}
+body[class*="arkan-"] {
+  min-width: 320px;
+  max-width: 100%;
+  overflow-x: clip;
+}
+body[class*="arkan-"] *,
+body[class*="arkan-"] *::before,
+body[class*="arkan-"] *::after {
+  box-sizing: border-box;
+}
+body[class*="arkan-"] img,
+body[class*="arkan-"] video,
+body[class*="arkan-"] canvas,
+body[class*="arkan-"] svg {
+  max-width: 100%;
+}
+body[class*="arkan-"] input,
+body[class*="arkan-"] select,
+body[class*="arkan-"] textarea,
+body[class*="arkan-"] button {
+  max-width: 100%;
+  font: inherit;
+}
+body[class*="arkan-"] input,
+body[class*="arkan-"] select,
+body[class*="arkan-"] textarea {
+  min-width: 0;
+}
+body[class*="arkan-"] :where(.top-header,.topbar,.header,.auth-container,.glass-card,.brand-hero-panel,.form-container,.content,.frame,.layout) {
+  min-width: 0;
+  max-width: 100%;
+}
+body[class*="arkan-"] :where(p,h1,h2,h3,h4,label,a,button,span,small) {
+  overflow-wrap: anywhere;
+}
+body[class*="arkan-"] :where(button,a,input,select,textarea,[tabindex]):focus-visible {
+  outline-offset: 3px;
+}
+@media (max-width: 1100px) {
+  body[class*="arkan-"] .auth-container {
+    width: min(100% - 36px, 1000px);
+    max-width: calc(100vw - 36px);
+    margin-inline: auto;
+    gap: clamp(14px, 2.5vw, 26px);
+  }
+  body[class*="arkan-"] .top-header {
+    max-width: 100%;
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 760px) {
+  body[class*="arkan-"] {
+    min-height: 100svh;
+  }
+  body[class*="arkan-"] .top-header {
+    width: 100%;
+    gap: 10px;
+    padding-inline: max(14px, env(safe-area-inset-left));
+  }
+  body[class*="arkan-"] .auth-container {
+    width: calc(100% - 28px);
+    max-width: 560px;
+    min-width: 0;
+    margin-inline: auto;
+    gap: 14px;
+  }
+  body[class*="arkan-"] .glass-card,
+  body[class*="arkan-"] .brand-hero-panel {
+    min-width: 0;
+    max-width: 100%;
+  }
+  body[class*="arkan-"] .glass-card {
+    width: 100%;
+  }
+  body[class*="arkan-"] :where(.form-group,.input-group,.field,.form-row) {
+    min-width: 0;
+    max-width: 100%;
+  }
+  body[class*="arkan-"] :where(input,select,textarea) {
+    width: 100%;
+    min-height: 44px;
+  }
+  body[class*="arkan-"] :where(.btn,.btn-submit,.btn-primary,.submit-btn,button[type="submit"]) {
+    min-height: 44px;
+    touch-action: manipulation;
+  }
+  body[class*="arkan-"] :where(.toast,.toast-box,.notification) {
+    max-width: calc(100vw - 24px);
+    inset-inline: 12px;
+  }
+}
+@media (max-width: 420px) {
+  body[class*="arkan-"] .auth-container {
+    width: calc(100% - 22px);
+  }
+  body[class*="arkan-"] .glass-card {
+    padding-inline: clamp(12px, 4vw, 20px);
+  }
+  body[class*="arkan-"] :where(.tab-pills,.tabs) {
+    min-width: 0;
+    max-width: 100%;
+  }
+}
+@media (hover: none) and (pointer: coarse) {
+  body[class*="arkan-"] :where(.glass-card,.brand-hero-panel,.panel-box,.stat-card) {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+  body[class*="arkan-"] :where(a,button,.nav-item,.palette-circle) {
+    -webkit-tap-highlight-color: transparent;
+  }
+  body[class*="arkan-"] :where(a:hover,button:hover,.nav-item:hover) {
+    transform: none !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html:focus-within { scroll-behavior: auto; }
+  body[class*="arkan-"] *,
+  body[class*="arkan-"] *::before,
+  body[class*="arkan-"] *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+}
