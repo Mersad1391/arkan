@@ -7,6 +7,49 @@
 (() => {
   const storageKey = 'arkan-admin-preview:' + location.pathname;
 
+  // Responsive layout shared by all RTL/LTR admin preview pages.
+  function installResponsiveAdminLayout() {
+    if (document.getElementById('arkan-admin-responsive-style')) return;
+    const style = document.createElement('style');
+    style.id = 'arkan-admin-responsive-style';
+    style.textContent = `
+      @media (max-width: 900px) {
+        body { min-width: 0; }
+        .admin-sidebar { width: 220px; min-width: 220px; flex: 0 0 220px; padding: 18px 12px; }
+        .admin-main { min-width: 0; max-width: calc(100vw - 220px); padding: 22px 18px; }
+        .admin-main table { display: block; max-width: 100%; overflow-x: auto; }
+      }
+      @media (max-width: 680px) {
+        body { display: flex; flex-direction: column; min-width: 0; }
+        .admin-sidebar {
+          width: 100%; min-width: 0; height: auto; min-height: 0;
+          flex: 0 0 auto; position: relative; top: auto; padding: 14px;
+          gap: 12px;
+        }
+        .admin-sidebar > div:first-child { min-width: 0; }
+        .admin-sidebar .brand-box { padding-bottom: 12px; }
+        .admin-sidebar .nav-menu {
+          display: flex; flex-wrap: nowrap; gap: 8px; overflow-x: auto;
+          padding: 10px 0 4px; scrollbar-width: thin;
+        }
+        .admin-sidebar .nav-label { display: none; }
+        .admin-sidebar .nav-item { flex: 0 0 auto; white-space: nowrap; padding: 9px 11px; }
+        .admin-main { width: 100%; min-width: 0; max-width: 100%; padding: 18px 12px; overflow-x: auto; }
+        .admin-main table { min-width: 620px; }
+        .admin-main .stats-grid, .admin-main .stat-grid, .admin-main .overview-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+      @media (max-width: 380px) {
+        .admin-main .stats-grid, .admin-main .stat-grid, .admin-main .overview-grid {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+    `;
+    document.head.appendChild(style);
+  }
+  installResponsiveAdminLayout();
+
   function notify(title, description, isError = false) {
     const box = document.getElementById('adminToast');
     if (box) {
