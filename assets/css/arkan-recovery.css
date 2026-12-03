@@ -1,3 +1,4 @@
+@import url("./arkan-performance.css");
 /* ARKAN shared password-recovery page polish. Keeps each demo's own palette. */
 body[class*="arkan-forgot-"]{
   min-height:100svh;
