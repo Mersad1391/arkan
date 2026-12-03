@@ -1,14 +1,24 @@
-# ARKAN — Authentication UI Kit
+# آرکان | قالب رابط کاربری احراز هویت
 
-A responsive HTML/CSS/JavaScript authentication interface collection with 10 themed demos, each supplied in RTL and LTR layouts.
+به بسته نهایی آرکان خوش آمدید.
 
-**Important:** ARKAN is a front-end UI kit, not a ready-made authentication backend. Login, registration, OTP, password recovery, and social sign-in are demo interactions until connected to a secure backend.
+## شروع سریع
+برای مشاهده کاتالوگ و انتخاب یکی از ۱۰ دموی محصول، فایل `Demo-Showcase/index.html` را در مرورگر باز کنید.
 
-- [Authentication and backend integration guide](Docs/Authentication-Integration.md)
-- [Admin panel preview guide](Docs/Admin-Preview.md)
-- Shared demo interaction script: `shared/js/arkan-auth-flow.js`
+برای اجرای هر دمو به‌صورت مستقل، پوشه دلخواه را از `RTL/` یا `LTR/` انتخاب کنید و فایل `index.html` آن را با افزونه Live Server در VS Code اجرا کنید.
 
-See the integration guide for the demo OTP, API responsibilities, and production security requirements.
+## محتویات بسته
+- `RTL/`: ده دموی راست‌چین
+- `LTR/`: ده دموی چپ‌چین
+- `assets/`: تصاویر، فایل‌های CSS، جاوااسکریپت و منابع برند
+- `shared/`: اسکریپت‌های مشترک دموها
+- `Demo-Showcase/`: کاتالوگ و پیش‌نمایش دموها
+- `Docs/`: راهنمای اتصال احراز هویت به بک‌اند و توضیحات پنل نمایشی
+- `Documentation/`: راهنمای فارسی خریدار و فایل راهنما
 
-- [Buyer installation and customization guide](Documentation/Buyer-Guide.md)
-- [Release QA checklist](Documentation/QA-Checklist.md)
+## نکته مهم
+آرکان یک محصول فرانت‌اند HTML/CSS/JavaScript است؛ بک‌اند احراز هویت، ارسال پیامک واقعی، پایگاه داده و ورود واقعی گوگل در آن ارائه نشده‌اند. رفتارهای ورود، ثبت‌نام و OTP صرفاً نمایشی هستند. برای استفاده عملیاتی باید بک‌اند امن پیاده‌سازی و متصل شود.
+
+کد آزمایشی OTP در پیش‌نمایش: `12345`
+
+برای نصب، سفارشی‌سازی و انتشار روی هاست، فایل `Documentation/Help.pdf` را مطالعه کنید.
