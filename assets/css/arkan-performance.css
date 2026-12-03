@@ -50,7 +50,7 @@ body[class*="arkan-"] :where(button,a,input,select,textarea,[tabindex]):focus-vi
 }
 @media (max-width: 1100px) {
   body[class*="arkan-"] .auth-container {
-    width: min(100% - 36px, 1000px);
+    width: calc(100% - 36px);
     max-width: calc(100vw - 36px);
     margin-inline: auto;
     gap: clamp(14px, 2.5vw, 26px);
