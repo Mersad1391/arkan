@@ -482,8 +482,18 @@
 
     .filter:hover, .filter.active {
       color: #ffffff;
-      border-color: rgba(167, 139, 250, 0.55);
-      background: rgba(139, 116, 255, 0.2);
+      border-color: rgba(167, 139, 250, 0.62);
+      background: linear-gradient(135deg, rgba(139, 116, 255, 0.28), rgba(56, 214, 223, 0.09));
+      box-shadow: 0 6px 18px rgba(93, 73, 185, 0.12);
+    }
+
+    .filter:focus-visible,
+    .stage-pill:focus-visible,
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible {
+      outline: 2px solid #b9aaff;
+      outline-offset: 3px;
     }
 
     .search-box {
@@ -493,15 +503,19 @@
 
     .search-box input {
       width: 100%;
-      height: 44px;
+      height: 46px;
       padding: 0 16px;
-      border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      background: rgba(255, 255, 255, 0.05);
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      background: rgba(13, 18, 32, 0.86);
       color: #ffffff;
       font-size: 13px;
       outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
     }
+
+    .search-box input::placeholder { color: #8491a8; }
+    .search-box input:focus { background: #10182a; }
 
     .search-box input:focus {
       border-color: #8b74ff;
@@ -511,8 +525,9 @@
     /* Demo Grid */
     .grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 22px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+      align-items: stretch;
     }
 
     .demo {
@@ -520,17 +535,23 @@
       width: 100%;
       display: flex;
       flex-direction: column;
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 22px;
       overflow: hidden;
-      background: linear-gradient(160deg, #131a2c 0%, #0d1220 100%);
+      background: linear-gradient(155deg, #151d31 0%, #0d1220 100%);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.16);
       transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
     }
 
     .demo:hover {
-      transform: translateY(-6px);
-      border-color: rgba(167, 139, 250, 0.55);
-      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.55);
+      transform: translateY(-5px);
+      border-color: rgba(167, 139, 250, 0.58);
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.34);
+    }
+
+    .demo:focus-within {
+      border-color: rgba(167, 139, 250, 0.7);
+      box-shadow: 0 0 0 3px rgba(139, 116, 255, 0.14);
     }
 
     .demo[hidden] {
@@ -541,15 +562,10 @@
       position: relative;
       display: block;
       width: 100%;
-      height: 185px;
-      overflow: hidden;
-      background: #0b1120;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    }
-
-    .demo-cover {
       height: 230px;
+      overflow: hidden;
       background: #eef1f7;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
       isolation: isolate;
     }
 
@@ -616,8 +632,9 @@
     }
 
     .demo-head h3 {
-      font-size: 17px;
-      font-weight: 800;
+      font-size: 16px;
+      font-weight: 850;
+      line-height: 1.7;
       color: #ffffff;
     }
 
@@ -677,12 +694,14 @@
 
     .empty {
       display: none;
+      grid-column: 1 / -1;
       text-align: center;
-      padding: 48px;
+      padding: 48px 24px;
       border: 1px dashed rgba(255, 255, 255, 0.16);
       border-radius: 18px;
-      color: #94a3b8;
+      color: #b4bfd2;
       font-size: 14px;
+      background: rgba(255, 255, 255, 0.025);
     }
 
     .empty.show {
@@ -832,15 +851,33 @@
     }
 
     @media (max-width: 640px) {
+      .nav { height: 66px; gap: 10px; }
       .navlinks { display: none; }
+      .nav-cta { padding: 8px 12px; font-size: 12px; }
+      .brand img { width: 36px; height: 36px; }
+      .hero { gap: 28px; }
       .hero h1 { font-size: 30px; }
-      .grid { grid-template-columns: 1fr; }
+      .hero-stats { gap: 18px; }
+      .grid { grid-template-columns: minmax(0, 1fr); gap: 18px; }
       .trust-inner { grid-template-columns: 1fr; }
       .trust-item { justify-content: flex-start; }
       .feature-grid { grid-template-columns: 1fr; }
       .search-box { width: 100%; }
       .demo-cover { height: 225px; }
       .demo-cover iframe { transform: scale(0.25); }
+      .demo-body { padding: 17px 17px 15px; }
+      .demo-footer { padding: 12px 15px; }
+      .section-head h2 { font-size: 26px; }
+      .catalog { padding: 54px 0; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
     }
   </style>
 </head>
@@ -876,7 +913,7 @@
         <div class="hero-stats">
           <div class="hero-stat"><b>۱۰ دمو</b><span>پالت و طراحی مستقل</span></div>
           <div class="hero-stat"><b>۲۰ نسخه</b><span>کاملاً دوزبانه RTL و LTR</span></div>
-          <div class="hero-stat"><b>۶۰+ صفحه</b><span>ورود، OTP، بازیابی و ادمین</span></div>
+          <div class="hero-stat"><b>۱۲۰ مسیر</b><span>ورود، OTP، بازیابی و ادمین</span></div>
         </div>
       </div>
 
@@ -896,11 +933,16 @@
           </div>
         </div>
         <div class="stage-switcher">
-          <button class="stage-pill active" type="button" data-theme="creative">خلاقانه</button>
-          <button class="stage-pill" type="button" data-theme="medical">پزشکی</button>
-          <button class="stage-pill" type="button" data-theme="fintech">فین‌تک</button>
-          <button class="stage-pill" type="button" data-theme="commerce">فروشگاهی</button>
-          <button class="stage-pill" type="button" data-theme="beauty">زیبایی</button>
+          <button class="stage-pill active" type="button" data-theme="creative" aria-pressed="true">خلاقانه</button>
+          <button class="stage-pill" type="button" data-theme="medical" aria-pressed="false">پزشکی</button>
+          <button class="stage-pill" type="button" data-theme="corporate" aria-pressed="false">شرکتی</button>
+          <button class="stage-pill" type="button" data-theme="commerce" aria-pressed="false">فروشگاهی</button>
+          <button class="stage-pill" type="button" data-theme="motion" aria-pressed="false">موشن</button>
+          <button class="stage-pill" type="button" data-theme="education" aria-pressed="false">آموزشی</button>
+          <button class="stage-pill" type="button" data-theme="fintech" aria-pressed="false">فین‌تک</button>
+          <button class="stage-pill" type="button" data-theme="realestate" aria-pressed="false">املاک</button>
+          <button class="stage-pill" type="button" data-theme="cars" aria-pressed="false">خودرو</button>
+          <button class="stage-pill" type="button" data-theme="beauty" aria-pressed="false">زیبایی</button>
         </div>
       </div>
     </section>
@@ -921,18 +963,18 @@
           <h2>دموی مناسب پروژه خود را انتخاب کنید</h2>
           <p>روی تصویر هر کارت کلیک کنید یا از دکمه‌های پایین کارت نسخه فارسی، انگلیسی، بازیابی رمز و ادمین را باز کنید.</p>
         </div>
-        <span class="count-pill" id="visibleCount">۱۰ دمو · ۲۰ نسخه زبانی</span>
+        <span class="count-pill" id="visibleCount" role="status" aria-live="polite">۱۰ دمو · ۲۰ نسخه زبانی</span>
       </div>
 
       <div class="toolbar">
         <div class="filters">
           <button class="filter active" type="button" data-filter="all">همه دموها</button>
           <button class="filter" type="button" data-filter="business">کسب‌وکار و سازمانی</button>
-          <button class="filter" type="button" data-filter="technology">فناوری و استارتاپ</button>
-          <button class="filter" type="button" data-filter="lifestyle">فروشگاهی و سبک زندگی</button>
+          <button class="filter" type="button" data-filter="technology">فناوری و محصولات دیجیتال</button>
+          <button class="filter" type="button" data-filter="lifestyle">تجارت، خودرو و سبک زندگی</button>
         </div>
         <div class="search-box">
-          <input id="demoSearch" type="search" placeholder="جست‌وجوی دمو (مثلاً پزشکی، خودرو، فین‌تک...)">
+          <input id="demoSearch" type="search" dir="rtl" aria-label="جست‌وجو در دموها" autocomplete="off" placeholder="جست‌وجوی دمو؛ مثلاً پزشکی، خودرو یا فین‌تک...">
         </div>
       </div>
 
@@ -959,15 +1001,15 @@
         </article>
 
         <!-- 02 -->
-        <article class="demo" data-category="technology" data-search="خلاقانه شیشه ای گلس کریتیو creative">
+        <article class="demo" data-category="technology" data-search="خلاقانه عاجی آلویی یاسی شامپاینی creative">
           <a class="demo-cover" href="../RTL/02-Creative/index.html">
             <iframe src="../RTL/02-Creative/index.html" title="پیش‌نمایش فرم ورود و ثبت‌نام خلاقانه" loading="lazy" tabindex="-1"></iframe>
             <span class="cover-num">۰۲</span>
-            <span class="cover-mode">تم تیره · گلس‌مورفیسم</span>
+            <span class="cover-mode">روشن · آلویی و یاسی</span>
           </a>
           <div class="demo-body">
-            <div class="demo-head"><h3>آرکان | خلاقانه و شیشه‌ای</h3><span class="swatch" style="background:#9b7bff;"></span></div>
-            <p>هویت شیشه‌ای تیره با نورهای بنفش و فیروزه‌ای و جزئیات مدرن؛ نسخه مرجع کیت آرکان.</p>
+            <div class="demo-head"><h3>آرکان | خلاقانه و هنری</h3><span class="swatch" style="background:#80546d;"></span></div>
+            <p>ترکیب عاجی، آلویی و یاسی با جزئیات شامپاینی؛ مناسب برندهای خلاق، استودیوها و محصولات هنری.</p>
           </div>
           <div class="demo-footer">
             <a class="demo-open" href="../RTL/02-Creative/index.html">مشاهده فارسی ←</a>
@@ -980,15 +1022,15 @@
         </article>
 
         <!-- 03 -->
-        <article class="demo" data-category="business" data-search="شرکتی رسمی سازمان corporate">
+        <article class="demo" data-category="business" data-search="شرکتی رسمی سازمان سرمه ای corporate">
           <a class="demo-cover" href="../RTL/03-Corporate/index.html">
             <iframe src="../RTL/03-Corporate/index.html" title="پیش‌نمایش فرم ورود و ثبت‌نام شرکتی" loading="lazy" tabindex="-1"></iframe>
             <span class="cover-num">۰۳</span>
-            <span class="cover-mode">تم روشن · رسمی</span>
+            <span class="cover-mode">سرمه‌ای · رسمی</span>
           </a>
           <div class="demo-body">
-            <div class="demo-head"><h3>آرکان | شرکتی و رسمی</h3><span class="swatch" style="background:#9c7a48;"></span></div>
-            <p>زبان بصری منظم با گرید مهندسی و پالت بژ-طلایی برای سازمان‌ها، شرکت‌ها و پورتال‌های داخلی.</p>
+            <div class="demo-head"><h3>آرکان | شرکتی و سازمانی</h3><span class="swatch" style="background:#263b63;"></span></div>
+            <p>هویت رسمی با طیف سرمه‌ای، ساختار منظم و کنتراست خوانا برای شرکت‌ها و سامانه‌های سازمانی.</p>
           </div>
           <div class="demo-footer">
             <a class="demo-open" href="../RTL/03-Corporate/index.html">مشاهده فارسی ←</a>
@@ -1026,11 +1068,11 @@
           <a class="demo-cover" href="../RTL/05-Motion/index.html">
             <iframe src="../RTL/05-Motion/index.html" title="پیش‌نمایش فرم ورود و ثبت‌نام انیمیشنی" loading="lazy" tabindex="-1"></iframe>
             <span class="cover-num">۰۵</span>
-            <span class="cover-mode">تم تیره · انیمیشنی</span>
+            <span class="cover-mode">تیره · کهکشانی</span>
           </a>
           <div class="demo-body">
-            <div class="demo-head"><h3>آرکان | پویا و انیمیشنی</h3><span class="swatch" style="background:#4f9cff;"></span></div>
-            <p>استیج سینمایی تیره با نوارهای نوری متحرک و کارت شیشه‌ای برای محصولاتی با هویت جسورانه.</p>
+            <div class="demo-head"><h3>آرکان | موشن و کهکشانی</h3><span class="swatch" style="background:#8b74ff;"></span></div>
+            <p>فضای تاریک با جلوه‌های نوری و حال‌وهوای کیهانی برای محصولات دیجیتال و برندهای مدرن.</p>
           </div>
           <div class="demo-footer">
             <a class="demo-open" href="../RTL/05-Motion/index.html">مشاهده فارسی ←</a>
@@ -1047,11 +1089,11 @@
           <a class="demo-cover" href="../RTL/06-Education/index.html">
             <iframe src="../RTL/06-Education/index.html" title="پیش‌نمایش فرم ورود و ثبت‌نام آموزشی" loading="lazy" tabindex="-1"></iframe>
             <span class="cover-num">۰۶</span>
-            <span class="cover-mode">تم روشن · آکادمیک</span>
+            <span class="cover-mode">یاسی · آکادمیک</span>
           </a>
           <div class="demo-body">
-            <div class="demo-head"><h3>آرکان | آموزشی و دانشگاهی</h3><span class="swatch" style="background:#3b67d4;"></span></div>
-            <p>رابط خوانا و دوستانه با رنگ آبی آسمانی برای مدارس، دانشگاه‌ها و پلتفرم‌های یادگیری.</p>
+            <div class="demo-head"><h3>آرکان | آموزشی و دانشگاهی</h3><span class="swatch" style="background:#7546d8;"></span></div>
+            <p>ترکیب بنفش، یاسی و طلایی با فضای روشن و خوانا برای مدارس، دانشگاه‌ها و پلتفرم‌های یادگیری.</p>
           </div>
           <div class="demo-footer">
             <a class="demo-open" href="../RTL/06-Education/index.html">مشاهده فارسی ←</a>
@@ -1089,11 +1131,11 @@
           <a class="demo-cover" href="../RTL/08-Real-Estate/index.html">
             <iframe src="../RTL/08-Real-Estate/index.html" title="پیش‌نمایش فرم ورود و ثبت‌نام املاک" loading="lazy" tabindex="-1"></iframe>
             <span class="cover-num">۰۸</span>
-            <span class="cover-mode">تم تیره · لوکس</span>
+            <span class="cover-mode">روشن · شامپاینی و طلایی</span>
           </a>
           <div class="demo-body">
-            <div class="demo-head"><h3>آرکان | املاک و مستغلات</h3><span class="swatch" style="background:#b8794b;"></span></div>
-            <p>هویتی گرم و ممتاز با رنگ برنزی و فضای معماری برای پلتفرم‌های ملک و مشاوران املاک.</p>
+            <div class="demo-head"><h3>آرکان | املاک و مستغلات</h3><span class="swatch" style="background:#c6a56a;"></span></div>
+            <p>هویت روشن و لوکس با طیف عاجی، شامپاینی و طلایی؛ مناسب مشاوران املاک و پلتفرم‌های معرفی ملک.</p>
           </div>
           <div class="demo-footer">
             <a class="demo-open" href="../RTL/08-Real-Estate/index.html">مشاهده فارسی ←</a>
@@ -1106,7 +1148,7 @@
         </article>
 
         <!-- 09 -->
-        <article class="demo" data-category="technology" data-search="خودرو نمایشگاه اتومبیل ماشین اسپرت سوپرکار automotive showroom car">
+        <article class="demo" data-category="lifestyle" data-search="خودرو نمایشگاه اتومبیل ماشین اسپرت سوپرکار automotive showroom car">
           <a class="demo-cover" href="../RTL/09-SaaS/index.html">
             <iframe src="../RTL/09-SaaS/index.html" title="پیش‌نمایش فرم ورود و ثبت‌نام نمایشگاه خودرو" loading="lazy" tabindex="-1"></iframe>
             <span class="cover-num">۰۹</span>
@@ -1133,7 +1175,7 @@
             <span class="cover-mode">تم روشن · ظریف</span>
           </a>
           <div class="demo-body">
-            <div class="demo-head"><h3>آرکان | زیبایی و لوکس</h3><span class="swatch" style="background:#cf6296;"></span></div>
+            <div class="demo-head"><h3>آرکان | زیبایی و لوکس</h3><span class="swatch" style="background:#e85f91;"></span></div>
             <p>ترکیبی ظریف از رنگ‌های لطیف رز و قاب قوس‌دار برای برندهای زیبایی و کلینیک‌های مراقبت.</p>
           </div>
           <div class="demo-footer">
@@ -1224,12 +1266,47 @@
           title: 'تجربه خرید سریع مشتری',
           desc: 'رنگ‌بندی گرم مرجانی برای فروشگاه‌های آنلاین'
         },
+        corporate: {
+          img: 'previews/corporate.jpg',
+          url: 'RTL/03-Corporate/index.html',
+          tag: '۰۳ · شرکتی و سازمانی',
+          title: 'ورود یکپارچه سازمان',
+          desc: 'هویت رسمی با طیف سرمه‌ای و چیدمان منظم'
+        },
+        motion: {
+          img: 'previews/motion.jpg',
+          url: 'RTL/05-Motion/index.html',
+          tag: '۰۵ · موشن و کهکشانی',
+          title: 'ورود به تجربه‌ای پویا',
+          desc: 'فضای تاریک با جلوه‌های نوری و حال‌وهوای کیهانی'
+        },
+        education: {
+          img: 'previews/education.jpg',
+          url: 'RTL/06-Education/index.html',
+          tag: '۰۶ · آموزشی و دانشگاهی',
+          title: 'دسترسی به فضای یادگیری',
+          desc: 'ترکیب بنفش، یاسی و طلایی در فضایی روشن'
+        },
+        realestate: {
+          img: 'previews/real-estate.jpg',
+          url: 'RTL/08-Real-Estate/index.html',
+          tag: '۰۸ · املاک و مستغلات',
+          title: 'ورود به تجربه انتخاب ملک',
+          desc: 'هویت روشن و لوکس با رنگ‌های شامپاینی و طلایی'
+        },
+        cars: {
+          img: 'previews/saas.svg',
+          url: 'RTL/09-SaaS/index.html',
+          tag: '۰۹ · نمایشگاه خودرو',
+          title: 'دسترسی اختصاصی مشتریان',
+          desc: 'ترکیب مشکی و نارنجی برای نمایشگاه خودرو'
+        },
         beauty: {
           img: '../assets/images/demos/beauty.svg',
           url: 'RTL/10-Beauty/index.html',
           tag: '۱۰ · زیبایی و لوکس',
           title: 'فضای شخصی زیبایی و مراقبت',
-          desc: 'طراحی ظریف با رنگ‌های لطیف رز و بژ'
+          desc: 'طراحی صورتی با قاب قوس‌دار و جزئیات ظریف'
         }
       };
 
@@ -1244,7 +1321,9 @@
           var t = themes[btn.getAttribute('data-theme')];
           if (!t) return;
           document.querySelectorAll('.stage-pill').forEach(function (p) {
-            p.classList.toggle('active', p === btn);
+            var isActive = p === btn;
+            p.classList.toggle('active', isActive);
+            p.setAttribute('aria-pressed', isActive ? 'true' : 'false');
           });
           if (stageImg) stageImg.src = t.img;
           if (stageUrl) stageUrl.textContent = t.url;
