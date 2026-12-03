@@ -877,6 +877,13 @@
         tabRegister.classList.add('active');
         formRegister.style.display = 'block';
       }
+
+      const activeForm = mode === 'login' ? formLogin : (mode === 'otp' ? formOtp : formRegister);
+      if (activeForm) {
+        activeForm.classList.remove('beauty-mobile-animate');
+        void activeForm.offsetWidth;
+        activeForm.classList.add('beauty-mobile-animate');
+      }
     }
 
     function togglePasswordVisibility(inputId, iconId) {
