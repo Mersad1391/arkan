@@ -491,154 +491,81 @@
 <link rel="stylesheet" href="../../assets/css/arkan-beauty-redesign.css">
 
 <style id="arkan-beauty-mobile-final">
-/* Mobile-only redesign: one centered authentication card; desktop split layout remains unchanged. */
-@media (max-width: 760px) {
-  html, body { min-height:100%; }
-  body.arkan-beauty {
-    display:flex !important;
-    flex-direction:column !important;
-    justify-content:flex-start !important;
-    align-items:stretch !important;
-    padding-bottom:18px !important;
-    overflow-x:hidden !important;
-  }
-  body.arkan-beauty .top-header {
-    width:100% !important;
-    padding:14px 18px !important;
-    min-height:64px !important;
-  }
+/* Single-card mobile layout. Desktop split design is preserved above this breakpoint. */
+@media (max-width:760px) {
+  body.arkan-beauty { display:flex!important; flex-direction:column!important; justify-content:flex-start!important; align-items:stretch!important; overflow-x:hidden!important; }
+  body.arkan-beauty .top-header { padding:14px 18px!important; min-height:62px!important; }
   body.arkan-beauty main.auth-container.layout-beauty {
-    display:block !important;
-    width:calc(100% - 28px) !important;
-    max-width:440px !important;
-    height:auto !important;
-    min-height:0 !important;
-    max-height:none !important;
-    margin:22px auto 18px !important;
-    padding:0 !important;
-    overflow:visible !important;
-    direction:inherit !important;
+    display:block!important; width:calc(100% - 28px)!important; max-width:440px!important;
+    height:auto!important; min-height:0!important; max-height:none!important;
+    margin:20px auto!important; padding:0!important; overflow:visible!important;
   }
-  body.arkan-beauty main.auth-container.layout-beauty > .brand-hero-panel,
   body.arkan-beauty main.auth-container.layout-beauty > .brand-hero-panel.demo-photo-panel {
-    display:none !important;
+    display:none!important; visibility:hidden!important; width:0!important; height:0!important;
+    min-height:0!important; max-height:0!important; padding:0!important; margin:0!important;
+    overflow:hidden!important; pointer-events:none!important;
   }
   body.arkan-beauty main.auth-container.layout-beauty > .glass-card {
-    display:block !important;
-    width:100% !important;
-    max-width:none !important;
-    min-width:0 !important;
-    height:auto !important;
-    min-height:0 !important;
-    max-height:none !important;
-    margin:0 !important;
-    padding:clamp(20px,5vw,30px) !important;
-    border:1px solid rgba(244,169,202,.28) !important;
-    border-radius:24px !important;
-    background:linear-gradient(155deg,rgba(35,25,42,.96),rgba(18,24,38,.96)) !important;
-    box-shadow:0 18px 55px rgba(0,0,0,.36),0 0 34px rgba(244,169,202,.09) !important;
-    overflow:visible !important;
-    direction:inherit !important;
-    text-align:start !important;
-    box-sizing:border-box !important;
+    display:block!important; width:100%!important; max-width:none!important; min-width:0!important;
+    height:auto!important; min-height:0!important; max-height:none!important; margin:0!important;
+    padding:clamp(20px,5vw,30px)!important; overflow:visible!important;
+    border:1px solid rgba(244,169,202,.3)!important; border-radius:24px!important;
+    background:linear-gradient(155deg,#241a29 0%,#171522 52%,#111827 100%)!important;
+    box-shadow:0 18px 48px rgba(0,0,0,.34),0 0 30px rgba(244,169,202,.08)!important;
+    box-sizing:border-box!important;
   }
   body.arkan-beauty main.auth-container.layout-beauty > .glass-card .tab-pills {
-    display:grid !important;
-    grid-template-columns:repeat(3,minmax(0,1fr)) !important;
-    gap:6px !important;
-    width:100% !important;
-    margin:0 0 22px !important;
-    padding:5px !important;
-    border-radius:15px !important;
+    display:grid!important; grid-template-columns:repeat(3,minmax(0,1fr))!important;
+    gap:6px!important; margin:0 0 22px!important; padding:5px!important; border-radius:14px!important;
   }
   body.arkan-beauty main.auth-container.layout-beauty > .glass-card .tab-pill {
-    min-width:0 !important;
-    min-height:44px !important;
-    padding:8px 4px !important;
-    gap:4px !important;
-    font-size:clamp(10px,2.8vw,12px) !important;
-    line-height:1.45 !important;
-    white-space:normal !important;
-  }
-  body.arkan-beauty main.auth-container.layout-beauty > .glass-card .tab-pill .material-symbols-outlined {
-    font-size:16px !important;
+    min-width:0!important; min-height:44px!important; padding:8px 4px!important;
+    font-size:clamp(10px,2.7vw,12px)!important; line-height:1.45!important;
+    white-space:normal!important; gap:4px!important;
   }
   body.arkan-beauty main.auth-container.layout-beauty > .glass-card .beauty-form-intro {
-    margin:0 0 20px !important;
-    text-align:center !important;
+    margin:0 0 20px!important; text-align:center!important;
   }
   body.arkan-beauty main.auth-container.layout-beauty > .glass-card .beauty-form-intro h1 {
-    font-size:clamp(23px,6vw,29px) !important;
-    line-height:1.5 !important;
-    margin:0 0 5px !important;
+    font-size:clamp(23px,6vw,29px)!important; line-height:1.5!important; margin:0 0 5px!important;
   }
   body.arkan-beauty main.auth-container.layout-beauty > .glass-card .beauty-form-intro p {
-    display:block !important;
-    font-size:13px !important;
-    line-height:1.8 !important;
+    display:block!important; font-size:13px!important; line-height:1.8!important;
   }
-  body.arkan-beauty main.auth-container.layout-beauty > .glass-card .beauty-social-row {
-    display:none !important;
-  }
-  body.arkan-beauty main.auth-container.layout-beauty > .glass-card .form-group {
-    margin-bottom:16px !important;
-  }
+  body.arkan-beauty main.auth-container.layout-beauty > .glass-card .beauty-social-row { display:none!important; }
+  body.arkan-beauty main.auth-container.layout-beauty > .glass-card .form-group { margin-bottom:16px!important; }
   body.arkan-beauty main.auth-container.layout-beauty > .glass-card .form-group label {
-    display:block !important;
-    margin-bottom:7px !important;
-    font-size:12px !important;
+    display:block!important; margin-bottom:7px!important; font-size:12px!important;
   }
   body.arkan-beauty main.auth-container.layout-beauty > .glass-card .input-wrapper input {
-    width:100% !important;
-    min-height:48px !important;
-    height:48px !important;
-    padding-top:10px !important;
-    padding-bottom:10px !important;
-    font-size:16px !important;
+    width:100%!important; min-height:48px!important; height:48px!important;
+    padding-top:10px!important; padding-bottom:10px!important; font-size:16px!important;
   }
   body.arkan-beauty main.auth-container.layout-beauty > .glass-card .form-options {
-    display:flex !important;
-    flex-wrap:wrap !important;
-    gap:9px !important;
-    margin:10px 0 14px !important;
-    font-size:11px !important;
+    display:flex!important; flex-wrap:wrap!important; gap:9px!important; margin:10px 0 14px!important; font-size:11px!important;
   }
   body.arkan-beauty main.auth-container.layout-beauty > .glass-card .btn-submit {
-    width:100% !important;
-    min-height:49px !important;
-    margin:10px 0 0 !important;
-    padding:10px 12px !important;
-    font-size:13px !important;
+    display:flex!important; align-items:center!important; justify-content:center!important;
+    width:100%!important; min-width:0!important; min-height:49px!important;
+    margin:10px 0 0!important; padding:10px 12px!important; font-size:13px!important;
   }
-  body.arkan-beauty main.auth-container.layout-beauty > .glass-card .divider-text,
-  body.arkan-beauty main.auth-container.layout-beauty > .glass-card .quick-auth-grid {
-    display:grid !important;
+  body.arkan-beauty main.auth-container.layout-beauty > .glass-card .divider-text { display:flex!important; }
+  body.arkan-beauty main.auth-container.layout-beauty > .glass-card .quick-auth-grid { display:grid!important; }
+  body.arkan-beauty main.auth-container.layout-beauty > .glass-card .beauty-mobile-animate {
+    animation:beautyMobileFormIn .38s cubic-bezier(.2,.75,.25,1) both!important;
   }
-  body.arkan-beauty main.auth-container.layout-beauty > .glass-card form[style*="display: block"],
-  body.arkan-beauty main.auth-container.layout-beauty > .glass-card #formOtp[style*="display: block"],
-  body.arkan-beauty main.auth-container.layout-beauty > .glass-card #otpStepPhone[style*="display: block"],
-  body.arkan-beauty main.auth-container.layout-beauty > .glass-card #otpStepVerify[style*="display: block"] {
-    animation:beautyMobileFormIn .42s cubic-bezier(.2,.75,.25,1) both;
-  }
-  body.arkan-beauty .page-footer {
-    margin-top:auto !important;
-    padding:16px 14px !important;
-    text-align:center !important;
-    font-size:11px !important;
-    line-height:1.8 !important;
-  }
+  body.arkan-beauty .page-footer { margin-top:auto!important; padding:16px 14px!important; text-align:center!important; font-size:11px!important; line-height:1.8!important; }
 }
 @keyframes beautyMobileFormIn {
-  from { opacity:0; transform:translateY(14px) scale(.985); filter:blur(3px); }
-  to { opacity:1; transform:translateY(0) scale(1); filter:blur(0); }
+  from { opacity:0; transform:translateY(12px); }
+  to { opacity:1; transform:translateY(0); }
 }
 @media (max-width:390px) {
-  body.arkan-beauty main.auth-container.layout-beauty { width:calc(100% - 20px) !important; margin-top:14px !important; }
-  body.arkan-beauty main.auth-container.layout-beauty > .glass-card { padding:18px 14px !important; border-radius:20px !important; }
-  body.arkan-beauty main.auth-container.layout-beauty > .glass-card .tab-pills { margin-bottom:18px !important; }
+  body.arkan-beauty main.auth-container.layout-beauty { width:calc(100% - 20px)!important; margin-top:14px!important; }
+  body.arkan-beauty main.auth-container.layout-beauty > .glass-card { padding:18px 14px!important; border-radius:20px!important; }
 }
-@media (prefers-reduced-motion: reduce) {
-  body.arkan-beauty main.auth-container.layout-beauty * { animation-duration:.01ms !important; transition-duration:.01ms !important; }
+@media (prefers-reduced-motion:reduce) {
+  body.arkan-beauty main.auth-container.layout-beauty * { animation-duration:.01ms!important; transition-duration:.01ms!important; }
 }
 </style>
 </head>
@@ -897,6 +824,29 @@
 
   <!-- اسکریپت تعاملی جاوااسکریپت تب‌ها، OTP و تایمر -->
   <script>
+    // On phones, remove the decorative blush panel from the DOM entirely.
+    // Keep a clone so switching back to desktop width can restore the original layout.
+    (function initBeautyResponsivePanel(){
+      const main = document.querySelector('main.auth-container.layout-beauty');
+      if (!main) return;
+      const media = window.matchMedia('(max-width: 760px)');
+      let panel = main.querySelector(':scope > .brand-hero-panel.demo-photo-panel');
+      const panelTemplate = panel ? panel.cloneNode(true) : null;
+      const sync = () => {
+        const current = main.querySelector(':scope > .brand-hero-panel.demo-photo-panel');
+        if (media.matches) {
+          if (current) current.remove();
+          document.body.classList.add('beauty-mobile-single-card');
+        } else {
+          document.body.classList.remove('beauty-mobile-single-card');
+          if (!current && panelTemplate) main.appendChild(panelTemplate.cloneNode(true));
+        }
+      };
+      sync();
+      if (media.addEventListener) media.addEventListener('change', sync);
+      else if (media.addListener) media.addListener(sync);
+    })();
+
     let otpCountdownInterval = null;
     let otpSeconds = 119;
 
