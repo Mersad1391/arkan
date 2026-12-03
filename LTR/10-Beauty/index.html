@@ -567,6 +567,66 @@
 @media (prefers-reduced-motion:reduce) {
   body.arkan-beauty main.auth-container.layout-beauty * { animation-duration:.01ms!important; transition-duration:.01ms!important; }
 }
+
+/* Final cascade correction: override legacy split-grid and narrow form rules on mobile. */
+@media (max-width:760px) {
+  body.arkan-beauty:not(.arkan-forgot-beauty) {
+    min-height:100vh!important; min-height:100svh!important;
+    display:flex!important; flex-direction:column!important;
+    justify-content:flex-start!important; align-items:stretch!important;
+  }
+  body.arkan-beauty:not(.arkan-forgot-beauty) main.auth-container.layout-beauty {
+    position:relative!important;
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr)!important;
+    grid-template-rows:auto!important;
+    grid-auto-flow:row!important;
+    grid-template-areas:none!important;
+    justify-items:center!important;
+    align-items:center!important;
+    align-content:center!important;
+    flex:1 0 auto!important;
+    width:100%!important; max-width:none!important;
+    min-height:calc(100svh - 150px)!important;
+    height:auto!important; max-height:none!important;
+    margin:0 auto!important; padding:22px 14px!important;
+    box-sizing:border-box!important; gap:0!important;
+    direction:inherit!important;
+  }
+  body.arkan-beauty:not(.arkan-forgot-beauty) main.auth-container.layout-beauty > .glass-card {
+    position:relative!important; display:block!important;
+    grid-column:1!important; grid-row:1!important;
+    justify-self:center!important; align-self:center!important;
+    flex:none!important; order:0!important;
+    width:min(440px,100%)!important; max-width:440px!important;
+    min-width:0!important; min-height:0!important;
+    height:auto!important; max-height:none!important;
+    margin:0 auto!important; padding:clamp(22px,5vw,30px)!important;
+    box-sizing:border-box!important; overflow:visible!important;
+    border-radius:24px!important;
+  }
+  body.arkan-beauty:not(.arkan-forgot-beauty) main.auth-container.layout-beauty > .glass-card #formLogin,
+  body.arkan-beauty:not(.arkan-forgot-beauty) main.auth-container.layout-beauty > .glass-card #formRegister,
+  body.arkan-beauty:not(.arkan-forgot-beauty) main.auth-container.layout-beauty > .glass-card #formOtp {
+    position:relative!important; display:block;
+    width:100%!important; max-width:100%!important; min-width:0!important;
+    flex:none!important; margin-left:0!important; margin-right:0!important;
+    box-sizing:border-box!important;
+  }
+  body.arkan-beauty:not(.arkan-forgot-beauty) main.auth-container.layout-beauty > .glass-card .tab-pills {
+    width:100%!important; max-width:100%!important;
+    grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  }
+}
+@media (max-width:390px) {
+  body.arkan-beauty:not(.arkan-forgot-beauty) main.auth-container.layout-beauty {
+    padding:16px 10px!important;
+    min-height:calc(100svh - 138px)!important;
+  }
+  body.arkan-beauty:not(.arkan-forgot-beauty) main.auth-container.layout-beauty > .glass-card {
+    width:100%!important; padding:20px 15px!important;
+  }
+}
 </style>
 </head>
 <body class="arkan-beauty">
