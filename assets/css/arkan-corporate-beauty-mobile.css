@@ -323,7 +323,60 @@
   }
 }
 
-/* Corporate mobile: keep the identity/access heading fully inside the framed panel. */
+/* Corporate mobile: prevent the heading from crossing the decorative frame. */
+@media (max-width: 760px) {
+  html body.arkan-corporate .brand-hero-panel.corporate-info-panel::before {
+    display: none !important;
+  }
+
+  html body.arkan-corporate .corporate-info-panel {
+    box-sizing: border-box !important;
+    padding: 22px 18px !important;
+    overflow: hidden !important;
+  }
+
+  html body.arkan-corporate .corporate-info-panel .hero-copy {
+    box-sizing: border-box !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+  }
+
+  html body.arkan-corporate .corporate-info-panel .hero-heading {
+    position: static !important;
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    margin: 10px 0 8px !important;
+    padding: 0 !important;
+    transform: none !important;
+    font-size: clamp(16px, 4.2vw, 19px) !important;
+    line-height: 1.7 !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+    word-break: normal !important;
+    text-align: start !important;
+  }
+
+  html body.arkan-corporate .corporate-info-panel .hero-heading span.gradient-txt {
+    display: inline !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+  }
+
+  html body.arkan-corporate .corporate-info-panel .hero-kicker,
+  html body.arkan-corporate .corporate-info-panel .hero-description {
+    position: static !important;
+    inset: auto !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+}
 @media (max-width: 760px) {
   html body.arkan-corporate .corporate-info-panel {
     box-sizing: border-box !important;
