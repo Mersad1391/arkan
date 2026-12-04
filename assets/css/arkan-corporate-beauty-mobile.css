@@ -1464,3 +1464,30 @@
     padding: 25px 19px !important;
   }
 }
+
+/* Final corporate mobile heading: use two deliberate, balanced lines. */
+@media (max-width: 760px) {
+  html body.arkan-corporate .brand-hero-panel.corporate-info-panel .hero-heading {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    font-size: clamp(17px, 4.8vw, 19px) !important;
+    line-height: 1.8 !important;
+    text-align: right !important;
+    white-space: normal !important;
+    overflow-wrap: normal !important;
+    word-break: keep-all !important;
+    text-wrap: balance !important;
+  }
+
+  html body.arkan-corporate .brand-hero-panel.corporate-info-panel .hero-heading > .gradient-txt {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    white-space: normal !important;
+    overflow-wrap: normal !important;
+    word-break: keep-all !important;
+    line-height: 1.65 !important;
+  }
+}
