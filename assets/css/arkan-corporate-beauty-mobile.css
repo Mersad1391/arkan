@@ -1663,3 +1663,13 @@
     border-radius: 16px !important;
   }
 }
+
+
+/* Corporate mobile: remove the intro copy/panel and the white auth card.
+   Desktop layout is intentionally unaffected. */
+@media (max-width: 760px) {
+  html body.arkan-corporate main.auth-container.layout-corporate > .corporate-info-panel,
+  html body.arkan-corporate main.auth-container.layout-corporate > .glass-card {
+    display: none !important;
+  }
+}
