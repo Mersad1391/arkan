@@ -1665,11 +1665,10 @@
 }
 
 
-/* Corporate mobile: remove the intro copy/panel and the white auth card.
-   Desktop layout is intentionally unaffected. */
+/* Corporate mobile: hide ONLY the separate intro panel.
+   The authentication card must remain visible; its surface is made transparent below. */
 @media (max-width: 760px) {
-  html body.arkan-corporate main.auth-container.layout-corporate > .corporate-info-panel,
-  html body.arkan-corporate main.auth-container.layout-corporate > .glass-card {
+  html body.arkan-corporate main.auth-container.layout-corporate > .corporate-info-panel {
     display: none !important;
   }
 }
