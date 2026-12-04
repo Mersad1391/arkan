@@ -1673,3 +1673,41 @@
     display: none !important;
   }
 }
+
+
+/* FINAL FIX: retain the corporate auth controls on mobile, remove only
+   the card surface and the separate intro panel. */
+@media screen and (max-width: 760px) {
+  body.arkan-corporate main.auth-container.layout-corporate > .glass-card {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    width: 100% !important;
+    max-width: 520px !important;
+    min-width: 0 !important;
+    height: auto !important;
+    max-height: none !important;
+    margin: 0 auto !important;
+    padding: 18px 16px !important;
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    overflow: visible !important;
+    box-sizing: border-box !important;
+  }
+
+  body.arkan-corporate main.auth-container.layout-corporate > .brand-hero-panel.corporate-info-panel {
+    display: none !important;
+  }
+
+  body.arkan-corporate main.auth-container.layout-corporate {
+    display: block !important;
+    width: calc(100% - 24px) !important;
+    max-width: 520px !important;
+    margin: 8px auto 24px !important;
+    padding: 0 !important;
+  }
+}
