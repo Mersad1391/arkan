@@ -1580,3 +1580,58 @@
     box-sizing: border-box !important;
   }
 }
+
+
+/* Corporate mobile: restore the compact info panel while keeping the
+   corrected heading layout and readable copy. */
+@media (max-width: 760px) {
+  html body.arkan-corporate main.auth-container.layout-corporate
+  > .brand-hero-panel.corporate-info-panel {
+    width: 100% !important;
+    min-height: 0 !important;
+    height: auto !important;
+    max-height: none !important;
+    padding: 16px 16px !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
+    justify-content: center !important;
+    overflow: hidden !important;
+    border-radius: 16px !important;
+  }
+
+  html body.arkan-corporate main.auth-container.layout-corporate
+  > .brand-hero-panel.corporate-info-panel > .hero-copy {
+    width: 100% !important;
+    max-width: 100% !important;
+    align-items: flex-start !important;
+  }
+
+  html body.arkan-corporate .corporate-info-panel .hero-kicker {
+    padding: 5px 9px !important;
+    font-size: 10px !important;
+  }
+
+  html body.arkan-corporate .corporate-info-panel .hero-heading {
+    margin: 8px 0 6px !important;
+    font-size: clamp(16px, 4.4vw, 19px) !important;
+    line-height: 1.65 !important;
+  }
+
+  html body.arkan-corporate .corporate-info-panel .hero-heading > .gradient-txt {
+    display: block !important;
+    width: 100% !important;
+  }
+
+  html body.arkan-corporate .corporate-info-panel .hero-description {
+    margin: 0 !important;
+    font-size: 11px !important;
+    line-height: 1.75 !important;
+  }
+}
+
+@media (max-width: 390px) {
+  html body.arkan-corporate main.auth-container.layout-corporate
+  > .brand-hero-panel.corporate-info-panel {
+    padding: 14px 13px !important;
+  }
+}
