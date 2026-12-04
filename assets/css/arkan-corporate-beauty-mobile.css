@@ -1665,11 +1665,29 @@
 }
 
 
-/* Corporate mobile: hide ONLY the separate intro panel.
-   The authentication card must remain visible; its surface is made transparent below. */
+/* Corporate mobile: show the intro panel AFTER the authentication form. */
 @media (max-width: 760px) {
+  html body.arkan-corporate main.auth-container.layout-corporate {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 18px !important;
+  }
+
+  html body.arkan-corporate main.auth-container.layout-corporate > .glass-card {
+    order: 1 !important;
+  }
+
   html body.arkan-corporate main.auth-container.layout-corporate > .corporate-info-panel {
-    display: none !important;
+    display: flex !important;
+    order: 2 !important;
+    width: 100% !important;
+    min-height: 0 !important;
+    height: auto !important;
+    margin: 0 auto 18px !important;
+    padding: 22px 18px !important;
+    box-sizing: border-box !important;
+    border-radius: 18px !important;
   }
 }
 
@@ -1699,7 +1717,10 @@
   }
 
   body.arkan-corporate main.auth-container.layout-corporate > .brand-hero-panel.corporate-info-panel {
-    display: none !important;
+    display: flex !important;
+    order: 2 !important;
+    min-height: 0 !important;
+    height: auto !important;
   }
 
   body.arkan-corporate main.auth-container.layout-corporate {
