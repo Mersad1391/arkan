@@ -233,103 +233,7 @@ body.arkan-forgot-beauty .art::after {
 }
 body.arkan-forgot-beauty .toast {background:#593748 !important}
 
-/* Beauty admin console */
-body.arkan-beauty-admin {
-  --beauty-admin-line:#f0dce4;
-  --beauty-admin-ink:#382630;
-  --beauty-admin-muted:#927b86;
-  --beauty-admin-pink:#c96f91;
-  color:var(--beauty-admin-ink) !important;
-  background:linear-gradient(135deg,#fff8fb,#fff0f5) !important;
-}
-body.arkan-beauty-admin .admin-sidebar {
-  background:rgba(255,255,255,.96) !important;
-  border-color:var(--beauty-admin-line) !important;
-  box-shadow:8px 0 34px rgba(145,76,103,.05) !important;
-}
-body.arkan-beauty-admin .brand-box {border-color:var(--beauty-admin-line) !important}
-body.arkan-beauty-admin .brand-crown-img {
-  background:#fff4f8 !important;
-  border:1px solid #edc9d7 !important;
-  box-shadow:0 7px 20px rgba(201,111,145,.16) !important;
-}
-body.arkan-beauty-admin .brand-info h2 {color:var(--beauty-admin-ink) !important}
-body.arkan-beauty-admin .brand-info span,
-body.arkan-beauty-admin .nav-label {color:#b2768e !important}
-body.arkan-beauty-admin .nav-item {
-  color:#806a76 !important;
-  border:1px solid transparent !important;
-  border-radius:13px !important;
-}
-body.arkan-beauty-admin .nav-item:hover,
-body.arkan-beauty-admin .nav-item.active {
-  color:#a94f73 !important;
-  background:#fff0f5 !important;
-  border-color:#f0d2de !important;
-}
-body.arkan-beauty-admin .nav-item.active {
-  border-right:3px solid #c96f91 !important;
-  background:linear-gradient(100deg,#fbe5ed,#fff5f8) !important;
-}
-body.arkan-beauty-admin .admin-main {color:var(--beauty-admin-ink) !important}
-body.arkan-beauty-admin .top-bar {border-color:var(--beauty-admin-line) !important}
-body.arkan-beauty-admin h1,
-body.arkan-beauty-admin h2,
-body.arkan-beauty-admin h3,
-body.arkan-beauty-admin h4 {color:var(--beauty-admin-ink) !important}
-body.arkan-beauty-admin .cluster-tag {
-  color:#a94f73 !important;
-  background:#fff0f5 !important;
-  border-color:#f0d2de !important;
-}
-body.arkan-beauty-admin .stats-grid,
-body.arkan-beauty-admin .dashboard-two-cols {gap:18px !important}
-body.arkan-beauty-admin .stat-card,
-body.arkan-beauty-admin .panel-box,
-body.arkan-beauty-admin .modal-card {
-  color:var(--beauty-admin-ink) !important;
-  background:#fff !important;
-  border:1px solid var(--beauty-admin-line) !important;
-  border-radius:19px !important;
-  box-shadow:0 14px 38px rgba(145,76,103,.07) !important;
-}
-body.arkan-beauty-admin .stat-card-header,
-body.arkan-beauty-admin .stat-sub,
-body.arkan-beauty-admin .panel-title {color:var(--beauty-admin-muted) !important}
-body.arkan-beauty-admin .stat-val {color:#a94f73 !important}
-body.arkan-beauty-admin .btn-glow-primary {
-  color:#fff !important;
-  background:linear-gradient(120deg,#d98eaa,#bf6387) !important;
-  box-shadow:0 8px 20px rgba(189,99,135,.2) !important;
-}
-body.arkan-beauty-admin .btn-outline-glass,
-body.arkan-beauty-admin .action-icon-btn {
-  color:#966078 !important;
-  background:#fff7fa !important;
-  border-color:#efd5df !important;
-}
-body.arkan-beauty-admin .table-container {
-  background:#fff !important;
-  border:1px solid var(--beauty-admin-line) !important;
-  border-radius:17px !important;
-}
-body.arkan-beauty-admin table th {
-  color:#83596d !important;
-  background:#fff2f6 !important;
-}
-body.arkan-beauty-admin table td {color:#5d4652 !important;border-color:#f3e5eb !important}
-body.arkan-beauty-admin .search-input-box,
-body.arkan-beauty-admin input,
-body.arkan-beauty-admin select {
-  color:var(--beauty-admin-ink) !important;
-  background:#fffafd !important;
-  border-color:#ecd7e0 !important;
-  border-radius:11px !important;
-}
-body.arkan-beauty-admin .badge-active {background:#e8f7ef !important;color:#28784c !important}
-body.arkan-beauty-admin .badge-blocked {background:#fff0f2 !important;color:#b34e69 !important}
-body.arkan-beauty-admin .modal-overlay {background:rgba(76,38,54,.36) !important;backdrop-filter:blur(5px)}
-body.arkan-beauty-admin .toast-box {background:#593748 !important;color:#fff !important}
+/* Admin console intentionally keeps its original dark navy and pink theme. */
 
 @media(max-width:960px) {
   body.arkan-beauty .top-header {width:calc(100% - 32px) !important}
@@ -367,8 +271,6 @@ body.arkan-beauty-admin .toast-box {background:#593748 !important;color:#fff !im
   body.arkan-forgot-beauty {padding:12px !important}
   body.arkan-forgot-beauty .content,
   body.arkan-forgot-beauty .form {padding:26px 21px !important}
-  body.arkan-beauty-admin .admin-sidebar {width:240px !important}
-  body.arkan-beauty-admin .admin-main {padding:20px 16px !important;max-width:calc(100vw - 240px) !important}
 }
 @media(prefers-reduced-motion:reduce) {
   body.arkan-beauty *,
