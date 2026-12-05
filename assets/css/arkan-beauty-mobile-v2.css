@@ -221,3 +221,75 @@
     animation-duration:.01ms!important; transition-duration:.01ms!important;
   }
 }
+
+
+/* Richer Beauty mobile composition: restore the brand panel as a compact editorial hero.
+   Existing blush/rose palette is retained; no desktop selectors are affected. */
+@media (max-width:760px) {
+  html body.arkan-beauty:not(.arkan-forgot-beauty) main.auth-container.layout-beauty > .brand-hero-panel.demo-photo-panel {
+    display:flex!important; position:relative!important; order:-1!important;
+    align-items:center!important; justify-content:center!important;
+    width:min(100%,460px)!important; min-width:0!important;
+    min-height:0!important; height:auto!important; max-height:none!important;
+    margin:0 auto 15px!important; padding:24px 20px!important;
+    overflow:hidden!important; isolation:isolate!important;
+    border:1px solid rgba(214,106,156,.25)!important;
+    border-radius:21px!important;
+    background:linear-gradient(125deg,#fff0f6 0%,#fffafd 52%,#fce5ef 100%)!important;
+    box-shadow:0 10px 28px rgba(145,76,103,.10)!important;
+    box-sizing:border-box!important;
+  }
+  html body.arkan-beauty:not(.arkan-forgot-beauty) .brand-hero-panel.demo-photo-panel::before {
+    content:"✦"; position:absolute!important; z-index:-1!important;
+    inset-inline-end:18px!important; top:8px!important;
+    color:rgba(214,106,156,.22)!important; font-size:86px!important;
+    line-height:1!important; transform:rotate(12deg)!important;
+  }
+  html body.arkan-beauty:not(.arkan-forgot-beauty) .brand-hero-panel.demo-photo-panel::after {
+    content:""; position:absolute!important; z-index:-1!important;
+    width:150px!important; height:150px!important; border-radius:50%!important;
+    inset-inline-start:-55px!important; bottom:-82px!important;
+    border:1px solid rgba(214,106,156,.22)!important;
+    box-shadow:0 0 0 15px rgba(214,106,156,.045),0 0 0 31px rgba(214,106,156,.035)!important;
+  }
+  html body.arkan-beauty:not(.arkan-forgot-beauty) .brand-hero-panel.demo-photo-panel .hero-copy {
+    position:relative!important; z-index:1!important; width:100%!important;
+    max-width:none!important; margin:0!important; padding:0!important;
+    text-align:center!important;
+  }
+  html body.arkan-beauty:not(.arkan-forgot-beauty) .brand-hero-panel.demo-photo-panel .hero-kicker {
+    display:inline-flex!important; align-items:center!important; justify-content:center!important;
+    margin:0 0 7px!important; padding:5px 11px!important;
+    border:1px solid rgba(214,106,156,.20)!important; border-radius:999px!important;
+    background:rgba(255,255,255,.72)!important; color:#b65d87!important;
+    font-size:9px!important; font-weight:700!important; letter-spacing:.12em!important;
+  }
+  html body.arkan-beauty:not(.arkan-forgot-beauty) .brand-hero-panel.demo-photo-panel h2 {
+    display:block!important; margin:0 0 5px!important;
+    color:#382b35!important; font-size:clamp(19px,5.4vw,24px)!important;
+    font-weight:800!important; line-height:1.55!important;
+  }
+  html body.arkan-beauty:not(.arkan-forgot-beauty) .brand-hero-panel.demo-photo-panel p {
+    display:block!important; max-width:330px!important; margin:0 auto 13px!important;
+    color:#806b78!important; font-size:11px!important; line-height:1.9!important;
+  }
+  html body.arkan-beauty:not(.arkan-forgot-beauty) .brand-hero-panel.demo-photo-panel .beauty-switch-button {
+    display:inline-flex!important; align-items:center!important; justify-content:center!important;
+    min-height:36px!important; padding:7px 17px!important;
+    border:1px solid rgba(214,106,156,.30)!important; border-radius:999px!important;
+    background:rgba(255,255,255,.82)!important; color:#b65d87!important;
+    font-size:11px!important; font-weight:700!important;
+    box-shadow:0 4px 12px rgba(214,106,156,.09)!important;
+  }
+  html body.arkan-beauty:not(.arkan-forgot-beauty) main.auth-container.layout-beauty > .glass-card {
+    margin-top:0!important;
+  }
+}
+@media (max-width:390px) {
+  html body.arkan-beauty:not(.arkan-forgot-beauty) main.auth-container.layout-beauty > .brand-hero-panel.demo-photo-panel {
+    padding:19px 15px!important; margin-bottom:12px!important;
+  }
+  html body.arkan-beauty:not(.arkan-forgot-beauty) .brand-hero-panel.demo-photo-panel::before {
+    font-size:68px!important;
+  }
+}
