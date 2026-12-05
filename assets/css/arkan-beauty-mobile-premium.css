@@ -62,3 +62,26 @@
     min-height:120px!important; padding:17px 13px!important;
   }
 }
+
+
+/* Branch-verified mobile panel positioning fix */
+@media (max-width:760px) {
+  html body.arkan-beauty:not(.arkan-forgot-beauty) main.auth-container.layout-beauty {
+    display:flex!important; flex-flow:column nowrap!important;
+    align-items:stretch!important; justify-content:flex-start!important;
+    gap:14px!important; height:auto!important; min-height:0!important;
+    max-height:none!important; overflow:visible!important;
+  }
+  html body.arkan-beauty:not(.arkan-forgot-beauty) main.auth-container.layout-beauty > .brand-hero-panel.demo-photo-panel {
+    display:flex!important; visibility:visible!important; opacity:1!important;
+    order:-1!important; flex:0 0 auto!important; position:relative!important;
+    width:min(100%,460px)!important; min-width:0!important;
+    min-height:132px!important; height:auto!important; max-height:none!important;
+    margin:0 auto!important; padding:20px 18px!important;
+    overflow:hidden!important; box-sizing:border-box!important;
+  }
+  html body.arkan-beauty:not(.arkan-forgot-beauty) main.auth-container.layout-beauty > .glass-card {
+    display:block!important; order:1!important; flex:0 0 auto!important;
+    margin:0 auto!important;
+  }
+}
