@@ -2,11 +2,11 @@
 @media (max-width:760px) {
   html body.arkan-beauty:not(.arkan-forgot-beauty) {
     min-height:100svh!important;
-    background-color:#0b0e17!important;
+    background-color:#fff8fb!important;
     background-image:
-      radial-gradient(ellipse at 50% 8%,rgba(214,106,156,.22) 0%,transparent 42%),
-      radial-gradient(ellipse at 0% 72%,rgba(155,123,255,.10) 0%,transparent 38%),
-      radial-gradient(ellipse at 100% 88%,rgba(244,169,202,.10) 0%,transparent 36%)!important;
+      radial-gradient(ellipse at 50% 0%,rgba(244,169,202,.30) 0%,transparent 48%),
+      radial-gradient(ellipse at 0% 72%,rgba(255,226,238,.62) 0%,transparent 42%),
+      radial-gradient(ellipse at 100% 88%,rgba(250,220,233,.55) 0%,transparent 40%)!important;
     display:flex!important; flex-direction:column!important;
     justify-content:flex-start!important; align-items:stretch!important;
     overflow-x:hidden!important;
@@ -15,6 +15,11 @@
     width:100%!important; min-height:62px!important;
     padding:12px 18px!important; margin:0!important;
     display:flex!important; align-items:center!important;
+  }
+  html body.arkan-beauty:not(.arkan-forgot-beauty) .brand-title { color:#3e2936!important; }
+  html body.arkan-beauty:not(.arkan-forgot-beauty) .btn-admin-link {
+    color:#80566b!important; border-color:rgba(214,106,156,.25)!important;
+    background:rgba(255,255,255,.72)!important;
   }
   html body.arkan-beauty:not(.arkan-forgot-beauty) .brand-logo-img {
     width:36px!important; height:36px!important; border-radius:11px!important;
@@ -162,7 +167,7 @@
   html body.arkan-beauty:not(.arkan-forgot-beauty) #formOtp { width:100%!important; min-width:0!important; }
   html body.arkan-beauty:not(.arkan-forgot-beauty) .page-footer {
     margin-top:auto!important; padding:14px 12px calc(14px + env(safe-area-inset-bottom,0px))!important;
-    color:rgba(255,255,255,.55)!important; text-align:center!important; font-size:10px!important;
+    color:#9a7b8b!important; text-align:center!important; font-size:10px!important;
   }
 }
 @media (max-width:390px) {
