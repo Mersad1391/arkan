@@ -647,6 +647,7 @@
   <link rel="stylesheet" href="../../assets/css/arkan-corporate-beauty-mobile.css">
   <link rel="stylesheet" href="../../assets/css/arkan-beauty-mobile-polish.css">
   <link rel="stylesheet" href="../../assets/css/arkan-beauty-mobile-v2.css">
+  <link rel="stylesheet" href="../../assets/css/arkan-beauty-mobile-premium.css?v=20261205-1">
 </head>
 <body class="arkan-beauty">
 
@@ -903,27 +904,14 @@
 
   <!-- اسکریپت تعاملی جاوااسکریپت تب‌ها، OTP و تایمر -->
   <script>
-    // On phones, remove the decorative blush panel from the DOM entirely.
-    // Keep a clone so switching back to desktop width can restore the original layout.
+    // Keep the decorative Beauty brand panel in the DOM at every viewport.
+    // The mobile stylesheet turns it into a compact premium intro card.
     (function initBeautyResponsivePanel(){
       const main = document.querySelector('main.auth-container.layout-beauty');
       if (!main) return;
-      const media = window.matchMedia('(max-width: 760px)');
-      let panel = main.querySelector(':scope > .brand-hero-panel.demo-photo-panel');
-      const panelTemplate = panel ? panel.cloneNode(true) : null;
-      const sync = () => {
-        const current = main.querySelector(':scope > .brand-hero-panel.demo-photo-panel');
-        if (media.matches) {
-          if (current) current.remove();
-          document.body.classList.add('beauty-mobile-single-card');
-        } else {
-          document.body.classList.remove('beauty-mobile-single-card');
-          if (!current && panelTemplate) main.appendChild(panelTemplate.cloneNode(true));
-        }
-      };
-      sync();
-      if (media.addEventListener) media.addEventListener('change', sync);
-      else if (media.addListener) media.addListener(sync);
+      const panel = main.querySelector(':scope > .brand-hero-panel.demo-photo-panel');
+      if (panel) panel.hidden = false;
+      document.body.classList.remove('beauty-mobile-single-card');
     })();
 
     let otpCountdownInterval = null;
