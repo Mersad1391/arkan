@@ -304,3 +304,16 @@ body.arkan-beauty-admin .admin-main button {
     transition-duration: .01ms !important;
   }
 }
+
+/* Mobile-only: hide registration-field management from the Beauty admin console. */
+@media (max-width: 700px) {
+  body.arkan-beauty-admin .admin-sidebar .nav-menu a[href="#forms"],
+  body.arkan-beauty-admin #forms,
+  body.arkan-beauty-admin #fieldModal {
+    display: none !important;
+  }
+
+  body.arkan-beauty-admin .dashboard-two-cols:has(> #forms) {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}
