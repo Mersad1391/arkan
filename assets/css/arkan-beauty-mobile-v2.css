@@ -77,6 +77,26 @@
     font-size:12px!important; line-height:1.9!important;
   }
   html body.arkan-beauty:not(.arkan-forgot-beauty) .beauty-social-row { display:none!important; }
+  /* Strict auth-state visibility: inactive modes must never leak into the active form. */
+  html body.arkan-beauty:not(.arkan-forgot-beauty) main.auth-container.layout-beauty > .glass-card > #formOtp[hidden],
+  html body.arkan-beauty:not(.arkan-forgot-beauty) main.auth-container.layout-beauty > .glass-card > #formRegister[hidden],
+  html body.arkan-beauty:not(.arkan-forgot-beauty) main.auth-container.layout-beauty > .glass-card > #formLogin[hidden],
+  html body.arkan-beauty:not(.arkan-forgot-beauty) #otpStepPhone[hidden],
+  html body.arkan-beauty:not(.arkan-forgot-beauty) #otpStepVerify[hidden] {
+    display:none!important;
+    visibility:hidden!important;
+    height:0!important;
+    min-height:0!important;
+    margin:0!important;
+    padding:0!important;
+    overflow:hidden!important;
+  }
+  html body.arkan-beauty:not(.arkan-forgot-beauty) #formOtp[style*="display:none"],
+  html body.arkan-beauty:not(.arkan-forgot-beauty) #formOtp[style*="display: none"],
+  html body.arkan-beauty:not(.arkan-forgot-beauty) #formRegister[style*="display:none"],
+  html body.arkan-beauty:not(.arkan-forgot-beauty) #formRegister[style*="display: none"] {
+    display:none!important;
+  }
   html body.arkan-beauty:not(.arkan-forgot-beauty) #formLogin,
   html body.arkan-beauty:not(.arkan-forgot-beauty) #formRegister,
   html body.arkan-beauty:not(.arkan-forgot-beauty) #formOtp { min-width:0!important; width:100%!important; }
