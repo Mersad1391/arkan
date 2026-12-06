@@ -24,22 +24,23 @@ jobs:
           const required = ['index.html','register.html','forgot-password.html','reset-password.html','verify-otp.html'];
           let pages = 0;
           for (const lang of ['RTL','LTR']) {
-            const dirs = fs.readdirSync(lang,{withFileTypes:true}).filter(x=>x.isDirectory());
+            const dirs = fs.readdirSync(lang,{withFileTypes:true}).filter(x => x.isDirectory());
             if (dirs.length !== 30) throw new Error(lang + ': expected 30 demos, found ' + dirs.length);
             for (const dir of dirs) {
-            for (const file of required) {
-              const p = path.join(lang,dir.name,file);
-              if (!fs.existsSync(p)) throw new Error('Missing ' + p);
-              const html = fs.readFileSync(p,'utf8');
-              for (const part of html.split('<script').slice(1)) {
-                const startTag = part.indexOf('>');
-                const endTag = part.indexOf('</script>');
-                if (startTag < 0 || endTag < 0 || part.slice(0,startTag).includes('src=')) continue;
-                new Function(part.slice(startTag+1,endTag));
-              }
-              pages++;
-            }
-          }
+              for (const file of required) {
+                const p = path.join(lang,dir.name,file);
+                if (!fs.existsSync(p)) throw new Error('Missing ' + p);
+                const html = fs.readFileSync(p,'utf8');
+                let cursor = 0;
+                while ((cursor = html.indexOf('<script',cursor)) !== -1) {
+                  const openEnd = html.indexOf('>',cursor);
+                  const close = html.indexOf('</script>',openEnd);
+                  if (openEnd < 0 || close < 0) break;
+                  const attrs = html.slice(cursor,openEnd);
+                  if (!attrs.includes('src=')) new Function(html.slice(openEnd+1,close));
+                  cursor = close + 9;
+                }
+                pages++;
               }
             }
           }
