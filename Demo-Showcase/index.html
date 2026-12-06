@@ -1174,7 +1174,7 @@ demoData.forEach(function(d){
     +   '<p>'+d.desc+'</p>'
     + '</div>'
     + '<div class="demo-footer">'
-    +   '<a class="demo-open" href="../RTL/'+d.id+'-'+d.dir+'/index.html">مشاهده فارسی ←</a>'
+    +   '<a class="demo-open" href="'+(d.id>'10'?'../Demos/index.html?demo='+d.id:'../RTL/'+d.id+'-'+d.dir+'/index.html')+'">مشاهده فارسی ←</a>'
     +   '<div class="demo-links">'
     +     '<a href="'+(d.id>'10'?'../Demos/index.html?demo='+d.id+'&lang=en':'../LTR/'+d.id+'-'+d.dir+'/index.html')+'" lang="en" dir="ltr">LTR</a>'
     +     '<a href="'+(d.id>'10'?'../Demos/index.html?demo='+d.id+'#forgot':'../RTL/'+d.id+'-'+d.dir+'/forgot-password.html')+'">بازیابی</a>'
