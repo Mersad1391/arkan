@@ -1,0 +1,1733 @@
+/* ARKAN Corporate + Beauty mobile repair layer.
+   Loaded after legacy and shared responsive sheets. Desktop remains unchanged. */
+
+/* Shared mobile header and form controls for these two demos. */
+@media (max-width: 760px) {
+  html body.arkan-corporate,
+  html body.arkan-beauty:not(.arkan-forgot-beauty) {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-start !important;
+    align-items: stretch !important;
+    min-height: 100svh !important;
+    overflow-x: clip !important;
+  }
+
+  html body.arkan-corporate .top-header,
+  html body.arkan-beauty:not(.arkan-forgot-beauty) .top-header {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    flex-wrap: nowrap !important;
+    gap: 10px !important;
+    width: calc(100% - 28px) !important;
+    max-width: 560px !important;
+    min-height: 58px !important;
+    margin: 0 auto !important;
+    padding: 10px 0 !important;
+  }
+
+  html body.arkan-corporate .brand-link,
+  html body.arkan-beauty:not(.arkan-forgot-beauty) .brand-link {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    gap: 8px !important;
+  }
+
+  html body.arkan-corporate .brand-logo-img,
+  html body.arkan-beauty:not(.arkan-forgot-beauty) .brand-logo-img {
+    flex: 0 0 36px !important;
+    width: 36px !important;
+    height: 36px !important;
+  }
+
+  html body.arkan-corporate .brand-title,
+  html body.arkan-beauty:not(.arkan-forgot-beauty) .brand-title {
+    min-width: 0 !important;
+    font-size: clamp(11px, 3.2vw, 14px) !important;
+    line-height: 1.4 !important;
+    gap: 5px !important;
+  }
+
+  html body.arkan-corporate .header-links,
+  html body.arkan-beauty:not(.arkan-forgot-beauty) .header-links {
+    flex: 0 0 auto !important;
+    min-width: 0 !important;
+  }
+
+  html body.arkan-corporate .btn-admin-link,
+  html body.arkan-beauty:not(.arkan-forgot-beauty) .btn-admin-link {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 5px !important;
+    min-height: 38px !important;
+    max-width: 44vw !important;
+    padding: 7px 9px !important;
+    font-size: 10px !important;
+    line-height: 1.35 !important;
+    white-space: normal !important;
+    text-align: center !important;
+  }
+
+  html body.arkan-corporate main.auth-container,
+  html body.arkan-beauty:not(.arkan-forgot-beauty) main.auth-container.layout-beauty {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+    flex: 1 0 auto !important;
+    width: calc(100% - 28px) !important;
+    max-width: 520px !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    height: auto !important;
+    max-height: none !important;
+    margin: 8px auto 22px !important;
+    padding: 0 !important;
+    gap: 14px !important;
+    overflow: visible !important;
+    box-sizing: border-box !important;
+  }
+
+  html body.arkan-corporate main.auth-container > .glass-card,
+  html body.arkan-beauty:not(.arkan-forgot-beauty) main.auth-container.layout-beauty > .glass-card {
+    order: 1 !important;
+    position: relative !important;
+    inset: auto !important;
+    flex: 0 0 auto !important;
+    align-self: stretch !important;
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    height: auto !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: clamp(19px, 5vw, 28px) !important;
+    overflow: visible !important;
+    box-sizing: border-box !important;
+    border-radius: 22px !important;
+  }
+
+  html body.arkan-corporate .tab-pills,
+  html body.arkan-beauty:not(.arkan-forgot-beauty) .tab-pills {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    align-items: stretch !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    gap: 5px !important;
+    padding: 4px !important;
+    margin: 0 0 18px !important;
+  }
+
+  html body.arkan-corporate .tab-pill,
+  html body.arkan-beauty:not(.arkan-forgot-beauty) .tab-pill {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-width: 0 !important;
+    min-height: 52px !important;
+    height: auto !important;
+    padding: 7px 3px !important;
+    gap: 3px !important;
+    font-size: clamp(9px, 2.5vw, 11px) !important;
+    line-height: 1.45 !important;
+    text-align: center !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+  }
+
+  html body.arkan-corporate .tab-pill .material-symbols-outlined,
+  html body.arkan-beauty:not(.arkan-forgot-beauty) .tab-pill .material-symbols-outlined {
+    font-size: 17px !important;
+    line-height: 1 !important;
+  }
+
+  html body.arkan-corporate .form-group,
+  html body.arkan-beauty:not(.arkan-forgot-beauty) .form-group {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    margin-bottom: 15px !important;
+  }
+
+  html body.arkan-corporate .input-wrapper,
+  html body.arkan-beauty:not(.arkan-forgot-beauty) .input-wrapper {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+
+  html body.arkan-corporate .input-wrapper input,
+  html body.arkan-beauty:not(.arkan-forgot-beauty) .input-wrapper input {
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    min-height: 48px !important;
+    height: 48px !important;
+    padding-top: 10px !important;
+    padding-bottom: 10px !important;
+    font-size: 16px !important;
+    box-sizing: border-box !important;
+  }
+
+  html body.arkan-corporate .form-options,
+  html body.arkan-beauty:not(.arkan-forgot-beauty) .form-options {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    flex-wrap: wrap !important;
+    gap: 8px 12px !important;
+    min-width: 0 !important;
+    margin: 10px 0 16px !important;
+    font-size: 11px !important;
+  }
+
+  html body.arkan-corporate .checkbox-label,
+  html body.arkan-beauty:not(.arkan-forgot-beauty) .checkbox-label {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    font-size: 11px !important;
+    line-height: 1.5 !important;
+  }
+
+  html body.arkan-corporate .checkbox-label input[type="checkbox"],
+  html body.arkan-beauty:not(.arkan-forgot-beauty) .checkbox-label input[type="checkbox"] {
+    flex: 0 0 15px !important;
+    width: 15px !important;
+    min-width: 15px !important;
+    max-width: 15px !important;
+    height: 15px !important;
+    min-height: 15px !important;
+    max-height: 15px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  html body.arkan-corporate .forgot-link,
+  html body.arkan-beauty:not(.arkan-forgot-beauty) .forgot-link {
+    font-size: 11px !important;
+    line-height: 1.5 !important;
+    white-space: normal !important;
+  }
+
+  html body.arkan-corporate .btn-submit,
+  html body.arkan-beauty:not(.arkan-forgot-beauty) .btn-submit {
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 48px !important;
+    height: auto !important;
+    padding: 11px 12px !important;
+    margin: 8px 0 0 !important;
+    line-height: 1.6 !important;
+    white-space: normal !important;
+  }
+
+  html body.arkan-corporate .quick-auth-grid,
+  html body.arkan-beauty:not(.arkan-forgot-beauty) .quick-auth-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+
+  html body.arkan-corporate .btn-quick,
+  html body.arkan-beauty:not(.arkan-forgot-beauty) .btn-quick {
+    min-width: 0 !important;
+    min-height: 42px !important;
+    padding: 8px 5px !important;
+    font-size: 11px !important;
+    overflow-wrap: anywhere !important;
+  }
+
+  html body.arkan-corporate .otp-digits-wrap,
+  html body.arkan-beauty:not(.arkan-forgot-beauty) .otp-digits-wrap {
+    justify-content: center !important;
+    gap: clamp(4px, 2vw, 9px) !important;
+    max-width: 100% !important;
+  }
+
+  html body.arkan-corporate .otp-digit-box,
+  html body.arkan-beauty:not(.arkan-forgot-beauty) .otp-digit-box {
+    flex: 0 1 42px !important;
+    width: clamp(32px, 9vw, 42px) !important;
+    min-width: 0 !important;
+    height: 46px !important;
+  }
+
+  html body.arkan-corporate .page-footer,
+  html body.arkan-beauty:not(.arkan-forgot-beauty) .page-footer {
+    margin-top: auto !important;
+    padding: 14px 16px !important;
+    font-size: 10px !important;
+    line-height: 1.8 !important;
+    text-align: center !important;
+  }
+}
+
+/* Corporate: keep the form first and use a compact, polished brand panel below it. */
+@media (max-width: 760px) {
+  html body.arkan-corporate main.auth-container > .corporate-info-panel {
+    order: 2 !important;
+    display: flex !important;
+    position: relative !important;
+    inset: auto !important;
+    flex: 0 0 auto !important;
+    align-self: stretch !important;
+    justify-content: center !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    height: auto !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 22px 20px !important;
+    border-radius: 20px !important;
+    overflow: hidden !important;
+    text-align: start !important;
+  }
+
+  html body.arkan-corporate .corporate-info-panel .hero-copy {
+    position: relative !important;
+    inset: auto !important;
+    z-index: 2 !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  html body.arkan-corporate .corporate-info-panel .hero-heading {
+    margin: 10px 0 7px !important;
+    font-size: clamp(17px, 4.5vw, 22px) !important;
+    line-height: 1.55 !important;
+    overflow-wrap: anywhere !important;
+  }
+
+  html body.arkan-corporate .corporate-info-panel .hero-description {
+    display: block !important;
+    margin: 0 !important;
+    font-size: 12px !important;
+    line-height: 1.85 !important;
+  }
+
+  html body.arkan-corporate .corporate-info-panel .feature-badge-row {
+    display: none !important;
+  }
+}
+
+/* Corporate mobile header: keep the brand and admin link on one row. */
+@media (max-width: 760px) {
+  html body.arkan-corporate > .top-header {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) auto !important;
+    align-items: center !important;
+    justify-content: initial !important;
+    column-gap: 8px !important;
+    width: calc(100% - 24px) !important;
+    max-width: 560px !important;
+    min-width: 0 !important;
+    margin-inline: auto !important;
+    padding: 9px 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  html body.arkan-corporate > .top-header > .brand-link {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-self: start !important;
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    flex: initial !important;
+    white-space: nowrap !important;
+  }
+
+  html body.arkan-corporate > .top-header .brand-logo-img {
+    flex: 0 0 34px !important;
+    width: 34px !important;
+    height: 34px !important;
+  }
+
+  html body.arkan-corporate > .top-header .brand-title {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    justify-content: center !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    white-space: nowrap !important;
+    line-height: 1.25 !important;
+  }
+
+  html body.arkan-corporate > .top-header > .header-links {
+    display: flex !important;
+    align-items: center !important;
+    justify-self: end !important;
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    flex: initial !important;
+    position: static !important;
+  }
+
+  html body.arkan-corporate > .top-header .btn-admin-link {
+    display: inline-flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    min-height: 36px !important;
+    padding: 6px 8px !important;
+    gap: 5px !important;
+    font-size: 9px !important;
+    line-height: 1.3 !important;
+    white-space: nowrap !important;
+    box-sizing: border-box !important;
+  }
+
+  html body.arkan-corporate > .top-header .btn-admin-link .material-symbols-outlined {
+    flex: 0 0 auto !important;
+    font-size: 16px !important;
+  }
+}
+
+@media (max-width: 360px) {
+  html body.arkan-corporate > .top-header {
+    column-gap: 5px !important;
+    width: calc(100% - 20px) !important;
+  }
+
+  html body.arkan-corporate > .top-header .brand-logo-img {
+    flex-basis: 30px !important;
+    width: 30px !important;
+    height: 30px !important;
+  }
+
+  html body.arkan-corporate > .top-header .brand-title {
+    font-size: 10px !important;
+  }
+
+  html body.arkan-corporate > .top-header .btn-admin-link {
+    padding-inline: 6px !important;
+    font-size: 8px !important;
+  }
+}
+
+/* Corporate mobile: prevent the heading from crossing the decorative frame. */
+@media (max-width: 760px) {
+  html body.arkan-corporate .brand-hero-panel.corporate-info-panel::before {
+    display: none !important;
+  }
+
+  html body.arkan-corporate .corporate-info-panel {
+    box-sizing: border-box !important;
+    padding: 22px 18px !important;
+    overflow: hidden !important;
+  }
+
+  html body.arkan-corporate .corporate-info-panel .hero-copy {
+    box-sizing: border-box !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+  }
+
+  html body.arkan-corporate .corporate-info-panel .hero-heading {
+    position: static !important;
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    margin: 10px 0 8px !important;
+    padding: 0 !important;
+    transform: none !important;
+    font-size: clamp(16px, 4.2vw, 19px) !important;
+    line-height: 1.7 !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+    word-break: normal !important;
+    text-align: start !important;
+  }
+
+  html body.arkan-corporate .corporate-info-panel .hero-heading span.gradient-txt {
+    display: inline !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+  }
+
+  html body.arkan-corporate .corporate-info-panel .hero-kicker,
+  html body.arkan-corporate .corporate-info-panel .hero-description {
+    position: static !important;
+    inset: auto !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+}
+@media (max-width: 760px) {
+  html body.arkan-corporate .corporate-info-panel {
+    box-sizing: border-box !important;
+    padding: 28px 20px 24px !important;
+    align-items: stretch !important;
+    justify-content: center !important;
+  }
+
+  html body.arkan-corporate .corporate-info-panel .hero-copy {
+    box-sizing: border-box !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+  }
+
+  html body.arkan-corporate .corporate-info-panel .hero-heading {
+    position: relative !important;
+    inset: auto !important;
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    margin: 12px 0 8px !important;
+    padding: 0 !important;
+    transform: none !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+    word-break: normal !important;
+    text-align: start !important;
+  }
+
+  html body.arkan-corporate .corporate-info-panel .hero-kicker,
+  html body.arkan-corporate .corporate-info-panel .hero-description {
+    position: relative !important;
+    inset: auto !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+}
+
+/* Beauty: intentionally one centered auth card. The decorative image panel is removed on phones. */
+@media (max-width: 760px) {
+  html body.arkan-beauty:not(.arkan-forgot-beauty) main.auth-container.layout-beauty {
+    flex: 1 0 auto !important;
+    justify-content: center !important;
+    align-items: center !important;
+    width: 100% !important;
+    max-width: none !important;
+    min-height: calc(100svh - 132px) !important;
+    margin: 0 auto !important;
+    padding: 16px 14px 24px !important;
+    gap: 0 !important;
+  }
+
+  html body.arkan-beauty:not(.arkan-forgot-beauty) main.auth-container.layout-beauty > .brand-hero-panel {
+    display: none !important;
+    visibility: hidden !important;
+    width: 0 !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    height: 0 !important;
+    max-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    pointer-events: none !important;
+  }
+
+  html body.arkan-beauty:not(.arkan-forgot-beauty) main.auth-container.layout-beauty > .glass-card {
+    width: min(440px, 100%) !important;
+    max-width: 440px !important;
+    align-self: center !important;
+    margin: 0 auto !important;
+    padding: clamp(21px, 5vw, 29px) !important;
+    border: 1px solid rgba(244,169,202,.3) !important;
+    border-radius: 24px !important;
+    background: linear-gradient(155deg,#ffffff 0%,#fffafd 56%,#fff5f9 100%) !important;
+    box-shadow: 0 18px 48px rgba(0,0,0,.34),0 0 30px rgba(244,169,202,.08) !important;
+  }
+
+  html body.arkan-beauty:not(.arkan-forgot-beauty) main.auth-container.layout-beauty > .glass-card > .tab-pills {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+  }
+
+  html body.arkan-beauty:not(.arkan-forgot-beauty) main.auth-container.layout-beauty > .glass-card > #formLogin[style*="display: none"],
+  html body.arkan-beauty:not(.arkan-forgot-beauty) main.auth-container.layout-beauty > .glass-card > #formRegister[style*="display: none"],
+  html body.arkan-beauty:not(.arkan-forgot-beauty) main.auth-container.layout-beauty > .glass-card > #formOtp[style*="display: none"] {
+    display: none !important;
+  }
+}
+
+@media (max-width: 390px) {
+  html body.arkan-corporate main.auth-container,
+  html body.arkan-beauty:not(.arkan-forgot-beauty) main.auth-container.layout-beauty {
+    width: calc(100% - 20px) !important;
+  }
+
+  html body.arkan-corporate .glass-card,
+  html body.arkan-beauty:not(.arkan-forgot-beauty) .glass-card {
+    padding: 18px 14px !important;
+    border-radius: 19px !important;
+  }
+
+  html body.arkan-corporate .tab-pill,
+  html body.arkan-beauty:not(.arkan-forgot-beauty) .tab-pill {
+    font-size: 9px !important;
+    min-height: 48px !important;
+  }
+}
+
+@media (max-width: 360px) {
+  html body.arkan-corporate .top-header,
+  html body.arkan-beauty:not(.arkan-forgot-beauty) .top-header {
+    width: calc(100% - 20px) !important;
+    gap: 6px !important;
+  }
+
+  html body.arkan-corporate .btn-admin-link,
+  html body.arkan-beauty:not(.arkan-forgot-beauty) .btn-admin-link {
+    max-width: 38px !important;
+    width: 38px !important;
+    min-width: 38px !important;
+    padding: 6px !important;
+    overflow: hidden !important;
+  }
+
+  html body.arkan-corporate .btn-admin-link > span:last-child,
+  html body.arkan-beauty:not(.arkan-forgot-beauty) .btn-admin-link > span:last-child {
+    display: none !important;
+  }
+
+  html body.arkan-corporate .brand-title .badge,
+  html body.arkan-beauty:not(.arkan-forgot-beauty) .brand-title .badge {
+    display: none !important;
+  }
+}
+
+/* Recovery screens: one-column cards with no accidental empty second column. */
+@media (max-width: 720px) {
+  html body.arkan-forgot-corporate {
+    display: grid !important;
+    place-items: center !important;
+    min-height: 100svh !important;
+    padding: 14px !important;
+  }
+
+  html body.arkan-forgot-corporate > main.frame {
+    display: block !important;
+    width: min(480px, calc(100vw - 28px)) !important;
+    min-height: 0 !important;
+    height: auto !important;
+    margin: 0 auto !important;
+    border-radius: 20px !important;
+  }
+
+  html body.arkan-forgot-corporate > main.frame > .form {
+    width: 100% !important;
+    padding: clamp(22px, 6vw, 30px) !important;
+  }
+
+  html body.arkan-forgot-beauty {
+    display: grid !important;
+    place-items: center !important;
+    min-height: 100svh !important;
+    padding: 12px !important;
+  }
+
+  html body.arkan-forgot-beauty > main.layout {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    grid-template-rows: auto auto !important;
+    width: min(480px, calc(100vw - 24px)) !important;
+    min-height: 0 !important;
+    height: auto !important;
+    margin: 0 auto !important;
+    border-radius: 22px !important;
+  }
+
+  html body.arkan-forgot-beauty > main.layout > .visual {
+    grid-row: 1 !important;
+    min-height: 160px !important;
+    padding: 20px !important;
+  }
+
+  html body.arkan-forgot-beauty > main.layout > .content {
+    grid-row: 2 !important;
+    width: 100% !important;
+    padding: 24px 20px !important;
+  }
+
+  html body.arkan-forgot-beauty .brand {
+    margin-bottom: 24px !important;
+  }
+
+  html body.arkan-forgot-beauty .desc {
+    margin-bottom: 20px !important;
+    font-size: 13px !important;
+  }
+
+  html body.arkan-forgot-beauty .note {
+    margin-top: 20px !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html body.arkan-corporate *,
+  html body.arkan-beauty * {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+
+/* Final mobile palette + auth visibility correction (2026-12-03).
+   Only affects the mobile auth screens; desktop art direction is preserved. */
+@media (max-width:760px) {
+  /* The active auth mode is controlled by switchAuthMode() via inline display.
+     Never force all three auth panels to display simultaneously. */
+  html body.arkan-corporate #formLogin[style*="display: none"],
+  html body.arkan-corporate #formOtp[style*="display: none"],
+  html body.arkan-corporate #formRegister[style*="display: none"],
+  html body.arkan-beauty:not(.arkan-forgot-beauty) #formLogin[style*="display: none"],
+  html body.arkan-beauty:not(.arkan-forgot-beauty) #formOtp[style*="display: none"],
+  html body.arkan-beauty:not(.arkan-forgot-beauty) #formRegister[style*="display: none"] {
+    display:none!important;
+  }
+
+  /* Corporate / luxury: restore the requested ivory-white and champagne palette. */
+  html body.arkan-corporate {
+    background:#f7f6f2!important;
+    background-image:radial-gradient(ellipse at 50% 0%,#fff 0%,#f7f6f2 72%)!important;
+    color:#263246!important;
+  }
+  html body.arkan-corporate::before { display:none!important; }
+  html body.arkan-corporate .brand-title,
+  html body.arkan-corporate .brand-title span:first-child { color:#263246!important; }
+  html body.arkan-corporate .btn-admin-link {
+    color:#5f6470!important;background:#fff!important;
+    border-color:#e8dfca!important;box-shadow:0 3px 12px rgba(32,40,52,.05)!important;
+  }
+  html body.arkan-corporate .glass-card {
+    background:#fff!important;border:1px solid #e8e1d3!important;
+    box-shadow:0 16px 42px rgba(42,49,60,.09)!important;
+    color:#263246!important;
+  }
+  html body.arkan-corporate .tab-pills {
+    background:#f6f4ef!important;border-color:#e9e3d8!important;
+  }
+  html body.arkan-corporate .tab-pill { color:#687386!important; }
+  html body.arkan-corporate .tab-pill.active {
+    background:linear-gradient(135deg,#b69b68,#dfc99b)!important;
+    color:#fff!important;box-shadow:0 4px 12px rgba(182,155,104,.2)!important;
+  }
+  html body.arkan-corporate .form-group label,
+  html body.arkan-corporate .checkbox-label { color:#586477!important; }
+  html body.arkan-corporate .input-wrapper input,
+  html body.arkan-corporate .otp-digit-box {
+    background:#fff!important;border-color:#dfe3e8!important;color:#263246!important;
+  }
+  html body.arkan-corporate .input-icon-right,
+  html body.arkan-corporate .password-toggle-btn { color:#8791a0!important; }
+  html body.arkan-corporate .forgot-link { color:#9b7d48!important; }
+  html body.arkan-corporate .divider-text span { background:#fff!important;color:#8992a0!important; }
+  html body.arkan-corporate .divider-text::before { background:#e8e9eb!important; }
+  html body.arkan-corporate .btn-quick {
+    color:#344054!important;background:#fff!important;border-color:#e5e0d6!important;
+  }
+  html body.arkan-corporate .brand-hero-panel.corporate-info-panel {
+    color:#263246!important;
+    background:linear-gradient(145deg,#fff 0%,#f5f1e8 100%)!important;
+    border-color:#e8dfca!important;box-shadow:0 14px 36px rgba(42,49,60,.07)!important;
+  }
+  html body.arkan-corporate .brand-hero-panel.corporate-info-panel::before {
+    border-color:rgba(182,155,104,.25)!important;
+  }
+  html body.arkan-corporate .corporate-info-panel .hero-kicker {
+    color:#8c7141!important;background:#f8f3e8!important;border-color:#e9dfc9!important;
+  }
+  html body.arkan-corporate .corporate-info-panel .hero-heading { color:#263246!important; }
+  html body.arkan-corporate .corporate-info-panel .hero-heading span.gradient-txt {
+    background:linear-gradient(120deg,#9b7d48,#c5a96f)!important;
+    -webkit-background-clip:text!important;-webkit-text-fill-color:transparent!important;
+  }
+  html body.arkan-corporate .corporate-info-panel .hero-description,
+  html body.arkan-corporate .corporate-info-panel .feature-pill-text p { color:#687386!important; }
+  html body.arkan-corporate .corporate-info-panel .feature-pill {
+    background:rgba(255,255,255,.82)!important;border-color:#e9e3d8!important;
+  }
+  html body.arkan-corporate .corporate-info-panel .feature-pill-text h4 { color:#344054!important; }
+  html body.arkan-corporate .corporate-info-panel .feature-pill-icon {
+    color:#9b7d48!important;background:#f7f0e2!important;
+  }
+  html body.arkan-corporate .page-footer {
+    color:#8992a0!important;border-color:#e8e9eb!important;
+  }
+
+  /* Beauty: white card and soft blush accents, not a dark/black surface. */
+  html body.arkan-beauty:not(.arkan-forgot-beauty) {
+    background:#fff8fb!important;color:#382b34!important;
+    background-image:radial-gradient(ellipse at 50% 0%,#fff 0%,#fff8fb 76%)!important;
+  }
+  html body.arkan-beauty:not(.arkan-forgot-beauty) .brand-title,
+  html body.arkan-beauty:not(.arkan-forgot-beauty) .brand-title span:first-child {
+    color:#493541!important;
+  }
+  html body.arkan-beauty:not(.arkan-forgot-beauty) .btn-admin-link {
+    color:#765365!important;background:#fff!important;border-color:#f0dce6!important;
+  }
+  html body.arkan-beauty:not(.arkan-forgot-beauty) .glass-card {
+    background:#fff!important;color:#493541!important;
+    border:1px solid #f0dce6!important;
+    box-shadow:0 16px 42px rgba(128,74,101,.10),0 0 24px rgba(214,106,156,.05)!important;
+  }
+  html body.arkan-beauty:not(.arkan-forgot-beauty) .tab-pills {
+    background:#fff5f9!important;border-color:#f2e1e9!important;
+  }
+  html body.arkan-beauty:not(.arkan-forgot-beauty) .tab-pill { color:#8b7180!important; }
+  html body.arkan-beauty:not(.arkan-forgot-beauty) .tab-pill.active {
+    background:linear-gradient(135deg,#d66a9c,#efabc8)!important;color:#fff!important;
+  }
+  html body.arkan-beauty:not(.arkan-forgot-beauty) .form-group label,
+  html body.arkan-beauty:not(.arkan-forgot-beauty) .checkbox-label { color:#715968!important; }
+  html body.arkan-beauty:not(.arkan-forgot-beauty) .input-wrapper input,
+  html body.arkan-beauty:not(.arkan-forgot-beauty) .otp-digit-box {
+    background:#fff!important;border-color:#eadde4!important;color:#493541!important;
+  }
+  html body.arkan-beauty:not(.arkan-forgot-beauty) .input-icon-right,
+  html body.arkan-beauty:not(.arkan-forgot-beauty) .password-toggle-btn { color:#a48697!important; }
+  html body.arkan-beauty:not(.arkan-forgot-beauty) .forgot-link { color:#bd5d8b!important; }
+  html body.arkan-beauty:not(.arkan-forgot-beauty) .divider-text span {
+    background:#fff!important;color:#a18b98!important;
+  }
+  html body.arkan-beauty:not(.arkan-forgot-beauty) .divider-text::before { background:#f0e5eb!important; }
+  html body.arkan-beauty:not(.arkan-forgot-beauty) .btn-quick {
+    color:#765365!important;background:#fff!important;border-color:#f0dce6!important;
+  }
+  html body.arkan-beauty:not(.arkan-forgot-beauty) .page-footer {
+    color:#9b8492!important;border-color:#f0e5eb!important;
+  }
+}
+
+
+/* High-specificity last-resort overrides: the legacy inline theme blocks above
+   intentionally contained dark card backgrounds and were winning the cascade. */
+@media (max-width:760px) {
+  html, html body.arkan-corporate {
+    min-height:100%!important;
+    background:#f7f6f2!important;
+    color:#263246!important;
+  }
+  html body.arkan-corporate .auth-container.layout-corporate > .glass-card {
+    background:#fff!important;
+    color:#263246!important;
+    border:1px solid #e8e1d3!important;
+    box-shadow:0 16px 42px rgba(42,49,60,.09)!important;
+  }
+  html body.arkan-corporate .auth-container.layout-corporate > .corporate-info-panel {
+    background:linear-gradient(145deg,#fff 0%,#f5f1e8 100%)!important;
+    color:#263246!important;border-color:#e8dfca!important;
+  }
+  html body.arkan-beauty:not(.arkan-forgot-beauty) {
+    background:#fff8fb!important;color:#493541!important;
+  }
+  html body.arkan-beauty:not(.arkan-forgot-beauty) main.auth-container.layout-beauty > .glass-card {
+    background:#fff!important;
+    color:#493541!important;
+    border:1px solid #f0dce6!important;
+    box-shadow:0 16px 42px rgba(128,74,101,.10)!important;
+  }
+  html body.arkan-beauty:not(.arkan-forgot-beauty) main.auth-container.layout-beauty > .glass-card .tab-pills {
+    background:#fff5f9!important;border-color:#f2e1e9!important;
+  }
+  html body.arkan-beauty:not(.arkan-forgot-beauty) main.auth-container.layout-beauty > .glass-card .form-group label,
+  html body.arkan-beauty:not(.arkan-forgot-beauty) main.auth-container.layout-beauty > .glass-card .checkbox-label {
+    color:#715968!important;
+  }
+  html body.arkan-beauty:not(.arkan-forgot-beauty) main.auth-container.layout-beauty > .glass-card .input-wrapper input,
+  html body.arkan-beauty:not(.arkan-forgot-beauty) main.auth-container.layout-beauty > .glass-card .otp-digit-box {
+    background:#fff!important;border-color:#eadde4!important;color:#493541!important;
+  }
+
+  /* HTML hidden is the source of truth for all three authentication panels. */
+  html body.arkan-corporate #formLogin[hidden],
+  html body.arkan-corporate #formOtp[hidden],
+  html body.arkan-corporate #formRegister[hidden],
+  html body.arkan-beauty #formLogin[hidden],
+  html body.arkan-beauty #formOtp[hidden],
+  html body.arkan-beauty #formRegister[hidden] {
+    display:none!important;
+  }
+}
+
+
+/* Final Corporate mobile layout: explicit two-row header + restored navy identity panel. */
+@media (max-width: 760px) {
+  html body.arkan-corporate {
+    background:
+      radial-gradient(circle at 8% 12%, rgba(35, 75, 125, .22), transparent 38%),
+      radial-gradient(circle at 92% 88%, rgba(22, 52, 91, .2), transparent 42%),
+      #0b1728 !important;
+    color: #f3f6fb !important;
+  }
+
+  html body.arkan-corporate > .top-header {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+    gap: 10px !important;
+    width: calc(100% - 28px) !important;
+    max-width: 520px !important;
+    min-height: 0 !important;
+    margin: 0 auto !important;
+    padding: 14px 14px 12px !important;
+    border: 1px solid rgba(148, 173, 204, .24) !important;
+    border-radius: 14px !important;
+    background: rgba(15, 35, 60, .92) !important;
+    box-sizing: border-box !important;
+  }
+
+  html body.arkan-corporate > .top-header > .brand-link {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 9px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    white-space: normal !important;
+  }
+
+  html body.arkan-corporate > .top-header .brand-logo-img {
+    flex: 0 0 36px !important;
+    width: 36px !important;
+    height: 36px !important;
+  }
+
+  html body.arkan-corporate > .top-header .brand-title {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: 5px !important;
+    min-width: 0 !important;
+    color: #f3f6fb !important;
+    font-size: 13px !important;
+    line-height: 1.4 !important;
+  }
+
+  html body.arkan-corporate > .top-header .brand-title span:first-child {
+    color: #f3f6fb !important;
+  }
+
+  html body.arkan-corporate > .top-header > .header-links {
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+  }
+
+  html body.arkan-corporate > .top-header .btn-admin-link {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    min-height: 40px !important;
+    padding: 8px 12px !important;
+    gap: 7px !important;
+    color: #dce7f5 !important;
+    background: rgba(255, 255, 255, .045) !important;
+    border: 1px solid rgba(148, 173, 204, .28) !important;
+    border-radius: 9px !important;
+    font-size: 11px !important;
+    line-height: 1.5 !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+    text-align: center !important;
+    box-sizing: border-box !important;
+  }
+
+  html body.arkan-corporate main.auth-container > .corporate-info-panel,
+  html body.arkan-corporate .brand-hero-panel.corporate-info-panel {
+    display: flex !important;
+    position: relative !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    justify-content: center !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    height: auto !important;
+    max-height: none !important;
+    padding: 34px 26px !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+    border: 1px solid rgba(148, 173, 204, .28) !important;
+    border-radius: 18px !important;
+    color: #f3f6fb !important;
+    background: linear-gradient(155deg, #142b49 0%, #0d1e34 58%, #0a192d 100%) !important;
+    box-shadow: 0 18px 48px rgba(0, 0, 0, .28) !important;
+  }
+
+  html body.arkan-corporate .brand-hero-panel.corporate-info-panel::before {
+    display: block !important;
+    content: "" !important;
+    position: absolute !important;
+    inset: 10px !important;
+    z-index: 0 !important;
+    border: 1px solid rgba(185, 164, 119, .2) !important;
+    border-radius: 12px !important;
+    pointer-events: none !important;
+  }
+
+  html body.arkan-corporate .brand-hero-panel.corporate-info-panel::after {
+    opacity: .55 !important;
+    pointer-events: none !important;
+  }
+
+  html body.arkan-corporate .corporate-info-panel .hero-copy {
+    position: relative !important;
+    inset: auto !important;
+    z-index: 2 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  html body.arkan-corporate .corporate-info-panel .hero-heading {
+    position: static !important;
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    margin: 14px 0 10px !important;
+    padding: 0 !important;
+    transform: none !important;
+    color: #f5f7fb !important;
+    font-size: clamp(17px, 4.7vw, 21px) !important;
+    line-height: 1.65 !important;
+    font-weight: 850 !important;
+    white-space: normal !important;
+    overflow-wrap: break-word !important;
+    word-break: normal !important;
+    text-align: right !important;
+    box-sizing: border-box !important;
+  }
+
+  html body.arkan-corporate .corporate-info-panel .hero-heading .gradient-txt {
+    display: inline !important;
+    white-space: normal !important;
+    overflow-wrap: break-word !important;
+  }
+
+  html body.arkan-corporate .corporate-info-panel .hero-kicker,
+  html body.arkan-corporate .corporate-info-panel .hero-description {
+    position: static !important;
+    inset: auto !important;
+    width: auto !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+}
+
+
+/* Corporate mobile final override: navy auth card + hard-bounded header text. */
+@media (max-width: 760px) {
+  /* Header: brand row, admin action row; every text node stays inside its box. */
+  html body.arkan-corporate > header.top-header {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    grid-template-rows: auto auto !important;
+    align-items: center !important;
+    justify-items: stretch !important;
+    gap: 10px !important;
+    width: calc(100% - 24px) !important;
+    max-width: 520px !important;
+    min-width: 0 !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 12px auto 18px !important;
+    padding: 12px !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+    background: linear-gradient(145deg, #142b49, #0d1e34) !important;
+    border: 1px solid rgba(148, 173, 204, .28) !important;
+    border-radius: 14px !important;
+  }
+
+  html body.arkan-corporate > header.top-header > a.brand-link {
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    display: flex !important;
+    flex-flow: row nowrap !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+  }
+
+  html body.arkan-corporate > header.top-header .brand-title {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    max-width: calc(100% - 46px) !important;
+    display: flex !important;
+    flex-flow: row wrap !important;
+    align-items: center !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+    color: #f3f6fb !important;
+  }
+
+  html body.arkan-corporate > header.top-header > .header-links {
+    grid-column: 1 !important;
+    grid-row: 2 !important;
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+  }
+
+  html body.arkan-corporate > header.top-header .btn-admin-link {
+    display: flex !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    min-height: 40px !important;
+    margin: 0 !important;
+    padding: 8px 10px !important;
+    box-sizing: border-box !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 7px !important;
+    white-space: normal !important;
+    overflow: hidden !important;
+    text-align: center !important;
+    line-height: 1.6 !important;
+    color: #e4edf8 !important;
+    background: rgba(255,255,255,.055) !important;
+    border: 1px solid rgba(148,173,204,.3) !important;
+    border-radius: 9px !important;
+  }
+
+  html body.arkan-corporate > header.top-header .btn-admin-link > span:last-child {
+    display: block !important;
+    flex: 0 1 auto !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    white-space: normal !important;
+    overflow-wrap: break-word !important;
+    word-break: normal !important;
+    text-overflow: clip !important;
+    text-align: center !important;
+  }
+
+  /* Restore the intended dark blue enterprise treatment to the login/register card. */
+  html body.arkan-corporate main.auth-container.layout-corporate > .glass-card {
+    background: linear-gradient(155deg, rgba(20, 43, 73, .98), rgba(10, 25, 45, .99)) !important;
+    color: #f3f6fb !important;
+    border: 1px solid rgba(148, 173, 204, .28) !important;
+    box-shadow: 0 20px 52px rgba(0, 0, 0, .34), inset 0 1px 0 rgba(255,255,255,.035) !important;
+  }
+
+  html body.arkan-corporate main.auth-container.layout-corporate > .glass-card .tab-pills {
+    background: rgba(5, 16, 31, .62) !important;
+    border: 1px solid rgba(148, 173, 204, .2) !important;
+  }
+
+  html body.arkan-corporate main.auth-container.layout-corporate > .glass-card .tab-pill {
+    color: #aebdd0 !important;
+  }
+
+  html body.arkan-corporate main.auth-container.layout-corporate > .glass-card .tab-pill.active {
+    color: #fff !important;
+    background: linear-gradient(135deg, #244c79, #32679a) !important;
+    box-shadow: 0 5px 16px rgba(22, 65, 110, .35) !important;
+  }
+
+  html body.arkan-corporate main.auth-container.layout-corporate > .glass-card .form-group label,
+  html body.arkan-corporate main.auth-container.layout-corporate > .glass-card .checkbox-label {
+    color: #c1ccda !important;
+  }
+
+  html body.arkan-corporate main.auth-container.layout-corporate > .glass-card .input-wrapper input,
+  html body.arkan-corporate main.auth-container.layout-corporate > .glass-card .otp-digit-box {
+    color: #f4f7fb !important;
+    background: rgba(5, 16, 31, .72) !important;
+    border-color: rgba(148, 173, 204, .28) !important;
+  }
+
+  html body.arkan-corporate main.auth-container.layout-corporate > .glass-card .input-wrapper input::placeholder {
+    color: #8294aa !important;
+  }
+
+  html body.arkan-corporate main.auth-container.layout-corporate > .glass-card .input-icon-right,
+  html body.arkan-corporate main.auth-container.layout-corporate > .glass-card .password-toggle-btn {
+    color: #9fb2c9 !important;
+  }
+
+  html body.arkan-corporate main.auth-container.layout-corporate > .glass-card .forgot-link {
+    color: #d7c18e !important;
+  }
+
+  html body.arkan-corporate main.auth-container.layout-corporate > .glass-card .divider-text span {
+    color: #9fb0c4 !important;
+    background: #10243d !important;
+  }
+
+  html body.arkan-corporate main.auth-container.layout-corporate > .glass-card .divider-text::before {
+    background: rgba(148, 173, 204, .2) !important;
+  }
+
+  html body.arkan-corporate main.auth-container.layout-corporate > .glass-card .btn-quick {
+    color: #e2eaf4 !important;
+    background: rgba(255,255,255,.045) !important;
+    border-color: rgba(148,173,204,.25) !important;
+  }
+
+  html body.arkan-corporate main.auth-container.layout-corporate > .glass-card .btn-submit {
+    color: #fff !important;
+    background: linear-gradient(135deg, #244c79, #3976a8) !important;
+    box-shadow: 0 7px 20px rgba(25, 72, 120, .3) !important;
+  }
+
+  html body.arkan-corporate main.auth-container.layout-corporate > .glass-card .form-group,
+  html body.arkan-corporate main.auth-container.layout-corporate > .glass-card form,
+  html body.arkan-corporate main.auth-container.layout-corporate > .glass-card #formOtp,
+  html body.arkan-corporate main.auth-container.layout-corporate > .glass-card #formRegister {
+    color: #f3f6fb !important;
+  }
+}
+
+
+/* Corporate mobile cleanup: restore the original slim header and contain hero title. */
+@media (max-width: 760px) {
+  /* Slim header: logo/brand on one side, compact admin action on the other. */
+  html body.arkan-corporate > header.top-header {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 8px !important;
+    width: calc(100% - 28px) !important;
+    max-width: 560px !important;
+    min-width: 0 !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 auto 16px !important;
+    padding: 8px 0 !important;
+    overflow: visible !important;
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    box-sizing: border-box !important;
+  }
+
+  html body.arkan-corporate > header.top-header > a.brand-link {
+    display: flex !important;
+    flex: 1 1 auto !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 7px !important;
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    white-space: normal !important;
+    box-sizing: border-box !important;
+  }
+
+  html body.arkan-corporate > header.top-header .brand-logo-img {
+    flex: 0 0 32px !important;
+    width: 32px !important;
+    height: 32px !important;
+  }
+
+  html body.arkan-corporate > header.top-header .brand-title {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    justify-content: center !important;
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    gap: 2px !important;
+    color: #e8eef7 !important;
+    font-size: 11px !important;
+    line-height: 1.3 !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+  }
+
+  html body.arkan-corporate > header.top-header .brand-title .badge {
+    display: none !important;
+  }
+
+  html body.arkan-corporate > header.top-header > .header-links {
+    display: flex !important;
+    flex: 0 0 auto !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: 48% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+  }
+
+  html body.arkan-corporate > header.top-header .btn-admin-link {
+    display: inline-flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 5px !important;
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    min-height: 34px !important;
+    margin: 0 !important;
+    padding: 6px 9px !important;
+    color: #dce7f5 !important;
+    background: rgba(20, 43, 73, .72) !important;
+    border: 1px solid rgba(148, 173, 204, .25) !important;
+    border-radius: 8px !important;
+    box-shadow: none !important;
+    font-size: 9px !important;
+    line-height: 1.35 !important;
+    text-align: center !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+    box-sizing: border-box !important;
+  }
+
+  html body.arkan-corporate > header.top-header .btn-admin-link > span:last-child {
+    display: block !important;
+    flex: 0 1 auto !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+  }
+
+  /* Keep the title and all of its descendants inside the navy framed panel. */
+  html body.arkan-corporate .brand-hero-panel.corporate-info-panel {
+    display: flex !important;
+    position: relative !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    justify-content: center !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    height: auto !important;
+    padding: 30px 24px !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+    background: linear-gradient(155deg,#142b49 0%,#0d1e34 58%,#0a192d 100%) !important;
+    border: 1px solid rgba(148,173,204,.22) !important;
+    border-radius: 18px !important;
+    color: #f3f6fb !important;
+  }
+
+  html body.arkan-corporate .brand-hero-panel.corporate-info-panel::before {
+    content: "" !important;
+    display: block !important;
+    position: absolute !important;
+    inset: 9px !important;
+    z-index: 0 !important;
+    border: 1px solid rgba(185,164,119,.18) !important;
+    border-radius: 12px !important;
+    pointer-events: none !important;
+  }
+
+  html body.arkan-corporate .corporate-info-panel .hero-copy {
+    display: flex !important;
+    position: relative !important;
+    inset: auto !important;
+    z-index: 1 !important;
+    flex: 0 1 auto !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    transform: none !important;
+    box-sizing: border-box !important;
+  }
+
+  html body.arkan-corporate .corporate-info-panel .hero-heading,
+  html body.arkan-corporate .corporate-info-panel h2.hero-heading {
+    display: block !important;
+    position: static !important;
+    inset: auto !important;
+    float: none !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    height: auto !important;
+    margin: 16px 0 12px !important;
+    padding: 0 !important;
+    transform: none !important;
+    font-size: clamp(16px, 4.5vw, 20px) !important;
+    line-height: 1.75 !important;
+    white-space: normal !important;
+    overflow: visible !important;
+    overflow-wrap: anywhere !important;
+    word-break: normal !important;
+    text-align: right !important;
+    box-sizing: border-box !important;
+  }
+
+  html body.arkan-corporate .corporate-info-panel .hero-heading *,
+  html body.arkan-corporate .corporate-info-panel .hero-heading .gradient-txt {
+    display: inline !important;
+    position: static !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+    word-break: normal !important;
+    transform: none !important;
+  }
+
+  html body.arkan-corporate .corporate-info-panel .hero-kicker,
+  html body.arkan-corporate .corporate-info-panel .hero-description {
+    position: static !important;
+    inset: auto !important;
+    float: none !important;
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    transform: none !important;
+    box-sizing: border-box !important;
+  }
+}
+
+@media (max-width: 390px) {
+  html body.arkan-corporate > header.top-header {
+    width: calc(100% - 20px) !important;
+    gap: 5px !important;
+  }
+  html body.arkan-corporate > header.top-header .brand-logo-img {
+    flex-basis: 28px !important;
+    width: 28px !important;
+    height: 28px !important;
+  }
+  html body.arkan-corporate > header.top-header .btn-admin-link {
+    padding: 5px 6px !important;
+    font-size: 8px !important;
+  }
+  html body.arkan-corporate .brand-hero-panel.corporate-info-panel {
+    padding: 25px 19px !important;
+  }
+}
+
+/* Final corporate mobile heading: use two deliberate, balanced lines. */
+@media (max-width: 760px) {
+  html body.arkan-corporate .brand-hero-panel.corporate-info-panel .hero-heading {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    font-size: clamp(17px, 4.8vw, 19px) !important;
+    line-height: 1.8 !important;
+    text-align: right !important;
+    white-space: normal !important;
+    overflow-wrap: normal !important;
+    word-break: keep-all !important;
+    text-wrap: balance !important;
+  }
+
+  html body.arkan-corporate .brand-hero-panel.corporate-info-panel .hero-heading > .gradient-txt {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    white-space: normal !important;
+    overflow-wrap: normal !important;
+    word-break: keep-all !important;
+    line-height: 1.65 !important;
+  }
+}
+
+
+/* Corporate mobile: force the copy back into normal document flow.
+   The shared photo-panel rule positions every .hero-copy absolutely; this
+   panel is a text-only card and must not inherit that positioning. */
+@media (max-width: 760px) {
+  html body.arkan-corporate main.auth-container.layout-corporate
+  > .brand-hero-panel.corporate-info-panel > .hero-copy {
+    display: flex !important;
+    position: relative !important;
+    inset: auto !important;
+    top: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    left: auto !important;
+    float: none !important;
+    transform: none !important;
+    flex: 0 0 auto !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    justify-content: flex-start !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    text-align: right !important;
+    direction: rtl !important;
+    box-sizing: border-box !important;
+  }
+
+  html body.arkan-corporate main.auth-container.layout-corporate
+  > .brand-hero-panel.corporate-info-panel > .hero-copy > .hero-heading {
+    display: block !important;
+    position: static !important;
+    inset: auto !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    height: auto !important;
+    margin: 13px 0 10px !important;
+    padding: 0 !important;
+    color: #f5f7fb !important;
+    font-size: clamp(18px, 5vw, 22px) !important;
+    font-weight: 900 !important;
+    line-height: 1.8 !important;
+    text-align: right !important;
+    direction: rtl !important;
+    white-space: normal !important;
+    overflow: visible !important;
+    overflow-wrap: normal !important;
+    word-break: normal !important;
+    transform: none !important;
+    box-sizing: border-box !important;
+  }
+
+  html body.arkan-corporate main.auth-container.layout-corporate
+  > .brand-hero-panel.corporate-info-panel > .hero-copy
+  > .hero-heading > .gradient-txt {
+    display: block !important;
+    position: static !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    color: #d9c99f !important;
+    background: none !important;
+    -webkit-background-clip: border-box !important;
+    -webkit-text-fill-color: #d9c99f !important;
+    white-space: normal !important;
+    overflow-wrap: normal !important;
+    word-break: normal !important;
+  }
+
+  html body.arkan-corporate main.auth-container.layout-corporate
+  > .brand-hero-panel.corporate-info-panel > .hero-copy > .hero-kicker,
+  html body.arkan-corporate main.auth-container.layout-corporate
+  > .brand-hero-panel.corporate-info-panel > .hero-copy > .hero-description {
+    position: static !important;
+    inset: auto !important;
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    transform: none !important;
+    box-sizing: border-box !important;
+  }
+}
+
+
+/* Corporate mobile: restore the compact info panel while keeping the
+   corrected heading layout and readable copy. */
+@media (max-width: 760px) {
+  html body.arkan-corporate main.auth-container.layout-corporate
+  > .brand-hero-panel.corporate-info-panel {
+    width: 100% !important;
+    min-height: 0 !important;
+    height: auto !important;
+    max-height: none !important;
+    padding: 16px 16px !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
+    justify-content: center !important;
+    overflow: hidden !important;
+    border-radius: 16px !important;
+  }
+
+  html body.arkan-corporate main.auth-container.layout-corporate
+  > .brand-hero-panel.corporate-info-panel > .hero-copy {
+    width: 100% !important;
+    max-width: 100% !important;
+    align-items: flex-start !important;
+  }
+
+  html body.arkan-corporate .corporate-info-panel .hero-kicker {
+    padding: 5px 9px !important;
+    font-size: 10px !important;
+  }
+
+  html body.arkan-corporate .corporate-info-panel .hero-heading {
+    margin: 8px 0 6px !important;
+    font-size: clamp(16px, 4.4vw, 19px) !important;
+    line-height: 1.65 !important;
+  }
+
+  html body.arkan-corporate .corporate-info-panel .hero-heading > .gradient-txt {
+    display: block !important;
+    width: 100% !important;
+  }
+
+  html body.arkan-corporate .corporate-info-panel .hero-description {
+    margin: 0 !important;
+    font-size: 11px !important;
+    line-height: 1.75 !important;
+  }
+}
+
+@media (max-width: 390px) {
+  html body.arkan-corporate main.auth-container.layout-corporate
+  > .brand-hero-panel.corporate-info-panel {
+    padding: 14px 13px !important;
+  }
+}
+
+
+/* Corporate mobile: compact the WHITE authentication card (not the navy
+   information panel). Keep it centered with a little breathing room. */
+@media (max-width: 760px) {
+  html body.arkan-corporate main.auth-container.layout-corporate > .glass-card {
+    flex: 0 1 auto !important;
+    align-self: center !important;
+    width: calc(100% - 18px) !important;
+    max-width: 440px !important;
+    min-width: 0 !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    margin: 0 auto !important;
+    padding: 18px 17px !important;
+    box-sizing: border-box !important;
+    border-radius: 18px !important;
+  }
+}
+
+@media (max-width: 390px) {
+  html body.arkan-corporate main.auth-container.layout-corporate > .glass-card {
+    width: calc(100% - 14px) !important;
+    padding: 16px 13px !important;
+    border-radius: 16px !important;
+  }
+}
+
+
+/* Corporate mobile: show the intro panel AFTER the authentication form. */
+@media (max-width: 760px) {
+  html body.arkan-corporate main.auth-container.layout-corporate {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 18px !important;
+  }
+
+  html body.arkan-corporate main.auth-container.layout-corporate > .glass-card {
+    order: 1 !important;
+  }
+
+  html body.arkan-corporate main.auth-container.layout-corporate > .corporate-info-panel {
+    display: flex !important;
+    order: 2 !important;
+    width: 100% !important;
+    min-height: 0 !important;
+    height: auto !important;
+    margin: 0 auto 18px !important;
+    padding: 22px 18px !important;
+    box-sizing: border-box !important;
+    border-radius: 18px !important;
+  }
+}
+
+
+/* FINAL FIX: retain the corporate auth controls on mobile, remove only
+   the card surface and the separate intro panel. */
+@media screen and (max-width: 760px) {
+  body.arkan-corporate main.auth-container.layout-corporate > .glass-card {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    width: 100% !important;
+    max-width: 520px !important;
+    min-width: 0 !important;
+    height: auto !important;
+    max-height: none !important;
+    margin: 0 auto !important;
+    padding: 18px 16px !important;
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    overflow: visible !important;
+    box-sizing: border-box !important;
+  }
+
+  body.arkan-corporate main.auth-container.layout-corporate > .brand-hero-panel.corporate-info-panel {
+    display: flex !important;
+    order: 2 !important;
+    min-height: 0 !important;
+    height: auto !important;
+  }
+
+  body.arkan-corporate main.auth-container.layout-corporate {
+    display: block !important;
+    width: calc(100% - 24px) !important;
+    max-width: 520px !important;
+    margin: 8px auto 24px !important;
+    padding: 0 !important;
+  }
+}

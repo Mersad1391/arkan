@@ -1,0 +1,319 @@
+/* ARKAN BEAUTY ADMIN — dedicated responsive layer
+   Loaded after the shared admin stylesheet to isolate this demo from auth-page styles. */
+body.arkan-beauty-admin {
+  min-width: 320px;
+  min-height: 100vh;
+}
+body.arkan-beauty-admin .admin-sidebar,
+body.arkan-beauty-admin .admin-main,
+body.arkan-beauty-admin .admin-main > * {
+  min-width: 0;
+}
+body.arkan-beauty-admin .admin-main {
+  flex: 1 1 0;
+  width: auto;
+  max-width: none;
+}
+body.arkan-beauty-admin .table-container {
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+}
+body.arkan-beauty-admin .table-container table {
+  min-width: 720px;
+}
+body.arkan-beauty-admin .top-bar,
+body.arkan-beauty-admin .header-actions,
+body.arkan-beauty-admin .stats-grid,
+body.arkan-beauty-admin .dashboard-two-cols {
+  min-width: 0;
+}
+body.arkan-beauty-admin .admin-main input,
+body.arkan-beauty-admin .admin-main select,
+body.arkan-beauty-admin .admin-main textarea,
+body.arkan-beauty-admin .admin-main button {
+  max-width: 100%;
+}
+@media (max-width: 1100px) {
+  body.arkan-beauty-admin {
+    display: flex !important;
+    flex-direction: column !important;
+    overflow-x: clip;
+  }
+  body.arkan-beauty-admin .admin-sidebar {
+    position: relative !important;
+    inset: auto !important;
+    z-index: 40;
+    display: flex !important;
+    flex: 0 0 auto !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    padding: 14px 18px 10px !important;
+    border: 0 !important;
+    border-bottom: 1px solid var(--card-border) !important;
+    border-radius: 0 !important;
+  }
+  body.arkan-beauty-admin .admin-sidebar > div:first-child {
+    display: contents !important;
+  }
+  body.arkan-beauty-admin .admin-sidebar .brand-box {
+    display: flex !important;
+    align-items: center;
+    padding: 0 0 10px !important;
+    border: 0 !important;
+  }
+  body.arkan-beauty-admin .admin-sidebar .nav-menu {
+    display: flex !important;
+    flex: 0 0 auto;
+    flex-direction: row !important;
+    align-items: center;
+    gap: 7px !important;
+    width: 100%;
+    margin: 0 !important;
+    padding: 8px 0 3px !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    white-space: nowrap;
+    scrollbar-width: thin;
+    -webkit-overflow-scrolling: touch;
+  }
+  body.arkan-beauty-admin .admin-sidebar .nav-label,
+  body.arkan-beauty-admin .admin-sidebar > div:last-child {
+    display: none !important;
+  }
+  body.arkan-beauty-admin .admin-sidebar .nav-item {
+    display: inline-flex !important;
+    flex: 0 0 auto !important;
+    min-height: 40px;
+    padding: 8px 12px !important;
+    border: 1px solid transparent;
+    border-radius: 11px;
+    white-space: nowrap;
+    font-size: .76rem !important;
+  }
+  body.arkan-beauty-admin .admin-main {
+    width: 100% !important;
+    max-width: none !important;
+    padding: 22px clamp(14px, 3vw, 28px) !important;
+    overflow: visible !important;
+  }
+  body.arkan-beauty-admin .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+  body.arkan-beauty-admin .dashboard-two-cols {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+@media (max-width: 700px) {
+  body.arkan-beauty-admin .admin-sidebar {
+    padding: 12px 14px 8px !important;
+  }
+  body.arkan-beauty-admin .admin-sidebar .brand-crown-img {
+    width: 38px !important;
+    height: 38px !important;
+    flex: 0 0 38px;
+  }
+  body.arkan-beauty-admin .admin-sidebar .brand-info h2 {
+    font-size: .98rem !important;
+  }
+  body.arkan-beauty-admin .admin-sidebar .nav-menu {
+    padding-top: 7px !important;
+  }
+  body.arkan-beauty-admin .admin-sidebar .nav-item {
+    min-height: 38px;
+    padding: 7px 10px !important;
+    font-size: .72rem !important;
+  }
+  body.arkan-beauty-admin .admin-main {
+    padding: 16px 13px 30px !important;
+  }
+  body.arkan-beauty-admin .top-bar {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 13px !important;
+    margin-bottom: 17px;
+    padding-bottom: 14px;
+  }
+  body.arkan-beauty-admin .top-bar h1 {
+    font-size: 1.12rem !important;
+    line-height: 1.7;
+  }
+  body.arkan-beauty-admin .top-bar p {
+    font-size: .75rem !important;
+    line-height: 1.9;
+  }
+  body.arkan-beauty-admin .top-bar > div:first-child > div {
+    flex-wrap: wrap;
+    row-gap: 6px;
+  }
+  body.arkan-beauty-admin .header-actions {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+    width: 100%;
+  }
+  body.arkan-beauty-admin .header-actions > div:first-child {
+    grid-column: 1 / -1;
+    display: flex !important;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px 12px !important;
+    margin: 0 !important;
+    padding: 10px 12px;
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    background: rgba(255,255,255,.025);
+  }
+  body.arkan-beauty-admin .btn-action {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 42px;
+    padding: 8px 10px !important;
+    font-size: .74rem !important;
+    line-height: 1.5;
+  }
+  body.arkan-beauty-admin .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+    margin-bottom: 14px;
+  }
+  body.arkan-beauty-admin .stat-card {
+    min-width: 0;
+    padding: 13px 11px !important;
+    border-radius: 15px;
+  }
+  body.arkan-beauty-admin .stat-card-header {
+    gap: 6px;
+    font-size: .7rem !important;
+    line-height: 1.7;
+  }
+  body.arkan-beauty-admin .stat-val {
+    font-size: 1.4rem !important;
+    overflow-wrap: anywhere;
+  }
+  body.arkan-beauty-admin .stat-sub {
+    font-size: .65rem !important;
+    line-height: 1.75;
+    align-items: flex-start;
+  }
+  body.arkan-beauty-admin .dashboard-two-cols {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 12px !important;
+    margin-bottom: 14px;
+  }
+  body.arkan-beauty-admin .panel-box,
+  body.arkan-beauty-admin .table-container {
+    min-width: 0;
+    padding: 15px 12px !important;
+    margin-bottom: 13px;
+    border-radius: 16px;
+  }
+  body.arkan-beauty-admin .panel-title {
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: .9rem !important;
+    line-height: 1.8;
+  }
+  body.arkan-beauty-admin .method-row {
+    gap: 9px;
+    padding: 10px !important;
+  }
+  body.arkan-beauty-admin .method-row > div {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  body.arkan-beauty-admin .table-tools {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 10px;
+  }
+  body.arkan-beauty-admin .search-input-box {
+    width: 100%;
+    max-width: none;
+  }
+  body.arkan-beauty-admin .table-container table {
+    min-width: 650px !important;
+  }
+  body.arkan-beauty-admin .theme-color-palette {
+    flex-wrap: wrap;
+  }
+  body.arkan-beauty-admin .modal-overlay {
+    padding: 12px;
+  }
+  body.arkan-beauty-admin .modal-card {
+    width: 100%;
+    max-width: 480px;
+    max-height: calc(100dvh - 24px);
+    overflow: auto;
+    padding: 19px 15px;
+  }
+  body.arkan-beauty-admin .toast-box {
+    right: 12px;
+    left: 12px;
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    width: auto;
+    max-width: none;
+  }
+}
+@media (max-width: 390px) {
+  body.arkan-beauty-admin .admin-main {
+    padding: 14px 10px 26px !important;
+  }
+  body.arkan-beauty-admin .admin-sidebar {
+    padding-inline: 10px !important;
+  }
+  body.arkan-beauty-admin .admin-sidebar .nav-item {
+    padding: 7px 9px !important;
+    font-size: .68rem !important;
+  }
+  body.arkan-beauty-admin .header-actions {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  body.arkan-beauty-admin .header-actions > div:first-child {
+    grid-column: auto;
+  }
+  body.arkan-beauty-admin .stats-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  body.arkan-beauty-admin .stat-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 3px 10px;
+  }
+  body.arkan-beauty-admin .stat-card-header,
+  body.arkan-beauty-admin .stat-sub {
+    grid-column: 1 / -1;
+  }
+  body.arkan-beauty-admin .stat-val {
+    margin: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.arkan-beauty-admin *,
+  body.arkan-beauty-admin *::before,
+  body.arkan-beauty-admin *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+/* Mobile-only: hide registration-field management from the Beauty admin console. */
+@media (max-width: 700px) {
+  body.arkan-beauty-admin .admin-sidebar .nav-menu a[href="#forms"],
+  body.arkan-beauty-admin #forms,
+  body.arkan-beauty-admin #fieldModal {
+    display: none !important;
+  }
+
+  body.arkan-beauty-admin .dashboard-two-cols:has(> #forms) {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}

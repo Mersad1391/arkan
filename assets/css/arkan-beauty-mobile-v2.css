@@ -1,0 +1,295 @@
+/* ARKAN BEAUTY — clean mobile auth redesign v2
+   Mobile-only. Preserve the existing Beauty palette and all desktop rules. */
+@media (max-width: 760px) {
+  html body.arkan-beauty:not(.arkan-forgot-beauty) {
+    display:flex!important; flex-direction:column!important; justify-content:flex-start!important;
+    align-items:stretch!important; width:100%!important; min-width:320px!important;
+    min-height:100svh!important; overflow-x:hidden!important;
+  }
+  html body.arkan-beauty:not(.arkan-forgot-beauty) .top-header {
+    display:flex!important; align-items:center!important; justify-content:space-between!important;
+    gap:10px!important; width:calc(100% - 28px)!important; max-width:520px!important;
+    margin:0 auto!important; padding:13px 0 8px!important; min-height:58px!important;
+  }
+  html body.arkan-beauty:not(.arkan-forgot-beauty) .brand-link { min-width:0!important; gap:8px!important; }
+  html body.arkan-beauty:not(.arkan-forgot-beauty) .brand-logo-img {
+    width:35px!important; height:35px!important; flex:0 0 35px!important;
+  }
+  html body.arkan-beauty:not(.arkan-forgot-beauty) .brand-title {
+    min-width:0!important; font-size:13px!important; line-height:1.3!important;
+  }
+  html body.arkan-beauty:not(.arkan-forgot-beauty) .brand-title .badge { display:none!important; }
+  html body.arkan-beauty:not(.arkan-forgot-beauty) .btn-admin-link {
+    min-height:37px!important; padding:7px 10px!important; font-size:10px!important;
+    white-space:nowrap!important; gap:5px!important;
+  }
+  html body.arkan-beauty:not(.arkan-forgot-beauty) main.auth-container.layout-beauty {
+    display:flex!important; flex-direction:column!important; align-items:stretch!important;
+    justify-content:flex-start!important; gap:0!important; width:100%!important;
+    max-width:none!important; min-width:0!important; min-height:0!important;
+    height:auto!important; margin:0 auto!important; padding:12px 14px 26px!important;
+    overflow:visible!important; box-sizing:border-box!important;
+  }
+  html body.arkan-beauty:not(.arkan-forgot-beauty) main.auth-container.layout-beauty > .brand-hero-panel {
+    display:none!important;
+  }
+  html body.arkan-beauty:not(.arkan-forgot-beauty) main.auth-container.layout-beauty > .glass-card {
+    display:block!important; order:0!important; width:min(100%,460px)!important;
+    max-width:460px!important; min-width:0!important; min-height:0!important;
+    height:auto!important; max-height:none!important; align-self:center!important;
+    margin:0 auto!important; padding:clamp(20px,5.5vw,29px)!important;
+    overflow:visible!important; box-sizing:border-box!important;
+    background:linear-gradient(155deg,#fff 0%,#fffafd 58%,#fff4f8 100%)!important;
+    border:1px solid rgba(214,106,156,.25)!important; border-radius:23px!important;
+    box-shadow:0 18px 48px rgba(0,0,0,.24),0 8px 26px rgba(214,106,156,.10)!important;
+  }
+  html body.arkan-beauty:not(.arkan-forgot-beauty) .tab-pills {
+    display:grid!important; grid-template-columns:repeat(3,minmax(0,1fr))!important;
+    gap:6px!important; width:100%!important; margin:0 0 22px!important;
+    padding:5px!important; border-radius:14px!important;
+    background:#f8edf2!important; border:1px solid #f0dce5!important;
+  }
+  html body.arkan-beauty:not(.arkan-forgot-beauty) .tab-pill {
+    display:flex!important; flex-direction:column!important; align-items:center!important;
+    justify-content:center!important; gap:5px!important; min-width:0!important;
+    min-height:58px!important; height:auto!important; padding:7px 3px!important;
+    border:0!important; border-radius:10px!important; color:#7e6873!important;
+    font-size:clamp(9px,2.7vw,11px)!important; line-height:1.45!important;
+    text-align:center!important; white-space:normal!important; overflow-wrap:anywhere!important;
+  }
+  html body.arkan-beauty:not(.arkan-forgot-beauty) .tab-pill .material-symbols-outlined {
+    font-size:19px!important; line-height:1!important;
+  }
+  html body.arkan-beauty:not(.arkan-forgot-beauty) .tab-pill.active {
+    color:#fff!important; background:linear-gradient(135deg,#d66a9c,#f4a9ca)!important;
+    box-shadow:0 5px 13px rgba(214,106,156,.22)!important;
+  }
+  html body.arkan-beauty:not(.arkan-forgot-beauty) .beauty-form-intro {
+    display:block!important; width:100%!important; margin:0 0 19px!important;
+    text-align:center!important;
+  }
+  html body.arkan-beauty:not(.arkan-forgot-beauty) .beauty-form-intro h1 {
+    margin:0 0 5px!important; color:#282331!important;
+    font-size:clamp(23px,6vw,29px)!important; line-height:1.5!important;
+  }
+  html body.arkan-beauty:not(.arkan-forgot-beauty) .beauty-form-intro p {
+    display:block!important; margin:0!important; color:#817581!important;
+    font-size:12px!important; line-height:1.9!important;
+  }
+  html body.arkan-beauty:not(.arkan-forgot-beauty) .beauty-social-row { display:none!important; }
+  /* Strict auth-state visibility: inactive modes must never leak into the active form. */
+  html body.arkan-beauty:not(.arkan-forgot-beauty) main.auth-container.layout-beauty > .glass-card > #formOtp[hidden],
+  html body.arkan-beauty:not(.arkan-forgot-beauty) main.auth-container.layout-beauty > .glass-card > #formRegister[hidden],
+  html body.arkan-beauty:not(.arkan-forgot-beauty) main.auth-container.layout-beauty > .glass-card > #formLogin[hidden],
+  html body.arkan-beauty:not(.arkan-forgot-beauty) #otpStepPhone[hidden],
+  html body.arkan-beauty:not(.arkan-forgot-beauty) #otpStepVerify[hidden] {
+    display:none!important;
+    visibility:hidden!important;
+    height:0!important;
+    min-height:0!important;
+    margin:0!important;
+    padding:0!important;
+    overflow:hidden!important;
+  }
+  html body.arkan-beauty:not(.arkan-forgot-beauty) #formOtp[style*="display:none"],
+  html body.arkan-beauty:not(.arkan-forgot-beauty) #formOtp[style*="display: none"],
+  html body.arkan-beauty:not(.arkan-forgot-beauty) #formRegister[style*="display:none"],
+  html body.arkan-beauty:not(.arkan-forgot-beauty) #formRegister[style*="display: none"] {
+    display:none!important;
+  }
+  html body.arkan-beauty:not(.arkan-forgot-beauty) #formLogin,
+  html body.arkan-beauty:not(.arkan-forgot-beauty) #formRegister,
+  html body.arkan-beauty:not(.arkan-forgot-beauty) #formOtp { min-width:0!important; width:100%!important; }
+  html body.arkan-beauty:not(.arkan-forgot-beauty) #formLogin[hidden],
+  html body.arkan-beauty:not(.arkan-forgot-beauty) #formRegister[hidden],
+  html body.arkan-beauty:not(.arkan-forgot-beauty) #formOtp[hidden],
+  html body.arkan-beauty:not(.arkan-forgot-beauty) #otpStepPhone[hidden],
+  html body.arkan-beauty:not(.arkan-forgot-beauty) #otpStepVerify[hidden] { display:none!important; }
+  html body.arkan-beauty:not(.arkan-forgot-beauty) .form-group {
+    width:100%!important; min-width:0!important; margin:0 0 15px!important;
+  }
+  html body.arkan-beauty:not(.arkan-forgot-beauty) .form-group label {
+    display:block!important; margin:0 0 7px!important; color:#665b67!important;
+    font-size:12px!important; line-height:1.7!important;
+  }
+  html body.arkan-beauty:not(.arkan-forgot-beauty) .input-wrapper {
+    display:flex!important; position:relative!important; width:100%!important; min-width:0!important;
+  }
+  html body.arkan-beauty:not(.arkan-forgot-beauty) .input-wrapper input {
+    display:block!important; width:100%!important; max-width:100%!important; min-width:0!important;
+    height:50px!important; min-height:50px!important; padding:10px 43px 10px 43px!important;
+    border:1px solid #eadce3!important; border-radius:12px!important;
+    background:#fff!important; color:#302936!important; font-size:16px!important;
+    line-height:1.4!important; box-shadow:0 2px 7px rgba(45,28,39,.025)!important;
+  }
+  html body.arkan-beauty:not(.arkan-forgot-beauty) .input-wrapper input:focus {
+    border-color:#d66a9c!important; outline:0!important;
+    box-shadow:0 0 0 3px rgba(214,106,156,.12)!important;
+  }
+  html body.arkan-beauty:not(.arkan-forgot-beauty) .input-icon-right {
+    right:13px!important; color:#bd718b!important;
+  }
+  html body.arkan-beauty:not(.arkan-forgot-beauty) .password-toggle-btn {
+    left:7px!important; width:34px!important; height:34px!important;
+    color:#987d8b!important;
+  }
+  html body.arkan-beauty:not(.arkan-forgot-beauty) .form-options {
+    display:flex!important; flex-wrap:wrap!important; align-items:center!important;
+    justify-content:space-between!important; gap:8px 12px!important;
+    width:100%!important; margin:9px 0 16px!important; color:#716675!important;
+    font-size:11px!important;
+  }
+  html body.arkan-beauty:not(.arkan-forgot-beauty) .checkbox-label {
+    display:inline-flex!important; align-items:center!important; gap:7px!important;
+    min-width:0!important; font-size:11px!important; line-height:1.65!important;
+  }
+  html body.arkan-beauty:not(.arkan-forgot-beauty) .checkbox-label input[type="checkbox"] {
+    flex:0 0 15px!important; width:15px!important; min-width:15px!important;
+    height:15px!important; margin:0!important;
+  }
+  html body.arkan-beauty:not(.arkan-forgot-beauty) .forgot-link {
+    color:#bd5e89!important; font-size:11px!important; line-height:1.7!important;
+  }
+  html body.arkan-beauty:not(.arkan-forgot-beauty) .btn-submit {
+    display:flex!important; align-items:center!important; justify-content:center!important;
+    gap:8px!important; width:100%!important; min-width:0!important;
+    min-height:50px!important; height:auto!important; margin:9px 0 0!important;
+    padding:11px 14px!important; border:0!important; border-radius:12px!important;
+    background:linear-gradient(135deg,#d66a9c,#f4a9ca)!important;
+    color:#fff!important; font-size:13px!important; line-height:1.6!important;
+    white-space:normal!important; box-shadow:0 7px 18px rgba(214,106,156,.22)!important;
+  }
+  html body.arkan-beauty:not(.arkan-forgot-beauty) .divider-text { margin:19px 0!important; }
+  html body.arkan-beauty:not(.arkan-forgot-beauty) .divider-text span {
+    background:#fffafd!important; color:#948390!important;
+  }
+  html body.arkan-beauty:not(.arkan-forgot-beauty) .quick-auth-grid {
+    display:grid!important; grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:8px!important; width:100%!important;
+  }
+  html body.arkan-beauty:not(.arkan-forgot-beauty) .btn-quick {
+    display:flex!important; align-items:center!important; justify-content:center!important;
+    min-width:0!important; min-height:44px!important; height:auto!important;
+    padding:8px 6px!important; border:1px solid #ecdce4!important;
+    border-radius:11px!important; background:#fff!important; color:#675a68!important;
+    font-size:10px!important; line-height:1.5!important; white-space:normal!important;
+  }
+  html body.arkan-beauty:not(.arkan-forgot-beauty) #formOtp > form > div:first-child {
+    background:#fff4f8!important; border-color:#f0d6e2!important;
+    color:#8d5270!important; border-radius:13px!important;
+  }
+  html body.arkan-beauty:not(.arkan-forgot-beauty) #formOtp > form > div:first-child > div {
+    color:#8d5270!important;
+  }
+  html body.arkan-beauty:not(.arkan-forgot-beauty) #otpStepVerify > div:first-child {
+    background:#fff7fa!important; border-color:#efdae4!important;
+    color:#6e5967!important;
+  }
+  html body.arkan-beauty:not(.arkan-forgot-beauty) #otpStepVerify #displayOtpPhone { color:#8d5270!important; }
+  html body.arkan-beauty:not(.arkan-forgot-beauty) .otp-digits-wrap {
+    display:flex!important; flex-wrap:nowrap!important; justify-content:center!important;
+    gap:clamp(5px,2vw,10px)!important; width:100%!important; direction:ltr!important;
+  }
+  html body.arkan-beauty:not(.arkan-forgot-beauty) .otp-digit-box {
+    flex:0 1 43px!important; width:clamp(32px,9vw,43px)!important;
+    min-width:0!important; height:48px!important; border-radius:11px!important;
+    background:#fff!important; color:#302936!important; border:1px solid #eadce3!important;
+    font-size:18px!important;
+  }
+  html body.arkan-beauty:not(.arkan-forgot-beauty) .otp-timer-bar {
+    display:flex!important; flex-wrap:wrap!important; justify-content:space-between!important;
+    gap:8px!important; color:#716675!important; line-height:1.8!important;
+  }
+  html body.arkan-beauty:not(.arkan-forgot-beauty) .page-footer {
+    margin-top:auto!important; padding:14px 12px calc(14px + env(safe-area-inset-bottom,0px))!important;
+    text-align:center!important; font-size:10px!important;
+  }
+}
+@media (max-width: 390px) {
+  html body.arkan-beauty:not(.arkan-forgot-beauty) main.auth-container.layout-beauty { padding-inline:10px!important; }
+  html body.arkan-beauty:not(.arkan-forgot-beauty) main.auth-container.layout-beauty > .glass-card {
+    padding:18px 13px!important; border-radius:19px!important;
+  }
+  html body.arkan-beauty:not(.arkan-forgot-beauty) .tab-pills { gap:4px!important; padding:4px!important; }
+  html body.arkan-beauty:not(.arkan-forgot-beauty) .tab-pill { min-height:55px!important; padding-inline:2px!important; }
+  html body.arkan-beauty:not(.arkan-forgot-beauty) .quick-auth-grid { grid-template-columns:minmax(0,1fr)!important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html body.arkan-beauty:not(.arkan-forgot-beauty) *,
+  html body.arkan-beauty:not(.arkan-forgot-beauty) *::before,
+  html body.arkan-beauty:not(.arkan-forgot-beauty) *::after {
+    animation-duration:.01ms!important; transition-duration:.01ms!important;
+  }
+}
+
+
+/* Richer Beauty mobile composition: restore the brand panel as a compact editorial hero.
+   Existing blush/rose palette is retained; no desktop selectors are affected. */
+@media (max-width:760px) {
+  html body.arkan-beauty:not(.arkan-forgot-beauty) main.auth-container.layout-beauty > .brand-hero-panel.demo-photo-panel {
+    display:flex!important; position:relative!important; order:-1!important;
+    align-items:center!important; justify-content:center!important;
+    width:min(100%,460px)!important; min-width:0!important;
+    min-height:0!important; height:auto!important; max-height:none!important;
+    margin:0 auto 15px!important; padding:24px 20px!important;
+    overflow:hidden!important; isolation:isolate!important;
+    border:1px solid rgba(214,106,156,.25)!important;
+    border-radius:21px!important;
+    background:linear-gradient(125deg,#fff0f6 0%,#fffafd 52%,#fce5ef 100%)!important;
+    box-shadow:0 10px 28px rgba(145,76,103,.10)!important;
+    box-sizing:border-box!important;
+  }
+  html body.arkan-beauty:not(.arkan-forgot-beauty) .brand-hero-panel.demo-photo-panel::before {
+    content:"✦"; position:absolute!important; z-index:-1!important;
+    inset-inline-end:18px!important; top:8px!important;
+    color:rgba(214,106,156,.22)!important; font-size:86px!important;
+    line-height:1!important; transform:rotate(12deg)!important;
+  }
+  html body.arkan-beauty:not(.arkan-forgot-beauty) .brand-hero-panel.demo-photo-panel::after {
+    content:""; position:absolute!important; z-index:-1!important;
+    width:150px!important; height:150px!important; border-radius:50%!important;
+    inset-inline-start:-55px!important; bottom:-82px!important;
+    border:1px solid rgba(214,106,156,.22)!important;
+    box-shadow:0 0 0 15px rgba(214,106,156,.045),0 0 0 31px rgba(214,106,156,.035)!important;
+  }
+  html body.arkan-beauty:not(.arkan-forgot-beauty) .brand-hero-panel.demo-photo-panel .hero-copy {
+    position:relative!important; z-index:1!important; width:100%!important;
+    max-width:none!important; margin:0!important; padding:0!important;
+    text-align:center!important;
+  }
+  html body.arkan-beauty:not(.arkan-forgot-beauty) .brand-hero-panel.demo-photo-panel .hero-kicker {
+    display:inline-flex!important; align-items:center!important; justify-content:center!important;
+    margin:0 0 7px!important; padding:5px 11px!important;
+    border:1px solid rgba(214,106,156,.20)!important; border-radius:999px!important;
+    background:rgba(255,255,255,.72)!important; color:#b65d87!important;
+    font-size:9px!important; font-weight:700!important; letter-spacing:.12em!important;
+  }
+  html body.arkan-beauty:not(.arkan-forgot-beauty) .brand-hero-panel.demo-photo-panel h2 {
+    display:block!important; margin:0 0 5px!important;
+    color:#382b35!important; font-size:clamp(19px,5.4vw,24px)!important;
+    font-weight:800!important; line-height:1.55!important;
+  }
+  html body.arkan-beauty:not(.arkan-forgot-beauty) .brand-hero-panel.demo-photo-panel p {
+    display:block!important; max-width:330px!important; margin:0 auto 13px!important;
+    color:#806b78!important; font-size:11px!important; line-height:1.9!important;
+  }
+  html body.arkan-beauty:not(.arkan-forgot-beauty) .brand-hero-panel.demo-photo-panel .beauty-switch-button {
+    display:inline-flex!important; align-items:center!important; justify-content:center!important;
+    min-height:36px!important; padding:7px 17px!important;
+    border:1px solid rgba(214,106,156,.30)!important; border-radius:999px!important;
+    background:rgba(255,255,255,.82)!important; color:#b65d87!important;
+    font-size:11px!important; font-weight:700!important;
+    box-shadow:0 4px 12px rgba(214,106,156,.09)!important;
+  }
+  html body.arkan-beauty:not(.arkan-forgot-beauty) main.auth-container.layout-beauty > .glass-card {
+    margin-top:0!important;
+  }
+}
+@media (max-width:390px) {
+  html body.arkan-beauty:not(.arkan-forgot-beauty) main.auth-container.layout-beauty > .brand-hero-panel.demo-photo-panel {
+    padding:19px 15px!important; margin-bottom:12px!important;
+  }
+  html body.arkan-beauty:not(.arkan-forgot-beauty) .brand-hero-panel.demo-photo-panel::before {
+    font-size:68px!important;
+  }
+}
