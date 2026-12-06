@@ -27,14 +27,19 @@ jobs:
             const dirs = fs.readdirSync(lang,{withFileTypes:true}).filter(x=>x.isDirectory());
             if (dirs.length !== 30) throw new Error(lang + ': expected 30 demos, found ' + dirs.length);
             for (const dir of dirs) {
-              for (const file of required) {
-                const p = path.join(lang,dir.name,file);
-                if (!fs.existsSync(p)) throw new Error('Missing ' + p);
-                const html = fs.readFileSync(p,'utf8');
-                for (const match of html.matchAll(/<script(?![^>]*\\bsrc=)[^>]*>([\\s\\S]*?)<\\/script>/gi)) {
-                  new Function(match[1]);
-                }
-                pages++;
+            for (const file of required) {
+              const p = path.join(lang,dir.name,file);
+              if (!fs.existsSync(p)) throw new Error('Missing ' + p);
+              const html = fs.readFileSync(p,'utf8');
+              for (const part of html.split('<script').slice(1)) {
+                const startTag = part.indexOf('>');
+                const endTag = part.indexOf('</script>');
+                if (startTag < 0 || endTag < 0 || part.slice(0,startTag).includes('src=')) continue;
+                new Function(part.slice(startTag+1,endTag));
+              }
+              pages++;
+            }
+          }
               }
             }
           }
