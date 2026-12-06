@@ -1066,6 +1066,17 @@ var themes = {
 };
 
 var previewImages = {
+  '01':'previews/medical.png?v=20261203-2',
+  '02':'previews/creative.png?v=20261203-2',
+  '03':'previews/corporate.png?v=20261203-2',
+  '04':'previews/ecommerce.png?v=20261203-2',
+  '05':'previews/motion.png?v=20261203-2',
+  '06':'previews/education.png?v=20261203-2',
+  '07':'previews/fintech.png?v=20261203-2',
+  '08':'previews/real-estate.png?v=20261203-2',
+  '09':'previews/cars.png?v=20261203-2',
+  '10':'previews/beauty.png?v=20261203-2',
+
 '11':'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="720" height="420"><rect width="720" height="420" fill="#f3f4f6"/><rect x="45" y="35" width="630" height="350" rx="24" fill="#fff" stroke="#252a32" stroke-width="3"/><rect x="390" y="85" width="220" height="250" rx="16" fill="#f3f4f6" stroke="#252a32"/><text x="85" y="190" font-family="Arial" font-size="34" fill="#252a32">مینیمال</text></svg>'),
 '12':'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="720" height="420"><rect width="720" height="420" fill="#070b18"/><rect x="45" y="35" width="630" height="350" rx="24" fill="#111b2b" stroke="#00e6c3" stroke-width="3"/><rect x="390" y="85" width="220" height="250" rx="16" fill="#070b18" stroke="#00e6c3"/><text x="85" y="190" font-family="Arial" font-size="34" fill="#00e6c3">سایبرپانک</text></svg>'),
 '13':'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="720" height="420"><rect width="720" height="420" fill="#f4f3fc"/><rect x="45" y="35" width="630" height="350" rx="24" fill="#fff" stroke="#6750e8" stroke-width="3"/><rect x="390" y="85" width="220" height="250" rx="16" fill="#f4f3fc" stroke="#6750e8"/><text x="85" y="190" font-family="Arial" font-size="34" fill="#6750e8">شبکه اجتماعی</text></svg>'),
@@ -1088,6 +1099,27 @@ var previewImages = {
 '30':'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="720" height="420"><rect width="720" height="420" fill="#f4f5f7"/><rect x="45" y="35" width="630" height="350" rx="24" fill="#fff" stroke="#e04f43" stroke-width="3"/><rect x="390" y="85" width="220" height="250" rx="16" fill="#f4f5f7" stroke="#e04f43"/><text x="85" y="190" font-family="Arial" font-size="34" fill="#e04f43">ورزش</text></svg>')
 };
 var demoData = [
+  {id:'01',dir:'Medical',cat:'business',title:'آرکان | پزشکی و سلامت',desc:'فضایی آرام و قابل اعتماد برای مطب‌ها، کلینیک‌ها و خدمات سلامت دیجیتال.',color:'#159b83',mode:'تم روشن · کلینیکی',search:'پزشکی سلامت کلینیک دکتر medical'}
+,
+  {id:'02',dir:'Creative',cat:'technology',title:'آرکان | خلاقانه و هنری',desc:'ترکیب عاجی، آلویی و یاسی برای برندهای خلاق و استودیوها.',color:'#80546d',mode:'روشن · آلویی و یاسی',search:'خلاقانه هنری creative'}
+,
+  {id:'03',dir:'Corporate',cat:'business',title:'آرکان | شرکتی و سازمانی',desc:'هویت رسمی با طیف سرمه‌ای و ساختار منظم سازمانی.',color:'#263b63',mode:'سرمه‌ای · رسمی',search:'شرکتی رسمی سازمان corporate'}
+,
+  {id:'04',dir:'E-Commerce',cat:'lifestyle',title:'آرکان | فروشگاهی و تجارت',desc:'تجربه ورود گرم و پرانرژی برای فروشگاه‌های آنلاین.',color:'#e56d42',mode:'تم روشن · گرم',search:'فروشگاهی تجارت آنلاین shop'}
+,
+  {id:'05',dir:'Motion',cat:'technology',title:'آرکان | موشن و کهکشانی',desc:'فضای تاریک با جلوه‌های نوری و حال‌وهوای کیهانی.',color:'#8b74ff',mode:'تیره · کهکشانی',search:'موشن انیمیشن پویا motion'}
+,
+  {id:'06',dir:'Education',cat:'business',title:'آرکان | آموزشی و دانشگاهی',desc:'ترکیب بنفش و طلایی برای مدارس و پلتفرم‌های یادگیری.',color:'#7546d8',mode:'یاسی · آکادمیک',search:'آموزش دانشگاه مدرسه education'}
+,
+  {id:'07',dir:'Fintech',cat:'technology',title:'آرکان | فین‌تک و مالی',desc:'رابط دقیق و باکنتراست برای خدمات مالی و پرداخت.',color:'#15946d',mode:'تیره · ترمینال',search:'فین تک مالی بانک fintech'}
+,
+  {id:'08',dir:'Real-Estate',cat:'business',title:'آرکان | املاک و مستغلات',desc:'هویت لوکس با طیف عاجی و طلایی برای معرفی ملک.',color:'#c6a56a',mode:'روشن · طلایی',search:'املاک خانه معماری real estate'}
+,
+  {id:'09',dir:'SaaS',cat:'lifestyle',title:'آرکان | نمایشگاه خودرو',desc:'ترکیب مشکی و نارنجی برای نمایشگاه‌های تخصصی خودرو.',color:'#ff5a00',mode:'مشکی و نارنجی · خودرو',search:'خودرو نمایشگاه اتومبیل car'}
+,
+  {id:'10',dir:'Beauty',cat:'lifestyle',title:'آرکان | زیبایی و لوکس',desc:'رنگ‌های رز و قاب قوس‌دار برای برندهای زیبایی.',color:'#e85f91',mode:'تم روشن · ظریف',search:'زیبایی لوکس مراقبت پوست beauty'}
+,
+
 {id:'11',dir:'Minimal',cat:'business',title:'آرکان | مینیمال',desc:'فرم خلوت و تایپوگرافی دقیق',color:'#252a32',mode:'مینیمال · مستقل',search:'مینیمال فرم خلوت و تایپوگرافی دقیق minimal login auth'},
 {id:'12',dir:'Cyberpunk',cat:'technology',title:'آرکان | سایبرپانک',desc:'فضای نئونی آینده‌گرا',color:'#00e6c3',mode:'سایبرپانک · مستقل',search:'سایبرپانک فضای نئونی آینده‌گرا cyberpunk login auth'},
 {id:'13',dir:'Social',cat:'lifestyle',title:'آرکان | شبکه اجتماعی',desc:'چیدمان اپلیکیشنی و کارت‌های تعاملی',color:'#6750e8',mode:'شبکه اجتماعی · مستقل',search:'شبکه اجتماعی چیدمان اپلیکیشنی و کارت‌های تعاملی social login auth'},
