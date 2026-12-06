@@ -1,0 +1,61 @@
+name: Build ARKAN Jakat Package
+
+on:
+  push:
+    branches:
+      - work/arkan-development
+
+permissions:
+  contents: read
+
+jobs:
+  validate-and-package:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Validate demo structure and inline JavaScript
+        shell: bash
+        run: |
+          node <<'NODE'
+          const fs = require('fs');
+          const path = require('path');
+          const required = ['index.html','register.html','forgot-password.html','reset-password.html','verify-otp.html'];
+          let pages = 0;
+          for (const lang of ['RTL','LTR']) {
+            const dirs = fs.readdirSync(lang,{withFileTypes:true}).filter(x=>x.isDirectory());
+            if (dirs.length !== 30) throw new Error(lang + ': expected 30 demos, found ' + dirs.length);
+            for (const dir of dirs) {
+              for (const file of required) {
+                const p = path.join(lang,dir.name,file);
+                if (!fs.existsSync(p)) throw new Error('Missing ' + p);
+                const html = fs.readFileSync(p,'utf8');
+                for (const match of html.matchAll(/<script(?![^>]*\\bsrc=)[^>]*>([\\s\\S]*?)<\\/script>/gi)) {
+                  new Function(match[1]);
+                }
+                pages++;
+              }
+            }
+          }
+          if (pages !== 300) throw new Error('Expected 300 pages, found ' + pages);
+          const images = ['social-team.svg','nature-leaves.svg','travel-coast.svg','portfolio-studio.svg','architecture-interior.svg','music-studio.svg','food-dish.svg','sports-runner.svg'];
+          for (const img of images) if (!fs.existsSync(path.join('assets/images/demos',img))) throw new Error('Missing image ' + img);
+          for (const f of ['Demo-Showcase/index.html','Documentation/Help.pdf','Documentation/Buyer-Guide.md','README.md']) {
+            if (!fs.existsSync(f)) throw new Error('Missing release file ' + f);
+          }
+          console.log('PASS: 30 RTL + 30 LTR demos, 300 pages, JavaScript syntax, image assets and documentation.');
+          NODE
+
+      - name: Build release ZIP
+        run: |
+          zip -r ARKAN-1.0.0-Zhaket.zip . \
+            -x '.git/*' '.github/*' 'node_modules/*' 'kit1-zhaket.zip' '*.log'
+
+      - name: Upload release package
+        uses: actions/upload-artifact@v4
+        with:
+          name: ARKAN-1.0.0-Zhaket
+          path: ARKAN-1.0.0-Zhaket.zip
+          if-no-files-found: error
+          retention-days: 30
