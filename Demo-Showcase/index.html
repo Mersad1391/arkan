@@ -1164,7 +1164,7 @@ demoData.forEach(function(d){
   art.setAttribute('tabindex','0');
   art.innerHTML = ''
     + '<span class="demo-sheen" aria-hidden="true"></span>'
-    + '<a class="demo-cover" href="'+(d.id>'10'?'../Demos/index.html?demo='+d.id:'../RTL/'+d.id+'-'+d.dir+'/index.html')+'">'
+    + '<a class="demo-cover" href="'+'../RTL/'+d.id+'-'+d.dir+'/index.html'+'">'
     +   '<img class="demo-preview-image" src="'+(d.preview||'../previews/creative.png?v=20261203-2')+'" alt="پیش‌نمایش '+d.title+'" loading="lazy" decoding="async" width="720" height="420">'
     +   '<span class="cover-num">'+toFa(+d.id)+'</span>'
     +   '<span class="cover-mode">'+d.mode+'</span>'
@@ -1174,10 +1174,10 @@ demoData.forEach(function(d){
     +   '<p>'+d.desc+'</p>'
     + '</div>'
     + '<div class="demo-footer">'
-    +   '<a class="demo-open" href="'+(d.id>'10'?'../Demos/index.html?demo='+d.id:'../RTL/'+d.id+'-'+d.dir+'/index.html')+'">مشاهده فارسی ←</a>'
+    +   '<a class="demo-open" href="'+'../RTL/'+d.id+'-'+d.dir+'/index.html'+'">مشاهده فارسی ←</a>'
     +   '<div class="demo-links">'
-    +     '<a href="'+(d.id>'10'?'../Demos/index.html?demo='+d.id+'&lang=en':'../LTR/'+d.id+'-'+d.dir+'/index.html')+'" lang="en" dir="ltr">LTR</a>'
-    +     '<a href="'+(d.id>'10'?'../Demos/index.html?demo='+d.id+'#forgot':'../RTL/'+d.id+'-'+d.dir+'/forgot-password.html')+'">بازیابی</a>'
+    +     '<a href="'+'../LTR/'+d.id+'-'+d.dir+'/index.html'+'" lang="en" dir="ltr">LTR</a>'
+    +     '<a href="'+'../RTL/'+d.id+'-'+d.dir+'/forgot-password.html'+'">بازیابی</a>'
     +     ''
     +   '</div>'
     + '</div>';
