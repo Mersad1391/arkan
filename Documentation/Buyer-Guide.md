@@ -1,65 +1,77 @@
-# ARKAN — Buyer Installation & Customization Guide
+# ARKAN — راهنمای نصب و سفارشی‌سازی خریدار
 
-## Included
-ARKAN is a static HTML/CSS/JavaScript authentication UI kit with 10 demos in RTL and LTR: Medical, Creative, Corporate, E-Commerce, Motion, Education, Fintech, Cars, Real Estate, and Beauty. Each demo includes login, recovery, admin-preview, and lightweight register/OTP/reset entry routes.
+## محتویات محصول
+آرکان یک بسته رابط کاربری احراز هویت مبتنی بر HTML، CSS و JavaScript است که شامل **۳۰ دموی مستقل در دو نسخه RTL و LTR** می‌شود. هر دمو پنج صفحه دارد:
 
-**This is not a WordPress theme or production authentication system.** No WordPress installer, PHP backend, database, SMS gateway, OAuth provider, or production admin API is included.
+- ورود (index.html)
+- ثبت‌نام (register.html)
+- فراموشی رمز عبور (forgot-password.html)
+- بازنشانی رمز عبور (reset-password.html)
+- تأیید کد یک‌بارمصرف (verify-otp.html)
 
-## Local preview
-1. Extract the complete package.
-2. Open the extracted project root folder in Visual Studio Code.
-3. Install or enable the Live Server extension.
-4. In the Explorer, right-click the desired index.html inside RTL/ or LTR/ and select Open with Live Server.
-5. Keep the original folder structure intact so all relative asset and script paths continue to work.
+دموها شامل سبک‌های پزشکی، خلاقانه، شرکتی، فروشگاهی، موشن، آموزشی، مالی، املاک، خودرو، زیبایی، مینیمال، سایبرپانک، شبکه اجتماعی، رترو، گلس‌مورفیسم، بروتالیست، طبیعت، آرت‌دکو، گرادینت، ذن، گیمینگ، ادیتوریال، سفر، نمونه‌کار، اپلیکیشن، نئومورفیسم، معماری، موسیقی، غذا و ورزش هستند.
 
-For example, the Medical RTL preview is RTL/01-Medical/index.html. The Cars demo keeps the legacy folder name 09-SaaS for route compatibility; its current design and content are for an automotive showroom.
+**این محصول قالب وردپرس یا سامانه احراز هویت آماده برای محیط عملیاتی نیست.** بک‌اند PHP، پایگاه داده، درگاه پیامک، سرویس OAuth و API مدیریتی در بسته وجود ندارد.
 
-## cPanel / File Manager deployment
-1. Sign in to the hosting control panel and open File Manager.
-2. Enter the web root (commonly public_html) or a subfolder.
-3. Upload and extract the complete package.
-4. Preserve assets/, shared/, Demo-Showcase/, RTL/, and LTR/ paths.
-5. Open the selected demo URL, such as https://example.com/RTL/01-Medical/.
+## پیش‌نمایش محلی
+1. فایل ZIP را به‌طور کامل استخراج کنید.
+2. پوشه اصلی پروژه را در Visual Studio Code باز کنید.
+3. افزونه Live Server را نصب یا فعال کنید.
+4. فایل index.html دموی موردنظر را در یکی از پوشه‌های RTL یا LTR با Live Server اجرا کنید.
+5. ساختار پوشه‌ها را حفظ کنید تا مسیر تصاویر، CSS و JavaScript درست بماند.
 
-To serve one demo from the domain root, configure the document root to that demo directory or add a landing page. Renaming shared folders requires updating relative paths.
+برای نمونه، مسیر دموی پزشکی RTL برابر است با `RTL/01-Medical/index.html`. دموی خودرو برای سازگاری مسیر، نام پوشه قدیمی `09-SaaS` را حفظ کرده است؛ محتوای فعلی آن مربوط به نمایشگاه خودرو است.
 
-## FTP / SFTP deployment
-1. Connect with an FTP/SFTP client using hosting credentials.
-2. Navigate to the target web root.
-3. Upload all extracted files and folders without changing their structure.
-4. Wait for transfer completion.
-5. Open the demo and verify styles, images, and scripts load. Prefer SFTP where available.
+## نصب روی هاست با cPanel یا File Manager
+1. وارد کنترل‌پنل هاست شوید و File Manager را باز کنید.
+2. به ریشه وب‌سایت (معمولاً `public_html`) یا پوشه مقصد بروید.
+3. فایل ZIP کامل محصول را بارگذاری و استخراج کنید.
+4. پوشه‌های `assets/`، `shared/`، `Demo-Showcase/`، `RTL/` و `LTR/` را با همان ساختار نگه دارید.
+5. آدرس دموی موردنظر را در مرورگر باز کنید؛ برای مثال: `https://example.com/RTL/01-Medical/`.
 
-## RTL and LTR
-Use RTL/ for Persian, Arabic, and other right-to-left languages; use LTR/ for English and left-to-right languages. The two page sets are separate. Update copy and document language when localizing.
+برای نمایش یک دمو در ریشه دامنه، Document Root هاست را روی پوشه همان دمو تنظیم کنید یا یک صفحه ورودی بسازید. تغییر نام پوشه‌های مشترک به اصلاح مسیرهای نسبی نیاز دارد.
 
-## Customization
-- Replace assets/brand/arkan-logo.svg with a logo you are licensed to use.
-- Replace catalog thumbnails in Demo-Showcase/previews/ while preserving filenames, or update the references.
-- Replace each demo's local image artwork in assets/images/demos/. The Cars demo references an automotive hero image at assets/images/arkan-car-hero.jpg. Include this file in the release package at that exact path, or update both RTL/LTR references to the image you provide.
-- Edit labels, headings, placeholders, and footer copy in the selected HTML pages.
-- Adjust shared theme variables and responsive rules in assets/css/arkan-art-direction.css and demo-specific stylesheets.
-- Keep the shared scripts in shared/js/ linked.
-- Re-test RTL/LTR and mobile/desktop after changes.
+## بارگذاری با FTP یا SFTP
+1. با اطلاعات هاست به کمک نرم‌افزار FTP/SFTP متصل شوید.
+2. وارد پوشه ریشه وب‌سایت شوید.
+3. تمام فایل‌ها و پوشه‌های استخراج‌شده را بدون تغییر ساختار بارگذاری کنید.
+4. تا پایان انتقال فایل‌ها صبر کنید.
+5. صفحات را باز و بارگذاری تصاویر، استایل‌ها و اسکریپت‌ها را بررسی کنید. در صورت امکان از SFTP استفاده کنید.
 
-## Demo behavior
-The preview OTP is 12345. Login, registration, OTP, recovery, Google sign-in, and admin interactions are previews only. They do not create accounts, send SMS/email, authenticate users, update passwords, or manage production sessions. Admin appearance settings are stored in the current browser; table records are sample data.
+## نسخه‌های RTL و LTR
+از پوشه RTL برای زبان‌های راست‌چین مانند فارسی و از پوشه LTR برای زبان‌های چپ‌چین مانند انگلیسی استفاده کنید. در صورت بومی‌سازی، متن‌ها و ویژگی‌های زبان سند را متناسب با زبان مقصد تغییر دهید.
 
-## Production backend
-Implement secure server endpoints for login, registration, OTP request/verification, password recovery/reset, and OAuth. Read the Authentication Integration guide in Docs. Use server-side validation, Argon2id/bcrypt password hashing, OTP expiry and attempt limits, rate limiting, HTTPS, secure session cookies, CSRF protection where applicable, and server-side administrator authorization. Browser validation and localStorage are not security controls.
+## سفارشی‌سازی
+- فایل `assets/brand/arkan-logo.svg` را با لوگویی که مجوز استفاده از آن را دارید جایگزین کنید.
+- تصاویر کاتالوگ در `Demo-Showcase/previews/` قرار دارند. در صورت جایگزینی، نام فایل‌ها را حفظ کنید یا مسیرهای ارجاع را نیز تغییر دهید.
+- تصاویر و تصویرسازی‌های دموها در `assets/images/demos/` قرار دارند. برای نمونه، تصویرهای دموهای شبکه اجتماعی، طبیعت، سفر، نمونه‌کار، معماری، موسیقی، غذا و ورزش در همین پوشه نگهداری می‌شوند.
+- تصویر دموی خودرو در مسیر `assets/images/arkan-car-hero.jpg` استفاده می‌شود؛ این فایل را در بسته نگه دارید.
+- عنوان‌ها، متن دکمه‌ها، برچسب‌ها و placeholderها را در فایل‌های HTML همان دمو ویرایش کنید.
+- فایل‌های CSS و JavaScript مشترک را در مسیرهای فعلی نگه دارید و از حذف منابعی که در صفحات استفاده شده‌اند خودداری کنید.
+- پس از هر تغییر، نسخه RTL و LTR و نمایش موبایل و دسکتاپ را بررسی کنید.
 
-## Updating
-This static HTML/CSS/JS product has no WordPress dashboard updater. For a newer release: back up customizations, compare the release, merge custom content/styles, upload the updated files while preserving folders, then re-test. Never overwrite customized files without a backup.
+## رفتار فرم‌ها و محدودیت‌ها
+کد آزمایشی OTP برابر `12345` است. ورود، ثبت‌نام، تأیید OTP، بازیابی رمز و ورود گوگل صرفاً پیش‌نمایش فرانت‌اند هستند. این صفحات حساب واقعی ایجاد نمی‌کنند، پیامک یا ایمیل نمی‌فرستند، رمز واقعی را تغییر نمی‌دهند و نشست کاربر را در سرور مدیریت نمی‌کنند.
 
-## Support
-Use the seller's official support channel. Include order information, product version, affected demo path, browser, and a concise issue description. Never send passwords, API secrets, OTPs, or hosting credentials.
+## اتصال به بک‌اند عملیاتی
+برای استفاده واقعی، API امنی برای ورود، ثبت‌نام، درخواست و تأیید OTP، بازیابی رمز و OAuth پیاده‌سازی کنید. اعتبارسنجی باید در سمت سرور انجام شود. از الگوریتم امن هش رمز مانند Argon2id یا bcrypt، انقضای OTP، محدودیت تلاش، محدودیت نرخ درخواست، HTTPS، کوکی نشست امن و کنترل دسترسی سمت سرور استفاده کنید. اعتبارسنجی مرورگر و localStorage جایگزین امنیت سمت سرور نیستند.
 
-## Package map
+راهنمای فنی تکمیلی در `Docs/Authentication-Integration.md` قرار دارد.
+
+## به‌روزرسانی محصول
+این محصول HTML/CSS/JavaScript است و به‌روزرسان خودکار در پیشخوان وردپرس ندارد. پیش از نصب نسخه جدید از سفارشی‌سازی‌های خود پشتیبان بگیرید، فایل‌های تغییرکرده را مقایسه و سپس نسخه جدید را با حفظ ساختار پوشه‌ها بارگذاری کنید.
+
+## پشتیبانی
+برای پشتیبانی از کانال رسمی تیکت فروشنده در ژاکت استفاده کنید. شماره سفارش، نسخه محصول، مسیر دموی مشکل‌دار، مرورگر و شرح کوتاه مشکل را ارائه دهید. رمز عبور، کد OTP، کلید API یا اطلاعات ورود هاست را ارسال نکنید.
+
+## ساختار بسته
+```
 ARKAN/
-- RTL/ — 10 right-to-left demos
-- LTR/ — 10 left-to-right demos
-- assets/ — Shared brand, styles, and images
-- shared/ — Shared scripts
-- Demo-Showcase/ — Product catalog and previews
-- Docs/ — Integration and admin-preview notes
-- Documentation/ — Buyer and QA guides
+├── RTL/                 # ۳۰ دموی راست‌چین
+├── LTR/                 # ۳۰ دموی چپ‌چین
+├── assets/              # تصاویر، CSS و منابع برند
+├── shared/              # اسکریپت‌های مشترک
+├── Demo-Showcase/       # کاتالوگ و پیش‌نمایش
+├── Docs/                # راهنمای فنی بک‌اند
+└── Documentation/       # راهنمای خریدار و Help.pdf
+```
