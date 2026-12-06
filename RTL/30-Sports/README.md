@@ -1,11 +1,5 @@
-# آرکان | ورزش
+# ARKAN — Demo package
 
-دموی مستقل آرکان شماره 30.
+Each demo has its own directory in RTL and LTR. Files: `index.html`, `register.html`, `forgot-password.html`, `reset-password.html`, and `verify-otp.html`.
 
-- صفحه ورود و تب‌های ثبت‌نام و OTP: `index.html`
-- بازیابی رمز: `forgot-password.html`
-- ثبت‌نام مستقل: `register.html`
-- تنظیم رمز جدید: `reset-password.html`
-- تأیید کد: `verify-otp.html`
-
-این صفحات رابط کاربری نمایشی هستند و برای احراز هویت واقعی به API نیاز دارند.
+This is a front-end UI preview. Real sign-in, password recovery, and OTP verification require a secure backend and SMS/email provider.

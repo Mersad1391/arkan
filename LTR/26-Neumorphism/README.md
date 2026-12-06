@@ -1,11 +1,5 @@
-# Neumorphic access
+# ARKAN — Demo package
 
-Standalone ARKAN demo 26.
+Each demo has its own directory in RTL and LTR. Files: `index.html`, `register.html`, `forgot-password.html`, `reset-password.html`, and `verify-otp.html`.
 
-- Sign in and registration/OTP tabs: `index.html`
-- Password recovery: `forgot-password.html`
-- Registration: `register.html`
-- Reset password: `reset-password.html`
-- OTP verification: `verify-otp.html`
-
-These pages are UI previews and require an API for real authentication.
+This is a front-end UI preview. Real sign-in, password recovery, and OTP verification require a secure backend and SMS/email provider.
