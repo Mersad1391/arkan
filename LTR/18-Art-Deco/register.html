@@ -855,6 +855,103 @@ body.artdeco .otp-row input{border-radius:0}
  body.artdeco .social-btn{font-size:9px}
 }
 
+
+/* ART DECO — structural redesign: grand invitation layout, not a split-card variant */
+body.artdeco{
+ --ink:#243149;--muted:#82765f;--line:#d7c49b;--accent:#b99758;
+ min-height:100svh;padding:clamp(18px,4vw,56px);
+ background:
+  radial-gradient(ellipse at 50% 0%,#b9975820,transparent 42%),
+  repeating-linear-gradient(135deg,#101a2b 0,#101a2b 28px,#121e31 29px,#121e31 30px);
+}
+body.artdeco .shell{
+ width:min(980px,100%);min-height:0;display:grid;grid-template-columns:minmax(0,1fr);
+ grid-template-rows:250px auto;overflow:hidden;border-radius:0;
+ background:#fbf7ed;border:1px solid #b99758;
+ outline:1px solid #b9975870;outline-offset:9px;
+ box-shadow:0 35px 100px #050b16a8;
+}
+body.artdeco .visual{
+ grid-row:1;min-height:250px;padding:24px 42px 25px;
+ display:flex;align-items:center;justify-content:center;text-align:center;
+ color:#f8edcf;background:
+  linear-gradient(90deg,transparent 0 8%,#b9975830 8.1% 8.2%,transparent 8.3% 91.7%,#b9975830 91.8% 91.9%,transparent 92%),
+  repeating-linear-gradient(45deg,#17243a 0,#17243a 18px,#1b2a43 19px,#1b2a43 20px);
+ border:0;border-bottom:1px solid #b99758;
+}
+body.artdeco .visual:before{
+ content:'';position:absolute;inset:23px 31%;border:1px solid #c8a45d;
+ clip-path:polygon(50% 0,58% 10%,92% 10%,92% 42%,100% 50%,92% 58%,92% 90%,58% 90%,50% 100%,42% 90%,8% 90%,8% 58%,0 50%,8% 42%,8% 10%,42% 10%);
+ opacity:.8;
+}
+body.artdeco .visual:after{
+ content:'✦';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+ font-size:clamp(48px,6vw,72px);line-height:1;color:#c8a45d;
+ text-shadow:0 0 24px #c8a45d55;
+}
+body.artdeco .visual-top{position:absolute;top:23px;left:34px;right:34px;justify-content:center;gap:11px;font-size:12px;letter-spacing:4px}
+body.artdeco .brandmark{width:32px;height:32px;border-radius:0;background:#c8a45d;color:#101827;box-shadow:none;transform:rotate(45deg);font-family:Georgia,serif}
+body.artdeco .visual-copy{z-index:2;margin:26px auto 0;max-width:620px}
+body.artdeco .visual-copy small{color:#d7bd82;letter-spacing:4px;font-size:9px}
+body.artdeco .visual-copy h1{max-width:none;margin:8px 0;font-family:Georgia,Vazirmatn,serif;font-size:clamp(25px,3.4vw,38px);font-weight:500;letter-spacing:.04em;line-height:1.35}
+body.artdeco .visual-copy p{display:none}
+body.artdeco .visual-bottom{position:absolute;bottom:15px;left:20px;right:20px;text-align:center;font-size:8px;letter-spacing:3px;color:#c8b78f;opacity:.8}
+body.artdeco .panel{
+ width:min(590px,100%);margin:0 auto;padding:36px clamp(24px,6vw,68px) 34px;
+ background:#fbf7ed;color:#243149;
+}
+body.artdeco .panel:before{display:none}
+body.artdeco .panel-head{justify-content:center;position:relative;margin:0 0 34px;padding-bottom:18px;border-bottom:1px solid #e1d3b6}
+body.artdeco .panel-head:after{content:'◆';position:absolute;bottom:-7px;left:50%;transform:translateX(-50%);padding:0 10px;background:#fbf7ed;color:#b99758;font-size:11px}
+body.artdeco .wordmark{font-family:Georgia,Vazirmatn,serif;font-size:19px;letter-spacing:5px;color:#17243a}
+body.artdeco .lang{position:absolute;inset-inline-end:0;top:50%;transform:translateY(-50%);font-size:9px;padding:7px 10px}
+body.artdeco .eyebrow{text-align:center;font-size:9px;letter-spacing:3px;margin-bottom:9px}
+body.artdeco .panel h2{text-align:center;font-family:Georgia,Vazirmatn,serif;font-size:clamp(27px,3vw,34px);font-weight:500;letter-spacing:.01em}
+body.artdeco .description{text-align:center;margin:0 auto 25px;max-width:430px;font-size:12px;line-height:2}
+body.artdeco .auth-form{gap:14px}
+body.artdeco .field{gap:7px}
+body.artdeco .field label{font-size:11px;color:#65583f}
+body.artdeco .field input{height:51px;background:#fffdf8;border:1px solid #d8cbae;border-radius:0;box-shadow:none}
+body.artdeco .field input:focus{border-color:#b99758;box-shadow:0 0 0 3px #b997581c}
+body.artdeco .field:has(.toggle-pass) input{padding-inline-start:65px}
+body.artdeco .toggle-pass{width:35px;height:35px;border-radius:0;color:#8a7957}
+body.artdeco .form-meta{font-size:10px}
+body.artdeco .primary{height:53px;margin-top:3px;background:#17243a;color:#f8edcf;border:1px solid #b99758;box-shadow:inset 0 0 0 2px #17243a,inset 0 0 0 3px #b9975866;letter-spacing:2px}
+body.artdeco .socials{gap:10px}
+body.artdeco .social-btn{height:46px;background:#fffdf8;border:1px solid #d8cbae;border-radius:0;font-size:10px}
+body.artdeco .divider{margin:18px 0 13px;font-size:9px}
+body.artdeco .bottom{text-align:center;font-size:11px;margin-top:18px}
+body.artdeco .legal{max-width:590px;margin:0 auto;padding:14px 24px 22px;text-align:center;border-top:1px solid #e6dcc6;font-size:9px}
+body.artdeco .notice{border-radius:0}
+body.artdeco .otp-row{gap:7px}
+body.artdeco .otp-row input{height:49px;border:1px solid #d8cbae;background:#fffdf8;color:#243149}
+@media(max-width:640px){
+ body.artdeco{padding:14px 12px 20px}
+ body.artdeco .shell{width:min(520px,100%);grid-template-rows:205px auto;outline-offset:5px}
+ body.artdeco .visual{min-height:205px;padding:18px 18px 22px}
+ body.artdeco .visual:before{inset:35px 22%}
+ body.artdeco .visual:after{font-size:54px}
+ body.artdeco .visual-top{top:15px;left:16px;right:16px;font-size:10px}
+ body.artdeco .brandmark{width:27px;height:27px}
+ body.artdeco .visual-copy{margin:34px auto 0}
+ body.artdeco .visual-copy h1{font-size:26px}
+ body.artdeco .visual-bottom{bottom:9px;font-size:7px}
+ body.artdeco .panel{padding:25px 22px 24px}
+ body.artdeco .panel-head{margin-bottom:26px;padding-bottom:15px}
+ body.artdeco .panel h2{font-size:27px}
+ body.artdeco .description{font-size:11px;margin-bottom:20px}
+ body.artdeco .social-btn{font-size:9px}
+ body.artdeco .legal{padding:12px 18px 18px}
+}
+@media(max-width:370px){
+ body.artdeco{padding-inline:10px}
+ body.artdeco .panel{padding-inline:17px}
+ body.artdeco .lang{font-size:8px;padding:6px 7px}
+ body.artdeco .wordmark{font-size:16px}
+ body.artdeco .socials{gap:6px}
+ body.artdeco .social-btn{font-size:8px}
+}
+
 </style></head><body><main class="shell"><aside class="visual"><div class="visual-top"><span class="brandmark">A</span><span>ARKAN <small style="font-size:9px;opacity:.6" id="demoNo"></small></span></div><div class="visual-copy"><small id="visualTag"></small><h1 id="visualTitle"></h1><p id="visualDesc"></p></div><div class="visual-bottom">DESIGNED FOR DIGITAL TRUST · ARKAN</div></aside><section class="panel"><header class="panel-head"><div class="wordmark">ARKAN<i></i></div><button class="lang" id="languageToggle"></button></header><div id="formSlot"></div><p class="legal" id="legalText"></p></section></main><script>
 const demos={
 "11":["Minimal","مینیمال","#252a32","#f3f4f6","#fff","flat"],"12":["Cyberpunk","سایبرپانک","#00e6c3","#070b18","#111b2b","neon"],"13":["Social","شبکه اجتماعی","#6750e8","#f4f3fc","#fff","soft"],"14":["Retro","رترو","#c65b3b","#f3e7d2","#fff9ed","retro"],"15":["Glass","گلس‌مورفیسم","#9b83ff","#17152d","#fff","glass"],"16":["Brutalist","بروتالیست","#e6dc36","#efeee7","#fff","brutal"],"17":["Nature","طبیعت","#56745b","#edf1e8","#fff","organic"],"18":["Art-Deco","آرت‌دکو","#c8a45d","#101827","#18243a","deco"],"19":["Gradient","گرادینت","#fa6b8b","#f7f3ff","#fff","gradient"],"20":["Zen","ذن","#8b927d","#efeee8","#faf9f5","zen"],"21":["Gaming","گیمینگ","#c6ff3d","#090d12","#141b22","gaming"],"22":["Editorial","ادیتوریال","#9c463b","#f3eee7","#fffaf4","editorial"],"23":["Travel","سفر","#167f9d","#eaf4f5","#fff","travel"],"24":["Portfolio","نمونه‌کار","#ff704d","#171717","#242424","portfolio"],"25":["App-UI","اپلیکیشن","#4267e8","#edf2ff","#fff","device"],"26":["Neumorphism","نئومورفیسم","#617d91","#e4e9ed","#e4e9ed","soft3d"],"27":["Architecture","معماری","#d66b3d","#ecebe7","#fff","architect"],"28":["Music","موسیقی","#b56cff","#0c0b16","#171426","music"],"29":["Food","غذا و رستوران","#d45c35","#fff3e8","#fff","food"],"30":["Sports","ورزش","#e04f43","#f4f5f7","#fff","sport"]};
