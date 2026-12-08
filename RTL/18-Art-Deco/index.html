@@ -1457,6 +1457,126 @@ html[dir="ltr"] body.artdeco main.shell > section.panel:before{right:auto!import
   html body.artdeco main.shell > section.panel{padding:24px 18px!important}
 }
 
+
+/* Demo 18 FINAL DESKTOP/MOBILE COMPOSITION — flex layout avoids grid placement regressions */
+html body.artdeco{
+  padding:24px!important;min-height:100vh!important;display:grid!important;place-items:center!important;
+  background:
+    radial-gradient(ellipse at 12% 18%,#c8a45d12,transparent 34%),
+    radial-gradient(ellipse at 88% 82%,#29466c35,transparent 38%),
+    #0b1423!important;
+}
+html body.artdeco main.shell{
+  display:flex!important;flex-direction:row!important;direction:ltr!important;
+  width:min(1220px,100%)!important;height:min(760px,calc(100svh - 48px))!important;
+  min-height:650px!important;max-width:1220px!important;margin:0 auto!important;
+  overflow:hidden!important;gap:0!important;position:relative!important;
+  border:1px solid #c8a45d88!important;border-radius:8px!important;
+  background:#14233a!important;box-shadow:0 32px 100px #0009!important;
+}
+html body.artdeco main.shell > aside.visual{
+  order:1!important;flex:1 1 57%!important;width:57%!important;min-width:0!important;
+  height:100%!important;min-height:0!important;padding:54px clamp(34px,4vw,58px)!important;
+  display:flex!important;flex-direction:column!important;justify-content:space-between!important;
+  position:relative!important;overflow:hidden!important;border:0!important;border-radius:0!important;
+  direction:rtl!important;text-align:right!important;color:#f8f0df!important;
+  background:
+    radial-gradient(circle at 54% 48%,#c8a45d20,transparent 34%),
+    linear-gradient(145deg,#101d31,#0c1728 68%,#1a2c46)!important;
+}
+html body.artdeco main.shell > aside.visual:before{
+  content:""!important;position:absolute!important;inset:9% 11%!important;
+  border:1px solid #c8a45d75!important;
+  clip-path:polygon(50% 0,94% 24%,94% 76%,50% 100%,6% 76%,6% 24%)!important;
+  pointer-events:none!important;z-index:0!important;
+}
+html body.artdeco main.shell > aside.visual:after{
+  content:"A"!important;position:absolute!important;left:50%!important;right:auto!important;top:48%!important;
+  transform:translate(-50%,-50%)!important;width:clamp(210px,22vw,285px)!important;
+  height:clamp(210px,22vw,285px)!important;display:grid!important;place-items:center!important;
+  border:1px solid #c8a45d65!important;border-radius:50%!important;color:#c8a45d!important;
+  font:clamp(125px,15vw,180px)/1 Georgia,serif!important;opacity:.34!important;
+  box-shadow:0 0 0 18px #c8a45d09,0 0 0 42px #c8a45d06!important;
+  pointer-events:none!important;z-index:0!important;
+}
+html body.artdeco main.shell > aside.visual > *{position:relative!important;z-index:1!important}
+html body.artdeco main.shell .visual-top{display:flex!important;align-items:center!important;gap:14px!important;justify-content:flex-start!important;color:#f8f0df!important;letter-spacing:3px!important}
+html body.artdeco main.shell .brandmark{width:48px!important;height:48px!important;border-radius:3px!important;background:#c8a45d!important;color:#101827!important;font:26px Georgia,serif!important;box-shadow:none!important}
+html body.artdeco main.shell .visual-copy{
+  display:block!important;max-width:480px!important;margin:0!important;padding:0!important;text-align:right!important;
+}
+html body.artdeco main.shell .visual-copy small{color:#d8bd83!important;letter-spacing:2px!important;font-size:11px!important}
+html body.artdeco main.shell .visual-copy h1{
+  max-width:11ch!important;margin:14px 0!important;font-size:clamp(34px,3.5vw,50px)!important;
+  line-height:1.55!important;color:#fff8e9!important;font-weight:800!important;
+}
+html body.artdeco main.shell .visual-copy p{display:block!important;max-width:410px!important;margin:0!important;color:#b7c0ce!important;font-size:13px!important;line-height:2.1!important}
+html body.artdeco main.shell .visual-bottom{display:block!important;color:#8f9caf!important;font-size:9px!important;letter-spacing:2px!important;text-align:right!important}
+html body.artdeco main.shell > section.panel{
+  order:2!important;flex:0 0 43%!important;width:43%!important;min-width:0!important;min-height:0!important;
+  height:100%!important;margin:0!important;padding:42px clamp(30px,3.5vw,48px)!important;
+  display:flex!important;flex-direction:column!important;justify-content:center!important;align-self:stretch!important;
+  position:relative!important;direction:rtl!important;text-align:right!important;color:#f7f0df!important;
+  background:linear-gradient(155deg,#1b2c45,#142239 72%,#101d31)!important;
+  border:0!important;border-left:1px solid #c8a45d55!important;border-radius:0!important;box-shadow:none!important;
+}
+html body.artdeco main.shell > section.panel:before{
+  content:""!important;display:block!important;position:absolute!important;top:0!important;right:clamp(30px,3.5vw,48px)!important;
+  left:auto!important;width:62px!important;height:3px!important;background:#c8a45d!important;
+}
+html body.artdeco main.shell .panel-head{margin:0 0 26px!important;display:flex!important;align-items:center!important;justify-content:space-between!important}
+html body.artdeco main.shell .wordmark{color:#fff8e9!important;font-size:18px!important;letter-spacing:3px!important}
+html body.artdeco main.shell .wordmark i{background:#c8a45d!important}
+html body.artdeco main.shell .lang{border:1px solid #52627a!important;background:#101c2e!important;color:#e8dfca!important;border-radius:3px!important;padding:8px 13px!important}
+html body.artdeco main.shell .eyebrow{color:#d8bd83!important;letter-spacing:2px!important}
+html body.artdeco main.shell .panel h2{color:#fff8e9!important;font-size:clamp(24px,2.4vw,31px)!important;font-weight:800!important}
+html body.artdeco main.shell .description{color:#b7c0ce!important;line-height:2!important;margin-bottom:20px!important}
+html body.artdeco main.shell .field label{color:#e8dfca!important}
+html body.artdeco main.shell .field input,html body.artdeco main.shell .otp-row input{
+  background:#0d192a!important;border:1px solid #43536b!important;color:#fff8e9!important;
+}
+html body.artdeco main.shell .field input::placeholder{color:#8391a4!important}
+html body.artdeco main.shell .field:has(.toggle-pass) input{padding-inline-start:65px!important}
+html body.artdeco main.shell .toggle-pass{color:#b7c0ce!important}
+html body.artdeco main.shell .form-meta,html body.artdeco main.shell .remember,html body.artdeco main.shell .terms{color:#b7c0ce!important}
+html body.artdeco main.shell .text-link,html body.artdeco main.shell .bottom a,html body.artdeco main.shell .back{color:#e4c47d!important}
+html body.artdeco main.shell .primary{background:#c8a45d!important;color:#101827!important;border-radius:4px!important;min-height:52px!important;box-shadow:0 8px 20px #0003!important;font-weight:900!important}
+html body.artdeco main.shell .divider{color:#9eacbd!important}
+html body.artdeco main.shell .divider:before,html body.artdeco main.shell .divider:after{background:#3b4b62!important}
+html body.artdeco main.shell .social-btn{border:1px solid #45566d!important;background:#101c2e!important;color:#f2ead8!important;border-radius:4px!important}
+html body.artdeco main.shell .bottom,html body.artdeco main.shell .legal{color:#9eacbd!important}
+html body.artdeco main.shell .legal{margin-top:16px!important;padding-top:12px!important;border-top:1px solid #3b4b62!important}
+html body.artdeco main.shell .notice{background:#c8a45d18!important;color:#f7f0df!important;border:1px solid #c8a45d44!important}
+html[dir="ltr"] body.artdeco main.shell > aside.visual{direction:ltr!important;text-align:left!important}
+html[dir="ltr"] body.artdeco main.shell .visual-copy,html[dir="ltr"] body.artdeco main.shell .visual-bottom{text-align:left!important}
+html[dir="ltr"] body.artdeco main.shell > section.panel{direction:ltr!important;text-align:left!important}
+html[dir="ltr"] body.artdeco main.shell > section.panel:before{right:auto!important;left:clamp(30px,3.5vw,48px)!important}
+@media(max-width:900px){
+  html body.artdeco{padding:14px!important;align-items:start!important}
+  html body.artdeco main.shell{
+    flex-direction:column!important;width:min(620px,100%)!important;height:auto!important;min-height:0!important;
+  }
+  html body.artdeco main.shell > aside.visual{
+    order:1!important;flex:0 0 250px!important;width:100%!important;height:250px!important;min-height:250px!important;
+    padding:25px 28px!important;
+  }
+  html body.artdeco main.shell > aside.visual:before{inset:8% 10%!important}
+  html body.artdeco main.shell > aside.visual:after{width:145px!important;height:145px!important;font-size:95px!important;top:45%!important}
+  html body.artdeco main.shell .visual-copy{max-width:78%!important;margin:0!important}
+  html body.artdeco main.shell .visual-copy h1{font-size:26px!important;margin:5px 0!important;line-height:1.4!important}
+  html body.artdeco main.shell .visual-copy p,html body.artdeco main.shell .visual-bottom{display:none!important}
+  html body.artdeco main.shell > section.panel{
+    order:2!important;flex:0 0 auto!important;width:100%!important;height:auto!important;min-height:0!important;
+    padding:30px clamp(22px,6vw,42px)!important;border-left:0!important;border-top:1px solid #c8a45d55!important;
+  }
+  html body.artdeco main.shell .panel-head{margin-bottom:22px!important}
+}
+@media(max-width:390px){
+  html body.artdeco main.shell > aside.visual{height:215px!important;min-height:215px!important;flex-basis:215px!important;padding:20px!important}
+  html body.artdeco main.shell .visual-copy h1{font-size:23px!important}
+  html body.artdeco main.shell > section.panel{padding:25px 18px!important}
+}
+
 </style></head><body><main class="shell"><aside class="visual"><div class="visual-top"><span class="brandmark">A</span><span>ARKAN <small style="font-size:9px;opacity:.6" id="demoNo"></small></span></div><div class="visual-copy"><small id="visualTag"></small><h1 id="visualTitle"></h1><p id="visualDesc"></p></div><div class="visual-bottom">DESIGNED FOR DIGITAL TRUST · ARKAN</div></aside><section class="panel"><header class="panel-head"><div class="wordmark">ARKAN<i></i></div><button class="lang" id="languageToggle"></button></header><div id="formSlot"></div><p class="legal" id="legalText"></p></section></main><script>
 const demos={
 "11":["Minimal","مینیمال","#252a32","#f3f4f6","#fff","flat"],"12":["Cyberpunk","سایبرپانک","#00e6c3","#070b18","#111b2b","neon"],"13":["Social","شبکه اجتماعی","#6750e8","#f4f3fc","#fff","soft"],"14":["Retro","رترو","#c65b3b","#f3e7d2","#fff9ed","retro"],"15":["Glass","گلس‌مورفیسم","#9b83ff","#17152d","#fff","glass"],"16":["Brutalist","بروتالیست","#e6dc36","#efeee7","#fff","brutal"],"17":["Nature","طبیعت","#56745b","#edf1e8","#fff","organic"],"18":["Art-Deco","آرت‌دکو","#c8a45d","#101827","#18243a","deco"],"19":["Gradient","گرادینت","#fa6b8b","#f7f3ff","#fff","gradient"],"20":["Zen","ذن","#8b927d","#efeee8","#faf9f5","zen"],"21":["Gaming","گیمینگ","#c6ff3d","#090d12","#141b22","gaming"],"22":["Editorial","ادیتوریال","#9c463b","#f3eee7","#fffaf4","editorial"],"23":["Travel","سفر","#167f9d","#eaf4f5","#fff","travel"],"24":["Portfolio","نمونه‌کار","#ff704d","#171717","#242424","portfolio"],"25":["App-UI","اپلیکیشن","#4267e8","#edf2ff","#fff","device"],"26":["Neumorphism","نئومورفیسم","#617d91","#e4e9ed","#e4e9ed","soft3d"],"27":["Architecture","معماری","#d66b3d","#ecebe7","#fff","architect"],"28":["Music","موسیقی","#b56cff","#0c0b16","#171426","music"],"29":["Food","غذا و رستوران","#d45c35","#fff3e8","#fff","food"],"30":["Sports","ورزش","#e04f43","#f4f5f7","#fff","sport"]};
