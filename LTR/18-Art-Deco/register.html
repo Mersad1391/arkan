@@ -1222,6 +1222,114 @@ body.artdeco .otp-row input{background:#0d192b;color:#fff8e9;border:1px solid #3
   body.artdeco .social-btn{font-size:10px}
 }
 
+
+/* Demo 18 final direction: visual left, authentication form right */
+.artdeco{
+  --accent:#c8a45d;--ink:#f7f0df;--muted:#b7c0ce;--line:#3a4b63;--button-ink:#101827;
+  min-height:100vh;padding:clamp(24px,4vw,56px);
+  display:flex;align-items:center;justify-content:center;overflow-x:hidden;
+  background:
+    radial-gradient(ellipse at 18% 18%,#c8a45d18,transparent 32%),
+    radial-gradient(ellipse at 85% 88%,#31527a30,transparent 38%),
+    #0b1425;color:var(--ink);
+}
+.artdeco .shell{
+  direction:ltr;width:min(1180px,100%);min-height:690px;margin:auto;
+  display:grid;grid-template-columns:minmax(0,1.08fr) minmax(390px,.92fr);
+  gap:0;overflow:hidden;border:1px solid #c8a45d66;border-radius:8px;
+  background:#14233a;box-shadow:0 32px 90px #0007;
+}
+.artdeco .visual{
+  direction:ltr;position:relative;min-width:0;min-height:690px;padding:48px;
+  display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;
+  color:#f7f0df;border:0;border-radius:0;
+  background:
+    radial-gradient(circle at 50% 42%,#c8a45d19,transparent 34%),
+    linear-gradient(145deg,#101d31,#0c1728 68%,#172943);
+}
+.artdeco .visual:before{
+  content:"";position:absolute;inset:10% 12%;border:1px solid #c8a45d88;
+  clip-path:polygon(50% 0,94% 24%,94% 76%,50% 100%,6% 76%,6% 24%);
+  pointer-events:none;
+}
+.artdeco .visual:after{
+  content:"A";position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);
+  width:clamp(180px,23vw,280px);height:clamp(180px,23vw,280px);
+  display:grid;place-items:center;border:1px solid #c8a45d88;border-radius:50%;
+  color:#c8a45d;font:clamp(100px,15vw,180px)/1 Georgia,serif;
+  text-shadow:0 12px 45px #c8a45d33;box-shadow:0 0 0 18px #c8a45d09,0 0 0 38px #c8a45d06;
+  pointer-events:none;
+}
+.artdeco .visual-top{position:relative;z-index:1;display:flex;align-items:center;gap:14px;color:#f7f0df;letter-spacing:3px}
+.artdeco .brandmark{width:48px;height:48px;display:grid;place-items:center;border-radius:3px;background:#c8a45d;color:#101827;font:26px Georgia,serif}
+.artdeco .visual-copy{position:relative;z-index:1;max-width:440px;margin-top:auto;padding-bottom:38px;text-align:left}
+.artdeco .visual-copy small{color:#d8bd83;letter-spacing:3px;font-size:10px}
+.artdeco .visual-copy h1{margin:14px 0;font-size:clamp(30px,3.3vw,46px);line-height:1.35;color:#fff8e9;font-weight:700}
+.artdeco .visual-copy p{max-width:390px;color:#b7c0ce;font-size:13px;line-height:2}
+.artdeco .visual-bottom{position:relative;z-index:1;color:#8f9caf;font-size:9px;letter-spacing:2px;text-align:left}
+.artdeco .panel{
+  direction:rtl;min-width:0;padding:clamp(30px,4vw,58px);
+  display:flex;flex-direction:column;justify-content:center;
+  color:#f7f0df;background:linear-gradient(155deg,#1b2c45,#142239 72%,#101d31);
+  border:0;border-left:1px solid #c8a45d55;border-radius:0;box-shadow:none;
+}
+.artdeco .panel:before{content:"";position:absolute;top:0;right:clamp(30px,4vw,58px);width:62px;height:3px;background:#c8a45d}
+.artdeco .panel-head{margin-bottom:34px}
+.artdeco .wordmark{color:#fff8e9;font-size:17px;letter-spacing:3px}
+.artdeco .wordmark i{background:#c8a45d}
+.artdeco .lang{border:1px solid #52627a;background:#101c2e;color:#e8dfca;border-radius:3px;padding:8px 13px}
+.artdeco .eyebrow{color:#d8bd83;letter-spacing:2px}
+.artdeco .panel h2{color:#fff8e9;font-size:clamp(25px,2.7vw,32px);font-weight:700}
+.artdeco .description{color:#b7c0ce;line-height:2}
+.artdeco .field label{color:#e8dfca}
+.artdeco .field input,.artdeco .otp-row input{
+  background:#0d192b;color:#fff8e9;border:1px solid #3b4b62;border-radius:4px;
+}
+.artdeco .field input::placeholder{color:#8391a4}
+.artdeco .field input:focus,.artdeco .otp-row input:focus{border-color:#c8a45d;box-shadow:0 0 0 3px #c8a45d22}
+.artdeco .toggle-pass{color:#b7c0ce}
+.artdeco .toggle-pass:hover,.artdeco .toggle-pass:focus-visible{color:#e4c47d;background:#c8a45d18}
+.artdeco .form-meta,.artdeco .remember,.artdeco .terms{color:#b7c0ce}
+.artdeco .text-link,.artdeco .bottom a,.artdeco .back{color:#e4c47d}
+.artdeco .primary{background:#c8a45d;color:#101827;border-radius:4px;min-height:52px;box-shadow:0 8px 20px #0003;font-weight:900}
+.artdeco .primary:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.artdeco .divider{color:#9eacbd}
+.artdeco .divider:before,.artdeco .divider:after{background:#3b4b62}
+.artdeco .social-btn{border:1px solid #45566d;background:#101c2e;color:#f2ead8;border-radius:4px}
+.artdeco .social-btn:hover{border-color:#c8a45d;background:#c8a45d12}
+.artdeco .bottom,.artdeco .legal{color:#9eacbd}
+.artdeco .notice{background:#c8a45d18;color:#f7f0df;border:1px solid #c8a45d44}
+.artdeco .strength{background:#35445a}
+.artdeco .strength i{background:#c8a45d}
+html[dir="ltr"] .artdeco .panel{direction:ltr}
+html[dir="ltr"] .artdeco .panel:before{right:auto;left:clamp(30px,4vw,58px)}
+@media(max-width:850px){
+  .artdeco{padding:18px}
+  .artdeco .shell{grid-template-columns:minmax(0,1fr) minmax(330px,.95fr);min-height:620px}
+  .artdeco .visual{min-height:620px;padding:32px}
+  .artdeco .panel{padding:30px}
+}
+@media(max-width:680px){
+  .artdeco{padding:12px;align-items:flex-start}
+  .artdeco .shell{width:100%;min-height:0;grid-template-columns:1fr;grid-template-rows:auto auto}
+  .artdeco .visual{min-height:280px;padding:24px}
+  .artdeco .visual:before{inset:8% 12%}
+  .artdeco .visual:after{width:116px;height:116px;font-size:78px;top:45%;left:auto;right:15%;transform:translateY(-50%)}
+  html[dir="rtl"] .artdeco .visual:after{right:auto;left:15%}
+  .artdeco .visual-copy{max-width:72%;padding:0;margin-top:55px}
+  .artdeco .visual-copy h1{font-size:25px;margin:8px 0}
+  .artdeco .visual-copy p{font-size:11px;line-height:1.8}
+  .artdeco .visual-bottom{display:none}
+  .artdeco .panel{padding:28px 22px;border-left:0;border-top:1px solid #c8a45d55}
+  .artdeco .panel:before{top:0}
+}
+@media(max-width:390px){
+  .artdeco .visual{min-height:250px;padding:20px}
+  .artdeco .visual-copy{max-width:76%}
+  .artdeco .visual-copy h1{font-size:22px}
+  .artdeco .panel{padding:24px 18px}
+}
+
 </style></head><body><main class="shell"><aside class="visual"><div class="visual-top"><span class="brandmark">A</span><span>ARKAN <small style="font-size:9px;opacity:.6" id="demoNo"></small></span></div><div class="visual-copy"><small id="visualTag"></small><h1 id="visualTitle"></h1><p id="visualDesc"></p></div><div class="visual-bottom">DESIGNED FOR DIGITAL TRUST · ARKAN</div></aside><section class="panel"><header class="panel-head"><div class="wordmark">ARKAN<i></i></div><button class="lang" id="languageToggle"></button></header><div id="formSlot"></div><p class="legal" id="legalText"></p></section></main><script>
 const demos={
 "11":["Minimal","مینیمال","#252a32","#f3f4f6","#fff","flat"],"12":["Cyberpunk","سایبرپانک","#00e6c3","#070b18","#111b2b","neon"],"13":["Social","شبکه اجتماعی","#6750e8","#f4f3fc","#fff","soft"],"14":["Retro","رترو","#c65b3b","#f3e7d2","#fff9ed","retro"],"15":["Glass","گلس‌مورفیسم","#9b83ff","#17152d","#fff","glass"],"16":["Brutalist","بروتالیست","#e6dc36","#efeee7","#fff","brutal"],"17":["Nature","طبیعت","#56745b","#edf1e8","#fff","organic"],"18":["Art-Deco","آرت‌دکو","#c8a45d","#101827","#18243a","deco"],"19":["Gradient","گرادینت","#fa6b8b","#f7f3ff","#fff","gradient"],"20":["Zen","ذن","#8b927d","#efeee8","#faf9f5","zen"],"21":["Gaming","گیمینگ","#c6ff3d","#090d12","#141b22","gaming"],"22":["Editorial","ادیتوریال","#9c463b","#f3eee7","#fffaf4","editorial"],"23":["Travel","سفر","#167f9d","#eaf4f5","#fff","travel"],"24":["Portfolio","نمونه‌کار","#ff704d","#171717","#242424","portfolio"],"25":["App-UI","اپلیکیشن","#4267e8","#edf2ff","#fff","device"],"26":["Neumorphism","نئومورفیسم","#617d91","#e4e9ed","#e4e9ed","soft3d"],"27":["Architecture","معماری","#d66b3d","#ecebe7","#fff","architect"],"28":["Music","موسیقی","#b56cff","#0c0b16","#171426","music"],"29":["Food","غذا و رستوران","#d45c35","#fff3e8","#fff","food"],"30":["Sports","ورزش","#e04f43","#f4f5f7","#fff","sport"]};
