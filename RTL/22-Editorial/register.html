@@ -126,7 +126,7 @@ reset:["NEW CREDENTIALS","تنظیم رمز جدید","کد تأیید و رمز
 otp:["QUICK ACCESS","ورود با کد یک‌بارمصرف","ابتدا شماره موبایل خود را وارد کنید.","شماره موبایل","کد شش‌رقمی","ادامه","شماره اشتباه است؟","بازگشت به ورود"]
 };
 const en={
-login:["MEMBER SIGN-IN","Sign in to your account","Enter your credentials and continue your story.","Username or email","Password","Enter the arena","Remember me","Forgot password?","New to ARKAN?","Create player ID"],
+login:["MEMBER SIGN-IN","Sign in to your account","Enter your credentials and continue your story.","Username or email","Password","Sign in to your account","Remember me","Forgot password?","New to ARKAN?","Create account ID"],
 register:["NEW MEMBERSHIP","Create your account","Set up your member identity and start your journey.","Display name","Email address","Mobile number","Password","Create account","Already have an account?","Sign in"],
 forgot:["RECOVERY MODE","Recover your account","Enter the email linked to your account.","Email address","Continue recovery","Remember your password?","Back to sign in"],
 reset:["NEW CREDENTIALS","Set a new password","Enter your verification code and new password.","Verification code","New password","Confirm password","Save new password","Have an account?","Back to sign in"],
@@ -167,7 +167,7 @@ const pass=document.querySelector('input[name="password"]');if(pass&&kind==="reg
 }
 let otpPhone="";
 function renderOtpPhone(){
-slot.innerHTML=header(english?"Enter your mobile number":"شماره موبایل خود را وارد کنید",english?"Enter the mobile number for your player account.":"شماره موبایل حساب کاربری خود را وارد کنید تا مرحله تأیید آغاز شود.",t[0])+'<form class="auth-form" id="authForm">'+field(t[3],"tel","phone",0)+'<button class="primary" type="submit">'+(english?"Continue":"تأیید شماره موبایل")+'</button></form><div class="notice" id="notice" role="status" aria-live="polite"></div><a class="back" href="index.html">← '+(english?"Back to sign in":"بازگشت به ورود")+'</a>';
+slot.innerHTML=header(english?"Enter your mobile number":"شماره موبایل خود را وارد کنید",english?"Enter the mobile number for your member account.":"شماره موبایل حساب کاربری خود را وارد کنید تا مرحله تأیید آغاز شود.",t[0])+'<form class="auth-form" id="authForm">'+field(t[3],"tel","phone",0)+'<button class="primary" type="submit">'+(english?"Continue":"تأیید شماره موبایل")+'</button></form><div class="notice" id="notice" role="status" aria-live="polite"></div><a class="back" href="index.html">← '+(english?"Back to sign in":"بازگشت به ورود")+'</a>';
 document.getElementById("authForm").addEventListener("submit",e=>{e.preventDefault();if(!e.currentTarget.reportValidity())return;otpPhone=e.currentTarget.querySelector('[name="phone"]').value.trim();if(otpPhone)renderOtpCode()});
 }
 function renderOtpCode(){
