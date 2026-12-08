@@ -218,6 +218,74 @@ body[data-demo="30"] .primary{background:#e04f43;border-radius:8px;box-shadow:0 
 }
 
 @media(max-width:760px){body{padding:12px}.shell{grid-template-columns:1fr;min-height:0;border-radius:20px}.visual{min-height:190px;padding:22px 25px}.visual-copy{margin:26px 0 8px}.visual-copy h1{font-size:27px;margin:8px 0}.visual-copy p{font-size:11px;line-height:1.7}.visual-bottom{display:none}.panel{padding:27px 24px 30px}.panel-head{margin-bottom:30px}.panel h2{font-size:25px}.description{margin-bottom:22px}.visual:before,.visual:after{transform:scale(.7)}}@media(max-width:380px){.socials{grid-template-columns:1fr}.form-meta{font-size:10px}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* DEMO 16 — Swiss Brutalist / high-contrast editorial system */
+body.brutalist{--accent:#f4e600;--bg:#e9e7df;--panel:#f7f5ee;--ink:#171717;--muted:#62615c;--line:#c8c6bd;background-color:#e9e7df;background-image:linear-gradient(#1717170b 1px,transparent 1px),linear-gradient(90deg,#1717170b 1px,transparent 1px);background-size:28px 28px}
+.brutalist .shell{width:min(1160px,100%);min-height:690px;grid-template-columns:1.04fr .96fr;background:#f7f5ee;border:3px solid #171717;border-radius:0;box-shadow:14px 14px 0 #171717;overflow:hidden}
+.brutalist .visual{min-height:690px;padding:clamp(28px,4vw,54px);background:#171717;color:#f7f5ee;position:relative;isolation:isolate}
+.brutalist .visual:before{content:'16';position:absolute;z-index:-1;inset:auto auto:-.18em -.05em;font:900 clamp(260px,34vw,470px)/.8 Arial,sans-serif;letter-spacing:-.12em;color:#f4e600;opacity:1;writing-mode:horizontal-tb;transform:none}
+.brutalist .visual:after{content:'';position:absolute;z-index:-1;width:42%;aspect-ratio:1;right:13%;top:19%;border:3px solid #f4e600;transform:rotate(45deg);box-shadow:18px 18px 0 -3px #171717,18px 18px 0 0 #f4e600}
+.brutalist .visual-top{font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.brutalist .brandmark{width:48px;height:48px;border-radius:0;background:#f4e600;color:#171717;box-shadow:5px 5px 0 #f7f5ee;font-size:21px}
+.brutalist .visual-copy{max-width:440px;margin:auto 0 42px}
+.brutalist .visual-copy small{display:inline-block;padding:7px 10px;background:#f4e600;color:#171717;opacity:1;font-size:10px;letter-spacing:.08em}
+.brutalist .visual-copy h1{max-width:8ch;margin:18px 0;font-size:clamp(38px,5vw,62px);line-height:1.12;letter-spacing:-.06em;color:#f7f5ee}
+.brutalist .visual-copy p{max-width:340px;color:#c9c7bd;opacity:1;line-height:2}
+.brutalist .visual-bottom{font:800 9px/1.5 Arial,sans-serif;letter-spacing:.17em;color:#f4e600;opacity:1}
+.brutalist .panel{padding:clamp(30px,5vw,68px);background:#f7f5ee;color:#171717}
+.brutalist .panel:before{inset-inline-start:clamp(30px,5vw,68px);width:64px;height:6px;background:#171717;opacity:1}
+.brutalist .panel-head{margin-bottom:48px}
+.brutalist .wordmark{font-size:20px;letter-spacing:.12em;font-weight:950}
+.brutalist .wordmark i{width:10px;height:10px;border-radius:0;background:#f4e600}
+.brutalist .lang{border:2px solid #171717;border-radius:0;background:transparent;color:#171717;padding:8px 13px;font-weight:900}
+.brutalist .eyebrow{color:#77756c;letter-spacing:.16em;font-size:10px}
+.brutalist .panel h2{font-size:clamp(29px,3vw,39px);font-weight:950;letter-spacing:-.055em;line-height:1.2;color:#171717}
+.brutalist .description{color:#62615c;font-size:13px;line-height:1.9}
+.brutalist .auth-form{gap:17px}
+.brutalist .field label{font-size:12px;font-weight:900;color:#171717}
+.brutalist .field input{height:54px;border:2px solid #171717;border-radius:0;background:#fff;color:#171717;padding:0 15px;box-shadow:4px 4px 0 #d6d3c8}
+.brutalist .field input::placeholder{color:#77756c}
+.brutalist .field input:focus{border-color:#171717;box-shadow:4px 4px 0 #f4e600;outline:0}
+.brutalist .field:has(.toggle-pass) input{padding-inline-start:64px}
+.brutalist .toggle-pass{inset-inline-start:9px;color:#171717;border-radius:0}
+.brutalist .toggle-pass:hover,.brutalist .toggle-pass:focus-visible{background:#f4e600;color:#171717}
+.brutalist .form-meta,.brutalist .remember{color:#62615c}
+.brutalist .text-link,.brutalist .bottom a,.brutalist .back{color:#171717;text-decoration:underline;text-decoration-color:#f4e600;text-decoration-thickness:3px;text-underline-offset:4px}
+.brutalist .primary{height:56px;border:2px solid #171717;border-radius:0;background:#f4e600;color:#171717;font-size:13px;font-weight:950;box-shadow:5px 5px 0 #171717;transition:transform .15s,box-shadow .15s}
+.brutalist .primary:hover{transform:translate(2px,2px);box-shadow:3px 3px 0 #171717;filter:none}
+.brutalist .divider{color:#77756c;letter-spacing:.14em}
+.brutalist .divider:before,.brutalist .divider:after{height:2px;background:#c8c6bd}
+.brutalist .socials{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.brutalist .social-btn{height:50px;display:flex;align-items:center;justify-content:center;gap:8px;border:2px solid #171717;border-radius:0;background:#fff;color:#171717;font-size:11px;font-weight:950;box-shadow:4px 4px 0 #d6d3c8;cursor:pointer}
+.brutalist .social-btn .social-g{font:bold 17px Arial;color:#4285f4}
+.brutalist .social-btn.otp-link{background:#171717;color:#f4e600}
+.brutalist .social-btn.otp-link .material-symbols-outlined{font-size:18px}
+.brutalist .bottom,.brutalist .legal{color:#77756c}
+.brutalist .notice{border:2px solid #171717;border-radius:0;background:#f4e600;color:#171717}
+.brutalist .otp-row{gap:8px}
+.brutalist .otp-row input{height:54px;min-width:0;border:2px solid #171717;border-radius:0;background:#fff;color:#171717;box-shadow:3px 3px 0 #d6d3c8;font-size:20px}
+.brutalist .otp-tools{display:flex;justify-content:space-between;align-items:center;gap:12px;color:#62615c;font-size:11px}
+.brutalist .otp-tools button{border:0;background:transparent;color:#171717;text-decoration:underline;text-decoration-color:#f4e600;text-decoration-thickness:3px;font:inherit;font-weight:900;cursor:pointer}
+@media(max-width:780px){
+ body.brutalist{padding:14px;background-size:22px 22px}
+ .brutalist .shell{width:100%;min-height:0;display:flex;flex-direction:column;box-shadow:7px 7px 0 #171717}
+ .brutalist .visual{min-height:285px;padding:24px 23px}
+ .brutalist .visual:before{font-size:240px;left:auto;right:-.02em;bottom:-.12em}
+ .brutalist .visual:after{width:32%;right:12%;top:18%}
+ .brutalist .visual-copy{max-width:70%;margin:auto 0 0}
+ .brutalist .visual-copy h1{font-size:clamp(29px,8vw,40px);margin:13px 0 7px}
+ .brutalist .visual-copy p{font-size:10px;line-height:1.8;margin:0}
+ .brutalist .visual-bottom{display:none}
+ .brutalist .panel{padding:32px 23px 26px}
+ .brutalist .panel-head{margin-bottom:34px}
+ .brutalist .panel h2{font-size:29px}
+ .brutalist .description{font-size:11px;margin-bottom:22px}
+ .brutalist .socials{gap:9px}
+ .brutalist .social-btn{height:48px;font-size:10px}
+ .brutalist .otp-row{gap:5px}
+ .brutalist .otp-row input{height:47px;font-size:17px}
+}
+@media(max-width:360px){.brutalist .visual-copy{max-width:76%}.brutalist .panel{padding-inline:18px}.brutalist .socials{gap:7px}}
 </style></head><body><main class="shell"><aside class="visual"><div class="visual-top"><span class="brandmark">A</span><span>ARKAN <small style="font-size:9px;opacity:.6" id="demoNo"></small></span></div><div class="visual-copy"><small id="visualTag"></small><h1 id="visualTitle"></h1><p id="visualDesc"></p></div><div class="visual-bottom">DESIGNED FOR DIGITAL TRUST · ARKAN</div></aside><section class="panel"><header class="panel-head"><div class="wordmark">ARKAN<i></i></div><button class="lang" id="languageToggle"></button></header><div id="formSlot"></div><p class="legal" id="legalText"></p></section></main><script>
 const demos={
 "11":["Minimal","مینیمال","#252a32","#f3f4f6","#fff","flat"],"12":["Cyberpunk","سایبرپانک","#00e6c3","#070b18","#111b2b","neon"],"13":["Social","شبکه اجتماعی","#6750e8","#f4f3fc","#fff","soft"],"14":["Retro","رترو","#c65b3b","#f3e7d2","#fff9ed","retro"],"15":["Glass","گلس‌مورفیسم","#9b83ff","#17152d","#fff","glass"],"16":["Brutalist","بروتالیست","#e6dc36","#efeee7","#fff","brutal"],"17":["Nature","طبیعت","#56745b","#edf1e8","#fff","organic"],"18":["Art-Deco","آرت‌دکو","#c8a45d","#101827","#18243a","deco"],"19":["Gradient","گرادینت","#fa6b8b","#f7f3ff","#fff","gradient"],"20":["Zen","ذن","#8b927d","#efeee8","#faf9f5","zen"],"21":["Gaming","گیمینگ","#c6ff3d","#090d12","#141b22","gaming"],"22":["Editorial","ادیتوریال","#9c463b","#f3eee7","#fffaf4","editorial"],"23":["Travel","سفر","#167f9d","#eaf4f5","#fff","travel"],"24":["Portfolio","نمونه‌کار","#ff704d","#171717","#242424","portfolio"],"25":["App-UI","اپلیکیشن","#4267e8","#edf2ff","#fff","device"],"26":["Neumorphism","نئومورفیسم","#617d91","#e4e9ed","#e4e9ed","soft3d"],"27":["Architecture","معماری","#d66b3d","#ecebe7","#fff","architect"],"28":["Music","موسیقی","#b56cff","#0c0b16","#171426","music"],"29":["Food","غذا و رستوران","#d45c35","#fff3e8","#fff","food"],"30":["Sports","ورزش","#e04f43","#f4f5f7","#fff","sport"]};
@@ -262,11 +330,25 @@ if(kind==='forgot')fields=field(t[3],'email','email',0);
 if(kind==='reset')fields=field(t[3],'text','code',0)+field(t[4],'password','password',1)+field(t[5],'password','confirm',2);
 if(kind==='otp')fields=field(t[3],'tel','phone',0)+field(t[4],'text','code',1);
 const action=t[kind==='login'?5:kind==='register'?7:kind==='forgot'?4:kind==='reset'?6:5],bottomText=t[kind==='login'?8:kind==='register'?8:kind==='forgot'?5:kind==='reset'?7:6],bottomLink=t[kind==='login'?9:kind==='register'?9:kind==='forgot'?6:kind==='reset'?8:7];
-slot.innerHTML='<p class="eyebrow">'+t[0]+'</p><h2>'+t[1]+'</h2><p class="description">'+t[2]+'</p><form class="auth-form" id="authForm">'+fields+(kind==='login'?'<div class="form-meta"><label class="remember"><input type="checkbox" name="remember"> '+t[6]+'</label><a class="text-link" href="forgot-password.html">'+t[7]+'</a></div>':'')+(kind==='register'?'<div class="strength"><i id="strengthBar"></i></div><label class="terms"><input type="checkbox" name="terms" required> '+(english?'I agree to the terms and privacy policy.':'شرایط استفاده و حریم خصوصی را می‌پذیرم.')+'</label>':'')+'<button class="primary" type="submit">'+action+'</button></form><div class="notice" id="notice" role="status" aria-live="polite"></div>'+(kind==='login'?'<div class="divider">'+(english?'OR CONTINUE WITH':'یا ورود با')+'</div><div class="socials"><button type="button" class="social-btn" data-social="Google"><span>G</span>Google</button><button type="button" class="social-btn" data-social="Apple"><span>●</span>Apple</button></div><a class="back" href="verify-otp.html">'+(english?'Sign in with a one-time code':'ورود با کد یک‌بارمصرف')+'</a>':'')+'<p class="bottom">'+bottomText+' <a href="'+(kind==='login'?'register.html':'index.html')+'">'+bottomLink+'</a></p>'+(kind==='login'?'':'<a class="back" href="index.html">← '+(english?'Back to sign in':'بازگشت به ورود')+'</a>');
+slot.innerHTML='<p class="eyebrow">'+t[0]+'</p><h2>'+t[1]+'</h2><p class="description">'+t[2]+'</p><form class="auth-form" id="authForm">'+fields+(kind==='login'?'<div class="form-meta"><label class="remember"><input type="checkbox" name="remember"> '+t[6]+'</label><a class="text-link" href="forgot-password.html">'+t[7]+'</a></div>':'')+(kind==='register'?'<div class="strength"><i id="strengthBar"></i></div><label class="terms"><input type="checkbox" name="terms" required> '+(english?'I agree to the terms and privacy policy.':'شرایط استفاده و حریم خصوصی را می‌پذیرم.')+'</label>':'')+'<button class="primary" type="submit">'+action+'</button></form><div class="notice" id="notice" role="status" aria-live="polite"></div>'+(kind==='login'?'<div class="divider">'+(english?'OR CONTINUE WITH':'یا ورود با')+'</div><div class="socials"><button type="button" class="social-btn" data-social="Google"><span class="social-g">G</span>Google</button><a class="social-btn otp-link" href="verify-otp.html"><span class="material-symbols-outlined" aria-hidden="true">dialpad</span>' +(english?'One-time code':'ورود با کد یکبار مصرف')+'</a></div>':'')+'<p class="bottom">'+bottomText+' <a href="'+(kind==='login'?'register.html':'index.html')+'">'+bottomLink+'</a></p>'+(kind==='login'?'':'<a class="back" href="index.html">← '+(english?'Back to sign in':'بازگشت به ورود')+'</a>');
 function show(msg){const n=document.getElementById('notice');n.textContent=msg;n.classList.add('show')}
 document.querySelectorAll('.toggle-pass').forEach(b=>b.addEventListener('click',()=>{const input=document.getElementById(b.dataset.target),icon=b.querySelector('.material-symbols-outlined');if(!input||!icon)return;const visible=input.type==='password';input.type=visible?'text':'password';icon.textContent=visible?'visibility_off':'visibility';b.setAttribute('aria-label',visible?(english?'Hide password':'مخفی کردن رمز عبور'):(english?'Show password':'نمایش رمز عبور'));b.setAttribute('title',b.getAttribute('aria-label'));}));
 document.querySelectorAll('[data-social]').forEach(b=>b.addEventListener('click',()=>show(english?'Social sign-in is a visual preview only.':'ورود اجتماعی در این نسخه صرفاً پیش‌نمایش رابط کاربری است.')));
-document.getElementById('authForm').addEventListener('submit',e=>{e.preventDefault();if(!e.currentTarget.reportValidity())return;if(kind==='reset'||kind==='register'){const p=e.currentTarget.querySelector('[name=password]'),c=e.currentTarget.querySelector('[name=confirm]');if(p&&c&&p.value!==c.value){c.setCustomValidity(english?'Passwords do not match.':'رمزهای عبور یکسان نیستند.');c.reportValidity();c.setCustomValidity('');return}}show(english?'Form validated in preview mode. Connect a backend for real authentication.':'اعتبارسنجی اولیه فرم انجام شد. برای احراز هویت واقعی باید بک‌اند متصل شود.');if(kind==='forgot'){const n=document.getElementById('notice'),a=document.createElement('a');a.href='reset-password.html';a.className='text-link';a.textContent=english?' Open reset screen preview':' مشاهده پیش‌نمایش تنظیم رمز جدید';n.appendChild(a)}});
+document.getElementById('authForm').addEventListener('submit',e=>{
+ e.preventDefault();if(!e.currentTarget.reportValidity())return;
+ if(kind==='otp'){
+  const phone=e.currentTarget.querySelector('[name=phone]'),value=phone.value.trim();
+  if(!/^[0-9+()\\s-]{8,18}$/.test(value)){phone.setCustomValidity(english?'Enter a valid phone number.':'شماره موبایل معتبر وارد کنید.');phone.reportValidity();phone.setCustomValidity('');return}
+  slot.innerHTML='<p class="eyebrow">'+(english?'STEP 02 / VERIFY':'مرحله ۲ / تأیید شماره')+'</p><h2>'+(english?'Enter the verification code':'کد تأیید را وارد کنید')+'</h2><p class="description">'+(english?'A six-digit code would be sent to ':'کد شش‌رقمی برای شماره ')+value+(english?'':' ارسال می‌شود.')+'</p><form class="auth-form" id="codeForm"><div class="field"><label>'+(english?'One-time code':'کد یکبار مصرف')+'</label><div class="otp-row">'+Array.from({length:6},(_,n)=>'<input aria-label="'+(english?'Digit ':'رقم ')+(n+1)+'" inputmode="numeric" autocomplete="one-time-code" maxlength="1" pattern="[0-9]" required>').join('')+'</div></div><div class="otp-tools"><span>'+(english?'Wrong number?':'شماره اشتباه است؟')+'</span><button type="button" id="changePhone">'+(english?'Edit number':'ویرایش شماره')+'</button></div><button class="primary" type="submit">'+(english?'Verify and continue':'تأیید و ادامه')+'</button></form><div class="notice" id="notice" role="status" aria-live="polite"></div>';
+  const codeForm=document.getElementById('codeForm'),inputs=codeForm.querySelectorAll('.otp-row input');inputs[0].focus();
+  inputs.forEach((input,i)=>{input.addEventListener('input',()=>{input.value=input.value.replace(/\\D/g,'').slice(0,1);if(input.value&&inputs[i+1])inputs[i+1].focus()});input.addEventListener('keydown',ev=>{if(ev.key==='Backspace'&&!input.value&&inputs[i-1])inputs[i-1].focus()});input.addEventListener('paste',ev=>{const pasted=(ev.clipboardData||window.clipboardData).getData('text').replace(/\\D/g,'').slice(0,6);if(pasted){ev.preventDefault();inputs.forEach((el,j)=>el.value=pasted[j]||'');inputs[Math.min(pasted.length,5)].focus()}})});
+  document.getElementById('changePhone').addEventListener('click',()=>location.reload());
+  codeForm.addEventListener('submit',ev=>{ev.preventDefault();if(!codeForm.reportValidity())return;const n=document.getElementById('notice');n.textContent=english?'Code format checked in preview mode. Connect an SMS provider and backend for real verification.':'کد در حالت پیش‌نمایش بررسی شد. برای ارسال و تأیید واقعی، سرویس پیامک و بک‌اند لازم است.';n.classList.add('show')});return;
+ }
+ if(kind==='reset'||kind==='register'){const p=e.currentTarget.querySelector('[name=password]'),c=e.currentTarget.querySelector('[name=confirm]');if(p&&c&&p.value!==c.value){c.setCustomValidity(english?'Passwords do not match.':'رمزهای عبور یکسان نیستند.');c.reportValidity();c.setCustomValidity('');return}}
+ show(english?'Form validated in preview mode. Connect a backend for real authentication.':'اعتبارسنجی اولیه فرم انجام شد. برای احراز هویت واقعی باید بک‌اند متصل شود.');
+ if(kind==='forgot'){const n=document.getElementById('notice'),a=document.createElement('a');a.href='reset-password.html';a.className='text-link';a.textContent=english?' Open reset screen preview':' مشاهده پیش‌نمایش تنظیم رمز جدید';n.appendChild(a)}
+});
 const pass=document.querySelector('input[name="password"]');if(pass)pass.addEventListener('input',()=>{const v=pass.value,score=[v.length>=8,/[A-Z]/.test(v),/[0-9]/.test(v),/[^A-Za-z0-9]/.test(v)].filter(Boolean).length;document.getElementById('strengthBar').style.width=(score*25)+'%'});
 const otp=document.querySelectorAll('.otp-row input');otp.forEach((input,i)=>{input.addEventListener('input',()=>{input.value=input.value.replace(/\D/g,'').slice(0,1);if(input.value&&otp[i+1])otp[i+1].focus()});input.addEventListener('keydown',e=>{if(e.key==='Backspace'&&!input.value&&otp[i-1])otp[i-1].focus()})});
 </script></body></html>
