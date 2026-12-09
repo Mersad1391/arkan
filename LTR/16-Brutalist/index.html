@@ -33,7 +33,7 @@ body[data-demo="12"]{--head-weight:800;--display-weight:900;--head-track:.015em;
 body[data-demo="13"]{--head-weight:800;--display-weight:800;--head-track:-.025em;--display-track:-.03em;--label-weight:700;--button-weight:800;--body-leading:2.05}
 body[data-demo="14"]{--head-weight:700;--display-weight:700;--head-track:-.035em;--display-track:-.045em;--eyebrow-track:1px;--label-weight:700;--button-weight:700}
 body[data-demo="15"]{--head-weight:700;--display-weight:800;--head-track:-.04em;--display-track:-.035em;--label-weight:600;--button-weight:700}
-body{--head-weight:900;--display-weight:900;--head-track:-.055em;--display-track:-.06em;--eyebrow-track:0;--label-weight:900;--button-weight:900}
+body[data-demo="16"]{--head-weight:900;--display-weight:900;--head-track:-.055em;--display-track:-.06em;--eyebrow-track:0;--label-weight:900;--button-weight:900}
 body[data-demo="17"]{--head-weight:700;--display-weight:700;--head-track:-.02em;--display-track:-.025em;--label-weight:700;--button-weight:700;--body-leading:2.1}
 body[data-demo="18"]{--head-weight:700;--display-weight:600;--head-track:.025em;--display-track:.035em;--eyebrow-track:3px;--label-weight:600;--button-weight:700}
 body[data-demo="19"]{--head-weight:800;--display-weight:800;--head-track:-.045em;--display-track:-.04em;--label-weight:700;--button-weight:800}
@@ -96,13 +96,13 @@ body[data-demo="15"] .visual:before{inset:13% 17%;border:1px solid #ffffff66;bor
 body[data-demo="15"] .visual:after{content:'';position:absolute;width:130px;height:130px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#fff,#a58bff 35%,#5e46b8 72%);right:20%;bottom:18%;filter:blur(.2px);box-shadow:0 0 60px #9b83ff88}
 body[data-demo="15"] .panel{background:#ffffffed;border-radius:0 28px 28px 0}
 body[data-demo="15"] .field input{background:#f5f2ff;border-radius:14px}
-body .shell{border:4px solid #151515;border-radius:0;box-shadow:14px 14px 0 #151515}
-body .visual{background:#e6dc36;color:#151515}
-body .visual:before{content:'ACCESS';position:absolute;inset:12% 8%;display:flex;align-items:center;justify-content:center;border:4px solid #151515;font:900 clamp(54px,8vw,112px)/.8 Arial;letter-spacing:-.08em;color:#15151512;transform:rotate(-7deg)}
-body .visual:after{content:'NO NOISE. JUST ACCESS.';position:absolute;bottom:35px;left:34px;color:#151515;font:900 11px Arial;letter-spacing:2px}
-body .panel{background:#f7f6ee}
-body .field input{border:2px solid #151515;border-radius:0;background:#fff}
-body .primary{border:2px solid #151515;border-radius:0;box-shadow:5px 5px 0 #151515}
+body[data-demo="16"] .shell{border:4px solid #151515;border-radius:0;box-shadow:14px 14px 0 #151515}
+body[data-demo="16"] .visual{background:#e6dc36;color:#151515}
+body[data-demo="16"] .visual:before{content:'ACCESS';position:absolute;inset:12% 8%;display:flex;align-items:center;justify-content:center;border:4px solid #151515;font:900 clamp(54px,8vw,112px)/.8 Arial;letter-spacing:-.08em;color:#15151512;transform:rotate(-7deg)}
+body[data-demo="16"] .visual:after{content:'NO NOISE. JUST ACCESS.';position:absolute;bottom:35px;left:34px;color:#151515;font:900 11px Arial;letter-spacing:2px}
+body[data-demo="16"] .panel{background:#f7f6ee}
+body[data-demo="16"] .field input{border:2px solid #151515;border-radius:0;background:#fff}
+body[data-demo="16"] .primary{border:2px solid #151515;border-radius:0;box-shadow:5px 5px 0 #151515}
 body[data-demo="17"] .shell{grid-template-columns:1fr 1fr;border-radius:42px 10px 42px 10px;overflow:hidden}
 body[data-demo="17"] .visual{background:linear-gradient(155deg,#a6bd9c,#56745b 75%);color:#fff}
 body[data-demo="17"] .visual:before{content:'';position:absolute;width:65%;height:70%;right:18%;top:12%;border:1px solid #ffffff88;border-radius:100% 0 100% 0;transform:rotate(32deg);box-shadow:35px 35px 0 -34px #ffffff66,70px 70px 0 -69px #ffffff55}
@@ -205,7 +205,7 @@ body[data-demo="30"] .panel{background:#fff}
 body[data-demo="30"] .field input{background:#f5f6f7;border-radius:8px}
 body[data-demo="30"] .primary{background:#e04f43;border-radius:8px;box-shadow:0 9px 20px #e04f4333}
 @media(max-width:760px){
- body[data-demo="12"] .visual,body .visual{clip-path:none}
+ body[data-demo="12"] .visual,body[data-demo="16"] .visual{clip-path:none}
  body[data-demo="15"] .panel{border-radius:0 0 26px 26px}
  body[data-demo="25"] .shell{max-width:460px}
  body[data-demo="20"] .panel{padding:34px 26px}
@@ -213,7 +213,7 @@ body[data-demo="30"] .primary{background:#e04f43;border-radius:8px;box-shadow:0 
 }
 @media(max-width:480px){
  .visual-copy h1{max-width:100%}
- body[data-demo="14"] .shell,body .shell{box-shadow:5px 5px 0 #40271e}
+ body[data-demo="14"] .shell,body[data-demo="16"] .shell{box-shadow:5px 5px 0 #40271e}
  body[data-demo="13"] .visual:before,body[data-demo="19"] .visual:before,body[data-demo="29"] .visual:before{width:190px;height:190px}
 }
 
@@ -368,8 +368,6 @@ body.brutalist{--accent:#f2e600;--ink:#171717;--muted:#66645d;background:#e8e7df
  .brutalist .socials{gap:7px}
  .brutalist .social-btn{font-size:9px}
 }
-/* ARKAN mobile art direction: Brutalist */
-@media(max-width:760px){body{display:block;padding:10px;background:#e6dc36}.shell{width:100%;min-height:0;grid-template-columns:1fr;border:3px solid #151515;border-radius:0;box-shadow:7px 7px 0 #151515}.visual{min-height:145px;padding:18px 20px;border-bottom:3px solid #151515}.visual-copy{margin:0;max-width:none}.visual-copy h1{font-size:30px;line-height:1.15;margin:7px 0}.visual-copy p{font-size:12px}.visual-bottom{display:none}.panel{padding:24px 19px}.panel-head{margin-bottom:24px}.panel h2{font-size:26px}.field input,.primary,.social-btn,.lang{border-radius:0;border:2px solid #151515}.primary{box-shadow:3px 3px 0 #151515}.auth-form{gap:12px}}
 </style></head><body><main class="shell"><aside class="visual"><div class="visual-top"><span class="brandmark">A</span><span>ARKAN <small style="font-size:9px;opacity:.6" id="demoNo"></small></span></div><div class="visual-copy"><small id="visualTag"></small><h1 id="visualTitle"></h1><p id="visualDesc"></p></div><div class="visual-bottom">DESIGNED FOR DIGITAL TRUST · ARKAN</div></aside><section class="panel"><header class="panel-head"><div class="wordmark">ARKAN<i></i></div><button class="lang" id="languageToggle"></button></header><div id="formSlot"></div><p class="legal" id="legalText"></p></section></main><script>
 const demos={
 "11":["Minimal","مینیمال","#252a32","#f3f4f6","#fff","flat"],"12":["Cyberpunk","سایبرپانک","#00e6c3","#070b18","#111b2b","neon"],"13":["Social","شبکه اجتماعی","#6750e8","#f4f3fc","#fff","soft"],"14":["Retro","رترو","#c65b3b","#f3e7d2","#fff9ed","retro"],"15":["Glass","گلس‌مورفیسم","#9b83ff","#17152d","#fff","glass"],"16":["Brutalist","بروتالیست","#e6dc36","#efeee7","#fff","brutal"],"17":["Nature","طبیعت","#56745b","#edf1e8","#fff","organic"],"18":["Art-Deco","آرت‌دکو","#c8a45d","#101827","#18243a","deco"],"19":["Gradient","گرادینت","#fa6b8b","#f7f3ff","#fff","gradient"],"20":["Zen","ذن","#8b927d","#efeee8","#faf9f5","zen"],"21":["Gaming","گیمینگ","#c6ff3d","#090d12","#141b22","gaming"],"22":["Editorial","ادیتوریال","#9c463b","#f3eee7","#fffaf4","editorial"],"23":["Travel","سفر","#167f9d","#eaf4f5","#fff","travel"],"24":["Portfolio","نمونه‌کار","#ff704d","#171717","#242424","portfolio"],"25":["App-UI","اپلیکیشن","#4267e8","#edf2ff","#fff","device"],"26":["Neumorphism","نئومورفیسم","#617d91","#e4e9ed","#e4e9ed","soft3d"],"27":["Architecture","معماری","#d66b3d","#ecebe7","#fff","architect"],"28":["Music","موسیقی","#b56cff","#0c0b16","#171426","music"],"29":["Food","غذا و رستوران","#d45c35","#fff3e8","#fff","food"],"30":["Sports","ورزش","#e04f43","#f4f5f7","#fff","sport"]};
