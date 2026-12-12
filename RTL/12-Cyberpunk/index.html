@@ -173,11 +173,20 @@
             .register-section { text-align: center; padding-left: 0; }
             .lang-switch { top: 15px; left: 15px; }
         }
-    </style>
+    
+/* ARKAN demo 12 language switch */
+.lang-switch{position:fixed;top:22px;left:22px;z-index:1000;display:inline-flex;align-items:center;justify-content:center;min-width:88px;padding:9px 16px;border:1px solid rgba(255,255,255,.65);border-radius:5px;background:rgba(255,255,255,.16);color:#fff;text-decoration:none;font-family:inherit;font-size:13px;font-weight:600;line-height:1.4;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:background .2s ease,border-color .2s ease}
+.lang-switch:hover,.lang-switch:focus-visible{background:rgba(255,255,255,.28);border-color:#fff;outline:none}
+html[dir="ltr"] .lang-switch{left:auto;right:22px}
+@media(max-width:600px){.lang-switch{top:12px;left:12px;min-width:76px;padding:7px 12px;font-size:12px}html[dir="ltr"] .lang-switch{left:auto;right:12px}}
+
+</style>
 </head>
 <body>
+    <a class="lang-switch" href="../../LTR/12-Cyberpunk/index.html" hreflang="ltr" lang="ltr" aria-label="Switch to English">English</a>
+
     <!-- دکمه تغییر زبان -->
-    <a href="../LTR/12-Cyberpunk/index.html" class="lang-switch">English</a>
+    
 
     <div class="horizontal-bar"></div>
     <div class="container">
