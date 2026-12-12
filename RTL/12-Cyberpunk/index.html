@@ -308,8 +308,8 @@ body[data-demo="12"] .form-footer,body[data-demo="12"] .legal{font-size:9px!impo
 body[data-demo="12"] .legal{display:none!important}
 body[data-demo="12"] .auth-form a{color:#086b32!important}
 body[data-demo="12"] .otp-row input{height:35px!important}
-@media(html[dir="rtl"]){body[data-demo="12"] .visual-copy{text-align:right!important;left:3%!important;right:auto!important}}
-@media(html[dir="ltr"]){body[data-demo="12"] .visual-copy{text-align:left!important;right:3%!important;left:auto!important}body[data-demo="12"] .panel{left:2%!important;right:auto!important}body[data-demo="12"] .visual-copy:after{content:"Create an account"}}
+}
+body[data-demo="12"] .panel{left:2%!important;right:auto!important}body[data-demo="12"] .visual-copy:after{content:"Create an account"}}
 @media(max-width:620px){
 body[data-demo="12"]{padding:18px 12px!important;place-items:center!important}
 body[data-demo="12"] .shell{width:min(430px,100%)!important;height:auto!important;min-height:0!important;display:flex!important;flex-direction:column!important;gap:0!important}
@@ -318,6 +318,13 @@ body[data-demo="12"] .visual-copy{position:relative!important;inset:auto!importa
 body[data-demo="12"] .visual-copy h1{font-size:16px!important;margin-bottom:8px!important}
 body[data-demo="12"] .panel{position:relative!important;inset:auto!important;order:1!important;width:100%!important;height:auto!important;min-height:258px!important;padding:22px 20px!important;overflow:visible!important}
 }
+
+
+/* Direction-specific placement for the reference composition */
+html[dir="rtl"] body[data-demo="12"] .visual-copy{text-align:right!important;left:3%!important;right:auto!important}
+html[dir="ltr"] body[data-demo="12"] .visual-copy{text-align:left!important;right:3%!important;left:auto!important}
+html[dir="ltr"] body[data-demo="12"] .panel{left:2%!important;right:auto!important}
+html[dir="ltr"] body[data-demo="12"] .visual-copy:after{content:"Create an account"}
 
 </style><style id="ARKAN-MOBILE-12">@media(max-width:760px){body[data-demo="12"]{padding:10px!important;min-height:100svh!important;display:block!important;background:radial-gradient(circle at 50% 0%,#123b45 0,transparent 42%),#050a12!important;color:#e8fffb!important}body[data-demo="12"] .shell{width:100%!important;max-width:520px!important;min-height:0!important;margin:0 auto!important;display:flex!important;flex-direction:column!important;border:1px solid #00e6c366!important;border-radius:19px!important;overflow:hidden!important;background:#07121d!important;box-shadow:0 0 30px #00e6c322!important}body[data-demo="12"] .visual{min-height:145px!important;padding:18px 20px!important;background:linear-gradient(120deg,#0b2934,#0a1723)!important;border-bottom:1px solid #00e6c344!important}body[data-demo="12"] .visual-copy{margin:18px 0 0!important}body[data-demo="12"] .visual-copy h1{font-size:23px!important;line-height:1.35!important;color:#eafffb!important}body[data-demo="12"] .visual-copy p{font-size:10px!important;line-height:1.7!important;color:#a8d7d1!important}body[data-demo="12"] .panel{padding:24px 19px 27px!important;background:linear-gradient(155deg,#0b1c29,#07111c)!important;color:#eafffb!important}body[data-demo="12"] .panel-head{margin-bottom:25px!important}body[data-demo="12"] .field input,body[data-demo="12"] .input-wrap input{height:50px!important;border:1px solid #1b6b70!important;border-radius:9px!important;background:#07121c!important;color:#eafffb!important}body[data-demo="12"] .primary{min-height:50px!important;border:1px solid #00e6c3!important;border-radius:9px!important;background:#00e6c3!important;color:#052027!important;font-weight:950!important;box-shadow:0 0 18px #00e6c344!important}}@media(max-width:380px){body[data-demo="12"] .panel{padding:21px 15px!important}}</style><style id="ARKAN-CYBERPUNK-PREMIUM">
 body[data-demo="12"]{--accent:#00f0c8;--bg:#050b13;--panel:#0b1521;--ink:#eafffb;--muted:#91aaa9;--line:#24424a;background:radial-gradient(ellipse at 12% 10%,#00e6c31c,transparent 31%),radial-gradient(ellipse at 88% 90%,#146b9c20,transparent 35%),#050b13}
