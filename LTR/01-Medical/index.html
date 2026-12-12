@@ -1,882 +1,575 @@
-
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ARKAN | Medical Authentication</title>
-  
-  <!-- فونت استاندارد وزیرمتن و آیکون‌های متریال گوگل -->
-  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css"></noscript>
+  <title>Sign in | ARKAN Medical</title>
+  <meta name="description" content="Secure sign-in for ARKAN Medical — clinicians and care teams.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
-  
+
   <style>
     :root {
-      --bg-color: #0b0e17;
-      --card-bg: rgba(18, 24, 38, 0.72);
-      --card-border: rgba(21, 155, 131, 0.22);
-      --primary: #159b83;
-      --accent-cyan: #36c9ad;
-      --text-main: #f8fafc;
-      --text-muted: #94a3b8;
-      --input-bg: rgba(15, 23, 42, 0.8);
-      --input-border: rgba(148, 163, 184, 0.2);
+      --bg: #f4f9f7;
+      --surface: #ffffff;
+      --surface-2: #f7fbf9;
+      --ink: #102a28;
+      --ink-soft: #35524f;
+      --muted: #6b8480;
+      --line: #d9e8e1;
+      --line-strong: #c3d9d1;
+      --primary: #0e8574;
+      --primary-strong: #0b6d5f;
+      --primary-soft: #d6efe8;
+      --accent: #2bb8a0;
+      --accent-soft: #e3f7f2;
+      --danger: #c8384a;
+      --success: #0f8a5f;
+      --radius-md: 14px;
+      --radius-xl: 24px;
+      --shadow-card: 0 20px 40px -10px rgba(16, 74, 64, 0.15);
+      --shadow-focus: 0 0 0 4px rgba(14, 133, 116, 0.18);
+      --font: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: 'Vazirmatn', -apple-system, BlinkMacSystemFont, sans-serif;
-    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
 
     body {
-      background-color: var(--bg-color);
-      background-image: 
-        radial-gradient(circle at 10% 20%, rgba(21, 155, 131, 0.12) 0%, transparent 40%),
-        radial-gradient(circle at 90% 80%, rgba(54, 201, 173, 0.1) 0%, transparent 40%);
-      color: var(--text-main);
+      margin: 0;
       min-height: 100vh;
+      font-family: var(--font);
+      font-size: 15px;
+      line-height: 1.55;
+      color: var(--ink);
+      background: var(--bg);
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
       overflow-x: hidden;
     }
 
-    /* هدر بالای صفحه */
+    a { color: var(--primary); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    :focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; border-radius: 6px; }
+
+    /* ---------- Header ---------- */
     .top-header {
       display: flex;
+      align-items: center;
       justify-content: space-between;
-      align-items: center;
-      padding: 20px 48px;
+      gap: 16px;
+      padding: 16px clamp(16px, 4vw, 48px);
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 20;
     }
 
-    .brand-link {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      text-decoration: none;
+    .brand-link { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; }
+    .brand-logo-img { width: 40px; height: 40px; object-fit: contain; border-radius: 11px; background: var(--surface); box-shadow: 0 2px 8px rgba(16, 74, 64, 0.12); }
+    .brand-title { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 1.02rem; }
+    .brand-title .badge {
+      font-size: 10.5px; font-weight: 700; color: var(--primary-strong); background: var(--primary-soft);
+      border: 1px solid #bfe0d6; padding: 2px 8px; border-radius: 999px;
     }
-
-    .brand-logo-img {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      object-fit: cover;
-      border: 1px solid rgba(21, 155, 131, 0.4);
-      box-shadow: 0 0 16px rgba(21, 155, 131, 0.4);
-    }
-
-    .brand-title {
-      font-size: 1.2rem;
-      font-weight: 800;
-      color: #fff;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .brand-title span.badge {
-      font-size: 0.72rem;
-      color: var(--accent-cyan);
-      background: rgba(54, 201, 173, 0.12);
-      border: 1px solid rgba(54, 201, 173, 0.3);
-      padding: 2px 8px;
-      border-radius: 12px;
-    }
-
     .btn-admin-link {
-      color: var(--text-muted);
-      text-decoration: none;
-      font-size: 0.85rem;
-      padding: 8px 16px;
-      border-radius: 10px;
-      border: 1px solid rgba(21, 155, 131, 0.2);
-      background: rgba(255, 255, 255, 0.03);
-      transition: all 0.25s ease;
-      display: flex;
-      align-items: center;
-      gap: 6px;
+      display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 10px;
+      border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink-soft);
+      font-size: 12.5px; font-weight: 700; transition: all .2s;
     }
+    .btn-admin-link:hover { background: var(--primary-soft); border-color: var(--primary); color: var(--primary-strong); text-decoration: none; }
 
-    .btn-admin-link:hover {
-      color: #fff;
-      background: rgba(255, 255, 255, 0.08);
-      border-color: rgba(21, 155, 131, 0.5);
-    }
-
-    /* کانتینر اصلی */
+    /* ---------- Layout ---------- */
     .auth-container {
-      width: 100%;
-      max-width: 1120px;
-      margin: 10px auto 30px;
-      padding: 0 24px;
-      display: grid;
-      grid-template-columns: 1.2fr 1fr;
-      gap: 36px;
-      align-items: center;
+      flex: 1; width: 100%; max-width: 1100px; margin: auto;
+      padding: clamp(20px, 4vw, 40px) clamp(16px, 4vw, 32px);
+      display: flex; align-items: center; justify-content: center;
     }
 
+    .auth-card-wrapper {
+      display: grid;
+      /* عرض فرم 1.2 برابر تصویر است */
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      width: 100%;
+      background: var(--surface);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+      border: 1px solid var(--line);
+      min-height: 640px; 
+    }
+
+    /* ---------- Auth Form (سمت چپ) ---------- */
     .glass-card {
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 24px;
-      padding: 36px;
-      backdrop-filter: blur(24px);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4), 0 0 40px rgba(21, 155, 131, 0.1);
+      padding: clamp(32px, 4vw, 48px);
+      display: flex; flex-direction: column; justify-content: center;
+      background: var(--surface);
     }
 
-    /* تب‌های سه‌گانه */
+    .auth-heading { margin: 0 0 8px; font-size: clamp(1.5rem, 2.5vw, 1.7rem); font-weight: 800; color: var(--ink); letter-spacing: -.01em; }
+    .auth-sub { margin: 0 0 32px; font-size: 14px; color: var(--muted); }
+
+    /* ---------- Tabs ---------- */
     .tab-pills {
-      display: flex;
-      background: rgba(15, 23, 42, 0.6);
-      border: 1px solid rgba(255, 255, 255, 0.06);
-      border-radius: 14px;
-      padding: 4px;
-      margin-bottom: 24px;
-      gap: 4px;
+      display: flex; gap: 6px; padding: 6px; margin-bottom: 28px;
+      background: var(--surface-2); border-radius: var(--radius-md); border: 1px solid var(--line);
     }
-
     .tab-pill {
-      flex: 1;
-      text-align: center;
-      padding: 9px 8px;
-      border-radius: 10px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: var(--text-muted);
-      cursor: pointer;
-      background: none;
-      border: none;
-      transition: all 0.25s ease;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
+      flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      min-height: 46px; padding: 8px 10px; border: 0; border-radius: 10px;
+      background: transparent; color: var(--muted); font: inherit; font-size: 13.5px; font-weight: 700;
+      cursor: pointer; transition: all .2s;
     }
+    .tab-pill .material-symbols-outlined { font-size: 20px; }
+    .tab-pill:hover { color: var(--primary-strong); }
+    .tab-pill.active { background: var(--surface); color: var(--primary-strong); box-shadow: 0 2px 8px rgba(16, 74, 64, 0.1); }
 
-    .tab-pill.active {
-      background: linear-gradient(135deg, rgba(21, 155, 131, 0.9), rgba(124, 58, 237, 0.9));
-      color: #fff;
-      box-shadow: 0 4px 14px rgba(21, 155, 131, 0.4);
-    }
+    /* ---------- Forms & Inputs ---------- */
+    .form-group { margin-bottom: 22px; }
+    .form-group label { display: block; margin-bottom: 8px; font-size: 13px; font-weight: 700; color: var(--ink-soft); }
+    .input-wrapper { position: relative; }
 
-    /* فیلدها */
-    .form-group {
-      margin-bottom: 18px;
-    }
-
-    .form-group label {
-      display: block;
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: var(--text-muted);
-      margin-bottom: 8px;
-    }
-
-    .input-wrapper {
-      position: relative;
-      display: flex;
-      align-items: center;
-    }
-
+    /* LTR Direction Locks */
     .input-wrapper input {
-      width: 100%;
-      background: var(--input-bg);
-      border: 1px solid var(--input-border);
-      border-radius: 12px;
-      padding-top: 13px;
-      padding-bottom: 13px;
-      padding-right: 44px;
-      padding-left: 48px;
-      color: #fff;
-      font-size: 0.9rem;
-      outline: none;
-      transition: all 0.25s ease;
+      width: 100% !important; height: 54px !important;
+      padding: 0 48px 0 48px !important;
+      font: inherit !important; font-size: 15px !important; color: var(--ink) !important;
+      background: var(--surface-2) !important; border: 1px solid var(--line-strong) !important;
+      border-radius: var(--radius-md) !important; outline: none !important; transition: all .18s !important;
     }
-
+    .input-wrapper input::placeholder { color: #9ab2ad !important; }
+    .input-wrapper input:hover { border-color: #b3cfc6 !important; }
     .input-wrapper input:focus {
-      border-color: var(--primary);
-      box-shadow: 0 0 16px rgba(21, 155, 131, 0.3);
+      border-color: var(--primary) !important; box-shadow: var(--shadow-focus) !important; background: var(--surface) !important;
     }
+    .input-wrapper input[aria-invalid="true"] { border-color: var(--danger) !important; box-shadow: 0 0 0 4px rgba(200, 56, 74, 0.14) !important; }
 
-    .input-icon-right {
-      position: absolute;
-      right: 14px;
-      top: 50%;
-      transform: translateY(-50%);
-      color: var(--text-muted);
-      display: flex;
-      align-items: center;
-      pointer-events: none;
-      z-index: 2;
-    }
+    /* Icon on the LEFT for LTR */
+    .input-icon { position: absolute !important; top: 50% !important; left: 16px !important; transform: translateY(-50%) !important; color: var(--muted) !important; pointer-events: none !important; display: inline-flex !important; }
+    .input-icon .material-symbols-outlined { font-size: 22px !important; }
 
+    /* Toggle on the RIGHT for LTR */
     .password-toggle-btn {
-      position: absolute;
-      left: 10px;
-      top: 50%;
-      transform: translateY(-50%);
-      background: transparent;
-      border: none;
-      color: var(--text-muted);
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 32px;
-      height: 32px;
-      border-radius: 8px;
-      transition: all 0.2s ease;
-      z-index: 5;
+      position: absolute !important; top: 50% !important; right: 8px !important; transform: translateY(-50%) !important;
+      width: 38px !important; height: 38px !important; display: inline-flex !important; align-items: center !important; justify-content: center !important;
+      border: 0 !important; border-radius: 8px !important; background: transparent !important; color: var(--muted) !important; cursor: pointer !important; transition: all .18s !important;
     }
+    .password-toggle-btn:hover { background: var(--primary-soft) !important; color: var(--primary-strong) !important; }
+    .password-toggle-btn .material-symbols-outlined { font-size: 22px !important; }
 
-    .password-toggle-btn:hover {
-      color: #fff;
-      background: rgba(255, 255, 255, 0.08);
-    }
+    .field-error { display: none; margin-top: 6px; font-size: 12px; font-weight: 600; color: var(--danger); }
+    .field-error.show { display: block; }
 
-    .form-options {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 20px;
-      font-size: 0.8rem;
-    }
+    .form-options { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin: 4px 0 26px; font-size: 13px; }
+    .checkbox-label { display: inline-flex; align-items: center; gap: 8px; color: var(--ink-soft); cursor: pointer; }
+    .checkbox-label input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--primary); cursor: pointer; }
+    .forgot-link { font-weight: 700; color: var(--primary-strong); }
 
-    .checkbox-label {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      color: var(--text-muted);
-      cursor: pointer;
-    }
-
-    .forgot-link {
-      color: var(--accent-cyan);
-      text-decoration: none;
-    }
-    .forgot-link:hover {
-      text-decoration: underline;
-    }
-
+    /* ---------- Buttons ---------- */
     .btn-submit {
-      width: 100%;
-      padding: 13px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, #159b83, #36c9ad);
-      color: #fff;
-      font-size: 0.95rem;
-      font-weight: 700;
-      border: none;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      box-shadow: 0 6px 20px rgba(21, 155, 131, 0.35);
-      transition: all 0.25s ease;
+      width: 100% !important; min-height: 54px !important; display: inline-flex !important; align-items: center !important; justify-content: center !important;
+      gap: 8px !important; padding: 0 20px !important; border: 0 !important; border-radius: var(--radius-md) !important;
+      background: linear-gradient(135deg, var(--primary), var(--accent)) !important; color: #fff !important;
+      font: inherit !important; font-size: 15px !important; font-weight: 800 !important; cursor: pointer !important;
+      box-shadow: 0 10px 25px -8px rgba(14, 133, 116, 0.6) !important; transition: all .18s !important;
     }
+    .btn-submit:hover { transform: translateY(-1px) !important; box-shadow: 0 14px 30px -8px rgba(14, 133, 116, 0.7) !important; }
+    .btn-submit:disabled { opacity: .7 !important; cursor: not-allowed !important; transform: none !important; }
+    .btn-submit .material-symbols-outlined { font-size: 20px !important; }
 
-    .btn-submit:hover {
-      box-shadow: 0 8px 26px rgba(21, 155, 131, 0.55);
-      transform: translateY(-1px);
-    }
+    .btn-submit .spinner { width: 18px; height: 18px; border: 2px solid rgba(255,255,255,.4); border-top-color: #fff; border-radius: 50%; animation: spin .7s linear infinite; display: none; }
+    .btn-submit.loading .spinner { display: inline-block !important; }
+    .btn-submit.loading .btn-label, .btn-submit.loading .btn-icon { display: none !important; }
+    @keyframes spin { to { transform: rotate(360deg); } }
 
-    .divider-text {
-      text-align: center;
-      margin: 20px 0;
-      position: relative;
-    }
-    .divider-text::before {
-      content: "";
-      position: absolute;
-      left: 0;
-      top: 50%;
-      width: 100%;
-      height: 1px;
-      background: rgba(255, 255, 255, 0.08);
-    }
-    .divider-text span {
-      position: relative;
-      background: #111726;
-      padding: 0 14px;
-      font-size: 0.74rem;
-      color: var(--text-muted);
-    }
+    .divider-text { position: relative; margin: 28px 0; text-align: center; font-size: 12px; color: var(--muted); }
+    .divider-text::before { content: ""; position: absolute; top: 50%; left: 0; right: 0; height: 1px; background: var(--line); }
+    .divider-text span { position: relative; padding: 0 12px; background: var(--surface); }
 
-    /* دکمه‌های ورود سریع دو ستونه */
-    .quick-auth-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
+    .quick-auth-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     .btn-quick {
-      width: 100%;
-      padding: 10px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid var(--card-border);
-      color: var(--text-main);
-      font-size: 0.82rem;
-      font-weight: 600;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      transition: all 0.2s ease;
+      display: inline-flex !important; align-items: center !important; justify-content: center !important; gap: 8px !important;
+      min-height: 50px !important; padding: 0 12px !important; font: inherit !important; font-size: 13.5px !important; font-weight: 700 !important;
+      color: var(--ink-soft) !important; background: var(--surface) !important; border: 1px solid var(--line-strong) !important;
+      border-radius: var(--radius-md) !important; cursor: pointer !important; transition: all .18s !important;
     }
-    .btn-quick:hover {
-      background: rgba(255, 255, 255, 0.07);
-      border-color: rgba(21, 155, 131, 0.5);
-    }
+    .btn-quick:hover { background: var(--accent-soft) !important; border-color: var(--accent) !important; }
+    .btn-quick .material-symbols-outlined { font-size: 20px !important; color: var(--primary) !important; }
 
-    /* استایل‌های اختصاصی فلو OTP */
-    .otp-digits-wrap {
-      display: flex;
-      justify-content: center;
-      gap: 10px;
-      direction: ltr;
-      margin: 16px 0;
-    }
+    .auth-alt { margin-top: 28px; padding-top: 24px; border-top: 1px dashed var(--line); text-align: center; font-size: 13.5px; color: var(--muted); }
+    .auth-alt a { font-weight: 800; }
 
+    /* ---------- OTP Flow ---------- */
+    .otp-info-box {
+      display: flex; align-items: flex-start; gap: 10px; padding: 14px 16px; margin-bottom: 24px;
+      font-size: 13px; line-height: 1.7; color: var(--primary-strong); background: var(--accent-soft);
+      border: 1px solid #bfe6dc; border-radius: var(--radius-md);
+    }
+    .otp-info-box .material-symbols-outlined { font-size: 22px; flex-shrink: 0; margin-top: 1px; }
+    .otp-digits-wrap { display: flex !important; justify-content: center !important; gap: 10px !important; margin: 24px 0 !important; }
     .otp-digit-box {
-      width: 48px;
-      height: 52px;
-      border-radius: 12px;
-      background: rgba(15, 23, 42, 0.9);
-      border: 1px solid var(--input-border);
-      color: #fff;
-      font-size: 1.3rem;
-      font-weight: 800;
-      text-align: center;
-      outline: none;
-      transition: all 0.2s ease;
+      width: 50px !important; height: 60px !important; font: inherit !important; font-size: 1.4rem !important; font-weight: 800 !important; text-align: center !important;
+      color: var(--ink) !important; background: var(--surface-2) !important; border: 1.5px solid var(--line-strong) !important;
+      border-radius: 12px !important; outline: none !important; transition: all .15s !important; padding: 0 !important;
     }
-    .otp-digit-box:focus {
-      border-color: var(--accent-cyan);
-      box-shadow: 0 0 14px rgba(54, 201, 173, 0.35);
-    }
+    .otp-digit-box:focus { border-color: var(--primary) !important; box-shadow: var(--shadow-focus) !important; background: var(--surface) !important; }
+    .otp-digit-box.filled { border-color: var(--accent) !important; background: var(--accent-soft) !important; }
+    .otp-digit-box[aria-invalid="true"] { border-color: var(--danger) !important; }
 
-    .otp-timer-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.76rem;
-      color: var(--text-muted);
-      margin-bottom: 16px;
-    }
+    .otp-meta { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-size: 13px; color: var(--muted); margin-bottom: 18px; }
+    .otp-meta b { color: var(--ink); font-variant-numeric: tabular-nums; }
+    .btn-text { background: none; border: 0; padding: 4px 8px; font: inherit; font-size: 13px; font-weight: 700; color: var(--primary-strong); cursor: pointer; border-radius: 6px; }
+    .btn-text:hover { background: var(--primary-soft); }
+    .btn-text:disabled { color: var(--muted); cursor: not-allowed; background: none; }
+    .btn-back-link { display: block; width: 100%; margin-top: 18px; padding: 10px; background: none; border: 0; font: inherit; font-size: 13.5px; font-weight: 700; color: var(--muted); text-align: center; cursor: pointer; border-radius: 8px; }
+    .btn-back-link:hover { color: var(--primary-strong); background: var(--primary-soft); }
 
-    /* ستون دوم */
+    /* ---------- Hero Panel (سمت راست) ---------- */
     .brand-hero-panel {
-      padding: 20px 10px;
+      position: relative;
+      background: #0b2a26;
+      height: 100%;
     }
-
-    .hero-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 14px;
-      border-radius: 20px;
-      background: rgba(21, 155, 131, 0.12);
-      border: 1px solid rgba(21, 155, 131, 0.3);
-      font-size: 0.78rem;
-      color: #36c9ad;
-      margin-bottom: 20px;
+    
+    .brand-hero-panel .demo-photo {
+      position: absolute !important; inset: 0 !important;
+      width: 100% !important; height: 100% !important;
+      /* پر کردن کامل کادر */
+      object-fit: cover !important; 
+      /* انتقال تمرکز به سمت بالا برای نمایش کامل صورت دکتر */
+      object-position: center 20% !important; 
+      display: block !important; z-index: 0 !important;
     }
-
-    .ARKAN-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #10b981;
-      box-shadow: 0 0 10px #10b981;
+    
+    .brand-hero-panel::after {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(0,0,0,0) 45%, rgba(0,0,0,0.85) 100%) !important;
+      z-index: 1; pointer-events: none;
     }
-
-    .hero-heading {
-      font-size: 2.1rem;
-      font-weight: 900;
-      line-height: 1.35;
-      margin-bottom: 16px;
-      color: #fff;
+    
+    .hero-copy { position: absolute; inset: auto 0 0 0; padding: clamp(28px, 4vw, 48px); color: #fff; z-index: 2; }
+    .hero-kicker {
+      display: inline-flex; align-items: center; gap: 7px; padding: 6px 14px; margin-bottom: 16px;
+      font-size: 11px; font-weight: 800; letter-spacing: 1.5px; color: #d6f5ec;
+      background: rgba(255, 255, 255, 0.15) !important; border: 1px solid rgba(255, 255, 255, 0.25) !important;
+      border-radius: 999px; backdrop-filter: blur(8px);
     }
-
-    .hero-heading span.gradient-txt {
-      background: linear-gradient(135deg, #159b83, #36c9ad);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+    .hero-kicker::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #52e0c4; }
+    .hero-copy h2 { margin: 0 0 12px; font-size: clamp(1.4rem, 2.5vw, 1.9rem); font-weight: 800; line-height: 1.35; color: #fff; }
+    .hero-copy p { margin: 0 0 20px; font-size: 14px; line-height: 1.75; color: #e8f5f1; max-width: 36ch; }
+    .hero-proof {
+      display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; font-size: 12px; font-weight: 700; color: #eafaf5;
+      background: rgba(255, 255, 255, 0.15) !important; border: 1px solid rgba(255, 255, 255, 0.25) !important;
+      border-radius: 10px; backdrop-filter: blur(8px);
     }
+    .hero-proof .material-symbols-outlined { font-size: 18px; color: #7ef0d6; }
 
-    .hero-description {
-      font-size: 0.9rem;
-      color: var(--text-muted);
-      line-height: 1.8;
-      margin-bottom: 28px;
+    /* ---------- Footer & Toast ---------- */
+    .page-footer { padding: 20px; text-align: center; font-size: 12px; color: var(--muted); border-top: 1px solid var(--line); background: var(--surface); }
+    .toast {
+      position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 14px);
+      max-width: min(92vw, 420px); padding: 14px 20px; font-size: 13px; font-weight: 600;
+      color: #fff; background: #102a28; border-radius: 12px; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+      opacity: 0; pointer-events: none; transition: all .22s; z-index: 100; text-align: center;
     }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+    .toast.success { background: var(--success); }
+    .toast.error { background: var(--danger); }
 
-    .feature-badge-row {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
+    /* ---------- Responsive ---------- */
+    @media (max-width: 980px) {
+      .auth-card-wrapper { grid-template-columns: 1fr; min-height: auto; }
+      .brand-hero-panel { order: -1; min-height: 300px; }
+      .brand-hero-panel .demo-photo { object-position: center 25% !important; }
+      .hero-copy { padding: 24px; }
+      .hero-copy p { display: none; }
+      .hero-copy h2 { font-size: 1.25rem; margin-bottom: 8px; }
+      .glass-card { padding: 32px 24px; }
     }
-
-    .feature-pill {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      padding: 12px 18px;
-      background: rgba(255, 255, 255, 0.02);
-      border: 1px solid rgba(255, 255, 255, 0.05);
-      border-radius: 14px;
-      backdrop-filter: blur(10px);
+    @media (max-width: 480px) {
+      .quick-auth-grid { grid-template-columns: 1fr; }
+      .otp-digit-box { width: 42px !important; height: 50px !important; font-size: 1.1rem !important; }
+      .otp-digits-wrap { gap: 6px !important; }
     }
+  </style>
+</head>
+<body>
 
-    .feature-pill-icon {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      background: rgba(21, 155, 131, 0.15);
-      color: #36c9ad;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .feature-pill-text h4 {
-      font-size: 0.88rem;
-      font-weight: 700;
-      color: #fff;
-    }
-
-    .feature-pill-text p {
-      font-size: 0.76rem;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
-
-    .page-footer {
-      text-align: center;
-      padding: 20px;
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      border-top: 1px solid rgba(255, 255, 255, 0.04);
-    }
-
-    @media (max-width: 920px) {
-      .auth-container {
-        grid-template-columns: 1fr;
-        max-width: 500px;
-      }
-      .brand-hero-panel {
-        text-align: center;
-      }
-      .feature-pill {
-        text-align: right;
-      }
-      .top-header {
-        padding: 16px 20px;
-      }
-    }
-  
-.brand-arkan{display:inline-flex!important;align-items:center!important;gap:10px!important;text-decoration:none!important;font-weight:850!important;letter-spacing:1.2px!important}.brand-arkan img{width:38px!important;height:38px!important;object-fit:contain!important;flex:0 0 38px!important}.brand-arkan strong{display:inline!important;background:none!important;color:inherit!important;font:inherit!important;padding:0!important}
-</style>
-
-<style id="arkan-editorial-photography">.brand-hero-panel{background-image:linear-gradient(115deg,rgba(8,13,24,.38),rgba(8,13,24,.66)),url("https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1800&q=85");background-size:cover;background-position:center;background-repeat:no-repeat;color:#fff}.brand-hero-panel .visual-copy,.brand-hero-panel .side-copy,.brand-hero-panel .promo,.brand-hero-panel .artcopy,.brand-hero-panel .hero-heading,.brand-hero-panel .hero-description{position:relative;z-index:2}.brand-hero-panel .brand,.brand-hero-panel .brand-arkan,.brand-hero-panel .brand-link{position:relative;z-index:3}</style>
-<style id="arkan-demo-theme">:root{--primary:#159b83;--accent-cyan:#36c9ad;--card-border:#159b8355}.brand-hero-panel{background-image:linear-gradient(115deg,rgba(8,13,24,.34),rgba(8,13,24,.72)),url("https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=1800&q=85")!important;background-size:cover!important;background-position:center!important;background-repeat:no-repeat!important}.tab-pill.active,.btn-submit{background:linear-gradient(135deg,#159b83,#36c9ad)!important}.hero-tag,.feature-pill-icon{border-color:#159b8366!important}.hero-heading span.gradient-txt{background:linear-gradient(135deg,#159b83,#36c9ad);-webkit-background-clip:text;-webkit-text-fill-color:transparent}</style>
-<link rel="stylesheet" href="../../assets/css/arkan-art-direction.css">
-<style id="arkan-demo-photo-panel">
-.brand-hero-panel.demo-photo-panel{padding:0!important;min-height:470px;align-self:stretch;position:relative;overflow:hidden;border-radius:24px;background:#111827!important;background-image:none!important;display:block!important}
-.brand-hero-panel.demo-photo-panel .demo-photo{display:block;width:100%;height:100%;min-height:470px;object-fit:cover;object-position:center;border-radius:inherit}
-.brand-hero-panel.demo-photo-panel.demo-photo-motion .demo-photo{animation:arkan-globe-spin 42s linear infinite;transform-origin:center}
-@keyframes arkan-globe-spin{from{transform:scale(1.12) rotate(0deg)}to{transform:scale(1.12) rotate(360deg)}}
-@media(max-width:920px){.brand-hero-panel.demo-photo-panel{min-height:260px!important}.brand-hero-panel.demo-photo-panel .demo-photo{min-height:260px}}
-@media(prefers-reduced-motion:reduce){.brand-hero-panel.demo-photo-panel.demo-photo-motion .demo-photo{animation:none}}
-</style>
-  <link rel="stylesheet" href="../../assets/css/arkan-mobile-composition.css">
-<style id="ARKAN-MOBILE-01">@media(max-width:760px){body.arkan-medical{padding:0!important;min-height:100svh!important;background:#e8f2f0!important;color:#163d3b!important}body.arkan-medical .top-header{padding:13px 18px!important;background:#f8fcfa!important;border-bottom:1px solid #d6e7e1!important}body.arkan-medical .auth-container{width:100%!important;max-width:520px!important;min-height:calc(100svh - 62px)!important;margin:0 auto!important;padding:20px 14px!important;display:flex!important;align-items:center!important;justify-content:center!important;background:transparent!important}body.arkan-medical .glass-card{width:100%!important;padding:25px 20px!important;border:1px solid #d6e8e1!important;border-radius:25px!important;background:#fff!important;box-shadow:0 18px 45px #1c62521a!important}body.arkan-medical .tab-pills{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;padding:5px!important;border-radius:13px!important;background:#eef6f2!important}body.arkan-medical .tab-pill{min-width:0!important;padding:10px 5px!important;font-size:11px!important}body.arkan-medical .form-group input,body.arkan-medical .input-wrapper input{height:51px!important;border:1px solid #d9e8e1!important;border-radius:12px!important;background:#f7fbf9!important}body.arkan-medical .primary,body.arkan-medical button[type=submit]{min-height:51px!important;border-radius:12px!important;background:#167e70!important;color:#fff!important;font-weight:900!important}}@media(max-width:380px){body.arkan-medical .glass-card{padding:21px 16px!important}}</style></head>
-<body class="arkan-medical">
-
-  <!-- هدر بالای صفحه -->
   <header class="top-header">
     <a href="index.html" class="brand-link">
-      <img src="../../assets/brand/arkan-logo.svg" alt="لوگوی آرکان" class="brand-logo-img">
-      <div class="brand-title">
-        <span>آرکـان (ARKAN)</span>
-        <span class="badge">Enterprise</span>
-      </div>
+      <img src="../../assets/brand/arkan-logo.svg" alt="ARKAN Logo" class="brand-logo-img" width="40" height="40">
+      <span class="brand-title">
+        <span>ARKAN</span>
+        <span class="badge">Medical</span>
+      </span>
     </a>
-    
-    <div class="header-links">
-      <a href="../../RTL/01-Medical/index.html" class="btn-admin-link"><span class="material-symbols-outlined" style="font-size:18px;">language</span><span>فارسی ↗</span></a>
-    </div>
+    <a href="../../RTL/01-Medical/index.html" class="btn-admin-link" hreflang="fa" lang="fa">
+      <span class="material-symbols-outlined" style="font-size:18px;">language</span>
+      <span>فارسی</span>
+    </a>
   </header>
 
-  <!-- کانتینر اصلی -->
-  <main class="auth-container layout-medical">
-    
-    <!-- ستون اول: کارت احراز هویت -->
-    <div class="glass-card">
+  <main class="auth-container">
+    <div class="auth-card-wrapper">
       
-      <!-- تب‌های جابجایی سه‌گانه -->
-      <div class="tab-pills">
-        <button type="button" class="tab-pill active" id="tabLogin" onclick="switchAuthMode('login')">
-          <span class="material-symbols-outlined" style="font-size:18px;">key</span>
-          <span>Password sign-in</span>
-        </button>
-        <button type="button" class="tab-pill" id="tabOtp" onclick="switchAuthMode('otp')">
-          <span class="material-symbols-outlined" style="font-size:18px;">sms</span>
-          <span>SMS code (OTP)</span>
-        </button>
-        <button type="button" class="tab-pill" id="tabRegister" onclick="switchAuthMode('register')">
-          <span class="material-symbols-outlined" style="font-size:18px;">person_add</span>
-          <span>Create account</span>
-        </button>
-      </div>
+      <!-- ۱. کارت فرم (در LTR سمت چپ) -->
+      <section class="glass-card">
+        <h1 class="auth-heading">Sign in</h1>
+        <p class="auth-sub">Secure access for clinicians, nurses and care teams.</p>
 
-      <!-- فرم ۱: Password sign-in -->
-      <form id="formLogin" onsubmit="return false;">
-        
-        <div class="form-group">
-          <label for="loginEmail">Email address or username</label>
-          <div class="input-wrapper">
-            <span class="input-icon-right">
-              <span class="material-symbols-outlined" style="font-size:20px;">alternate_email</span>
-            </span>
-            <input type="text" id="loginEmail" placeholder="name@company.com" dir="ltr" required>
-          </div>
-        </div>
-
-        <div class="form-group">
-          <label for="loginPassword">Password</label>
-          <div class="input-wrapper">
-            <span class="input-icon-right">
-              <span class="material-symbols-outlined" style="font-size:20px;">lock</span>
-            </span>
-            <input type="password" id="loginPassword" placeholder="••••••••••••" dir="ltr" required>
-            <button type="button" class="password-toggle-btn" onclick="togglePasswordVisibility('loginPassword', 'eyeIconLogin')" title="نمایش/پنهان رمز">
-              <span class="material-symbols-outlined" id="eyeIconLogin" style="font-size:20px;">visibility</span>
-            </button>
-          </div>
-        </div>
-
-        <div class="form-options">
-          <label class="checkbox-label">
-            <input type="checkbox" checked style="accent-color: var(--primary);">
-            <span>Remember me</span>
-          </label>
-          <a href="forgot-password.html" class="forgot-link">فراموشی Password؟</a>
-        </div>
-
-        <button type="submit" class="btn-submit">
-          <span>Sign in to ARKAN</span>
-          <span class="material-symbols-outlined" style="font-size:18px;">arrow_back</span>
-        </button>
-
-        <div class="divider-text">
-          <span>Or continue with</span>
-        </div>
-
-        <!-- دکمه‌های ورود سریع دو ستونه شامل OTP و گوگل -->
-        <div class="quick-auth-grid">
-          <button type="button" class="btn-quick" onclick="switchAuthMode('otp')">
-            <span class="material-symbols-outlined" style="color:var(--primary); font-size:18px;">sms</span>
-            <span>One-time code</span>
+        <div class="tab-pills">
+          <button type="button" class="tab-pill active" id="tabLogin" onclick="switchAuthMode('login')">
+            <span class="material-symbols-outlined">key</span>
+            <span>Password</span>
           </button>
-
-          <button type="button" class="btn-quick" data-demo-provider="google">
-            <svg width="18" height="18" viewBox="0 0 24 24">
-              <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
-              <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
-              <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
-              <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
-            </svg>
-            <span>Google Workspace</span>
+          <button type="button" class="tab-pill" id="tabOtp" onclick="switchAuthMode('otp')">
+            <span class="material-symbols-outlined">sms</span>
+            <span>SMS code</span>
           </button>
         </div>
 
-      </form>
-
-      <!-- فرم ۲: فلو اختصاصی دو مرحله‌ای رمز یکبار مصرف (SMS OTP) -->
-      <div id="formOtp" style="display:none;">
-        
-        <!-- گام اول OTP: دریافت شماره همراه -->
-        <form id="otpStepPhone" onsubmit="handleRequestOtp(event)">
-          <div style="background:rgba(139,92,246,0.12); border:1px solid rgba(139,92,246,0.25); border-radius:12px; padding:12px; margin-bottom:18px; display:flex; align-items:center; gap:10px;">
-            <span class="material-symbols-outlined" style="color:#36c9ad; font-size:22px;">verified</span>
-            <div style="font-size:0.78rem; color:#36c9ad; line-height:1.5;">
-              Enter your phone number to continue with the demo verification flow.
+        <form id="formLogin" novalidate onsubmit="handleLogin(event)">
+          <div class="form-group">
+            <label for="loginEmail">Email or phone number</label>
+            <div class="input-wrapper">
+              <span class="input-icon"><span class="material-symbols-outlined">alternate_email</span></span>
+              <input type="text" id="loginEmail" placeholder="name@clinic.com" required>
             </div>
+            <p class="field-error" id="loginEmailError"></p>
           </div>
 
           <div class="form-group">
-            <label for="otpPhoneInput">Mobile phone number</label>
+            <label for="loginPassword">Password</label>
             <div class="input-wrapper">
-              <span class="input-icon-right">
-                <span class="material-symbols-outlined" style="font-size:20px;">smartphone</span>
-              </span>
-              <input type="text" id="otpPhoneInput" name="arkan_otpPhoneInput" inputmode="numeric" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="09928767885" dir="ltr" pattern="09[0-9]{9}" maxlength="11" required>
+              <span class="input-icon"><span class="material-symbols-outlined">lock</span></span>
+              <input type="password" id="loginPassword" placeholder="••••••••" required>
+              <button type="button" class="password-toggle-btn" onclick="togglePassword('loginPassword', this)">
+                <span class="material-symbols-outlined">visibility</span>
+              </button>
             </div>
+            <p class="field-error" id="loginPasswordError"></p>
           </div>
 
-          <button type="submit" class="btn-submit" style="margin-top:10px;">
-            <span>Continue</span>
-            <span class="material-symbols-outlined" style="font-size:18px;">send</span>
+          <div class="form-options">
+            <label class="checkbox-label">
+              <input type="checkbox" checked>
+              <span>Remember me</span>
+            </label>
+            <a href="forgot-password.html" class="forgot-link">Forgot password?</a>
+          </div>
+
+          <button type="submit" class="btn-submit" id="btnLogin">
+            <span class="spinner"></span>
+            <span class="btn-label">Sign in securely</span>
+            <span class="material-symbols-outlined btn-icon">login</span>
           </button>
 
-          <div style="text-align:center; margin-top:16px;">
-            <button type="button" onclick="switchAuthMode('login')" style="background:none; border:none; color:var(--text-muted); font-size:0.8rem; cursor:pointer;">
-              ← بازگشت به ورود با Password
+          <div class="divider-text"><span>Or continue with</span></div>
+
+          <div class="quick-auth-grid">
+            <button type="button" class="btn-quick" onclick="switchAuthMode('otp')">
+              <span class="material-symbols-outlined">sms</span>
+              <span>One-time code</span>
+            </button>
+            <button type="button" class="btn-quick" onclick="demoProvider('Google')">
+              <svg width="18" height="18" viewBox="0 0 24 24">
+                <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
+                <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
+              </svg>
+              <span>Google</span>
             </button>
           </div>
+
+          <p class="auth-alt">Don't have an account? <a href="register.html">Create one</a></p>
         </form>
 
-        <!-- گام دوم OTP: دریافت کد ۵ رقمی و شمارش معکوس -->
-        <form id="otpStepVerify" style="display:none;" onsubmit="handleVerifyOtp(event)">
-          
-          <div style="display:flex; justify-content:space-between; align-items:center; background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08); border-radius:12px; padding:10px 14px; margin-bottom:16px; font-size:0.78rem;">
-            <span>Sent to: <b id="displayOtpPhone" style="color:#fff; font-family:monospace; direction:ltr; display:inline-block;">—</b></span>
-            <button type="button" onclick="changeOtpPhone()" style="background:none; border:none; color:var(--accent-cyan); cursor:pointer; font-size:0.75rem;">Edit number</button>
-          </div>
-
-          <div style="text-align:center;">
-            <label style="font-size:0.82rem; color:var(--text-muted); display:block; margin-bottom:8px;">Enter the 5-digit demo code</label>
-            <div class="otp-digits-wrap">
-              <input type="text" class="otp-digit-box" maxlength="1" inputmode="numeric" oninput="otpInputHandler(this, 0)" onkeydown="otpKeyHandler(event, 0)" required>
-              <input type="text" class="otp-digit-box" maxlength="1" inputmode="numeric" oninput="otpInputHandler(this, 1)" onkeydown="otpKeyHandler(event, 1)" required>
-              <input type="text" class="otp-digit-box" maxlength="1" inputmode="numeric" oninput="otpInputHandler(this, 2)" onkeydown="otpKeyHandler(event, 2)" required>
-              <input type="text" class="otp-digit-box" maxlength="1" inputmode="numeric" oninput="otpInputHandler(this, 3)" onkeydown="otpKeyHandler(event, 3)" required>
-              <input type="text" class="otp-digit-box" maxlength="1" inputmode="numeric" oninput="otpInputHandler(this, 4)" onkeydown="otpKeyHandler(event, 4)" required>
+        <div id="formOtp" style="display:none;">
+          <form id="otpStepPhone" onsubmit="handleRequestOtp(event)">
+            <div class="otp-info-box">
+              <span class="material-symbols-outlined">verified_user</span>
+              <span>A 6-digit verification code will be sent to your phone. Demo only.</span>
             </div>
-          </div>
-
-          <div class="otp-timer-bar">
-            <span>Time remaining: <b id="otpTimerCountdown" style="color:var(--primary); font-family:monospace;">۰۱:۵۹</b></span>
-            <button type="button" id="btnResendOtp" onclick="resendOtpCode()" disabled style="background:none; border:none; color:var(--text-muted); cursor:pointer; font-size:0.75rem;">Resend code</button>
-          </div>
-
-          <button type="submit" class="btn-submit">
-            <span>Verify and continue</span>
-            <span class="material-symbols-outlined" style="font-size:18px;">verified_user</span>
-          </button>
-
-          <div style="text-align:center; margin-top:16px;">
-            <button type="button" onclick="changeOtpPhone()" style="background:none; border:none; color:var(--text-muted); font-size:0.8rem; cursor:pointer;">
-              ← Back
+            <div class="form-group">
+              <label for="otpPhoneInput">Mobile phone number</label>
+              <div class="input-wrapper">
+                <span class="input-icon"><span class="material-symbols-outlined">smartphone</span></span>
+                <input type="tel" id="otpPhoneInput" maxlength="11" placeholder="09xxxxxxxxx" required>
+              </div>
+              <p class="field-error" id="otpPhoneError"></p>
+            </div>
+            <button type="submit" class="btn-submit" id="btnSendOtp">
+              <span class="spinner"></span>
+              <span class="btn-label">Send verification code</span>
+              <span class="material-symbols-outlined btn-icon">send</span>
             </button>
-          </div>
-        </form>
+            <button type="button" class="btn-back-link" onclick="switchAuthMode('login')">← Back to password sign-in</button>
+          </form>
 
-      </div>
-
-      <!-- فرم ۳: ایجاد حساب کاربری -->
-      <form id="formRegister" style="display:none;" onsubmit="return false;">
-        
-        <div class="form-group">
-          <label for="regName">Full name</label>
-          <div class="input-wrapper">
-            <span class="input-icon-right">
-              <span class="material-symbols-outlined" style="font-size:20px;">person</span>
-            </span>
-            <input type="text" id="regName" placeholder="Your full name" required>
-          </div>
-        </div>
-
-        <div class="form-group">
-          <label for="regPhone">Mobile phone number</label>
-          <div class="input-wrapper">
-            <span class="input-icon-right">
-              <span class="material-symbols-outlined" style="font-size:20px;">phone_iphone</span>
-            </span>
-            <input type="text" id="regPhone" name="arkan_regPhone" inputmode="numeric" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="09928767885" dir="ltr" pattern="09[0-9]{9}" maxlength="11" required>
-          </div>
-        </div>
-
-        <div class="form-group">
-          <label for="regPassword">Password امن</label>
-          <div class="input-wrapper">
-            <span class="input-icon-right">
-              <span class="material-symbols-outlined" style="font-size:20px;">lock</span>
-            </span>
-            <input type="password" id="regPassword" placeholder="At least 8 characters" dir="ltr" required>
-            <button type="button" class="password-toggle-btn" onclick="togglePasswordVisibility('regPassword', 'eyeIconRegister')" title="نمایش/پنهان رمز">
-              <span class="material-symbols-outlined" id="eyeIconRegister" style="font-size:20px;">visibility</span>
+          <form id="otpStepVerify" style="display:none;" onsubmit="handleVerifyOtp(event)">
+            <div class="otp-meta">
+              <span>Sent to: <b id="displayOtpPhone">—</b></span>
+              <button type="button" class="btn-text" onclick="changeOtpPhone()">Edit number</button>
+            </div>
+            <div style="text-align:center;">
+              <label style="display:block;font-size:13px;font-weight:700;margin-bottom:8px;">Enter the 6-digit code</label>
+              <div class="otp-digits-wrap" id="otpBoxes">
+                <input type="text" class="otp-digit-box" maxlength="1" inputmode="numeric">
+                <input type="text" class="otp-digit-box" maxlength="1" inputmode="numeric">
+                <input type="text" class="otp-digit-box" maxlength="1" inputmode="numeric">
+                <input type="text" class="otp-digit-box" maxlength="1" inputmode="numeric">
+                <input type="text" class="otp-digit-box" maxlength="1" inputmode="numeric">
+                <input type="text" class="otp-digit-box" maxlength="1" inputmode="numeric">
+              </div>
+              <p class="field-error" id="otpCodeError" style="text-align:center;"></p>
+            </div>
+            <div class="otp-meta">
+              <span>Time remaining: <b id="otpTimerCountdown">01:59</b></span>
+              <button type="button" class="btn-text" id="btnResendOtp" onclick="resendOtpCode()" disabled>Resend code</button>
+            </div>
+            <button type="submit" class="btn-submit" id="btnVerifyOtp">
+              <span class="spinner"></span>
+              <span class="btn-label">Verify and sign in</span>
+              <span class="material-symbols-outlined btn-icon">verified_user</span>
             </button>
-          </div>
+            <button type="button" class="btn-back-link" onclick="changeOtpPhone()">← Back</button>
+          </form>
         </div>
+      </section>
 
-        <div class="form-options">
-          <label class="checkbox-label">
-            <input type="checkbox" required checked style="accent-color: var(--primary);">
-            <span>I agree to the terms and privacy policy</span>
-          </label>
+      <!-- ۲. پنل تصویر (در LTR سمت راست) -->
+      <aside class="brand-hero-panel">
+        <img class="demo-photo" src="../../assets/images/medical-hero.webp" alt="ARKAN Medical Workspace">
+        <div class="hero-copy">
+          <span class="hero-kicker">CARE & TRUST</span>
+          <h2>A secure health workspace for your care team</h2>
+          <p>Protected access for clinicians, nurses and medical staff.</p>
+          <span class="hero-proof"><span class="material-symbols-outlined">verified_user</span> Secure experience with ARKAN</span>
         </div>
-
-        <button type="submit" class="btn-submit">
-          <span>Create account</span>
-          <span class="material-symbols-outlined" style="font-size:18px;">arrow_back</span>
-        </button>
-
-      </form>
+      </aside>
 
     </div>
-
-    <!-- ستون دوم: معرفی برند آرکان -->
-    <div class="brand-hero-panel demo-photo-panel"><img class="demo-photo" src="../../assets/images/medical-hero.webp" alt="Medical workspace" loading="eager" decoding="async" fetchpriority="high" onerror="this.onerror=null;this.src='../../assets/images/demos/medical.svg'"><div class="hero-copy"><span class="hero-kicker">CARE & TRUST</span><h2>Your secure healthcare workspace</h2><p>Protected access for clinicians, care teams and medical staff</p><span class="hero-proof"><span class="material-symbols-outlined">verified_user</span> Secure experience with ARKAN</span></div></div>
-
   </main>
 
-  <!-- فوتر صفحه -->
-  <footer class="page-footer">
-    © 2026 ARKAN. All rights reserved.
-  </footer>
+  <footer class="page-footer">© 2026 ARKAN — All rights reserved.</footer>
+  <div class="toast" id="toast"></div>
 
-  <!-- اسکریپت تعاملی جاوااسکریپت تب‌ها، OTP و تایمر -->
   <script>
-    let otpCountdownInterval = null;
-    let otpSeconds = 119;
+    const $ = (s) => document.querySelector(s);
+    const $$ = (s) => Array.from(document.querySelectorAll(s));
+
+    function toast(msg, type) {
+      const el = $('#toast');
+      el.textContent = msg;
+      el.className = 'toast show ' + (type || '');
+      setTimeout(() => el.className = 'toast', 3500);
+    }
+
+    function setError(input, errEl, msg) {
+      if (msg) {
+        errEl.textContent = msg;
+        errEl.classList.add('show');
+        if(input) input.setAttribute('aria-invalid', 'true');
+      } else {
+        errEl.textContent = '';
+        errEl.classList.remove('show');
+        if(input) input.removeAttribute('aria-invalid');
+      }
+    }
+
+    function setLoading(btn, on) {
+      if (!btn) return;
+      btn.disabled = on;
+      btn.classList.toggle('loading', on);
+    }
 
     function switchAuthMode(mode) {
-      const tabLogin = document.getElementById('tabLogin');
-      const tabOtp = document.getElementById('tabOtp');
-      const tabRegister = document.getElementById('tabRegister');
-      const formLogin = document.getElementById('formLogin');
-      const formOtp = document.getElementById('formOtp');
-      const formRegister = document.getElementById('formRegister');
-
-      [tabLogin, tabOtp, tabRegister].forEach(t => t.classList.remove('active'));
-      formLogin.style.display = 'none';
-      formOtp.style.display = 'none';
-      formRegister.style.display = 'none';
-
-      if (mode === 'login') {
-        tabLogin.classList.add('active');
-        formLogin.style.display = 'block';
-      } else if (mode === 'otp') {
-        tabOtp.classList.add('active');
-        formOtp.style.display = 'block';
-        document.getElementById('otpStepPhone').style.display = 'block';
-        document.getElementById('otpStepVerify').style.display = 'none';
-        document.getElementById('otpPhoneInput').focus();
-      } else if (mode === 'register') {
-        tabRegister.classList.add('active');
-        formRegister.style.display = 'block';
+      const isLogin = mode === 'login';
+      $('#tabLogin').classList.toggle('active', isLogin);
+      $('#tabOtp').classList.toggle('active', !isLogin);
+      $('#formLogin').style.display = isLogin ? 'block' : 'none';
+      $('#formOtp').style.display = isLogin ? 'none' : 'block';
+      
+      if (!isLogin) {
+        $('#otpStepPhone').style.display = 'block';
+        $('#otpStepVerify').style.display = 'none';
       }
     }
 
-    function togglePasswordVisibility(inputId, iconId) {
+    function togglePassword(inputId, btn) {
       const input = document.getElementById(inputId);
-      const icon = document.getElementById(iconId);
-      if (!input || !icon) return;
-
-      if (input.type === 'password') {
-        input.type = 'text';
-        icon.textContent = 'visibility_off';
-        icon.style.color = '#36c9ad';
-      } else {
-        input.type = 'password';
-        icon.textContent = 'visibility';
-        icon.style.color = 'var(--text-muted)';
-      }
+      const icon = btn.querySelector('.material-symbols-outlined');
+      const isPwd = input.type === 'password';
+      input.type = isPwd ? 'text' : 'password';
+      icon.textContent = isPwd ? 'visibility_off' : 'visibility';
     }
 
-    // گام اول OTP: درخواست کد
+    function handleLogin(e) {
+      e.preventDefault();
+      const email = $('#loginEmail'), pass = $('#loginPassword');
+      const emailErr = $('#loginEmailError'), passErr = $('#loginPasswordError');
+      let ok = true;
+
+      if (!email.value.trim()) {
+        setError(email, emailErr, 'Enter your email or phone.');
+        ok = false;
+      } else setError(email, emailErr, '');
+
+      if (!pass.value) {
+        setError(pass, passErr, 'Enter your password.');
+        ok = false;
+      } else if (pass.value.length < 6) {
+        setError(pass, passErr, 'Minimum 6 characters.');
+        ok = false;
+      } else setError(pass, passErr, '');
+
+      if (!ok) return;
+      const btn = $('#btnLogin');
+      setLoading(btn, true);
+      setTimeout(() => {
+        setLoading(btn, false);
+        toast('Demo sign-in successful!', 'success');
+      }, 800);
+    }
+
+    function demoProvider(name) {
+      toast('Sign in with ' + name + ' is a demo.', 'error');
+    }
+
     function handleRequestOtp(e) {
       e.preventDefault();
-      const phone = document.getElementById('otpPhoneInput').value.trim();
-      if (!phone) return;
-
-      document.getElementById('displayOtpPhone').textContent = phone;
-      document.getElementById('otpStepPhone').style.display = 'none';
-      document.getElementById('otpStepVerify').style.display = 'block';
-
-      startOtpTimer();
-      const firstDigit = document.querySelector('.otp-digit-box');
-      if (firstDigit) firstDigit.focus();
-    }
-
-    // بازگشت و تغییر شماره تلفن
-    function changeOtpPhone() {
-      document.getElementById('otpStepVerify').style.display = 'none';
-      document.getElementById('otpStepPhone').style.display = 'block';
-      if (otpCountdownInterval) clearInterval(otpCountdownInterval);
-      document.getElementById('otpPhoneInput').focus();
-    }
-
-    // تایمر شمارش معکوس
-    function startOtpTimer() {
-      if (otpCountdownInterval) clearInterval(otpCountdownInterval);
-      otpSeconds = 119;
-      const resendBtn = document.getElementById('btnResendOtp');
-      const timerText = document.getElementById('otpTimerCountdown');
-      resendBtn.disabled = true;
-      resendBtn.style.color = 'var(--text-muted)';
-
-      updateTimerUI();
-
-      otpCountdownInterval = setInterval(() => {
-        otpSeconds--;
-        if (otpSeconds <= 0) {
-          clearInterval(otpCountdownInterval);
-          timerText.textContent = '۰۰:۰۰';
-          resendBtn.disabled = false;
-          resendBtn.style.color = 'var(--accent-cyan)';
-        } else {
-          updateTimerUI();
-        }
-      }, 1000);
-    }
-
-    function updateTimerUI() {
-      const timerText = document.getElementById('otpTimerCountdown');
-      const m = Math.floor(otpSeconds / 60);
-      const s = otpSeconds % 60;
-      const farsiDigits = ['۰','۱','۲','۳','۴','۵','۶','۷','۸','۹'];
-      const formatNum = (num) => String(num).padStart(2, '0').split('').map(d => farsiDigits[d]).join('');
-      timerText.textContent = `${formatNum(m)}:${formatNum(s)}`;
-    }
-
-    function resendOtpCode() {
-      alert('کد تایید جدید با موفقیت پیامک شد.');
-      document.querySelectorAll('.otp-digit-box').forEach(d => d.value = '');
-      startOtpTimer();
-      document.querySelector('.otp-digit-box')?.focus();
-    }
-
-    // ناوبری خودکار بین جعبه‌های ارقام کد OTP
-    function otpInputHandler(input, index) {
-      const boxes = document.querySelectorAll('.otp-digit-box');
-      if (input.value && index < boxes.length - 1) {
-        boxes[index + 1].focus();
-        boxes[index + 1].select();
-      }
-    }
-
-    function otpKeyHandler(e, index) {
-      const boxes = document.querySelectorAll('.otp-digit-box');
-      if (e.key === 'Backspace' && !boxes[index].value && index > 0) {
-        boxes[index - 1].focus();
-        boxes[index - 1].select();
-      }
-    }
-
-    // تایید نهایی کد OTP
-    function handleVerifyOtp(e) {
-      e.preventDefault();
-      const boxes = document.querySelectorAll('.otp-digit-box');
-      let code = '';
-      boxes.forEach(b => code += b.value.trim());
-
-      if (code.length < 5) {
-        alert('لطفاً کد ۵ رقمی را کامل وارد نمایید.');
+      const input = $('#otpPhoneInput'), err = $('#otpPhoneError');
+      if (input.value.length < 11) {
+        setError(input, err, 'Invalid mobile number.');
         return;
       }
-      alert('کد یکبار مصرف تایید شد. خوش آمدید!');
+      setError(input, err, '');
+      $('#btnSendOtp').disabled = true;
+      setTimeout(() => {
+        $('#btnSendOtp').disabled = false;
+        $('#displayOtpPhone').textContent = input.value;
+        $('#otpStepPhone').style.display = 'none';
+        $('#otpStepVerify').style.display = 'block';
+        toast('Demo code sent.', 'success');
+      }, 800);
+    }
+
+    function changeOtpPhone() {
+      $('#otpStepVerify').style.display = 'none';
+      $('#otpStepPhone').style.display = 'block';
+    }
+
+    function handleVerifyOtp(e) {
+      e.preventDefault();
+      toast('Code verified successfully!', 'success');
     }
   </script>
-
-<script src="../../shared/js/arkan-auth-flow.js"></script>
 </body>
 </html>

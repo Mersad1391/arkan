@@ -1,4 +1,366 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="fa" dir="rtl">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="refresh" content="0;url=index.html#otp"><title>در حال انتقال به تأیید کد آرکان…</title><script>window.location.replace("index.html#otp");</script><style id="ARKAN-MOBILE-01">@media(max-width:760px){body.arkan-medical{padding:0!important;min-height:100svh!important;background:#e8f2f0!important;color:#163d3b!important}body.arkan-medical .top-header{padding:13px 18px!important;background:#f8fcfa!important;border-bottom:1px solid #d6e7e1!important}body.arkan-medical .auth-container{width:100%!important;max-width:520px!important;min-height:calc(100svh - 62px)!important;margin:0 auto!important;padding:20px 14px!important;display:flex!important;align-items:center!important;justify-content:center!important;background:transparent!important}body.arkan-medical .glass-card{width:100%!important;padding:25px 20px!important;border:1px solid #d6e8e1!important;border-radius:25px!important;background:#fff!important;box-shadow:0 18px 45px #1c62521a!important}body.arkan-medical .tab-pills{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;padding:5px!important;border-radius:13px!important;background:#eef6f2!important}body.arkan-medical .tab-pill{min-width:0!important;padding:10px 5px!important;font-size:11px!important}body.arkan-medical .form-group input,body.arkan-medical .input-wrapper input{height:51px!important;border:1px solid #d9e8e1!important;border-radius:12px!important;background:#f7fbf9!important}body.arkan-medical .primary,body.arkan-medical button[type=submit]{min-height:51px!important;border-radius:12px!important;background:#167e70!important;color:#fff!important;font-weight:900!important}}@media(max-width:380px){body.arkan-medical .glass-card{padding:21px 16px!important}}</style></head>
-<body><p>در حال انتقال به تأیید کد آرکان… <a href="index.html#otp">رفتن به تأیید کد</a></p></body></html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تأیید کد یک‌بارمصرف | ARKAN Medical</title>
+  <meta name="description" content="تأیید کد یک‌بارمصرف ورود امن آرکان">
+
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css"></noscript>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+
+  <style>
+    :root{
+      --bg:#f4f9f7;--bg-soft:#e8f2f0;--surface:#fff;--surface-2:#f7fbf9;
+      --ink:#102a28;--ink-soft:#35524f;--muted:#6b8480;--line:#d9e8e1;--line-strong:#c3d9d1;
+      --primary:#0e8574;--primary-strong:#0b6d5f;--primary-soft:#d6efe8;
+      --accent:#2bb8a0;--accent-soft:#e3f7f2;
+      --danger:#c8384a;--success:#0f8a5f;--success-soft:#e6f6ee;
+      --radius-md:14px;--radius-xl:26px;
+      --shadow-card:0 18px 50px -20px rgba(16,74,64,.22),0 4px 14px rgba(16,74,64,.06);
+      --shadow-focus:0 0 0 4px rgba(14,133,116,.18);
+      --font:'Vazirmatn',system-ui,-apple-system,'Segoe UI',sans-serif;
+    }
+    *,*::before,*::after{box-sizing:border-box}
+    body{margin:0;min-height:100vh;min-height:100svh;font-family:var(--font);font-size:15px;line-height:1.6;color:var(--ink);background:radial-gradient(1200px 600px at 100% -10%,#dff1ea 0%,transparent 55%),radial-gradient(900px 500px at -10% 110%,#e5f4ef 0%,transparent 55%),var(--bg);display:flex;flex-direction:column;overflow-x:hidden}
+    a{color:var(--primary);text-decoration:none}a:hover{text-decoration:underline}
+    :focus-visible{outline:2px solid var(--primary);outline-offset:2px;border-radius:6px}
+
+    .top-header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px clamp(16px,4vw,48px);background:rgba(255,255,255,.72);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+    .brand-link{display:inline-flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none}
+    .brand-logo-img{width:40px;height:40px;object-fit:contain;border-radius:11px;background:var(--surface);box-shadow:0 2px 8px rgba(16,74,64,.12)}
+    .brand-title{display:flex;align-items:center;gap:8px;font-weight:800;font-size:1.02rem}
+    .brand-title .badge{font-size:10.5px;font-weight:700;color:var(--primary-strong);background:var(--primary-soft);border:1px solid #bfe0d6;padding:2px 8px;border-radius:999px}
+    .btn-admin-link{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:10px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink-soft);font-size:12.5px;font-weight:700}
+    .btn-admin-link:hover{background:var(--primary-soft);border-color:var(--primary);color:var(--primary-strong);text-decoration:none}
+
+    .auth-container{flex:1;width:100%;max-width:980px;margin:0 auto;padding:clamp(20px,4vw,40px) clamp(16px,4vw,32px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,44px);align-items:center}
+    .glass-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-xl);padding:clamp(24px,4vw,40px);box-shadow:var(--shadow-card);text-align:center}
+    .auth-heading{margin:0 0 8px;font-size:clamp(1.35rem,2.6vw,1.7rem);font-weight:800}
+    .auth-sub{margin:0 0 22px;font-size:13px;line-height:1.9;color:var(--muted)}
+    .auth-sub b{color:var(--ink);font-variant-numeric:tabular-nums}
+
+    .otp-digits-wrap{display:flex;justify-content:center;gap:8px;direction:ltr;margin:20px 0 6px}
+    .otp-digit-box{width:52px;height:60px;font:inherit;font-size:1.4rem;font-weight:800;text-align:center;color:var(--ink);background:var(--surface-2);border:1.5px solid var(--line-strong);border-radius:12px;outline:none;transition:border-color .15s,box-shadow .15s,background .15s}
+    .otp-digit-box:focus{border-color:var(--primary);box-shadow:var(--shadow-focus);background:var(--surface)}
+    .otp-digit-box.filled{border-color:var(--accent);background:var(--accent-soft)}
+    .otp-digit-box[aria-invalid="true"]{border-color:var(--danger);box-shadow:0 0 0 4px rgba(200,56,74,.14)}
+
+    .field-error{display:none;margin:8px 0 0;font-size:11.5px;font-weight:600;color:var(--danger)}
+    .field-error.show{display:block}
+
+    .otp-meta{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:20px 0 16px;padding-top:16px;border-top:1px dashed var(--line);font-size:12px;color:var(--muted)}
+    .otp-meta b{color:var(--ink);font-variant-numeric:tabular-nums}
+    .btn-text{background:none;border:0;padding:4px 6px;font:inherit;font-size:12px;font-weight:700;color:var(--primary-strong);cursor:pointer;border-radius:6px}
+    .btn-text:hover{background:var(--primary-soft)}
+    .btn-text:disabled{color:var(--muted);cursor:not-allowed;background:none}
+
+    .edit-phone{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;color:var(--primary-strong);background:none;border:0;padding:4px 6px;cursor:pointer;border-radius:6px}
+    .edit-phone:hover{background:var(--primary-soft)}
+    .edit-phone .material-symbols-outlined{font-size:15px}
+
+    .btn-submit{width:100%;min-height:50px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 18px;border:0;border-radius:var(--radius-md);background:linear-gradient(135deg,var(--primary),var(--accent));color:#fff;font:inherit;font-size:14px;font-weight:800;cursor:pointer;box-shadow:0 8px 22px -8px rgba(14,133,116,.6);transition:transform .18s,box-shadow .18s,opacity .18s}
+    .btn-submit:hover{transform:translateY(-1px);box-shadow:0 12px 26px -8px rgba(14,133,116,.7)}
+    .btn-submit:disabled{opacity:.7;cursor:not-allowed;transform:none}
+    .btn-submit .material-symbols-outlined{font-size:18px}
+    .btn-submit .spinner{width:16px;height:16px;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;display:none}
+    .btn-submit.loading .spinner{display:inline-block}
+    .btn-submit.loading .btn-label,.btn-submit.loading .btn-icon{display:none}
+    @keyframes spin{to{transform:rotate(360deg)}}
+
+    .back-link{display:inline-flex;align-items:center;gap:6px;margin-top:18px;font-size:12.5px;font-weight:700;color:var(--ink-soft)}
+    .back-link .material-symbols-outlined{font-size:16px}
+
+    .success-box{display:none;padding:22px;border-radius:var(--radius-md);background:var(--success-soft);border:1px solid #bfe6d4;text-align:center}
+    .success-box .material-symbols-outlined{font-size:44px;color:var(--success);display:block;margin:0 auto 10px}
+    .success-box h3{margin:0 0 8px;font-size:15px;font-weight:800;color:var(--success)}
+    .success-box p{margin:0 0 14px;font-size:12.5px;line-height:1.9;color:#2f5e4a}
+    .success-box.show{display:block}
+    .verify-inner.hidden{display:none}
+
+    /* Phone edit view */
+    .phone-edit-view{display:none}
+    .phone-edit-view.show{display:block}
+    .form-group{text-align:right;margin-bottom:18px}
+    .form-group label{display:block;margin-bottom:7px;font-size:12.5px;font-weight:700;color:var(--ink-soft)}
+    .input-wrapper{position:relative}
+    .input-wrapper input{width:100%;height:50px;padding:0 44px 0 16px;font:inherit;font-size:14px;color:var(--ink);background:var(--surface-2);border:1px solid var(--line-strong);border-radius:var(--radius-md);outline:none;transition:border-color .18s,box-shadow .18s,background .18s}
+    .input-wrapper input[dir="ltr"]{text-align:left}
+    .input-wrapper input:focus{border-color:var(--primary);box-shadow:var(--shadow-focus);background:var(--surface)}
+    .input-wrapper input[aria-invalid="true"]{border-color:var(--danger);box-shadow:0 0 0 4px rgba(200,56,74,.14)}
+    .input-icon{position:absolute;top:50%;right:14px;transform:translateY(-50%);color:var(--muted);pointer-events:none;display:inline-flex}
+    .input-icon .material-symbols-outlined{font-size:20px}
+
+    .brand-hero-panel{position:relative;align-self:stretch;min-height:420px;border-radius:var(--radius-xl);overflow:hidden;background:linear-gradient(160deg,#0b4a42,#0e8574 55%,#2bb8a0);isolation:isolate;box-shadow:var(--shadow-card)}
+    .brand-hero-panel::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,40,36,.02),rgba(7,40,36,.55))}
+    .hero-copy{position:absolute;inset:auto 0 0 0;padding:clamp(22px,3vw,34px);color:#fff;z-index:2}
+    .hero-kicker{display:inline-flex;align-items:center;gap:7px;padding:5px 12px;margin-bottom:14px;font-size:11px;font-weight:800;letter-spacing:1.5px;color:#d6f5ec;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.24);border-radius:999px}
+    .hero-kicker::before{content:"";width:7px;height:7px;border-radius:50%;background:#52e0c4;box-shadow:0 0 10px #52e0c4}
+    .hero-copy h2{margin:0 0 10px;font-size:clamp(1.3rem,2.2vw,1.7rem);font-weight:800;line-height:1.5}
+    .hero-copy p{margin:0;font-size:12.5px;line-height:1.9;color:#d7ece7;max-width:34ch}
+
+    .page-footer{padding:18px clamp(16px,4vw,48px);text-align:center;font-size:11.5px;color:var(--muted);border-top:1px solid var(--line);background:rgba(255,255,255,.6)}
+
+    @media(max-width:860px){
+      .auth-container{grid-template-columns:1fr;max-width:500px;gap:22px}
+      .brand-hero-panel{min-height:180px;order:-1}
+      .hero-copy p{display:none}
+      .hero-copy h2{font-size:1.05rem;margin-bottom:4px}
+      .otp-digit-box{width:44px;height:54px;font-size:1.25rem}
+      .otp-digits-wrap{gap:6px}
+    }
+    @media(max-width:380px){.otp-digit-box{width:40px;height:50px;font-size:1.1rem}.otp-digits-wrap{gap:5px}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important}}
+  </style>
+
+  <link rel="stylesheet" href="../../assets/css/arkan-art-direction.css">
+  <link rel="stylesheet" href="../../assets/css/arkan-recovery.css">
+  <link rel="stylesheet" href="../../assets/css/arkan-performance.css">
+</head>
+<body class="arkan-medical arkan-forgot-medical">
+
+  <header class="top-header">
+    <a href="index.html" class="brand-link" aria-label="آرکان">
+      <img src="../../assets/brand/arkan-logo.svg" alt="" class="brand-logo-img" width="40" height="40">
+      <span class="brand-title"><span>آرکـان</span><span class="badge">Medical</span></span>
+    </a>
+    <a href="../../LTR/01-Medical/verify-otp.html" class="btn-admin-link" hreflang="en">
+      <span class="material-symbols-outlined" style="font-size:17px;" aria-hidden="true">language</span>
+      <span>English</span>
+    </a>
+  </header>
+
+  <main class="auth-container">
+    <section class="glass-card" aria-labelledby="otpHeading">
+
+      <!-- Verify view -->
+      <div class="verify-inner" id="otpVerifyView">
+        <h1 id="otpHeading" class="auth-heading">تأیید کد یک‌بارمصرف</h1>
+        <p class="auth-sub">کد ۶ رقمی ارسال‌شده به <b id="displayOtpPhone" dir="ltr">09xxxxxxxxx</b> را وارد کنید.</p>
+
+        <form id="otpForm" novalidate onsubmit="handleVerifyOtp(event)">
+          <div class="otp-digits-wrap" id="otpBoxes" role="group" aria-label="کد تأیید شش رقمی">
+            <input type="text" class="otp-digit-box" maxlength="1" inputmode="numeric" autocomplete="one-time-code" aria-label="رقم ۱">
+            <input type="text" class="otp-digit-box" maxlength="1" inputmode="numeric" aria-label="رقم ۲">
+            <input type="text" class="otp-digit-box" maxlength="1" inputmode="numeric" aria-label="رقم ۳">
+            <input type="text" class="otp-digit-box" maxlength="1" inputmode="numeric" aria-label="رقم ۴">
+            <input type="text" class="otp-digit-box" maxlength="1" inputmode="numeric" aria-label="رقم ۵">
+            <input type="text" class="otp-digit-box" maxlength="1" inputmode="numeric" aria-label="رقم ۶">
+          </div>
+          <p class="field-error" id="otpCodeError" role="alert"></p>
+
+          <div class="otp-meta">
+            <span>زمان باقی‌مانده: <b id="otpTimerCountdown">۰۱:۵۹</b></span>
+            <button type="button" class="btn-text" id="btnResendOtp" onclick="resendOtpCode()" disabled>ارسال مجدد</button>
+          </div>
+
+          <button type="submit" class="btn-submit" id="btnVerifyOtp">
+            <span class="spinner" aria-hidden="true"></span>
+            <span class="btn-label">تأیید و ورود</span>
+            <span class="material-symbols-outlined btn-icon" aria-hidden="true">verified_user</span>
+          </button>
+        </form>
+
+        <div class="otp-meta" style="border-top:0;margin-top:12px;padding-top:0;">
+          <button type="button" class="edit-phone" onclick="showPhoneEdit()">
+            <span class="material-symbols-outlined" aria-hidden="true">edit</span>
+            <span>ویرایش شماره</span>
+          </button>
+          <a href="index.html" class="back-link" style="margin-top:0;">
+            <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+            <span>بازگشت به ورود</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Phone edit view -->
+      <div class="phone-edit-view" id="phoneEditView">
+        <h1 class="auth-heading">ویرایش شماره تلفن</h1>
+        <p class="auth-sub">شماره همراه خود را وارد کنید تا کد جدید ارسال شود.</p>
+        <form id="phoneForm" novalidate onsubmit="handleChangePhone(event)">
+          <div class="form-group">
+            <label for="phoneEditInput">شماره همراه</label>
+            <div class="input-wrapper">
+              <span class="input-icon" aria-hidden="true"><span class="material-symbols-outlined">smartphone</span></span>
+              <input type="tel" id="phoneEditInput" name="phoneEditInput" dir="ltr" inputmode="numeric" autocomplete="tel" maxlength="11" placeholder="09xxxxxxxxx" aria-describedby="phoneEditError">
+            </div>
+            <p class="field-error" id="phoneEditError" role="alert"></p>
+          </div>
+          <button type="submit" class="btn-submit" id="btnChangePhone">
+            <span class="spinner" aria-hidden="true"></span>
+            <span class="btn-label">ارسال کد به شماره جدید</span>
+            <span class="material-symbols-outlined btn-icon" aria-hidden="true">send</span>
+          </button>
+        </form>
+        <a href="#" class="back-link" onclick="event.preventDefault();hidePhoneEdit();">
+          <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+          <span>بازگشت به تأیید کد</span>
+        </a>
+      </div>
+
+      <!-- Success view -->
+      <div class="success-box" id="otpSuccess" role="status" aria-live="polite">
+        <span class="material-symbols-outlined" aria-hidden="true">check_circle</span>
+        <h3>تأیید موفق</h3>
+        <p>کد یک‌بارمصرف معتبر است (نمایشی). خوش آمدید!</p>
+        <a href="index.html" class="btn-submit" style="text-decoration:none;">
+          <span class="btn-label">بازگشت به سامانه</span>
+          <span class="material-symbols-outlined btn-icon" aria-hidden="true">home</span>
+        </a>
+      </div>
+
+    </section>
+
+    <aside class="brand-hero-panel" aria-label="آرکان">
+      <div class="hero-copy">
+        <span class="hero-kicker">ONE-TIME CODE</span>
+        <h2>تأیید امن با کد یک‌بارمصرف</h2>
+        <p>کد ۶ رقمی از طریق پیامک برای شما ارسال شده است.</p>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="page-footer">© ۲۰۲۶ آرکان — تمامی حقوق محفوظ است.</footer>
+
+  <script>
+    (function () {
+      'use strict';
+      const $ = (s, c = document) => c.querySelector(s);
+      const $$ = (s, c = document) => Array.from(c.querySelectorAll(s));
+      const faDigits = ['۰','۱','۲','۳','۴','۵','۶','۷','۸','۹'];
+      const toFa = n => String(n).padStart(2, '0').split('').map(d => faDigits[+d]).join('');
+      const phoneRe = /^09\d{9}$/;
+
+      // حالت نمایشی: شماره از query یا localStorage، وگرنه پیش‌فرض
+      const params = new URLSearchParams(location.search);
+      let currentPhone = params.get('phone') || '09120000000';
+      try { currentPhone = localStorage.getItem('arkan_otp_phone') || currentPhone; } catch (e) {}
+      $('#displayOtpPhone').textContent = currentPhone;
+
+      // OTP boxes
+      const boxes = $$('#otpBoxes .otp-digit-box');
+      boxes.forEach((box, i) => {
+        box.addEventListener('input', () => {
+          box.value = box.value.replace(/\D/g, '').slice(0, 1);
+          box.classList.toggle('filled', !!box.value);
+          if (box.value && i < boxes.length - 1) boxes[i + 1].focus();
+          if (boxes.every(b => b.value)) maybeAutoSubmit();
+        });
+        box.addEventListener('keydown', (e) => {
+          if (e.key === 'Backspace' && !box.value && i > 0) {
+            boxes[i - 1].focus();
+            boxes[i - 1].value = '';
+            boxes[i - 1].classList.remove('filled');
+          }
+          if (e.key === 'ArrowLeft' && i > 0) boxes[i - 1].focus();
+          if (e.key === 'ArrowRight' && i < boxes.length - 1) boxes[i + 1].focus();
+        });
+        box.addEventListener('paste', (e) => {
+          e.preventDefault();
+          const data = (e.clipboardData || window.clipboardData).getData('text').replace(/\D/g, '').slice(0, 6);
+          if (!data) return;
+          boxes.forEach((b, idx) => {
+            b.value = data[idx] || '';
+            b.classList.toggle('filled', !!b.value);
+          });
+          const next = Math.min(data.length, boxes.length - 1);
+          boxes[next].focus();
+          if (data.length === 6) maybeAutoSubmit();
+        });
+      });
+
+      function maybeAutoSubmit() {
+        if (boxes.every(b => b.value)) {
+          setTimeout(() => { if (boxes.every(b => b.value)) window.handleVerifyOtp({ preventDefault() {} }); }, 140);
+        }
+      }
+
+      // Timer
+      let timerId = null, sec = 119;
+      function startTimer() {
+        if (timerId) clearInterval(timerId);
+        sec = 119;
+        $('#btnResendOtp').disabled = true;
+        renderTimer();
+        timerId = setInterval(() => {
+          sec--;
+          if (sec <= 0) { clearInterval(timerId); timerId = null; $('#otpTimerCountdown').textContent = '۰۰:۰۰'; $('#btnResendOtp').disabled = false; }
+          else renderTimer();
+        }, 1000);
+      }
+      function renderTimer() { $('#otpTimerCountdown').textContent = toFa(Math.floor(sec / 60)) + ':' + toFa(sec % 60); }
+      startTimer();
+
+      window.resendOtpCode = function () {
+        boxes.forEach(b => { b.value = ''; b.classList.remove('filled'); b.removeAttribute('aria-invalid'); });
+        startTimer();
+        boxes[0]?.focus();
+      };
+
+      window.handleVerifyOtp = function (e) {
+        e.preventDefault();
+        const code = boxes.map(b => b.value).join('');
+        const err = $('#otpCodeError');
+        if (code.length !== 6) {
+          err.textContent = 'کد ۶ رقمی را کامل وارد کنید.';
+          err.classList.add('show');
+          boxes.forEach(b => b.setAttribute('aria-invalid', 'true'));
+          return;
+        }
+        err.classList.remove('show');
+        boxes.forEach(b => b.removeAttribute('aria-invalid'));
+        const btn = $('#btnVerifyOtp');
+        btn.disabled = true; btn.classList.add('loading');
+        setTimeout(() => {
+          btn.disabled = false; btn.classList.remove('loading');
+          $('#otpVerifyView').style.display = 'none';
+          $('#phoneEditView').classList.remove('show');
+          $('#otpSuccess').classList.add('show');
+        }, 900);
+      };
+
+      window.showPhoneEdit = function () {
+        $('#otpVerifyView').style.display = 'none';
+        $('#phoneEditView').classList.add('show');
+        $('#phoneEditInput').value = currentPhone;
+        setTimeout(() => $('#phoneEditInput').focus(), 50);
+      };
+      window.hidePhoneEdit = function () {
+        $('#phoneEditView').classList.remove('show');
+        $('#otpVerifyView').style.display = '';
+      };
+
+      window.handleChangePhone = function (e) {
+        e.preventDefault();
+        const input = $('#phoneEditInput');
+        const err = $('#phoneEditError');
+        const v = input.value.trim();
+        if (!phoneRe.test(v)) {
+          err.textContent = 'شماره همراه معتبر (۰۹xxxxxxxxx) وارد کنید.';
+          err.classList.add('show');
+          input.setAttribute('aria-invalid', 'true');
+          return;
+        }
+        err.classList.remove('show');
+        input.removeAttribute('aria-invalid');
+        const btn = $('#btnChangePhone');
+        btn.disabled = true; btn.classList.add('loading');
+        setTimeout(() => {
+          btn.disabled = false; btn.classList.remove('loading');
+          currentPhone = v;
+          try { localStorage.setItem('arkan_otp_phone', v); } catch (_) {}
+          $('#displayOtpPhone').textContent = v;
+          boxes.forEach(b => { b.value = ''; b.classList.remove('filled'); });
+          startTimer();
+          hidePhoneEdit();
+          boxes[0]?.focus();
+        }, 800);
+      };
+    })();
+  </script>
+
+  <script src="../../shared/js/arkan-auth-flow.js"></script>
+</body>
+</html>

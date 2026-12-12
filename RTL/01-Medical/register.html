@@ -1,4 +1,385 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="fa" dir="rtl">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="refresh" content="0;url=index.html#register"><title>در حال انتقال به ثبت‌نام آرکان…</title><script>window.location.replace("index.html#register");</script><style id="ARKAN-MOBILE-01">@media(max-width:760px){body.arkan-medical{padding:0!important;min-height:100svh!important;background:#e8f2f0!important;color:#163d3b!important}body.arkan-medical .top-header{padding:13px 18px!important;background:#f8fcfa!important;border-bottom:1px solid #d6e7e1!important}body.arkan-medical .auth-container{width:100%!important;max-width:520px!important;min-height:calc(100svh - 62px)!important;margin:0 auto!important;padding:20px 14px!important;display:flex!important;align-items:center!important;justify-content:center!important;background:transparent!important}body.arkan-medical .glass-card{width:100%!important;padding:25px 20px!important;border:1px solid #d6e8e1!important;border-radius:25px!important;background:#fff!important;box-shadow:0 18px 45px #1c62521a!important}body.arkan-medical .tab-pills{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;padding:5px!important;border-radius:13px!important;background:#eef6f2!important}body.arkan-medical .tab-pill{min-width:0!important;padding:10px 5px!important;font-size:11px!important}body.arkan-medical .form-group input,body.arkan-medical .input-wrapper input{height:51px!important;border:1px solid #d9e8e1!important;border-radius:12px!important;background:#f7fbf9!important}body.arkan-medical .primary,body.arkan-medical button[type=submit]{min-height:51px!important;border-radius:12px!important;background:#167e70!important;color:#fff!important;font-weight:900!important}}@media(max-width:380px){body.arkan-medical .glass-card{padding:21px 16px!important}}</style></head>
-<body><p>در حال انتقال به ثبت‌نام آرکان… <a href="index.html#register">رفتن به ثبت‌نام</a></p></body></html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ثبت‌نام | ARKAN Medical</title>
+  <meta name="description" content="ایجاد حساب کاربری در سامانه آرکان — نسخه Medical">
+
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css"></noscript>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+
+  <style>
+    /* همان توکن‌های index.html */
+    :root{
+      --bg:#f4f9f7;--bg-soft:#e8f2f0;--surface:#fff;--surface-2:#f7fbf9;
+      --ink:#102a28;--ink-soft:#35524f;--muted:#6b8480;--line:#d9e8e1;--line-strong:#c3d9d1;
+      --primary:#0e8574;--primary-strong:#0b6d5f;--primary-soft:#d6efe8;
+      --accent:#2bb8a0;--accent-soft:#e3f7f2;
+      --danger:#c8384a;--danger-soft:#fdecef;--success:#0f8a5f;--success-soft:#e6f6ee;
+      --radius-sm:10px;--radius-md:14px;--radius-lg:20px;--radius-xl:26px;
+      --shadow-card:0 18px 50px -20px rgba(16,74,64,.22),0 4px 14px rgba(16,74,64,.06);
+      --shadow-focus:0 0 0 4px rgba(14,133,116,.18);
+      --font:'Vazirmatn',system-ui,-apple-system,'Segoe UI',sans-serif;
+    }
+    *,*::before,*::after{box-sizing:border-box}
+    html{-webkit-text-size-adjust:100%}
+    body{
+      margin:0;min-height:100vh;min-height:100svh;font-family:var(--font);font-size:15px;line-height:1.6;color:var(--ink);
+      background:radial-gradient(1200px 600px at 100% -10%,#dff1ea 0%,transparent 55%),radial-gradient(900px 500px at -10% 110%,#e5f4ef 0%,transparent 55%),var(--bg);
+      display:flex;flex-direction:column;overflow-x:hidden;
+    }
+    a{color:var(--primary);text-decoration:none}a:hover{text-decoration:underline}
+    :focus-visible{outline:2px solid var(--primary);outline-offset:2px;border-radius:6px}
+
+    .top-header{
+      display:flex;align-items:center;justify-content:space-between;gap:16px;
+      padding:18px clamp(16px,4vw,48px);
+      background:rgba(255,255,255,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+      border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20;
+    }
+    .brand-link{display:inline-flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none}
+    .brand-logo-img{width:40px;height:40px;object-fit:contain;border-radius:11px;background:var(--surface);box-shadow:0 2px 8px rgba(16,74,64,.12)}
+    .brand-title{display:flex;align-items:center;gap:8px;font-weight:800;font-size:1.02rem;letter-spacing:.2px}
+    .brand-title .badge{font-size:10.5px;font-weight:700;color:var(--primary-strong);background:var(--primary-soft);border:1px solid #bfe0d6;padding:2px 8px;border-radius:999px}
+    .btn-admin-link{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:10px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink-soft);font-size:12.5px;font-weight:700;transition:background .2s,border-color .2s,color .2s}
+    .btn-admin-link:hover{background:var(--primary-soft);border-color:var(--primary);color:var(--primary-strong);text-decoration:none}
+
+    .auth-container{
+      flex:1;width:100%;max-width:1120px;margin:0 auto;
+      padding:clamp(20px,4vw,40px) clamp(16px,4vw,32px);
+      display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);
+      gap:clamp(24px,4vw,44px);align-items:center;
+    }
+    .glass-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-xl);padding:clamp(22px,3.5vw,38px);box-shadow:var(--shadow-card)}
+    .auth-heading{margin:0 0 6px;font-size:clamp(1.35rem,2.6vw,1.65rem);font-weight:800}
+    .auth-sub{margin:0 0 24px;font-size:13px;color:var(--muted)}
+
+    .form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .form-group{margin-bottom:16px}
+    .form-group label{display:block;margin-bottom:7px;font-size:12.5px;font-weight:700;color:var(--ink-soft)}
+    .input-wrapper{position:relative}
+    .input-wrapper input{
+      width:100%;height:50px;padding:0 44px 0 46px;font:inherit;font-size:14px;color:var(--ink);
+      background:var(--surface-2);border:1px solid var(--line-strong);border-radius:var(--radius-md);outline:none;
+      transition:border-color .18s,box-shadow .18s,background .18s;
+    }
+    .input-wrapper input[dir="ltr"]{text-align:left}
+    .input-wrapper input::placeholder{color:#9ab2ad}
+    .input-wrapper input:hover{border-color:#b3cfc6}
+    .input-wrapper input:focus{border-color:var(--primary);box-shadow:var(--shadow-focus);background:var(--surface)}
+    .input-wrapper input[aria-invalid="true"]{border-color:var(--danger);box-shadow:0 0 0 4px rgba(200,56,74,.14)}
+    .input-icon{position:absolute;top:50%;right:14px;transform:translateY(-50%);color:var(--muted);pointer-events:none;display:inline-flex}
+    .input-icon .material-symbols-outlined{font-size:20px}
+    .password-toggle-btn{position:absolute;top:50%;left:8px;transform:translateY(-50%);width:34px;height:34px;display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:8px;background:transparent;color:var(--muted);cursor:pointer;transition:background .18s,color .18s}
+    .password-toggle-btn:hover{background:var(--primary-soft);color:var(--primary-strong)}
+    .password-toggle-btn .material-symbols-outlined{font-size:20px}
+    .field-error{display:none;margin-top:6px;font-size:11.5px;font-weight:600;color:var(--danger)}
+    .field-error.show{display:block}
+
+    /* Password strength */
+    .strength{margin-top:8px}
+    .strength-bar{display:flex;gap:4px;margin-bottom:5px}
+    .strength-bar span{flex:1;height:5px;border-radius:3px;background:var(--line);transition:background .2s}
+    .strength-label{font-size:11px;color:var(--muted);font-weight:600}
+    .strength[data-level="1"] .strength-bar span:nth-child(-n+1){background:#e05656}
+    .strength[data-level="2"] .strength-bar span:nth-child(-n+2){background:#e6a93e}
+    .strength[data-level="3"] .strength-bar span:nth-child(-n+3){background:#4ba86c}
+    .strength[data-level="4"] .strength-bar span:nth-child(-n+4){background:var(--primary)}
+    .strength[data-level="1"] .strength-label{color:#c8384a}
+    .strength[data-level="2"] .strength-label{color:#b77914}
+    .strength[data-level="3"] .strength-label{color:#2f7d4f}
+    .strength[data-level="4"] .strength-label{color:var(--primary-strong)}
+
+    .form-options{display:flex;align-items:flex-start;gap:10px;flex-wrap:wrap;margin:4px 0 18px;font-size:12.5px}
+    .checkbox-label{display:inline-flex;align-items:flex-start;gap:8px;color:var(--ink-soft);cursor:pointer;user-select:none;line-height:1.7}
+    .checkbox-label input[type="checkbox"]{width:17px;height:17px;margin-top:3px;accent-color:var(--primary);cursor:pointer}
+    .checkbox-label a{font-weight:800}
+
+    .btn-submit{
+      width:100%;min-height:50px;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+      padding:0 18px;border:0;border-radius:var(--radius-md);background:linear-gradient(135deg,var(--primary),var(--accent));
+      color:#fff;font:inherit;font-size:14px;font-weight:800;cursor:pointer;
+      box-shadow:0 8px 22px -8px rgba(14,133,116,.6);transition:transform .18s,box-shadow .18s,opacity .18s;
+    }
+    .btn-submit:hover{transform:translateY(-1px);box-shadow:0 12px 26px -8px rgba(14,133,116,.7)}
+    .btn-submit:active{transform:translateY(0)}
+    .btn-submit:disabled{opacity:.7;cursor:not-allowed;transform:none}
+    .btn-submit .material-symbols-outlined{font-size:18px}
+    .btn-submit .spinner{width:16px;height:16px;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;display:none}
+    .btn-submit.loading .spinner{display:inline-block}
+    .btn-submit.loading .btn-label,.btn-submit.loading .btn-icon{display:none}
+    @keyframes spin{to{transform:rotate(360deg)}}
+
+    .divider-text{position:relative;margin:22px 0;text-align:center;font-size:11.5px;color:var(--muted)}
+    .divider-text::before{content:"";position:absolute;inset:50% 0 auto;height:1px;background:var(--line)}
+    .divider-text span{position:relative;padding:0 12px;background:var(--surface)}
+
+    .btn-google{
+      display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:46px;
+      padding:0 12px;font:inherit;font-size:12.5px;font-weight:700;color:var(--ink-soft);
+      background:var(--surface);border:1px solid var(--line-strong);border-radius:var(--radius-md);cursor:pointer;
+      transition:background .18s,border-color .18s,transform .18s;
+    }
+    .btn-google:hover{background:var(--accent-soft);border-color:var(--accent);transform:translateY(-1px)}
+
+    .auth-alt{margin-top:22px;padding-top:18px;border-top:1px dashed var(--line);text-align:center;font-size:12.5px;color:var(--muted)}
+    .auth-alt a{font-weight:800}
+
+    /* Hero side */
+    .brand-hero-panel{
+      position:relative;align-self:stretch;min-height:600px;border-radius:var(--radius-xl);overflow:hidden;
+      background:linear-gradient(160deg,#0b4a42,#0e8574 55%,#2bb8a0);isolation:isolate;box-shadow:var(--shadow-card);
+    }
+    .brand-hero-panel .demo-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.4;mix-blend-mode:luminosity;z-index:-1}
+    .brand-hero-panel::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,40,36,.05) 0%,rgba(7,40,36,.62) 100%);z-index:-1}
+    .hero-copy{position:absolute;inset:auto 0 0 0;padding:clamp(22px,3vw,34px);color:#fff}
+    .hero-kicker{display:inline-flex;align-items:center;gap:7px;padding:5px 12px;margin-bottom:14px;font-size:11px;font-weight:800;letter-spacing:1.5px;color:#d6f5ec;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.24);border-radius:999px;backdrop-filter:blur(6px)}
+    .hero-kicker::before{content:"";width:7px;height:7px;border-radius:50%;background:#52e0c4;box-shadow:0 0 10px #52e0c4}
+    .hero-copy h2{margin:0 0 10px;font-size:clamp(1.4rem,2.4vw,1.85rem);font-weight:800;line-height:1.45}
+    .hero-copy p{margin:0 0 16px;font-size:13px;line-height:1.9;color:#d7ece7;max-width:34ch}
+    .hero-proof{display:inline-flex;align-items:center;gap:7px;padding:7px 12px;font-size:11.5px;font-weight:700;color:#eafaf5;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);border-radius:10px}
+    .hero-proof .material-symbols-outlined{font-size:16px;color:#7ef0d6}
+
+    .page-footer{padding:18px clamp(16px,4vw,48px);text-align:center;font-size:11.5px;color:var(--muted);border-top:1px solid var(--line);background:rgba(255,255,255,.6)}
+
+    .toast{position:fixed;inset:auto 50% 22px auto;transform:translate(50%,14px);max-width:min(92vw,420px);padding:12px 16px;font-size:12.5px;font-weight:600;color:#fff;background:#102a28;border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,.22);opacity:0;pointer-events:none;transition:opacity .22s,transform .22s;z-index:100}
+    .toast.show{opacity:1;transform:translate(50%,0)}
+    .toast.success{background:var(--success)}.toast.error{background:var(--danger)}
+
+    @media(max-width:900px){
+      .auth-container{grid-template-columns:1fr;max-width:540px;gap:22px}
+      .brand-hero-panel{min-height:220px;order:-1}
+      .hero-copy p{display:none}
+      .hero-copy h2{font-size:1.15rem;margin-bottom:6px}
+      .hero-kicker{font-size:10px;padding:4px 10px;margin-bottom:10px}
+      .hero-proof{font-size:10.5px}
+      .form-row{grid-template-columns:1fr}
+    }
+    @media(max-width:480px){
+      .glass-card{padding:20px 16px;border-radius:22px}
+    }
+    @media(prefers-reduced-motion:reduce){
+      *,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important}
+    }
+  </style>
+
+  <link rel="stylesheet" href="../../assets/css/arkan-art-direction.css">
+  <link rel="stylesheet" href="../../assets/css/arkan-performance.css">
+  <link rel="stylesheet" href="../../assets/css/arkan-mobile-composition.css">
+</head>
+<body class="arkan-medical">
+
+  <header class="top-header">
+    <a href="index.html" class="brand-link" aria-label="آرکان">
+      <img src="../../assets/brand/arkan-logo.svg" alt="" class="brand-logo-img" width="40" height="40">
+      <span class="brand-title"><span>آرکـان</span><span class="badge">Medical</span></span>
+    </a>
+    <a href="../../LTR/01-Medical/register.html" class="btn-admin-link" hreflang="en">
+      <span class="material-symbols-outlined" style="font-size:17px;" aria-hidden="true">language</span>
+      <span>English</span>
+    </a>
+  </header>
+
+  <main class="auth-container">
+
+    <section class="glass-card" aria-labelledby="regHeading">
+      <h1 id="regHeading" class="auth-heading">ایجاد حساب کاربری</h1>
+      <p class="auth-sub">برای دسترسی به سامانه درمانی آرکان ثبت‌نام کنید.</p>
+
+      <form id="formRegister" novalidate onsubmit="handleRegister(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="regFirstName">نام</label>
+            <div class="input-wrapper">
+              <span class="input-icon" aria-hidden="true"><span class="material-symbols-outlined">person</span></span>
+              <input type="text" id="regFirstName" name="regFirstName" autocomplete="given-name" placeholder="نام" aria-describedby="regFirstNameError">
+            </div>
+            <p class="field-error" id="regFirstNameError" role="alert"></p>
+          </div>
+          <div class="form-group">
+            <label for="regLastName">نام خانوادگی</label>
+            <div class="input-wrapper">
+              <span class="input-icon" aria-hidden="true"><span class="material-symbols-outlined">badge</span></span>
+              <input type="text" id="regLastName" name="regLastName" autocomplete="family-name" placeholder="نام خانوادگی" aria-describedby="regLastNameError">
+            </div>
+            <p class="field-error" id="regLastNameError" role="alert"></p>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="regEmailOrPhone">ایمیل یا شماره تلفن</label>
+          <div class="input-wrapper">
+            <span class="input-icon" aria-hidden="true"><span class="material-symbols-outlined">alternate_email</span></span>
+            <input type="text" id="regEmailOrPhone" name="regEmailOrPhone" dir="ltr" autocomplete="username" inputmode="email" placeholder="name@clinic.com یا 09xxxxxxxxx" aria-describedby="regEmailError">
+          </div>
+          <p class="field-error" id="regEmailError" role="alert"></p>
+        </div>
+
+        <div class="form-group">
+          <label for="regPassword">رمز عبور</label>
+          <div class="input-wrapper">
+            <span class="input-icon" aria-hidden="true"><span class="material-symbols-outlined">lock</span></span>
+            <input type="password" id="regPassword" name="regPassword" dir="ltr" autocomplete="new-password" placeholder="حداقل ۸ کاراکتر" aria-describedby="regPasswordError">
+            <button type="button" class="password-toggle-btn" onclick="togglePassword('regPassword', this)" aria-label="نمایش رمز عبور" aria-pressed="false">
+              <span class="material-symbols-outlined" aria-hidden="true">visibility</span>
+            </button>
+          </div>
+          <div class="strength" id="regStrength" data-level="0" aria-hidden="true">
+            <div class="strength-bar"><span></span><span></span><span></span><span></span></div>
+            <span class="strength-label" id="regStrengthLabel">قدرت رمز عبور</span>
+          </div>
+          <p class="field-error" id="regPasswordError" role="alert"></p>
+        </div>
+
+        <div class="form-group">
+          <label for="regPasswordConfirm">تکرار رمز عبور</label>
+          <div class="input-wrapper">
+            <span class="input-icon" aria-hidden="true"><span class="material-symbols-outlined">lock_reset</span></span>
+            <input type="password" id="regPasswordConfirm" name="regPasswordConfirm" dir="ltr" autocomplete="new-password" placeholder="تکرار رمز عبور" aria-describedby="regPasswordConfirmError">
+            <button type="button" class="password-toggle-btn" onclick="togglePassword('regPasswordConfirm', this)" aria-label="نمایش تکرار رمز" aria-pressed="false">
+              <span class="material-symbols-outlined" aria-hidden="true">visibility</span>
+            </button>
+          </div>
+          <p class="field-error" id="regPasswordConfirmError" role="alert"></p>
+        </div>
+
+        <div class="form-options">
+          <label class="checkbox-label">
+            <input type="checkbox" id="regTerms">
+            <span><a href="#" onclick="event.preventDefault();toast('لینک قوانین نمایشی است.','error')">قوانین و شرایط</a> و <a href="#" onclick="event.preventDefault();toast('لینک حریم خصوصی نمایشی است.','error')">حریم خصوصی</a> را می‌پذیرم.</span>
+          </label>
+        </div>
+        <p class="field-error" id="regTermsError" role="alert"></p>
+
+        <button type="submit" class="btn-submit" id="btnRegister" style="margin-top:6px;">
+          <span class="spinner" aria-hidden="true"></span>
+          <span class="btn-label">ایجاد حساب</span>
+          <span class="material-symbols-outlined btn-icon" aria-hidden="true">person_add</span>
+        </button>
+
+        <div class="divider-text"><span>یا ثبت‌نام با</span></div>
+
+        <button type="button" class="btn-google" onclick="toast('ثبت‌نام با Google در این نسخه نمایشی است.','error')">
+          <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+            <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+            <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
+            <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
+          </svg>
+          <span>Google</span>
+        </button>
+
+        <p class="auth-alt">حساب دارید؟ <a href="index.html">ورود</a></p>
+      </form>
+    </section>
+
+    <aside class="brand-hero-panel" aria-label="معرفی آرکان">
+      <img class="demo-photo" src="../../assets/images/medical-hero.webp" alt="" loading="eager" decoding="async" onerror="this.onerror=null;this.style.display='none'">
+      <div class="hero-copy">
+        <span class="hero-kicker">JOIN ARKAN</span>
+        <h2>به تیم درمان بپیوندید</h2>
+        <p>حساب کاربری امن برای دسترسی به پرونده‌ها و ابزارهای بالینی.</p>
+        <span class="hero-proof"><span class="material-symbols-outlined" aria-hidden="true">verified_user</span> احراز هویت امن</span>
+      </div>
+    </aside>
+
+  </main>
+
+  <footer class="page-footer">© ۲۰۲۶ آرکان — تمامی حقوق محفوظ است.</footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+      const $ = (s, c = document) => c.querySelector(s);
+      let toastTimer;
+      window.toast = function (msg, type) {
+        const el = $('#toast');
+        el.textContent = msg;
+        el.className = 'toast show' + (type ? ' ' + type : '');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => { el.className = 'toast'; }, 3600);
+      };
+      window.togglePassword = function (inputId, btn) {
+        const input = document.getElementById(inputId);
+        const icon = btn.querySelector('.material-symbols-outlined');
+        const isPwd = input.type === 'password';
+        input.type = isPwd ? 'text' : 'password';
+        icon.textContent = isPwd ? 'visibility_off' : 'visibility';
+        btn.setAttribute('aria-label', isPwd ? 'پنهان‌سازی رمز' : 'نمایش رمز');
+        btn.setAttribute('aria-pressed', String(isPwd));
+      };
+
+      const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      const phoneRe = /^09\d{9}$/;
+      function setError(el, errEl, msg) {
+        if (msg) { errEl.textContent = msg; errEl.classList.add('show'); el && el.setAttribute('aria-invalid', 'true'); }
+        else { errEl.textContent = ''; errEl.classList.remove('show'); el && el.removeAttribute('aria-invalid'); }
+      }
+
+      // Password strength
+      const pwd = $('#regPassword');
+      const strengthEl = $('#regStrength');
+      const strengthLabel = $('#regStrengthLabel');
+      const levels = ['', 'ضعیف', 'متوسط', 'خوب', 'قوی'];
+
+      function scorePassword(v) {
+        if (!v) return 0;
+        let score = 0;
+        if (v.length >= 8) score++;
+        if (/[A-Z]/.test(v) && /[a-z]/.test(v)) score++;
+        if (/\d/.test(v)) score++;
+        if (/[^A-Za-z0-9]/.test(v)) score++;
+        return Math.min(score, 4);
+      }
+      pwd.addEventListener('input', () => {
+        const lvl = scorePassword(pwd.value);
+        strengthEl.setAttribute('data-level', String(lvl));
+        strengthLabel.textContent = pwd.value ? ('قدرت رمز: ' + levels[lvl]) : 'قدرت رمز عبور';
+      });
+
+      window.handleRegister = function (e) {
+        e.preventDefault();
+        let ok = true;
+        const fn = $('#regFirstName'), ln = $('#regLastName');
+        const eop = $('#regEmailOrPhone');
+        const pw = $('#regPassword'), pwc = $('#regPasswordConfirm');
+        const terms = $('#regTerms');
+        const termsErr = $('#regTermsError');
+
+        if (!fn.value.trim()) { setError(fn, $('#regFirstNameError'), 'نام را وارد کنید.'); ok = false; } else setError(fn, $('#regFirstNameError'), '');
+        if (!ln.value.trim()) { setError(ln, $('#regLastNameError'), 'نام خانوادگی را وارد کنید.'); ok = false; } else setError(ln, $('#regLastNameError'), '');
+
+        const v = eop.value.trim();
+        if (!v) { setError(eop, $('#regEmailError'), 'ایمیل یا شماره تلفن را وارد کنید.'); ok = false; }
+        else if (!emailRe.test(v) && !phoneRe.test(v)) { setError(eop, $('#regEmailError'), 'ایمیل یا شماره همراه معتبر نیست.'); ok = false; }
+        else setError(eop, $('#regEmailError'), '');
+
+        if (pw.value.length < 8) { setError(pw, $('#regPasswordError'), 'رمز عبور حداقل ۸ کاراکتر باشد.'); ok = false; }
+        else if (scorePassword(pw.value) < 2) { setError(pw, $('#regPasswordError'), 'رمز قوی‌تری انتخاب کنید.'); ok = false; }
+        else setError(pw, $('#regPasswordError'), '');
+
+        if (pwc.value !== pw.value || !pwc.value) { setError(pwc, $('#regPasswordConfirmError'), 'تکرار رمز مطابق نیست.'); ok = false; }
+        else setError(pwc, $('#regPasswordConfirmError'), '');
+
+        if (!terms.checked) { termsErr.textContent = 'پذیرش قوانین الزامی است.'; termsErr.classList.add('show'); ok = false; }
+        else { termsErr.textContent = ''; termsErr.classList.remove('show'); }
+
+        if (!ok) return;
+
+        const btn = $('#btnRegister');
+        btn.disabled = true; btn.classList.add('loading');
+        setTimeout(() => {
+          btn.disabled = false; btn.classList.remove('loading');
+          toast('ثبت‌نام نمایشی موفق — اتصال به API لازم است.', 'success');
+        }, 1000);
+      };
+    })();
+  </script>
+
+  <script src="../../shared/js/arkan-auth-flow.js"></script>
+</body>
+</html>
