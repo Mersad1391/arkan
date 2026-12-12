@@ -48,6 +48,26 @@
             .lang-switch { top: 15px; left: 15px; }
             .otp-inputs input { width: 40px; height: 50px; font-size: 18px; }
         }
+    
+        /* Persian desktop: larger, clearer authentication layout */
+        .input-icon .ui-icon { width: 21px; height: 21px; display: block; flex: 0 0 auto; }
+        @media (min-width: 769px) {
+            .auth-container { max-width: 1360px; }
+            .auth-container:has(.form-panel) { min-height: 700px; height: 700px; }
+            .form-panel { flex: 1.2; padding: 68px 72px; }
+            .visual-panel { flex: 1; }
+            .form-header h2 { font-size: 34px; line-height: 1.45; color: #263244; font-weight: 800; }
+            .form-header p { font-size: 18px; line-height: 1.9; color: #536174; }
+            .form-group label { font-size: 16px; color: #303d50; font-weight: 700; }
+            .input-wrapper input { font-size: 17px; min-height: 58px; color: #263244; }
+            .input-wrapper input::placeholder { color: #778397; opacity: 1; }
+            .input-icon { min-width: 56px; }
+            .btn-primary { min-height: 60px; font-size: 18px; font-weight: 800; }
+            .form-options, .bottom-link, .bottom-link a { font-size: 16px; color: #435168; }
+            .form-panel small, .form-panel .hint, .form-panel .resend-timer, .form-panel .edit-info { font-size: 15px; color: #536174; }
+            .otp-inputs input { width: 58px; height: 64px; font-size: 24px; }
+        }
+        
     </style>
 </head>
 <body>
