@@ -882,6 +882,18 @@
     }
   </script>
 
+<script>
+/* Activate registration after register.html redirects to index.html#register. */
+(function(){
+  function openRequestedAuthMode(){
+    if(window.location.hash==="#register" && typeof window.switchAuthMode==="function"){
+      window.switchAuthMode("register");
+    }
+  }
+  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",openRequestedAuthMode,{once:true});
+  else openRequestedAuthMode();
+})();
+</script>
 <script src="../../shared/js/arkan-auth-flow.js"></script>
 <script src="../../assets/js/arkan-creative-treasure.js" defer></script>
 </body>
