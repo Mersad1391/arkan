@@ -1,3 +1,3 @@
-# Medical Demo
+# Digital Identity Demo
 
-English LTR medical authentication demo.
+English LTR ARKAN digital identity demo with sign-in, registration, password recovery, password reset and one-time-code verification.

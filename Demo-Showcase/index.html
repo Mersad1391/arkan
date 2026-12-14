@@ -989,7 +989,7 @@ body{background:#090d16}
         <button class="filter" type="button" data-filter="lifestyle" role="tab" aria-selected="false"><span>تجارت و سبک زندگی</span></button>
       </div>
       <div class="search-box">
-        <input id="demoSearch" type="search" dir="rtl" aria-label="جست‌وجو در دموها" autocomplete="off" placeholder="جست‌وجو؛ مثلاً پزشکی، خودرو، فین‌تک...">
+        <input id="demoSearch" type="search" dir="rtl" aria-label="جست‌وجو در دموها" autocomplete="off" placeholder="جست‌وجو؛ مثلاً هویت دیجیتال، خودرو، فین‌تک...">
         <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
         <button class="clear-search" id="clearSearch" type="button" aria-label="پاک کردن جست‌وجو">×</button>
       </div>
@@ -1054,7 +1054,7 @@ body{background:#090d16}
    ============================================================ */
 var themes = {
   creative:   { img:'previews/creative.png?v=20261203-2',    url:'RTL/02-Creative/index.html',   tag:'۰۲ · خلاقانه و شیشه‌ای',  title:'ورود مدرن به فضای کاری',     desc:'هویت شیشه‌ای تیره با نورهای بنفش و فیروزه‌ای',  label:'خلاقانه' },
-  medical:    { img:'../assets/images/medical-hero.webp',     url:'RTL/01-Medical/index.html',    tag:'۰۱ · پزشکی و سلامت',      title:'دسترسی امن کادر درمان',      desc:'فضای روشن و آرام با پالت سبز کلینیکی',       label:'پزشکی' },
+  medical:    { img:'../assets/images/demos/saas.svg', url:'RTL/01-Medical/index.html', tag:'۰۱ · هویت دیجیتال', title:'ورود امن به هویت دیجیتال', desc:'قاب شیشه‌ای هندسی با پالت سبزآبی و تجربه یکپارچه احراز هویت', label:'هویت دیجیتال' },
   corporate:  { img:'previews/corporate.png?v=20261203-2',   url:'RTL/03-Corporate/index.html',  tag:'۰۳ · شرکتی و سازمانی',    title:'ورود یکپارچه سازمان',        desc:'هویت رسمی با طیف سرمه‌ای و چیدمان منظم',     label:'شرکتی' },
   commerce:   { img:'../assets/images/ecommerce-hero.webp',   url:'RTL/04-E-Commerce/index.html', tag:'۰۴ · فروشگاهی و تجارت',   title:'تجربه خرید سریع مشتری',      desc:'رنگ‌بندی گرم مرجانی برای فروشگاه‌های آنلاین',  label:'فروشگاهی' },
   motion:     { img:'previews/motion.png?v=20261203-2',      url:'RTL/05-Motion/index.html',     tag:'۰۵ · موشن و کهکشانی',    title:'ورود به تجربه‌ای پویا',       desc:'فضای تاریک با جلوه‌های نوری و حال‌وهوای کیهانی', label:'موشن' },
@@ -1066,7 +1066,7 @@ var themes = {
 };
 
 var previewImages = {
-  '01':'previews/medical.png?v=20261203-2',
+  '01':'../assets/images/demos/saas.svg?v=20261214-1',
   '02':'previews/creative.png?v=20261203-2',
   '03':'previews/corporate.png?v=20261203-2',
   '04':'previews/ecommerce.png?v=20261203-2',
@@ -1098,7 +1098,7 @@ var previewImages = {
   '30':'previews/demo-30.png?v=20261209-1'
 };
 var demoData = [
-  {id:'01',dir:'Medical',cat:'business',title:'آرکان | پزشکی و سلامت',desc:'فضایی آرام و قابل اعتماد برای مطب‌ها، کلینیک‌ها و خدمات سلامت دیجیتال.',color:'#159b83',mode:'تم روشن · کلینیکی',search:'پزشکی سلامت کلینیک دکتر medical'}
+  {id:'01',dir:'Medical',cat:'technology',title:'آرکان | هویت دیجیتال',desc:'تجربه‌ای یکپارچه برای ورود امن، ثبت‌نام و تأیید دومرحله‌ای حساب‌های کاربری.',color:'#0e8574',mode:'روشن · سبزآبی و شیشه‌ای',search:'هویت دیجیتال احراز هویت ورود امن identity authentication'}
 ,
   {id:'02',dir:'Creative',cat:'technology',title:'آرکان | خلاقانه و هنری',desc:'ترکیب عاجی، آلویی و یاسی برای برندهای خلاق و استودیوها.',color:'#80546d',mode:'روشن · آلویی و یاسی',search:'خلاقانه هنری creative'}
 ,
