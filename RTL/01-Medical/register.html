@@ -72,9 +72,17 @@ button:hover{filter:brightness(1.14)}
 @media(min-width:1200px){.backdrop{transform:scale(1.08)}}
 @media(max-width:600px){body{padding:24px 16px}.form-content{padding:49px 27px 30px}header{margin-right:35px;margin-bottom:24px}h1{font-size:30px}header p{font-size:11px}.piece{width:76px;height:76px}.switch-copy{font-size:12px}.notice{left:30px;right:30px;bottom:35px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;animation-delay:0ms!important}}
+
+.language-switch{position:fixed;top:22px;left:24px;z-index:1000;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:0 15px;border:1px solid rgba(224,183,105,.55);border-radius:12px;background:rgba(12,10,9,.78);color:#f2d49a;text-decoration:none;font-family:inherit;font-size:12px;font-weight:700;letter-spacing:.04em;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 8px 24px rgba(0,0,0,.24);transition:background .2s ease,border-color .2s ease,transform .2s ease}
+.language-switch:hover{background:rgba(94,62,27,.88);border-color:#f2d49a;transform:translateY(-1px)}
+.language-switch svg{width:17px;height:17px;flex:none}
+@media(max-width:600px){.language-switch{top:12px;left:12px;min-height:36px;padding:0 11px;font-size:11px}}
+
 </style>
 </head>
 <body>
+<a class="language-switch" href="../../LTR/01-Medical/register.html" lang="en" hreflang="en" aria-label="Switch language to English"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><path d="M2.8 12h18.4M12 2.8c2.4 2.5 3.5 5.6 3.5 9.2s-1.1 6.7-3.5 9.2c-2.4-2.5-3.5-5.6-3.5-9.2s1.1-6.7 3.5-9.2Z"/></svg><span>ENGLISH</span></a>
+
 <svg class="backdrop" viewBox="0 0 1500 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
 <defs>
 <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#0c0805"/><stop offset=".22" stop-color="#453018"/><stop offset=".39" stop-color="#a07438"/><stop offset=".48" stop-color="#f4d28b"/><stop offset=".54" stop-color="#9d6a29"/><stop offset=".64" stop-color="#22150a"/><stop offset=".78" stop-color="#8b5b27"/><stop offset=".83" stop-color="#d7a05a"/><stop offset=".88" stop-color="#4c3014"/><stop offset="1" stop-color="#050405"/></linearGradient>
