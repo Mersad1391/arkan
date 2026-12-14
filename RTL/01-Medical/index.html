@@ -84,10 +84,11 @@ button:hover{filter:brightness(1.14)}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;animation-delay:0ms!important;scroll-behavior:auto!important}}
 
 
-/* Single-file login/register switch: original near-square frame and synchronized motion */
-.auth-shell{width:min(640px,calc(100vw - 32px));height:596px;min-height:596px;position:relative}
-.auth-shell .glass-frame{inset:0;width:100%;height:100%;min-height:0;transform:none;clip-path:inset(0 0 0 0)}
-.auth-shell .form-content{height:100%;min-height:0;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;padding:30px 47px;position:relative;transition:opacity .28s ease}
+
+/* Single-file login/register switch; preserve the original near-square frame geometry */
+.auth-shell{width:min(640px,100%);height:auto;min-height:596px;position:relative}
+.auth-shell .glass-frame{inset:0;width:100%;height:100%;min-height:596px;transform:none;clip-path:inset(0 0 0 0)}
+.auth-shell .form-content{height:auto;min-height:596px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;padding:35px 47px 38px;position:relative;transition:opacity .28s ease}
 .auth-panel[hidden]{display:none!important}
 .auth-panel{width:100%;opacity:1}
 .auth-panel .switch-copy button{background:none;border:0;color:#f2d85b;padding:0;font:inherit;font-weight:650;cursor:pointer}
@@ -99,18 +100,13 @@ button:hover{filter:brightness(1.14)}
 @keyframes arkan-piece-one-cycle{0%,100%{transform:translate(0,0)}45%,58%{transform:translate(var(--travel-x),var(--travel-y))}}
 @keyframes arkan-piece-two-cycle{0%,100%{transform:translate(0,0)}45%,58%{transform:translate(calc(-1 * var(--travel-x)),calc(-1 * var(--travel-y)))}}
 @keyframes arkan-glow-cycle{0%,35%,100%{opacity:0}48%,58%{opacity:.9}}
-.auth-shell.is-switching .form-content{pointer-events:none}
-.auth-shell.is-switching .auth-panel{pointer-events:none}
-@media(max-width:700px){
- .auth-shell{width:calc(100vw - 24px);height:640px;min-height:640px}
- .auth-shell .form-content{padding:42px 30px 34px}
+.auth-shell.is-switching .form-content,.auth-shell.is-switching .auth-panel{pointer-events:none}
+@media(max-width:600px){
+ .auth-shell{width:100%;height:auto;min-height:596px}
+ .auth-shell .glass-frame{min-height:596px}
+ .auth-shell .form-content{min-height:596px;padding:49px 27px 34px}
 }
-@media(max-width:390px){
- .auth-shell{height:660px;min-height:660px}
- .auth-shell .form-content{padding:36px 22px 30px}
- .auth-shell .socials{gap:8px}
- .auth-shell .socials button,.auth-shell .socials a{font-size:12px;padding:8px 5px;gap:6px}
-}
+@media(max-width:360px){.auth-shell .form-content{padding-left:20px;padding-right:20px}}
 @media(prefers-reduced-motion:reduce){
  .auth-shell.is-switching .glass-frame,.auth-shell.is-switching .piece-one,.auth-shell.is-switching .piece-two,.auth-shell.is-switching .merge-glow{animation:none!important}
 }
