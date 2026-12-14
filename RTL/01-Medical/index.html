@@ -161,8 +161,8 @@ document.querySelectorAll('form[data-form]').forEach(form=>form.addEventListener
  if(!form.reportValidity())return;
  const type=form.dataset.form;
  if(type==='register'||type==='reset'){
-  const a=form.querySelector('#password')?.value;
-  const b=form.querySelector('#confirm-password')?.value;
+  const a=form.querySelector('[name="password"]')?.value;
+  const b=form.querySelector('[name="confirm-password"]')?.value;
   if(a!==b){showNotice(document.documentElement.lang==='fa'?'رمزهای عبور با هم مطابقت ندارند.':'The passwords do not match.');return;}
  }
  const messages={
@@ -205,7 +205,7 @@ if(phoneForm){
  const panels=[...shell.querySelectorAll('[data-auth-panel]')];
  const first=shell.querySelector('.piece-one');
  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
- let active='login',busy=false;
+ let active=window.location.hash==='#register'?'register':'login',busy=false;
  const setTravel=()=>{
   const r=shell.getBoundingClientRect(),p=first?.getBoundingClientRect();
   if(!p)return;
@@ -213,6 +213,7 @@ if(phoneForm){
   shell.style.setProperty('--travel-y',((r.height-p.height)/2)+'px');
  };
  const show=mode=>{panels.forEach(panel=>panel.hidden=panel.dataset.authPanel!==mode);active=mode;};
+ show(active);
  setTravel();
  window.addEventListener('resize',setTravel,{passive:true});
  shell.querySelectorAll('[data-switch-auth]').forEach(button=>button.addEventListener('click',()=>{
