@@ -83,116 +83,36 @@ button:hover{filter:brightness(1.14)}
 @media(max-width:360px){.form-content{padding-left:20px;padding-right:20px}.options{align-items:flex-start;flex-wrap:wrap}.otp-fields{gap:6px}.otp-fields input{height:46px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;animation-delay:0ms!important;scroll-behavior:auto!important}}
 
-/* ARKAN glass-frame close/open transition and equal-sized auth cards */
-.auth-shell{width:min(640px,100%);height:760px;min-height:760px}
-.glass-frame{height:100%;min-height:0;transform-origin:50% 50%}
-.form-content{min-height:100%;display:flex;flex-direction:column;justify-content:center;padding:32px 47px}
-.auth-shell.transitioning .form-content{opacity:0;transform:scale(.985);pointer-events:none;transition:opacity .28s ease,transform .28s ease}
-.auth-shell.transitioning .glass-frame{animation:arkan-frame-close .82s cubic-bezier(.7,0,.25,1) forwards}
-.auth-shell.transitioning .piece-one{animation:arkan-piece-close-one .82s cubic-bezier(.7,0,.25,1) forwards}
-.auth-shell.transitioning .piece-two{animation:arkan-piece-close-two .82s cubic-bezier(.7,0,.25,1) forwards}
-.auth-shell.transitioning .merge-glow{animation:arkan-glow-close .82s ease forwards}
-.merge-glow{position:absolute;left:50%;top:50%;width:74px;height:74px;transform:translate(-50%,-50%);background:#ffdf3840;filter:blur(30px);opacity:0;pointer-events:none;z-index:2}
-html.arkan-opening .glass-frame{animation:arkan-frame-open .9s cubic-bezier(.2,.75,.2,1) both}
-html.arkan-opening .piece-one{animation:arkan-piece-open-one .9s cubic-bezier(.2,.75,.2,1) both}
-html.arkan-opening .piece-two{animation:arkan-piece-open-two .9s cubic-bezier(.2,.75,.2,1) both}
-html.arkan-opening .form-content{animation:arkan-content-open .55s ease .28s both}
-html.arkan-opening .merge-glow{animation:arkan-glow-open .9s ease both}
-@keyframes arkan-frame-close{0%{transform:scaleX(1);opacity:1}78%,100%{transform:scaleX(.035);opacity:.2}}
-@keyframes arkan-frame-open{0%{transform:scaleX(.035);opacity:.2}100%{transform:scaleX(1);opacity:1}}
-@keyframes arkan-piece-close-one{0%{transform:translate(0,0)}82%,100%{transform:translate(var(--travel-x),var(--travel-y))}}
-@keyframes arkan-piece-close-two{0%{transform:translate(0,0)}82%,100%{transform:translate(calc(-1 * var(--travel-x)),calc(-1 * var(--travel-y)))}}
-@keyframes arkan-piece-open-one{0%{transform:translate(var(--travel-x),var(--travel-y))}100%{transform:translate(0,0)}}
-@keyframes arkan-piece-open-two{0%{transform:translate(calc(-1 * var(--travel-x)),calc(-1 * var(--travel-y)))}100%{transform:translate(0,0)}}
-@keyframes arkan-content-open{0%{opacity:0;transform:scale(.985)}100%{opacity:1;transform:scale(1)}}
-@keyframes arkan-glow-close{0%{opacity:0}65%,100%{opacity:.9}}
-@keyframes arkan-glow-open{0%{opacity:.9}100%{opacity:0}}
-@media(max-width:600px){.auth-shell{width:100%;height:820px;min-height:820px}.form-content{padding:48px 27px 34px}}
-@media(max-width:360px){.auth-shell{height:850px;min-height:850px}.form-content{padding-left:20px;padding-right:20px}}
-@media(prefers-reduced-motion:reduce){
- html.arkan-opening .glass-frame,html.arkan-opening .piece-one,html.arkan-opening .piece-two,html.arkan-opening .form-content,html.arkan-opening .merge-glow{animation:none!important}
- .auth-shell.transitioning .glass-frame,.auth-shell.transitioning .piece-one,.auth-shell.transitioning .piece-two,.auth-shell.transitioning .merge-glow{animation:none!important}
- .auth-shell.transitioning .form-content{opacity:0}
-}
 
-/* Unified ARKAN authentication layout: shared frame, balanced form controls */
-.auth-shell{
- width:min(680px,calc(100vw - 32px)) !important;
- height:780px !important;
- min-height:780px !important;
- box-sizing:border-box !important;
- overflow:visible;
-}
-.auth-shell .glass-frame{inset:0;width:100%;height:100%;min-height:0;transform-origin:center center}
-.auth-shell .form-content{
- box-sizing:border-box;
- width:100%;
- height:100%;
- min-height:0;
- padding:52px 64px 48px !important;
- display:flex;
- flex-direction:column;
- justify-content:center;
- position:relative;
- transition:opacity .2s ease;
-}
-.auth-shell .form-content header{margin:0 0 22px !important}
-.auth-shell .form-content header h1{font-size:35px;line-height:1.45}
-.auth-shell .page-kicker{margin:0 0 5px}
-.auth-shell .page-title{font-size:31px;line-height:1.45;margin:0 0 7px}
-.auth-shell .page-description{font-size:14px;line-height:1.9;margin:0 0 22px}
-.auth-shell .auth-form{width:100%;margin:0}
-.auth-shell .field{width:100%;margin:0 0 16px}
-.auth-shell .field label{font-size:14px;margin-bottom:8px}
-.auth-shell .input-wrap{min-height:56px;height:56px;box-sizing:border-box}
-.auth-shell .input-wrap input{height:100%;font-size:15px;box-sizing:border-box}
-.auth-shell .submit{width:100%;min-height:56px;height:56px;margin-top:5px;font-size:15px}
-.auth-shell .options{margin:2px 0 17px}
-.auth-shell .divider{margin:22px 0 15px}
-.auth-shell .socials{width:100%;display:flex;gap:14px}
-.auth-shell .socials button,.auth-shell .socials a{min-height:50px;height:auto;font-size:14px;padding:10px 12px}
-.auth-shell .switch-copy{margin:20px 0 0;font-size:14px;text-align:center}
-.auth-shell .notice{margin-top:10px}
-.auth-shell .merge-glow{position:absolute;left:50%;top:50%;width:70px;height:70px;transform:translate(-50%,-50%);background:#ffdf3840;filter:blur(28px);opacity:0;pointer-events:none;z-index:4}
-.auth-shell.transitioning .form-content{opacity:0;pointer-events:none}
-.auth-shell.transitioning .glass-frame{animation:arkan-close-frame .72s cubic-bezier(.72,0,.25,1) forwards}
-.auth-shell.transitioning .piece-one{animation:arkan-close-one .72s cubic-bezier(.72,0,.25,1) forwards}
-.auth-shell.transitioning .piece-two{animation:arkan-close-two .72s cubic-bezier(.72,0,.25,1) forwards}
-.auth-shell.transitioning .merge-glow{animation:arkan-glow-in .72s ease forwards}
-html.arkan-opening .glass-frame{animation:arkan-open-frame .82s cubic-bezier(.2,.75,.2,1) both}
-html.arkan-opening .piece-one{animation:arkan-open-one .82s cubic-bezier(.2,.75,.2,1) both}
-html.arkan-opening .piece-two{animation:arkan-open-two .82s cubic-bezier(.2,.75,.2,1) both}
-html.arkan-opening .form-content{animation:arkan-form-in .45s ease .22s both}
-html.arkan-opening .merge-glow{animation:arkan-glow-out .65s ease both}
-@keyframes arkan-close-frame{to{transform:scaleX(.025);opacity:.12}}
-@keyframes arkan-open-frame{from{transform:scaleX(.025);opacity:.12}to{transform:scaleX(1);opacity:1}}
-@keyframes arkan-close-one{to{transform:translate(var(--travel-x),var(--travel-y))}}
-@keyframes arkan-close-two{to{transform:translate(calc(-1 * var(--travel-x)),calc(-1 * var(--travel-y)))}}
-@keyframes arkan-open-one{from{transform:translate(var(--travel-x),var(--travel-y))}to{transform:translate(0,0)}}
-@keyframes arkan-open-two{from{transform:translate(calc(-1 * var(--travel-x)),calc(-1 * var(--travel-y)))}to{transform:translate(0,0)}}
-@keyframes arkan-form-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
-@keyframes arkan-glow-in{to{opacity:.9}}
-@keyframes arkan-glow-out{from{opacity:.9}to{opacity:0}}
+/* Single-file login/register switch: original near-square frame and synchronized motion */
+.auth-shell{width:min(640px,calc(100vw - 32px));height:596px;min-height:596px;position:relative}
+.auth-shell .glass-frame{inset:0;width:100%;height:100%;min-height:0;transform:none;clip-path:inset(0 0 0 0)}
+.auth-shell .form-content{height:100%;min-height:0;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;padding:30px 47px;position:relative;transition:opacity .28s ease}
+.auth-panel[hidden]{display:none!important}
+.auth-panel{width:100%;opacity:1}
+.auth-panel .switch-copy button{background:none;border:0;color:#f2d85b;padding:0;font:inherit;font-weight:650;cursor:pointer}
+.auth-shell.is-switching .glass-frame{animation:arkan-frame-cycle 1.7s cubic-bezier(.68,0,.32,1) both}
+.auth-shell.is-switching .piece-one{animation:arkan-piece-one-cycle 1.7s cubic-bezier(.68,0,.32,1) both}
+.auth-shell.is-switching .piece-two{animation:arkan-piece-two-cycle 1.7s cubic-bezier(.68,0,.32,1) both}
+.auth-shell.is-switching .merge-glow{animation:arkan-glow-cycle 1.7s ease both}
+@keyframes arkan-frame-cycle{0%,100%{clip-path:inset(0 0 0 0)}45%,58%{clip-path:inset(0 50% 0 50%)}}
+@keyframes arkan-piece-one-cycle{0%,100%{transform:translate(0,0)}45%,58%{transform:translate(var(--travel-x),var(--travel-y))}}
+@keyframes arkan-piece-two-cycle{0%,100%{transform:translate(0,0)}45%,58%{transform:translate(calc(-1 * var(--travel-x)),calc(-1 * var(--travel-y)))}}
+@keyframes arkan-glow-cycle{0%,35%,100%{opacity:0}48%,58%{opacity:.9}}
+.auth-shell.is-switching .form-content{pointer-events:none}
+.auth-shell.is-switching .auth-panel{pointer-events:none}
 @media(max-width:700px){
- .auth-shell{width:calc(100vw - 24px) !important;height:820px !important;min-height:820px !important}
- .auth-shell .form-content{padding:48px 34px 40px !important}
- .auth-shell .form-content header h1{font-size:30px}
- .auth-shell .page-title{font-size:27px}
- .auth-shell .page-description{font-size:13px;margin-bottom:18px}
- .auth-shell .field{margin-bottom:14px}
- .auth-shell .input-wrap{height:54px;min-height:54px}
- .auth-shell .submit{height:54px;min-height:54px}
+ .auth-shell{width:calc(100vw - 24px);height:640px;min-height:640px}
+ .auth-shell .form-content{padding:42px 30px 34px}
 }
 @media(max-width:390px){
- .auth-shell{height:850px !important;min-height:850px !important}
- .auth-shell .form-content{padding:42px 25px 34px !important}
+ .auth-shell{height:660px;min-height:660px}
+ .auth-shell .form-content{padding:36px 22px 30px}
  .auth-shell .socials{gap:8px}
  .auth-shell .socials button,.auth-shell .socials a{font-size:12px;padding:8px 5px;gap:6px}
 }
 @media(prefers-reduced-motion:reduce){
- .auth-shell.transitioning .glass-frame,.auth-shell.transitioning .piece-one,.auth-shell.transitioning .piece-two,.auth-shell.transitioning .merge-glow,
- html.arkan-opening .glass-frame,html.arkan-opening .piece-one,html.arkan-opening .piece-two,html.arkan-opening .form-content,html.arkan-opening .merge-glow{animation:none!important}
- .auth-shell.transitioning .form-content{opacity:0}
+ .auth-shell.is-switching .glass-frame,.auth-shell.is-switching .piece-one,.auth-shell.is-switching .piece-two,.auth-shell.is-switching .merge-glow{animation:none!important}
 }
 
 </style>
@@ -215,9 +135,11 @@ html.arkan-opening .merge-glow{animation:arkan-glow-out .65s ease both}
 <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d9d7e5" stop-opacity=".15"/><stop offset=".48" stop-color="#514954" stop-opacity=".13"/><stop offset="1" stop-color="#2b202b" stop-opacity=".22"/></linearGradient></defs>
 <path d="M151 2H614Q638 2 638 27V463Q638 474 630 482L528 585Q520 594 506 594H27Q2 594 2 569V134Q2 123 10 115L115 10Q123 2 151 2Z" fill="url(#glass)" stroke="url(#edge)" stroke-width="1.7"/></svg><div class="piece piece-one" aria-hidden="true"><svg viewBox="0 0 100 100"><path d="M26 3H88Q103 3 91 17L17 91Q3 104 3 86V27Q3 3 26 3Z"/></svg></div><div class="piece piece-two" aria-hidden="true"><svg viewBox="0 0 100 100"><path d="M74 97H12Q-3 97 9 83L83 9Q97-4 97 14V73Q97 97 74 97Z"/></svg></div><div class="merge-glow" aria-hidden="true"></div>
 <section class="form-content">
-<header><h1>ARKAN <span>Digital Identity</span></h1><p>Unified digital identity and cloud security</p></header>
+<header><h1>ARKAN <span>Digital Identity</span></h1><p>Unified digital identity and cloud security</p></header><div class="auth-panel" data-auth-panel="login">
 <span class="page-kicker">SECURE SIGN IN</span><h1 class="page-title">Welcome to ARKAN</h1><p class="page-description">Enter your account details to access your digital identity.</p><form class="auth-form" data-form="login"><div class="field"><label for="email">Email address</label><div class="input-wrap"><svg class="field-icon" aria-hidden="true"><use href="#mail"/></svg><input id="email" name="email" type="email" placeholder="name@domain.com" dir="ltr" autocomplete="email"  required ></div></div><div class="field"><label for="password">Password</label><div class="input-wrap"><svg class="field-icon" aria-hidden="true"><use href="#lock"/></svg><input id="password" name="password" type="password" placeholder="Enter your password"  autocomplete="current-password" minlength="8" required ><button class="eye" type="button" data-eye="password" aria-label="Password"><svg><use href="#eye"/></svg></button></div></div><div class="options"><label class="remember"><input type="checkbox" checked><span>Remember me</span></label><a class="text-button" href="forgot-password.html">Forgot password?</a></div><button class="submit" type="submit"><span>Sign in</span><svg><use href="#arrow"/></svg></button></form><div class="divider"><span>OR CONTINUE WITH</span></div><div class="socials"><button type="button" data-provider="google"><svg class="google" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M21.6 12.2c0-.7-.1-1.4-.2-2.1H12v4h5.4a4.6 4.6 0 0 1-2 3v2.6h3.3c1.9-1.8 2.9-4.3 2.9-7.5Z"/><path fill="#34A853" d="M12 22c2.7 0 5-.9 6.7-2.4l-3.3-2.6c-.9.6-2 .9-3.4.9-2.6 0-4.9-1.8-5.7-4.2H2.9v2.7A10 10 0 0 0 12 22Z"/><path fill="#FBBC05" d="M6.3 13.7a6 6 0 0 1 0-3.4V7.6H2.9a10 10 0 0 0 0 8.8l3.4-2.7Z"/><path fill="#EA4335" d="M12 6.1c1.5 0 2.8.5 3.8 1.5l2.9-2.9A9.6 9.6 0 0 0 12 2a10 10 0 0 0-9.1 5.6l3.4 2.7A6 6 0 0 1 12 6.1Z"/></svg><span>Google</span></button><a href="verify-otp.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2"/><path d="M10 18h4M9 7h6"/></svg><span>Sign in with one-time code</span></a></div><p class="switch-copy">New to ARKAN?<a href="register.html">Create an account</a></p>
-<div class="notice" role="status" aria-live="polite"></div>
+</div><div class="auth-panel" data-auth-panel="register" hidden>
+<span class="page-kicker">CREATE AN ACCOUNT</span><h1 class="page-title">Create your ARKAN account</h1><p class="page-description">Enter your basic details to create your digital identity.</p><form class="auth-form" data-form="register"><div class="field"><label for="register-fullname">Full name</label><div class="input-wrap"><svg class="field-icon" aria-hidden="true"><use href="#user"/></svg><input id="register-fullname" name="fullname" type="text" placeholder="Your full name"  autocomplete="name"  required ></div></div><div class="field"><label for="register-email">Email address</label><div class="input-wrap"><svg class="field-icon" aria-hidden="true"><use href="#mail"/></svg><input id="register-email" name="email" type="email" placeholder="name@domain.com" dir="ltr" autocomplete="email"  required ></div></div><div class="field"><label for="register-password">Password</label><div class="input-wrap"><svg class="field-icon" aria-hidden="true"><use href="#lock"/></svg><input id="register-password" name="password" type="password" placeholder="At least 8 characters"  autocomplete="new-password" minlength="8" required ><button class="eye" type="button" data-eye="register-password" aria-label="Password"><svg><use href="#eye"/></svg></button></div></div><div class="field"><label for="register-confirm-password">Confirm password</label><div class="input-wrap"><svg class="field-icon" aria-hidden="true"><use href="#lock"/></svg><input id="register-confirm-password" name="confirm-password" type="password" placeholder="Enter your password again"  autocomplete="new-password" minlength="8" required ><button class="eye" type="button" data-eye="register-confirm-password" aria-label="Confirm password"><svg><use href="#eye"/></svg></button></div></div><button class="submit" type="submit"><span>Create account</span><svg><use href="#arrow"/></svg></button></form><div class="divider"><span>OR SIGN UP WITH</span></div><div class="socials"><button type="button" data-provider="google"><svg class="google" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M21.6 12.2c0-.7-.1-1.4-.2-2.1H12v4h5.4a4.6 4.6 0 0 1-2 3v2.6h3.3c1.9-1.8 2.9-4.3 2.9-7.5Z"/><path fill="#34A853" d="M12 22c2.7 0 5-.9 6.7-2.4l-3.3-2.6c-.9.6-2 .9-3.4.9-2.6 0-4.9-1.8-5.7-4.2H2.9v2.7A10 10 0 0 0 12 22Z"/><path fill="#FBBC05" d="M6.3 13.7a6 6 0 0 1 0-3.4V7.6H2.9a10 10 0 0 0 0 8.8l3.4-2.7Z"/><path fill="#EA4335" d="M12 6.1c1.5 0 2.8.5 3.8 1.5l2.9-2.9A9.6 9.6 0 0 0 12 2a10 10 0 0 0-9.1 5.6l3.4 2.7A6 6 0 0 1 12 6.1Z"/></svg><span>Google</span></button><a href="verify-otp.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2"/><path d="M10 18h4M9 7h6"/></svg><span>Continue with one-time code</span></a></div><p class="switch-copy">Already registered?<button type="button" data-switch-auth="login">Sign in</button></p>
+</div><div class="notice" role="status" aria-live="polite"></div>
 </section>
 </main>
 <svg class="sprite" xmlns="http://www.w3.org/2000/svg"><symbol id="mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></symbol><symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol><symbol id="eye" viewBox="0 0 24 24"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="arrow" viewBox="0 0 24 24"><path d="M19 12H5m6-6-6 6 6 6"/></symbol><symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></symbol><symbol id="phone" viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2"/><path d="M10 18h4"/></symbol></svg>
@@ -274,45 +196,37 @@ if(phoneForm){
 }
 
 
-/* Stable close/open transition. Preserve form, OTP, Google and password handlers above. */
+
+/* Single-file mode switch with synchronized 1.7s frame animation. */
 (()=>{
  const shell=document.querySelector('.auth-shell');
- if(!shell)return;
+ const content=shell?.querySelector('.form-content');
+ if(!shell||!content)return;
+ const panels=[...shell.querySelectorAll('[data-auth-panel]')];
  const first=shell.querySelector('.piece-one');
  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ let active='login',busy=false;
  const setTravel=()=>{
-  const rect=shell.getBoundingClientRect(),piece=first?.getBoundingClientRect();
-  if(!piece)return;
-  shell.style.setProperty('--travel-x',((rect.width-piece.width)/2)+'px');
-  shell.style.setProperty('--travel-y',((rect.height-piece.height)/2)+'px');
+  const r=shell.getBoundingClientRect(),p=first?.getBoundingClientRect();
+  if(!p)return;
+  shell.style.setProperty('--travel-x',((r.width-p.width)/2)+'px');
+  shell.style.setProperty('--travel-y',((r.height-p.height)/2)+'px');
  };
+ const show=mode=>{panels.forEach(panel=>panel.hidden=panel.dataset.authPanel!==mode);active=mode;};
  setTravel();
- const params=new URLSearchParams(window.location.search);
- if(params.get('arkan-open')==='1'){
-  params.delete('arkan-open');
-  const clean=window.location.pathname+(params.toString()?'?'+params.toString():'')+window.location.hash;
-  window.history.replaceState({},'',clean);
-  if(!reduced){
-   document.documentElement.classList.add('arkan-opening');
-   requestAnimationFrame(()=>requestAnimationFrame(()=>window.setTimeout(()=>document.documentElement.classList.remove('arkan-opening'),950)));
-  }
- }
  window.addEventListener('resize',setTravel,{passive:true});
- document.querySelectorAll('.switch-copy a').forEach(link=>{
-  link.addEventListener('click',event=>{
-   if(event.defaultPrevented||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||link.target==='_blank')return;
-   const href=link.getAttribute('href');
-   if(!href||href.startsWith('#'))return;
-   event.preventDefault();
-   if(shell.dataset.navigating==='true')return;
-   shell.dataset.navigating='true';
-   setTravel();
-   if(!reduced)shell.classList.add('transitioning');
-   const target=new URL(href,window.location.href);
-   target.searchParams.set('arkan-open','1');
-   window.setTimeout(()=>window.location.href=target.href,reduced?0:760);
-  });
- });
+ shell.querySelectorAll('[data-switch-auth]').forEach(button=>button.addEventListener('click',()=>{
+  const next=button.dataset.switchAuth;
+  if(busy||next===active)return;
+  busy=true;
+  setTravel();
+  if(reduced){show(next);busy=false;return;}
+  shell.classList.add('is-switching');
+  content.style.opacity='0';
+  window.setTimeout(()=>{show(next);},940);
+  window.setTimeout(()=>{content.style.opacity='1';},1110);
+  window.setTimeout(()=>{shell.classList.remove('is-switching');busy=false;},1700);
+ }));
 })();
 </script>
 </body></html>
