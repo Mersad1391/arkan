@@ -82,6 +82,17 @@ button:hover{filter:brightness(1.14)}
 }
 @media(max-width:360px){.form-content{padding-left:20px;padding-right:20px}.options{align-items:flex-start;flex-wrap:wrap}.otp-fields{gap:6px}.otp-fields input{height:46px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;animation-delay:0ms!important;scroll-behavior:auto!important}}
+
+/* Animated glass-corner page transition */
+.auth-shell.transitioning .form-content{opacity:0;transform:translateY(8px);pointer-events:none}
+.auth-shell.transitioning .piece-one{animation:arkan-piece-one 1.7s cubic-bezier(.65,0,.25,1) both}
+.auth-shell.transitioning .piece-two{animation:arkan-piece-two 1.7s cubic-bezier(.65,0,.25,1) both}
+.auth-shell.transitioning .merge-glow{animation:arkan-merge-glow 1.7s ease both}
+.merge-glow{position:absolute;left:50%;top:50%;width:70px;height:70px;transform:translate(-50%,-50%);background:#ffdf3838;filter:blur(32px);opacity:0;pointer-events:none;z-index:2}
+@keyframes arkan-piece-one{0%,10%{transform:translate(0,0)}43%,65%{transform:translate(var(--travel-x),var(--travel-y))}100%{transform:translate(0,0)}}
+@keyframes arkan-piece-two{0%,10%{transform:translate(0,0)}43%,65%{transform:translate(calc(-1 * var(--travel-x)),calc(-1 * var(--travel-y)))}100%{transform:translate(0,0)}}
+@keyframes arkan-merge-glow{35%{opacity:0}52%{opacity:1;transform:translate(-50%,-50%) scale(1.5)}70%{opacity:.5}100%{opacity:0}}
+
 </style>
 </head>
 <body>
@@ -100,7 +111,7 @@ button:hover{filter:brightness(1.14)}
 <svg class="glass-frame" viewBox="0 0 640 596" preserveAspectRatio="none" aria-hidden="true"><defs>
 <linearGradient id="edge" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#dbdadd" stop-opacity=".7"/><stop offset=".3" stop-color="#a29d94" stop-opacity=".23"/><stop offset=".7" stop-color="#b6a889" stop-opacity=".3"/><stop offset="1" stop-color="#e0cf9e" stop-opacity=".7"/></linearGradient>
 <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d9d7e5" stop-opacity=".15"/><stop offset=".48" stop-color="#514954" stop-opacity=".13"/><stop offset="1" stop-color="#2b202b" stop-opacity=".22"/></linearGradient></defs>
-<path d="M151 2H614Q638 2 638 27V463Q638 474 630 482L528 585Q520 594 506 594H27Q2 594 2 569V134Q2 123 10 115L115 10Q123 2 151 2Z" fill="url(#glass)" stroke="url(#edge)" stroke-width="1.7"/></svg><div class="piece piece-one" aria-hidden="true"><svg viewBox="0 0 100 100"><path d="M26 3H88Q103 3 91 17L17 91Q3 104 3 86V27Q3 3 26 3Z"/></svg></div><div class="piece piece-two" aria-hidden="true"><svg viewBox="0 0 100 100"><path d="M74 97H12Q-3 97 9 83L83 9Q97-4 97 14V73Q97 97 74 97Z"/></svg></div>
+<path d="M151 2H614Q638 2 638 27V463Q638 474 630 482L528 585Q520 594 506 594H27Q2 594 2 569V134Q2 123 10 115L115 10Q123 2 151 2Z" fill="url(#glass)" stroke="url(#edge)" stroke-width="1.7"/></svg><div class="piece piece-one" aria-hidden="true"><svg viewBox="0 0 100 100"><path d="M26 3H88Q103 3 91 17L17 91Q3 104 3 86V27Q3 3 26 3Z"/></svg></div><div class="piece piece-two" aria-hidden="true"><svg viewBox="0 0 100 100"><path d="M74 97H12Q-3 97 9 83L83 9Q97-4 97 14V73Q97 97 74 97Z"/></svg></div><div class="merge-glow" aria-hidden="true"></div>
 <section class="form-content">
 <header><h1>آرکان <span>هویت دیجیتال</span></h1><p>سامانه یکپارچه مدیریت هویت و امنیت ابری</p></header>
 <span class="page-kicker">ایجاد حساب جدید</span><h1 class="page-title">حساب آرکان خود را بسازید</h1><p class="page-description">اطلاعات پایه را وارد کنید تا هویت دیجیتال شما ایجاد شود.</p><form class="auth-form" data-form="register"><div class="field"><label for="fullname">نام و نام خانوادگی</label><div class="input-wrap"><svg class="field-icon" aria-hidden="true"><use href="#user"/></svg><input id="fullname" name="fullname" type="text" placeholder="نام کامل شما"  autocomplete="name"  required ></div></div><div class="field"><label for="email">آدرس ایمیل</label><div class="input-wrap"><svg class="field-icon" aria-hidden="true"><use href="#mail"/></svg><input id="email" name="email" type="email" placeholder="name@domain.com" dir="ltr" autocomplete="email"  required ></div></div><div class="field"><label for="password">رمز عبور</label><div class="input-wrap"><svg class="field-icon" aria-hidden="true"><use href="#lock"/></svg><input id="password" name="password" type="password" placeholder="حداقل ۸ کاراکتر"  autocomplete="new-password" minlength="8" required ><button class="eye" type="button" data-eye="password" aria-label="رمز عبور"><svg><use href="#eye"/></svg></button></div></div><div class="field"><label for="confirm-password">تکرار رمز عبور</label><div class="input-wrap"><svg class="field-icon" aria-hidden="true"><use href="#lock"/></svg><input id="confirm-password" name="confirm-password" type="password" placeholder="رمز عبور را دوباره وارد کنید"  autocomplete="new-password" minlength="8" required ><button class="eye" type="button" data-eye="confirm-password" aria-label="تکرار رمز عبور"><svg><use href="#eye"/></svg></button></div></div><button class="submit" type="submit"><span>ایجاد حساب کاربری</span><svg><use href="#arrow"/></svg></button></form><div class="divider"><span>یا ثبت‌نام کنید با</span></div><div class="socials"><button type="button" data-provider="google"><svg class="google" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M21.6 12.2c0-.7-.1-1.4-.2-2.1H12v4h5.4a4.6 4.6 0 0 1-2 3v2.6h3.3c1.9-1.8 2.9-4.3 2.9-7.5Z"/><path fill="#34A853" d="M12 22c2.7 0 5-.9 6.7-2.4l-3.3-2.6c-.9.6-2 .9-3.4.9-2.6 0-4.9-1.8-5.7-4.2H2.9v2.7A10 10 0 0 0 12 22Z"/><path fill="#FBBC05" d="M6.3 13.7a6 6 0 0 1 0-3.4V7.6H2.9a10 10 0 0 0 0 8.8l3.4-2.7Z"/><path fill="#EA4335" d="M12 6.1c1.5 0 2.8.5 3.8 1.5l2.9-2.9A9.6 9.6 0 0 0 12 2a10 10 0 0 0-9.1 5.6l3.4 2.7A6 6 0 0 1 12 6.1Z"/></svg><span>گوگل</span></button><a href="verify-otp.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2"/><path d="M10 18h4M9 7h6"/></svg><span>ادامه با کد یک‌بارمصرف</span></a></div><p class="switch-copy">قبلاً ثبت‌نام کرده‌اید؟<a href="index.html">ورود به حساب</a></p>
@@ -159,5 +170,28 @@ if(phoneForm){
   input.addEventListener('keydown',event=>{if(event.key==='Backspace'&&!input.value&&all[index-1])all[index-1].focus();});
  });
 }
+
+/* Run the original corner convergence before opening login/register. */
+document.querySelectorAll('.switch-copy a').forEach(link=>{
+ link.addEventListener('click',event=>{
+  if(event.defaultPrevented||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||link.target==='_blank')return;
+  const target=link.getAttribute('href');
+  if(!target||target.startsWith('#'))return;
+  event.preventDefault();
+  const shell=document.querySelector('.auth-shell');
+  if(!shell||shell.dataset.navigating==='true')return;
+  shell.dataset.navigating='true';
+  const first=shell.querySelector('.piece-one'),second=shell.querySelector('.piece-two');
+  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!reduced&&first&&second){
+   const rect=shell.getBoundingClientRect(),a=first.getBoundingClientRect();
+   shell.style.setProperty('--travel-x',((rect.width-a.width)/2)+'px');
+   shell.style.setProperty('--travel-y',((rect.height-a.height)/2)+'px');
+   shell.classList.add('transitioning');
+  }
+  window.setTimeout(()=>{window.location.href=target;},reduced?0:940);
+ });
+});
+
 </script>
 </body></html>
