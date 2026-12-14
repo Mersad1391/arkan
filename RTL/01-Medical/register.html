@@ -78,6 +78,12 @@ button:hover{filter:brightness(1.14)}
 .language-switch svg{width:17px;height:17px;flex:none}
 @media(max-width:600px){.language-switch{top:12px;left:12px;min-height:36px;padding:0 11px;font-size:11px}}
 
+
+/* Provider feedback must never cover or block the sign-in link. */
+.notice{position:fixed;left:50%;right:auto;bottom:20px;z-index:2000;width:min(420px,calc(100vw - 32px));box-sizing:border-box;padding:10px 16px;border:1px solid rgba(224,183,105,.32);border-radius:12px;background:rgba(12,10,9,.94);box-shadow:0 10px 30px rgba(0,0,0,.32);transform:translateX(-50%);pointer-events:none}
+.notice:empty{display:none}
+@media(max-width:600px){.notice{bottom:12px;width:calc(100vw - 32px);left:50%;right:auto}}
+
 </style>
 </head>
 <body>
@@ -168,9 +174,13 @@ document.querySelector('#auth-form').addEventListener('submit',function(e){
   e.preventDefault();
   document.querySelector('.notice').textContent='فرم ثبت‌نام آماده است؛ برای ایجاد حساب واقعی، اتصال به سرور لازم است.';
 });
+var notice=document.querySelector('.notice');
+var noticeTimer;
 document.querySelectorAll('[data-provider]').forEach(function(btn){
   btn.addEventListener('click',function(){
-    document.querySelector('.notice').textContent='ثبت‌نام با '+(btn.dataset.provider==='Google'?'گوگل':'اپل')+' پس از اتصال سرویس احراز هویت فعال می‌شود.';
+    notice.textContent='ثبت‌نام با '+(btn.dataset.provider==='Google'?'گوگل':'اپل')+' پس از اتصال سرویس احراز هویت فعال می‌شود.';
+    window.clearTimeout(noticeTimer);
+    noticeTimer=window.setTimeout(function(){notice.textContent='';},3500);
   });
 });
 playEnter();
