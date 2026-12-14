@@ -19,10 +19,20 @@
   document.querySelectorAll("form[data-demo-form]").forEach((form) => {
     form.addEventListener("submit", (event) => {
       event.preventDefault();
+      const password = form.querySelector("#password");
+      const confirmPassword = form.querySelector("#confirm-password");
+      if (password && confirmPassword) {
+        confirmPassword.setCustomValidity(password.value === confirmPassword.value ? "" :
+          (document.documentElement.lang === "fa" ? "رمزهای عبور یکسان نیستند." : "Passwords do not match."));
+      }
       if (!form.reportValidity()) return;
       const message = form.dataset.success;
       if (message) showNotice(message);
     });
+  });
+
+  document.querySelectorAll("#confirm-password").forEach((input) => {
+    input.addEventListener("input", () => input.setCustomValidity(""));
   });
 
   document.querySelectorAll("[data-provider]").forEach((button) => {

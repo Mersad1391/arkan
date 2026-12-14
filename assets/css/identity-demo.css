@@ -1,9 +1,10 @@
 
-@font-face{font-family:Vazirmatn;src:url("../fonts/Vazirmatn.woff2") format("woff2");font-style:normal;font-weight:100 900;font-display:swap}
-:root{color-scheme:light;--bg:#f4f9f7;--surface:#fff;--surface-soft:#f7fbf9;--ink:#102a28;--ink-soft:#35524f;--muted:#6b8480;--line:#d9e8e1;--line-strong:#c3d9d1;--primary:#0e8574;--primary-strong:#0b6d5f;--primary-soft:#d6efe8;--accent:#2bb8a0;--accent-soft:#e3f7f2;--shadow:0 28px 80px rgba(16,74,64,.13);font-family:Vazirmatn,Tahoma,Arial,sans-serif}
+@import url("https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css");
+@font-face{font-family:VazirmatnLocal;src:url("../fonts/Vazirmatn.woff2") format("woff2");font-style:normal;font-weight:100 900;font-display:swap}
+:root{color-scheme:light;--bg:#f4f9f7;--surface:#fff;--surface-soft:#f7fbf9;--ink:#102a28;--ink-soft:#35524f;--muted:#6b8480;--line:#d9e8e1;--line-strong:#c3d9d1;--primary:#0e8574;--primary-strong:#0b6d5f;--primary-soft:#d6efe8;--accent:#2bb8a0;--accent-soft:#e3f7f2;--shadow:0 28px 80px rgba(16,74,64,.13);font-family:VazirmatnLocal,Vazirmatn,Tahoma,Arial,sans-serif}
 *{box-sizing:border-box}
 html{min-height:100%;background:var(--bg)}
-body{margin:0;min-height:100vh;min-height:100svh;padding:clamp(16px,3vw,42px);display:grid;place-items:center;overflow-x:hidden;color:var(--ink);font-family:Vazirmatn,Tahoma,Arial,sans-serif;background:radial-gradient(ellipse at 12% 12%,rgba(43,184,160,.13),transparent 30%),radial-gradient(ellipse at 90% 86%,rgba(14,133,116,.11),transparent 32%),linear-gradient(135deg,#f8fcfa,#edf6f2)}
+body{margin:0;min-height:100vh;min-height:100svh;padding:clamp(16px,3vw,42px);display:grid;place-items:center;overflow-x:hidden;color:var(--ink);font-family:VazirmatnLocal,Vazirmatn,Tahoma,Arial,sans-serif;background:radial-gradient(ellipse at 12% 12%,rgba(43,184,160,.13),transparent 30%),radial-gradient(ellipse at 90% 86%,rgba(14,133,116,.11),transparent 32%),linear-gradient(135deg,#f8fcfa,#edf6f2)}
 button,input{font:inherit}
 button,a{-webkit-tap-highlight-color:transparent}
 a{color:inherit}
@@ -39,8 +40,8 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid rgba(
 .language-link svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8}
 .form-heading{margin:0 0 25px}
 .form-heading .step-label{display:block;margin-bottom:7px;color:var(--primary);font-size:11px;font-weight:800;letter-spacing:.4px}
-.form-heading h2{margin:0 0 7px;font-size:27px;line-height:1.5;font-weight:850;letter-spacing:-.6px}
-.form-heading p{margin:0;color:var(--muted);font-size:13px;line-height:1.9}
+.form-heading h2,.form-heading h3{margin:0 0 7px;font-size:27px;line-height:1.5;font-weight:850;letter-spacing:-.6px}
+.form-heading h3{font-size:19px;line-height:1.5;font-weight:800}.form-heading p{margin:0;color:var(--muted);font-size:13px;line-height:1.9}
 .auth-form{display:grid;gap:15px}
 .field{display:grid;gap:7px;min-width:0}
 .field label{font-size:12px;font-weight:700;color:var(--ink-soft)}
