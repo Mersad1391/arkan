@@ -249,8 +249,8 @@ header p,.field label,.switch-copy,.notice{overflow-wrap:anywhere}
     position: absolute;
     inset: 0 !important;
     z-index: -1;
-    clip-path: none;
-    border-radius: 4px 24px 4px 24px;
+    clip-path: polygon(var(--arkan-piece-size) 0, 100% 0, 100% calc(100% - var(--arkan-piece-size)), calc(100% - var(--arkan-piece-size)) 100%, 0 100%, 0 var(--arkan-piece-size));
+    border-radius: 0;
     background: linear-gradient(
       145deg,
       rgba(235, 222, 194, .10),
@@ -628,7 +628,7 @@ header p,.field label,.switch-copy,.notice{overflow-wrap:anywhere}
 <path d="M-300 300 Q90 580 580 1160" fill="none" stroke="#b3b5c0" stroke-opacity=".38" stroke-width="2"/>
 </svg>
 <main class="auth-shell" aria-label="ورود">
-<svg class="glass-frame" viewBox="0 0 780 720" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="edge" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#dbdadd" stop-opacity=".7"/><stop offset=".3" stop-color="#a29d94" stop-opacity=".23"/><stop offset=".7" stop-color="#b6a889" stop-opacity=".3"/><stop offset="1" stop-color="#e0cf9e" stop-opacity=".7"/></linearGradient><linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d9d7e5" stop-opacity=".15"/><stop offset=".48" stop-color="#514954" stop-opacity=".13"/><stop offset="1" stop-color="#2b202b" stop-opacity=".22"/></linearGradient></defs><path d="M184 2H748Q780 2 780 33V560L640 714Q642 718 646 718H33Q2 718 2 687V162L138 6Q140 2 144 2H184Z" fill="url(#glass)" stroke="url(#edge)" stroke-width="2"/></svg>
+<svg class="glass-frame" viewBox="0 0 780 720" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="edge" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#dbdadd" stop-opacity=".7"/><stop offset=".3" stop-color="#a29d94" stop-opacity=".23"/><stop offset=".7" stop-color="#b6a889" stop-opacity=".3"/><stop offset="1" stop-color="#e0cf9e" stop-opacity=".7"/></linearGradient><linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d9d7e5" stop-opacity=".15"/><stop offset=".48" stop-color="#514954" stop-opacity=".13"/><stop offset="1" stop-color="#2b202b" stop-opacity=".22"/></linearGradient></defs><path d="M184 2H748Q780 2 780 34V560L640 718H32Q2 718 2 688V162L138 2H184Z" fill="url(#glass)" stroke="url(#edge)" stroke-width="2"/></svg>
 <div class="piece piece-one" aria-hidden="true"><svg viewBox="0 0 100 100"><path d="M26 3H88Q103 3 91 17L17 91Q3 104 3 86V27Q3 3 26 3Z"/></svg></div>
 <div class="piece piece-two" aria-hidden="true"><svg viewBox="0 0 100 100"><path d="M74 97H12Q-3 97 9 83L83 9Q97-4 97 14V73Q97 97 74 97Z"/></svg></div>
 <div class="merge-glow" aria-hidden="true"></div>
