@@ -1019,23 +1019,18 @@ function computeTravel(){
   var first=document.querySelector('.piece-one');
   var second=document.querySelector('.piece-two');
   /*
-   * Do not send both ornaments to the exact same center point.
-   * Keep the first in the upper-left quadrant and the second in
-   * the lower-right quadrant so their inner edges meet cleanly.
+   * Align both SVG pieces to the same center so their diagonal
+   * edges meet edge-to-edge without crossing or overlapping.
    */
   if(first){
     var a=first.getBoundingClientRect();
-    var firstTargetX=centerX-a.width/2;
-    var firstTargetY=centerY-a.height/2;
-    shell.style.setProperty('--piece-one-x',(firstTargetX-(a.left+a.width/2))+'px');
-    shell.style.setProperty('--piece-one-y',(firstTargetY-(a.top+a.height/2))+'px');
+    shell.style.setProperty('--piece-one-x',(centerX-(a.left+a.width/2))+'px');
+    shell.style.setProperty('--piece-one-y',(centerY-(a.top+a.height/2))+'px');
   }
   if(second){
     var b=second.getBoundingClientRect();
-    var secondTargetX=centerX+b.width/2;
-    var secondTargetY=centerY+b.height/2;
-    shell.style.setProperty('--piece-two-x',(secondTargetX-(b.left+b.width/2))+'px');
-    shell.style.setProperty('--piece-two-y',(secondTargetY-(b.top+b.height/2))+'px');
+    shell.style.setProperty('--piece-two-x',(centerX-(b.left+b.width/2))+'px');
+    shell.style.setProperty('--piece-two-y',(centerY-(b.top+b.height/2))+'px');
   }
 }
 function playEnter(){
