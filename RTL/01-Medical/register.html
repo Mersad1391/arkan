@@ -746,66 +746,224 @@ header p,.field label,.switch-copy,.notice{overflow-wrap:anywhere}
 
 
 
-/* Mobile-only correction: match the desktop SVG frame geometry.
-   Desktop and tablet rules above remain unchanged. */
+/* ARKAN Demo 01 — final mobile layout only */
 @media (max-width: 600px) {
   :root {
-    --arkan-piece-size: clamp(56px, calc((100vw - 24px) * .175), 68px);
+    --arkan-piece-size: clamp(52px, 16vw, 64px);
     --arkan-piece-gap: 12px;
   }
 
-  .auth-shell {
-    overflow: visible;
+  html, body {
+    width: 100%;
+    min-width: 320px;
+    overflow-x: hidden;
   }
 
-  /* Reuse the exact rounded/beveled frame path used on desktop. */
-  .glass-frame {
-    display: block !important;
-    position: absolute;
-    inset: 0;
+  body {
+    box-sizing: border-box;
+    min-height: 100vh;
+    min-height: 100svh;
+    padding: max(10px, env(safe-area-inset-top)) 12px max(22px, env(safe-area-inset-bottom));
+    align-items: stretch;
+    justify-content: flex-start;
+  }
+
+  .language-switch {
+    position: relative !important;
+    inset: auto !important;
+    align-self: flex-start;
+    flex: 0 0 auto;
+    width: max-content;
+    max-width: 100%;
+    min-height: 38px;
+    margin: 0 0 12px !important;
+  }
+  html[dir="ltr"] .language-switch { align-self: flex-end; }
+
+  .auth-shell {
+    position: relative;
+    display: block;
     width: 100%;
-    height: 100%;
+    max-width: 480px;
+    height: auto !important;
+    min-height: 0 !important;
+    min-width: 0;
+    margin: 0 auto;
+    overflow: visible;
+    box-sizing: border-box;
+    isolation: isolate;
+  }
+
+  /* A compact rounded mobile frame; the desktop SVG remains untouched. */
+  .glass-frame { display: none !important; }
+  .auth-shell:before {
+    content: "";
+    position: absolute;
+    inset: 1px !important;
     z-index: 0;
+    display: block;
+    clip-path: none !important;
+    border: 1px solid rgba(226, 215, 190, .42);
+    border-radius: 18px;
+    background: linear-gradient(145deg,
+      rgba(235, 222, 194, .10),
+      rgba(65, 53, 43, .055) 48%,
+      rgba(225, 207, 166, .09));
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,.035);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
     pointer-events: none;
   }
 
-  /* The polygon approximation is replaced by the original SVG frame. */
-  .auth-shell:before {
-    display: none !important;
-  }
-
   .piece {
+    position: absolute;
+    z-index: 3;
     width: var(--arkan-piece-size) !important;
     height: var(--arkan-piece-size) !important;
+    filter: drop-shadow(0 2px 5px rgba(0,0,0,.32));
+    pointer-events: none;
   }
+  .piece-one { top: 0; left: 0; right: auto; bottom: auto; }
+  .piece-two { right: 0; bottom: 0; left: auto; top: auto; }
+  .piece svg { display: block; width: 100%; height: 100%; overflow: visible; }
+  .piece path { stroke-linejoin: round; stroke-linecap: round; }
 
-  .piece-one {
-    top: 0;
-    left: 0;
-    right: auto;
-    bottom: auto;
-  }
-
-  .piece-two {
-    right: 0;
-    bottom: 0;
-    left: auto;
-    top: auto;
-  }
-
-  /* Keep the content clear of both corner ornaments. */
   .form-content {
     position: relative;
     z-index: 2;
-    padding-top: calc(var(--arkan-piece-size) + var(--arkan-piece-gap)) !important;
-    padding-bottom: calc(var(--arkan-piece-size) + var(--arkan-piece-gap)) !important;
+    display: block;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0;
+    margin: 0 !important;
+    padding: calc(var(--arkan-piece-size) + var(--arkan-piece-gap)) clamp(16px, 5vw, 24px) calc(var(--arkan-piece-size) + var(--arkan-piece-gap)) !important;
+    box-sizing: border-box !important;
     border-radius: 0 !important;
   }
 
-  .signup .form-content {
-    padding-top: calc(var(--arkan-piece-size) + var(--arkan-piece-gap)) !important;
-    padding-bottom: calc(var(--arkan-piece-size) + var(--arkan-piece-gap)) !important;
+  .form-content header,
+  .form-content form,
+  .form-content .field,
+  .form-content .input-wrap,
+  .form-content .options,
+  .form-content .socials,
+  .form-content .divider,
+  .form-content .switch-copy {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
   }
+
+  .form-content header { margin: 0 0 16px !important; }
+  .form-content h1 {
+    max-width: 100%;
+    font-size: clamp(24px, 6.5vw, 30px) !important;
+    line-height: 1.4 !important;
+    letter-spacing: -.4px !important;
+    overflow-wrap: anywhere;
+  }
+  .form-content header p {
+    font-size: clamp(12px, 3.5vw, 14px) !important;
+    line-height: 1.8 !important;
+    overflow-wrap: anywhere;
+  }
+
+  .form-content .field { margin: 0 0 12px !important; }
+  .form-content .field label {
+    display: block;
+    margin-bottom: 5px !important;
+    font-size: 13px !important;
+    line-height: 1.6;
+  }
+  .form-content .input-wrap {
+    display: flex;
+    width: 100%;
+    height: 50px !important;
+    min-height: 50px !important;
+  }
+  .form-content .input-wrap input {
+    width: 100%;
+    min-width: 0;
+    min-height: 48px !important;
+    font-size: 16px !important;
+  }
+  .form-content .field-icon {
+    flex: 0 0 auto;
+    width: 20px !important;
+    height: 20px !important;
+  }
+  .form-content .eye {
+    flex: 0 0 40px;
+    width: 40px !important;
+    min-width: 40px !important;
+  }
+
+  .form-content .options {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 12px;
+    margin: 8px 0 14px;
+  }
+  .form-content .options > * { min-width: 0; }
+  .form-content .text-button { max-width: 100%; white-space: normal; }
+  .form-content .submit {
+    width: 100%;
+    min-height: 50px;
+    box-sizing: border-box;
+  }
+  .form-content .socials {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .form-content .socials button {
+    flex: 1 1 calc(50% - 8px);
+    min-width: 0;
+    min-height: 46px;
+    box-sizing: border-box;
+  }
+  .form-content .switch-copy {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 5px;
+    margin-top: 16px;
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+
+  .otp-row {
+    display: flex;
+    width: 100%;
+    max-width: 100%;
+    gap: clamp(4px, 1.5vw, 8px);
+  }
+  .otp-row input {
+    flex: 1 1 0;
+    width: 0;
+    min-width: 0;
+  }
+
+  .notice {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    margin: 12px 0 0;
+    font-size: 12px;
+    line-height: 1.8;
+  }
+  .piece, .form-content { backface-visibility: hidden; }
+}
+
+@media (max-width: 380px) {
+  .form-content {
+    padding-left: 15px !important;
+    padding-right: 15px !important;
+  }
+  .form-content .socials button { font-size: 12px; }
 }
 
 </style>
