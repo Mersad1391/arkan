@@ -852,3 +852,202 @@ header p,.field label,.switch-copy,.notice{overflow-wrap:anywhere}
 }
 
 </style>
+</head>
+
+<body>
+<a class="language-switch" href="../../RTL/01-Medical/verify-otp.html" lang="fa" hreflang="fa" aria-label="تغییر زبان به فارسی"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><path d="M2.8 12h18.4M12 2.8c2.4 2.5 3.5 5.6 3.5 9.2s-1.1 6.7-3.5 9.2c-2.4-2.5-3.5-5.6-3.5-9.2s1.1-6.7 3.5-9.2Z"/></svg><span>فارسی</span></a>
+
+    <svg class="backdrop" viewBox="0 0 1500 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+            <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+                <stop stop-color="#0c0805" />
+                <stop offset=".22" stop-color="#453018" />
+                <stop offset=".39" stop-color="#a07438" />
+                <stop offset=".48" stop-color="#f4d28b" />
+                <stop offset=".54" stop-color="#9d6a29" />
+                <stop offset=".64" stop-color="#22150a" />
+                <stop offset=".78" stop-color="#8b5b27" />
+                <stop offset=".83" stop-color="#d7a05a" />
+                <stop offset=".88" stop-color="#4c3014" />
+                <stop offset="1" stop-color="#050405" />
+            </linearGradient>
+            <linearGradient id="silver" x1="0" y1="0" x2="0" y2="1">
+                <stop stop-color="#020204" />
+                <stop offset=".26" stop-color="#16171c" />
+                <stop offset=".42" stop-color="#63646c" />
+                <stop offset=".48" stop-color="#c4c4ca" />
+                <stop offset=".53" stop-color="#44454d" />
+                <stop offset=".62" stop-color="#08090c" />
+                <stop offset=".8" stop-color="#767880" />
+                <stop offset=".85" stop-color="#282930" />
+                <stop offset="1" stop-color="#020203" />
+            </linearGradient>
+            <radialGradient id="glow">
+                <stop stop-color="#5d2d04" stop-opacity=".4" />
+                <stop offset="1" stop-color="#000" stop-opacity="0" />
+            </radialGradient>
+        </defs>
+        <path fill="#050405" d="M0 0h1500v1000H0z" />
+        <ellipse cx="1350" cy="760" rx="500" ry="280" fill="url(#glow)" />
+        <path d="M240 -140 Q790 355 1610 390" fill="none" stroke="#0b0806" stroke-width="160" />
+        <path d="M240 -140 Q790 355 1610 390" fill="none" stroke="url(#gold)" stroke-width="112" />
+        <path d="M242 -110 Q850 405 1610 414" fill="none" stroke="#dca955" stroke-opacity=".55" stroke-width="3" />
+        <path d="M265 -125 Q850 380 1610 392" fill="none" stroke="#f0d39a" stroke-opacity=".5" stroke-width="2" />
+        <path d="M715 -180 Q1060 90 1590 99" fill="none" stroke="url(#silver)" stroke-width="66" />
+        <path d="M730 -190 Q1090 118 1570 120" fill="none" stroke="#a4a1a3" stroke-opacity=".5" stroke-width="2" />
+        <path d="M-150 0 Q600 800 1250 1120" fill="none" stroke="#1c1108" stroke-width="54" />
+        <path d="M-150 0 Q600 800 1250 1120" fill="none" stroke="url(#gold)" stroke-width="40" />
+        <path d="M-155 4 Q595 805 1245 1125" fill="none" stroke="#d5a05b" stroke-opacity=".65" stroke-width="2" />
+        <path d="M-300 330 Q90 610 580 1190" fill="none" stroke="url(#silver)" stroke-width="137" />
+        <path d="M-300 410 Q90 690 580 1270" fill="none" stroke="url(#silver)" stroke-width="13" />
+        <path d="M-300 300 Q90 580 580 1160" fill="none" stroke="#b3b5c0" stroke-opacity=".38" stroke-width="2" />
+    </svg>
+    <main class="auth-shell" aria-label="Verify code">
+        <svg class="glass-frame" viewBox="0 0 640 596" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+                <linearGradient id="edge" x1="0" y1="0" x2="1" y2="1">
+                    <stop stop-color="#dbdadd" stop-opacity=".7" />
+                    <stop offset=".3" stop-color="#a29d94" stop-opacity=".23" />
+                    <stop offset=".7" stop-color="#b6a889" stop-opacity=".3" />
+                    <stop offset="1" stop-color="#e0cf9e" stop-opacity=".7" />
+                </linearGradient>
+                <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+                    <stop stop-color="#d9d7e5" stop-opacity=".15" />
+                    <stop offset=".48" stop-color="#514954" stop-opacity=".13" />
+                    <stop offset="1" stop-color="#2b202b" stop-opacity=".22" />
+                </linearGradient>
+            </defs>
+            <path
+                d="M151 2H612Q638 2 638 28V451Q638 463 630 472L533 585Q526 594 514 594H28Q2 594 2 568V144Q2 132 10 123L104 10Q111 2 123 2Z"
+                fill="url(#glass)" stroke="url(#edge)" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+        </svg>
+        <div class="piece piece-one" aria-hidden="true"><svg viewBox="0 0 100 100">
+                <path d="M26 3H88Q103 3 91 17L17 91Q3 104 3 86V27Q3 3 26 3Z" />
+            </svg></div>
+        <div class="piece piece-two" aria-hidden="true"><svg viewBox="0 0 100 100">
+                <path d="M74 97H12Q-3 97 9 83L83 9Q97-4 97 14V73Q97 97 74 97Z" />
+            </svg></div>
+        <div class="merge-glow" aria-hidden="true"></div>
+        <section class="form-content" id="content">
+            <header>
+                <h1>Verification <span>Code</span></h1>
+                <p>Enter the 6-digit code sent to your email address</p>
+            </header>
+            <form id="otp-form">
+                <div class="otp-row" dir="ltr">
+                    <input class="otp-input" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 1">
+                    <input class="otp-input" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 2">
+                    <input class="otp-input" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 3">
+                    <input class="otp-input" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 4">
+                    <input class="otp-input" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 5">
+                    <input class="otp-input" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 6">
+                </div>
+                <button class="submit" type="submit"><span>Verify code</span><svg>
+                        <use href="#arrow" />
+                    </svg></button>
+            </form>
+            <div class="resend-row"><button type="button" id="resend">Resend code</button></div>
+            <p class="switch-copy"><span>Entered the wrong email address?</span> <button type="button"
+                    data-nav="forgot-password.html">Change email</button></p>
+        </section>
+        <div class="notice" role="status" aria-live="polite"></div>
+    </main>
+    <svg class="sprite" xmlns="http://www.w3.org/2000/svg">
+        <symbol id="arrow" viewBox="0 0 24 24">
+            <path d="M19 12H5m6-6-6 6 6 6" />
+        </symbol>
+    </svg>
+    <script>
+        (function () {
+            'use strict';
+            var shell = document.querySelector('.auth-shell');
+            var busy = false;
+            var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            var DURATION = reduced ? 20 : 900;
+            function syncPieceGeometry(){
+  /* Keep the same corner anchors as desktop; mobile sizing and placement are CSS-only. */
+  document.querySelectorAll('.piece').forEach(function(piece){
+    ['width','height','left','top','right','bottom'].forEach(function(prop){
+      piece.style.removeProperty(prop);
+    });
+  });
+}
+window.addEventListener('resize',syncPieceGeometry,{passive:true});
+syncPieceGeometry();
+function computeTravel(){
+  syncPieceGeometry();
+  var shellRect=shell.getBoundingClientRect();
+  var centerX=shellRect.left+shellRect.width/2;
+  var centerY=shellRect.top+shellRect.height/2;
+  var first=document.querySelector('.piece-one');
+  var second=document.querySelector('.piece-two');
+  if(first){
+    var a=first.getBoundingClientRect();
+    shell.style.setProperty('--piece-one-x',(centerX-(a.left+a.width/2))+'px');
+    shell.style.setProperty('--piece-one-y',(centerY-(a.top+a.height/2))+'px');
+  }
+  if(second){
+    var b=second.getBoundingClientRect();
+    shell.style.setProperty('--piece-two-x',(centerX-(b.left+b.width/2))+'px');
+    shell.style.setProperty('--piece-two-y',(centerY-(b.top+b.height/2))+'px');
+  }
+}
+            function playEnter() {
+                var key = sessionStorage.getItem('arkan-enter');
+                if (!key) { return; }
+                sessionStorage.removeItem('arkan-enter');
+                computeTravel();
+                shell.classList.add('enter');
+                setTimeout(function () { shell.classList.remove('enter'); }, DURATION);
+            }
+            function navigate(url) {
+                if (busy) { return; }
+                busy = true;
+                computeTravel();
+                shell.classList.add('transitioning');
+                setTimeout(function(){
+                    sessionStorage.setItem('arkan-enter','1');
+                    window.location.href=url;
+                },reduced?10:900);
+            }
+            document.querySelectorAll('[data-nav]').forEach(function (el) {
+                el.addEventListener('click', function () { navigate(el.getAttribute('data-nav')); });
+            });
+            var inputs = Array.prototype.slice.call(document.querySelectorAll('.otp-input'));
+            inputs.forEach(function (input, index) {
+                input.addEventListener('input', function () {
+                    this.value = this.value.replace(/[^0-9]/g, '');
+                    if (this.value && index < inputs.length - 1) { inputs[index + 1].focus(); }
+                });
+                input.addEventListener('keydown', function (e) {
+                    if (e.key === 'Backspace' && !this.value && index > 0) { inputs[index - 1].focus(); }
+                    if (e.key === 'ArrowLeft' && index < inputs.length - 1) { inputs[index + 1].focus(); }
+                    if (e.key === 'ArrowRight' && index > 0) { inputs[index - 1].focus(); }
+                });
+                input.addEventListener('paste', function (e) {
+                    e.preventDefault();
+                    var data = (e.clipboardData || window.clipboardData).getData('text').replace(/[^0-9]/g, '').slice(0, 6);
+                    for (var i = 0; i < data.length && index + i < inputs.length; i++) { inputs[index + i].value = data[i]; }
+                    var next = Math.min(index + data.length, inputs.length - 1);
+                    inputs[next].focus();
+                });
+            });
+            document.querySelector('#otp-form').addEventListener('submit', function (e) {
+                e.preventDefault();
+                var code = inputs.map(function (i) { return i.value; }).join('');
+                if (code.length !== 6) {
+                    document.querySelector('.notice').textContent = 'Please enter all 6 digits of the verification code.';
+                    return;
+                }
+                document.querySelector('.notice').textContent = 'Code verified. Redirecting to set a new password...';
+                setTimeout(function () { navigate('reset-password.html'); }, 700);
+            });
+            document.querySelector('#resend').addEventListener('click', function () {
+                document.querySelector('.notice').textContent = 'Verification code resent (demo).';
+            });
+            playEnter();
+        })();
+    </script>
+</body>
+
+</html>
