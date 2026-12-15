@@ -1093,7 +1093,7 @@ header p,.field label,.switch-copy,.notice{overflow-wrap:anywhere}
             var shell = document.querySelector('.auth-shell');
             var busy = false;
             var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-            var DURATION = reduced ? 20 : 1700;
+            var DURATION = reduced ? 20 : 900;
             function syncPieceGeometry(){
   /* Keep the same corner anchors as desktop; mobile sizing and placement are CSS-only. */
   document.querySelectorAll('.piece').forEach(function(piece){
