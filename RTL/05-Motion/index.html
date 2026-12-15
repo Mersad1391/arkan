@@ -997,7 +997,7 @@ main.auth-container.layout-motion>.glass-card{
   let width=0,height=0,cx=0,cy=0,stars=[],dust=[];
   const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const rand=(min,max)=>Math.random()*(max-min)+min;
-  const starTotal=()=>Math.min(1700,Math.max(900,Math.floor(width*height/1450)));
+  const starTotal=()=>{const area=width*height;const mobile=width<=760;return Math.min(mobile?560:1500,Math.max(mobile?280:650,Math.floor(area/(mobile?2600:1850))));};
 
   function newStar(initial){
     return {x:rand(-1,1)*width*.72,y:rand(-1,1)*height*.72,z:initial?rand(.24,1):1,
@@ -1005,7 +1005,7 @@ main.auth-container.layout-motion>.glass-card{
       alpha:rand(.35,.95),twinkle:rand(.006,.025),phase:rand(0,Math.PI*2),speed:rand(.0018,.0048)};
   }
   function resize(){
-    const dpr=Math.min(window.devicePixelRatio||1,2);
+    const dpr=Math.min(window.devicePixelRatio||1,width<=760?1.5:2);
     width=window.innerWidth;height=window.innerHeight;cx=width/2;cy=height/2;
     canvas.width=Math.floor(width*dpr);canvas.height=Math.floor(height*dpr);
     canvas.style.width=width+'px';canvas.style.height=height+'px';
@@ -1092,6 +1092,160 @@ html body.arkan-motion main.auth-container.layout-motion > .glass-card{
    width:calc(100vw - 24px)!important;
    max-height:calc(100svh - 100px)!important;
  }
+}
+</style>
+
+
+<style id="arkan-motion-responsive-final">
+/* Mobile: return the header and card to normal document flow. */
+@media (max-width:760px){
+  html,body{width:100%;min-width:0;min-height:100%;overflow-x:hidden!important}
+  body.arkan-motion{
+    display:flex!important;
+    flex-direction:column!important;
+    justify-content:flex-start!important;
+    align-items:stretch!important;
+    min-height:100svh!important;
+    min-height:100dvh!important;
+    padding:0!important;
+    overflow-x:hidden!important;
+    overflow-y:auto!important;
+  }
+  body.arkan-motion .top-header{
+    position:relative!important;
+    inset:auto!important;
+    flex:0 0 auto!important;
+    width:100%!important;
+    min-height:62px!important;
+    padding:11px 14px!important;
+    display:flex!important;
+    align-items:center!important;
+    gap:10px!important;
+    background:rgba(7,9,23,.72)!important;
+    border-bottom:1px solid rgba(164,184,255,.12)!important;
+    backdrop-filter:blur(16px)!important;
+    -webkit-backdrop-filter:blur(16px)!important;
+  }
+  body.arkan-motion .brand-link{min-width:0;gap:8px!important}
+  body.arkan-motion .brand-logo-img{width:34px!important;height:34px!important;flex:0 0 34px!important}
+  body.arkan-motion .brand-title{font-size:.92rem!important;gap:5px!important;white-space:nowrap}
+  body.arkan-motion .brand-title span.badge{font-size:.62rem!important;padding:2px 6px!important}
+  body.arkan-motion .btn-admin-link{font-size:.68rem!important;padding:7px 8px!important;white-space:nowrap}
+  body.arkan-motion main.auth-container.layout-motion{
+    position:relative!important;
+    inset:auto!important;
+    flex:1 0 auto!important;
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr)!important;
+    grid-template-rows:auto!important;
+    place-items:center!important;
+    width:100%!important;
+    height:auto!important;
+    min-height:calc(100svh - 62px)!important;
+    min-height:calc(100dvh - 62px)!important;
+    margin:0!important;
+    padding:20px 12px 28px!important;
+    overflow:visible!important;
+  }
+  html body.arkan-motion main.auth-container.layout-motion>.glass-card{
+    position:relative!important;
+    inset:auto!important;
+    grid-column:1!important;
+    grid-row:1!important;
+    justify-self:center!important;
+    align-self:center!important;
+    width:min(100%,520px)!important;
+    max-width:520px!important;
+    max-height:none!important;
+    height:auto!important;
+    margin:0!important;
+    padding:clamp(20px,5vw,28px) clamp(15px,4.5vw,22px)!important;
+    overflow:visible!important;
+    border-radius:20px!important;
+    transform:none!important;
+  }
+  body.arkan-motion .tab-pills{gap:4px!important;margin-bottom:20px!important}
+  body.arkan-motion .tab-pill{
+    min-width:0!important;
+    padding:10px 4px!important;
+    gap:4px!important;
+    font-size:clamp(10px,2.7vw,12px)!important;
+    line-height:1.45!important;
+    white-space:normal!important;
+  }
+  body.arkan-motion .tab-pill .material-symbols-outlined{font-size:16px!important;flex:0 0 auto}
+  body.arkan-motion .form-group{margin-bottom:15px!important}
+  body.arkan-motion .form-group label{font-size:12px!important;margin-bottom:7px!important}
+  body.arkan-motion .input-wrapper input{
+    min-width:0!important;
+    min-height:48px!important;
+    padding-top:12px!important;
+    padding-bottom:12px!important;
+    font-size:14px!important;
+  }
+  body.arkan-motion .form-options{
+    flex-wrap:wrap!important;
+    align-items:flex-start!important;
+    gap:10px!important;
+    font-size:11px!important;
+  }
+  body.arkan-motion .checkbox-label{min-width:0;line-height:1.6}
+  body.arkan-motion .forgot-link{white-space:nowrap}
+  body.arkan-motion .btn-submit{min-height:49px!important;padding:12px!important;font-size:13px!important}
+  body.arkan-motion .divider-text{margin:17px 0!important}
+  body.arkan-motion .quick-auth-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+  body.arkan-motion .btn-quick{
+    min-width:0!important;
+    min-height:46px!important;
+    padding:8px 5px!important;
+    gap:5px!important;
+    font-size:11px!important;
+    line-height:1.4!important;
+  }
+  body.arkan-motion .btn-quick span:last-child{min-width:0;overflow-wrap:anywhere}
+  body.arkan-motion .otp-digits-wrap{gap:clamp(5px,2vw,10px)!important}
+  body.arkan-motion .otp-digit-box{
+    width:clamp(38px,11vw,48px)!important;
+    height:48px!important;
+  }
+  body.arkan-motion .page-footer{display:none!important}
+  body.arkan-motion:before{filter:blur(24px) saturate(125%)!important;animation-duration:58s!important}
+  #arkan-starfield{position:fixed!important;inset:0!important}
+}
+@media(max-width:360px){
+  body.arkan-motion .top-header{padding:10px!important}
+  body.arkan-motion .brand-title{font-size:.82rem!important}
+  body.arkan-motion .brand-title span.badge{display:none!important}
+  body.arkan-motion .btn-admin-link{font-size:.62rem!important;padding:6px!important}
+  body.arkan-motion main.auth-container.layout-motion{padding:14px 9px 22px!important}
+  body.arkan-motion .tab-pill{font-size:10px!important}
+  body.arkan-motion .tab-pill .material-symbols-outlined{display:none!important}
+}
+@media(min-width:761px) and (max-width:1100px){
+  body.arkan-motion main.auth-container.layout-motion{padding-inline:24px!important}
+  html body.arkan-motion main.auth-container.layout-motion>.glass-card{
+    width:min(520px,calc(100vw - 48px))!important;
+  }
+}
+@media(min-width:1600px){
+  html body.arkan-motion main.auth-container.layout-motion>.glass-card{
+    width:min(560px,calc(100vw - 80px))!important;
+    max-width:560px!important;
+    padding:clamp(34px,2.2vw,44px)!important;
+  }
+  body.arkan-motion .top-header{padding:24px 3.2vw!important}
+  body.arkan-motion .brand-logo-img{width:48px!important;height:48px!important}
+  body.arkan-motion .brand-title{font-size:1.35rem!important}
+}
+@media(min-width:2200px){
+  html body.arkan-motion main.auth-container.layout-motion>.glass-card{
+    width:580px!important;
+    max-width:580px!important;
+  }
+}
+@media(max-height:520px) and (max-width:760px){
+  body.arkan-motion main.auth-container.layout-motion{min-height:auto!important;place-items:start center!important}
+  html body.arkan-motion main.auth-container.layout-motion>.glass-card{align-self:start!important}
 }
 </style>
 
