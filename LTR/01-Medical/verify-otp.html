@@ -564,20 +564,18 @@ header p,.field label,.switch-copy,.notice{overflow-wrap:anywhere}
 
 
 
-/* ARKAN Demo 01 — final mobile layout only */
 
-
-/* ARKAN Demo 01 — consolidated mobile layout */
+/* ARKAN Demo 01 — mobile composition rebuilt */
 @media (max-width: 600px) {
   :root {
-    --arkan-piece-size: clamp(50px, 15vw, 60px);
-    --arkan-corner-space: 12px;
+    --arkan-mobile-piece: clamp(48px, 13.5vw, 58px);
+    --arkan-mobile-clearance: 15px;
   }
 
   html, body {
     width: 100%;
     min-width: 320px;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 
   body {
@@ -585,9 +583,9 @@ header p,.field label,.switch-copy,.notice{overflow-wrap:anywhere}
     flex-direction: column;
     align-items: center;
     justify-content: flex-start;
-    box-sizing: border-box;
     min-height: 100vh;
     min-height: 100svh;
+    min-height: 100dvh;
     padding: max(10px, env(safe-area-inset-top)) 12px max(24px, env(safe-area-inset-bottom));
     gap: 0;
   }
@@ -600,7 +598,7 @@ header p,.field label,.switch-copy,.notice{overflow-wrap:anywhere}
     width: max-content;
     max-width: 100%;
     min-height: 38px;
-    margin: 0 0 12px !important;
+    margin: 0 0 14px !important;
     padding-inline: 12px;
   }
 
@@ -614,67 +612,77 @@ header p,.field label,.switch-copy,.notice{overflow-wrap:anywhere}
     min-width: 0;
     margin: 0 auto;
     overflow: visible;
-    box-sizing: border-box;
     isolation: isolate;
   }
 
   .glass-frame { display: none !important; }
 
-  /* Keep the two diagonal corner cuts from the desktop identity,
-     but scale them for the narrow mobile card. */
-  .auth-shell:before {
+  /* One continuous chamfered frame; the inner layer creates a crisp 1px edge. */
+  .auth-shell::before,
+  .auth-shell::after {
     content: "";
     position: absolute;
-    inset: 0 !important;
-    z-index: 0;
+    inset: 0;
     display: block;
-    clip-path: polygon(
-      var(--arkan-piece-size) 0,
-      100% 0,
-      100% calc(100% - var(--arkan-piece-size)),
-      calc(100% - var(--arkan-piece-size)) 100%,
-      0 100%,
-      0 var(--arkan-piece-size)
-    );
-    border: 1px solid rgba(226, 215, 190, .46);
-    border-radius: 12px;
-    background: linear-gradient(145deg,
-      rgba(235, 222, 194, .105),
-      rgba(65, 53, 43, .06) 48%,
-      rgba(225, 207, 166, .095));
-    box-shadow: inset 0 0 0 1px rgba(255,255,255,.035);
-    backdrop-filter: blur(15px);
-    -webkit-backdrop-filter: blur(15px);
     pointer-events: none;
+    clip-path: polygon(
+      var(--arkan-mobile-piece) 0,
+      100% 0,
+      100% calc(100% - var(--arkan-mobile-piece)),
+      calc(100% - var(--arkan-mobile-piece)) 100%,
+      0 100%,
+      0 var(--arkan-mobile-piece)
+    );
   }
-
-  .form-content {
-    position: relative;
-    z-index: 1;
-    display: block;
-    width: 100% !important;
-    max-width: 100% !important;
-    min-width: 0;
-    margin: 0 !important;
-    padding: calc(var(--arkan-piece-size) + var(--arkan-corner-space))
-      clamp(17px, 5vw, 25px)
-      calc(var(--arkan-piece-size) + 22px) !important;
-    box-sizing: border-box !important;
-    border-radius: 0 !important;
+  .auth-shell::before {
+    z-index: 0;
+    background: linear-gradient(135deg, rgba(226,215,190,.72), rgba(137,126,112,.25) 42%, rgba(226,207,166,.62));
+    filter: drop-shadow(0 16px 30px rgba(0,0,0,.42));
+  }
+  .auth-shell::after {
+    z-index: 0;
+    inset: 1.25px;
+    clip-path: polygon(
+      calc(var(--arkan-mobile-piece) - 1px) 0,
+      100% 0,
+      100% calc(100% - var(--arkan-mobile-piece)),
+      calc(100% - var(--arkan-mobile-piece)) 100%,
+      0 100%,
+      0 calc(var(--arkan-mobile-piece) - 1px)
+    );
+    background: linear-gradient(145deg, rgba(32,27,32,.97), rgba(13,11,14,.96) 52%, rgba(29,23,26,.97));
+    box-shadow: inset 0 0 24px rgba(255,255,255,.025);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
   }
 
   .piece {
     position: absolute;
-    z-index: 2;
-    width: var(--arkan-piece-size) !important;
-    height: var(--arkan-piece-size) !important;
-    filter: drop-shadow(0 2px 5px rgba(0,0,0,.32));
+    z-index: 3;
+    width: var(--arkan-mobile-piece) !important;
+    height: var(--arkan-mobile-piece) !important;
+    filter: drop-shadow(0 3px 7px rgba(0,0,0,.5));
     pointer-events: none;
   }
   .piece-one { top: 0; left: 0; right: auto; bottom: auto; }
   .piece-two { right: 0; bottom: 0; left: auto; top: auto; }
   .piece svg { display: block; width: 100%; height: 100%; overflow: visible; }
   .piece path { stroke-linejoin: round; stroke-linecap: round; }
+
+  .form-content {
+    position: relative;
+    z-index: 2;
+    display: block;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0;
+    margin: 0 !important;
+    padding: calc(var(--arkan-mobile-piece) + var(--arkan-mobile-clearance))
+      clamp(16px, 5vw, 24px)
+      calc(var(--arkan-mobile-piece) + var(--arkan-mobile-clearance)) !important;
+    box-sizing: border-box !important;
+    border-radius: 0 !important;
+  }
 
   .form-content header,
   .form-content form,
@@ -695,7 +703,7 @@ header p,.field label,.switch-copy,.notice{overflow-wrap:anywhere}
     max-width: 100%;
     font-size: clamp(25px, 6.7vw, 31px) !important;
     line-height: 1.42 !important;
-    letter-spacing: -.45px !important;
+    letter-spacing: -.4px !important;
     overflow-wrap: anywhere;
   }
   .form-content header p {
@@ -704,10 +712,7 @@ header p,.field label,.switch-copy,.notice{overflow-wrap:anywhere}
     overflow-wrap: anywhere;
   }
 
-  .form-content .field {
-    width: 100%;
-    margin: 0 0 13px !important;
-  }
+  .form-content .field { margin: 0 0 13px !important; }
   .form-content .field label {
     display: block;
     margin: 0 0 6px !important;
@@ -750,11 +755,7 @@ header p,.field label,.switch-copy,.notice{overflow-wrap:anywhere}
     margin: 8px 0 14px;
   }
   .form-content .options > * { min-width: 0; }
-  .form-content .text-button {
-    max-width: 100%;
-    white-space: normal;
-    text-align: start;
-  }
+  .form-content .text-button { max-width: 100%; white-space: normal; text-align: start; }
 
   .form-content .submit {
     display: flex;
@@ -770,12 +771,7 @@ header p,.field label,.switch-copy,.notice{overflow-wrap:anywhere}
     font-size: 15px;
   }
 
-  .form-content .socials {
-    display: flex;
-    flex-wrap: wrap;
-    width: 100%;
-    gap: 9px;
-  }
+  .form-content .socials { display: flex; flex-wrap: wrap; width: 100%; gap: 9px; }
   .form-content .socials button {
     flex: 1 1 calc(50% - 9px);
     width: auto;
@@ -818,28 +814,18 @@ header p,.field label,.switch-copy,.notice{overflow-wrap:anywhere}
     font-size: clamp(16px, 5vw, 19px) !important;
   }
 
-  .resend-row {
-    display: flex;
-    justify-content: center;
-    width: 100%;
-    margin: 13px 0 0;
-  }
-  .hint {
-    font-size: 12px;
-    line-height: 1.8;
-    overflow-wrap: anywhere;
-  }
+  .resend-row { display: flex; justify-content: center; width: 100%; margin: 13px 0 0; }
+  .hint { font-size: 12px; line-height: 1.8; overflow-wrap: anywhere; }
 
+  /* Notices remain in document flow and can never cover the lower corner. */
   .notice {
-    position: absolute !important;
-    z-index: 3;
-    right: calc(var(--arkan-piece-size) + 8px) !important;
-    bottom: 13px !important;
-    left: calc(var(--arkan-piece-size) + 8px) !important;
-    inset-block-start: auto !important;
-    width: auto !important;
-    max-width: none !important;
-    margin: 0 !important;
+    position: relative !important;
+    z-index: 2;
+    inset: auto !important;
+    display: block;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 12px 0 0 !important;
     padding: 0;
     font-size: 11px;
     line-height: 1.7;
@@ -853,7 +839,7 @@ header p,.field label,.switch-copy,.notice{overflow-wrap:anywhere}
 }
 
 @media (max-width: 380px) {
-  :root { --arkan-piece-size: 50px; --arkan-corner-space: 9px; }
+  :root { --arkan-mobile-piece: 48px; --arkan-mobile-clearance: 13px; }
   body { padding-left: 8px; padding-right: 8px; }
   .form-content { padding-left: 15px !important; padding-right: 15px !important; }
   .form-content .socials button { font-size: 12px; }
@@ -866,202 +852,3 @@ header p,.field label,.switch-copy,.notice{overflow-wrap:anywhere}
 }
 
 </style>
-</head>
-
-<body>
-<a class="language-switch" href="../../RTL/01-Medical/verify-otp.html" lang="fa" hreflang="fa" aria-label="تغییر زبان به فارسی"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><path d="M2.8 12h18.4M12 2.8c2.4 2.5 3.5 5.6 3.5 9.2s-1.1 6.7-3.5 9.2c-2.4-2.5-3.5-5.6-3.5-9.2s1.1-6.7 3.5-9.2Z"/></svg><span>فارسی</span></a>
-
-    <svg class="backdrop" viewBox="0 0 1500 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        <defs>
-            <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
-                <stop stop-color="#0c0805" />
-                <stop offset=".22" stop-color="#453018" />
-                <stop offset=".39" stop-color="#a07438" />
-                <stop offset=".48" stop-color="#f4d28b" />
-                <stop offset=".54" stop-color="#9d6a29" />
-                <stop offset=".64" stop-color="#22150a" />
-                <stop offset=".78" stop-color="#8b5b27" />
-                <stop offset=".83" stop-color="#d7a05a" />
-                <stop offset=".88" stop-color="#4c3014" />
-                <stop offset="1" stop-color="#050405" />
-            </linearGradient>
-            <linearGradient id="silver" x1="0" y1="0" x2="0" y2="1">
-                <stop stop-color="#020204" />
-                <stop offset=".26" stop-color="#16171c" />
-                <stop offset=".42" stop-color="#63646c" />
-                <stop offset=".48" stop-color="#c4c4ca" />
-                <stop offset=".53" stop-color="#44454d" />
-                <stop offset=".62" stop-color="#08090c" />
-                <stop offset=".8" stop-color="#767880" />
-                <stop offset=".85" stop-color="#282930" />
-                <stop offset="1" stop-color="#020203" />
-            </linearGradient>
-            <radialGradient id="glow">
-                <stop stop-color="#5d2d04" stop-opacity=".4" />
-                <stop offset="1" stop-color="#000" stop-opacity="0" />
-            </radialGradient>
-        </defs>
-        <path fill="#050405" d="M0 0h1500v1000H0z" />
-        <ellipse cx="1350" cy="760" rx="500" ry="280" fill="url(#glow)" />
-        <path d="M240 -140 Q790 355 1610 390" fill="none" stroke="#0b0806" stroke-width="160" />
-        <path d="M240 -140 Q790 355 1610 390" fill="none" stroke="url(#gold)" stroke-width="112" />
-        <path d="M242 -110 Q850 405 1610 414" fill="none" stroke="#dca955" stroke-opacity=".55" stroke-width="3" />
-        <path d="M265 -125 Q850 380 1610 392" fill="none" stroke="#f0d39a" stroke-opacity=".5" stroke-width="2" />
-        <path d="M715 -180 Q1060 90 1590 99" fill="none" stroke="url(#silver)" stroke-width="66" />
-        <path d="M730 -190 Q1090 118 1570 120" fill="none" stroke="#a4a1a3" stroke-opacity=".5" stroke-width="2" />
-        <path d="M-150 0 Q600 800 1250 1120" fill="none" stroke="#1c1108" stroke-width="54" />
-        <path d="M-150 0 Q600 800 1250 1120" fill="none" stroke="url(#gold)" stroke-width="40" />
-        <path d="M-155 4 Q595 805 1245 1125" fill="none" stroke="#d5a05b" stroke-opacity=".65" stroke-width="2" />
-        <path d="M-300 330 Q90 610 580 1190" fill="none" stroke="url(#silver)" stroke-width="137" />
-        <path d="M-300 410 Q90 690 580 1270" fill="none" stroke="url(#silver)" stroke-width="13" />
-        <path d="M-300 300 Q90 580 580 1160" fill="none" stroke="#b3b5c0" stroke-opacity=".38" stroke-width="2" />
-    </svg>
-    <main class="auth-shell" aria-label="Verify code">
-        <svg class="glass-frame" viewBox="0 0 640 596" preserveAspectRatio="none" aria-hidden="true">
-            <defs>
-                <linearGradient id="edge" x1="0" y1="0" x2="1" y2="1">
-                    <stop stop-color="#dbdadd" stop-opacity=".7" />
-                    <stop offset=".3" stop-color="#a29d94" stop-opacity=".23" />
-                    <stop offset=".7" stop-color="#b6a889" stop-opacity=".3" />
-                    <stop offset="1" stop-color="#e0cf9e" stop-opacity=".7" />
-                </linearGradient>
-                <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
-                    <stop stop-color="#d9d7e5" stop-opacity=".15" />
-                    <stop offset=".48" stop-color="#514954" stop-opacity=".13" />
-                    <stop offset="1" stop-color="#2b202b" stop-opacity=".22" />
-                </linearGradient>
-            </defs>
-            <path
-                d="M151 2H612Q638 2 638 28V451Q638 463 630 472L533 585Q526 594 514 594H28Q2 594 2 568V144Q2 132 10 123L104 10Q111 2 123 2Z"
-                fill="url(#glass)" stroke="url(#edge)" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
-        </svg>
-        <div class="piece piece-one" aria-hidden="true"><svg viewBox="0 0 100 100">
-                <path d="M26 3H88Q103 3 91 17L17 91Q3 104 3 86V27Q3 3 26 3Z" />
-            </svg></div>
-        <div class="piece piece-two" aria-hidden="true"><svg viewBox="0 0 100 100">
-                <path d="M74 97H12Q-3 97 9 83L83 9Q97-4 97 14V73Q97 97 74 97Z" />
-            </svg></div>
-        <div class="merge-glow" aria-hidden="true"></div>
-        <section class="form-content" id="content">
-            <header>
-                <h1>Verification <span>Code</span></h1>
-                <p>Enter the 6-digit code sent to your email address</p>
-            </header>
-            <form id="otp-form">
-                <div class="otp-row" dir="ltr">
-                    <input class="otp-input" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 1">
-                    <input class="otp-input" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 2">
-                    <input class="otp-input" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 3">
-                    <input class="otp-input" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 4">
-                    <input class="otp-input" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 5">
-                    <input class="otp-input" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 6">
-                </div>
-                <button class="submit" type="submit"><span>Verify code</span><svg>
-                        <use href="#arrow" />
-                    </svg></button>
-            </form>
-            <div class="resend-row"><button type="button" id="resend">Resend code</button></div>
-            <p class="switch-copy"><span>Entered the wrong email address?</span> <button type="button"
-                    data-nav="forgot-password.html">Change email</button></p>
-        </section>
-        <div class="notice" role="status" aria-live="polite"></div>
-    </main>
-    <svg class="sprite" xmlns="http://www.w3.org/2000/svg">
-        <symbol id="arrow" viewBox="0 0 24 24">
-            <path d="M19 12H5m6-6-6 6 6 6" />
-        </symbol>
-    </svg>
-    <script>
-        (function () {
-            'use strict';
-            var shell = document.querySelector('.auth-shell');
-            var busy = false;
-            var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-            var DURATION = reduced ? 20 : 900;
-            function syncPieceGeometry(){
-  /* Keep the same corner anchors as desktop; mobile sizing and placement are CSS-only. */
-  document.querySelectorAll('.piece').forEach(function(piece){
-    ['width','height','left','top','right','bottom'].forEach(function(prop){
-      piece.style.removeProperty(prop);
-    });
-  });
-}
-window.addEventListener('resize',syncPieceGeometry,{passive:true});
-syncPieceGeometry();
-function computeTravel(){
-  syncPieceGeometry();
-  var shellRect=shell.getBoundingClientRect();
-  var centerX=shellRect.left+shellRect.width/2;
-  var centerY=shellRect.top+shellRect.height/2;
-  var first=document.querySelector('.piece-one');
-  var second=document.querySelector('.piece-two');
-  if(first){
-    var a=first.getBoundingClientRect();
-    shell.style.setProperty('--piece-one-x',(centerX-(a.left+a.width/2))+'px');
-    shell.style.setProperty('--piece-one-y',(centerY-(a.top+a.height/2))+'px');
-  }
-  if(second){
-    var b=second.getBoundingClientRect();
-    shell.style.setProperty('--piece-two-x',(centerX-(b.left+b.width/2))+'px');
-    shell.style.setProperty('--piece-two-y',(centerY-(b.top+b.height/2))+'px');
-  }
-}
-            function playEnter() {
-                var key = sessionStorage.getItem('arkan-enter');
-                if (!key) { return; }
-                sessionStorage.removeItem('arkan-enter');
-                computeTravel();
-                shell.classList.add('enter');
-                setTimeout(function () { shell.classList.remove('enter'); }, DURATION);
-            }
-            function navigate(url) {
-                if (busy) { return; }
-                busy = true;
-                computeTravel();
-                shell.classList.add('transitioning');
-                setTimeout(function(){
-                    sessionStorage.setItem('arkan-enter','1');
-                    window.location.href=url;
-                },reduced?10:900);
-            }
-            document.querySelectorAll('[data-nav]').forEach(function (el) {
-                el.addEventListener('click', function () { navigate(el.getAttribute('data-nav')); });
-            });
-            var inputs = Array.prototype.slice.call(document.querySelectorAll('.otp-input'));
-            inputs.forEach(function (input, index) {
-                input.addEventListener('input', function () {
-                    this.value = this.value.replace(/[^0-9]/g, '');
-                    if (this.value && index < inputs.length - 1) { inputs[index + 1].focus(); }
-                });
-                input.addEventListener('keydown', function (e) {
-                    if (e.key === 'Backspace' && !this.value && index > 0) { inputs[index - 1].focus(); }
-                    if (e.key === 'ArrowLeft' && index < inputs.length - 1) { inputs[index + 1].focus(); }
-                    if (e.key === 'ArrowRight' && index > 0) { inputs[index - 1].focus(); }
-                });
-                input.addEventListener('paste', function (e) {
-                    e.preventDefault();
-                    var data = (e.clipboardData || window.clipboardData).getData('text').replace(/[^0-9]/g, '').slice(0, 6);
-                    for (var i = 0; i < data.length && index + i < inputs.length; i++) { inputs[index + i].value = data[i]; }
-                    var next = Math.min(index + data.length, inputs.length - 1);
-                    inputs[next].focus();
-                });
-            });
-            document.querySelector('#otp-form').addEventListener('submit', function (e) {
-                e.preventDefault();
-                var code = inputs.map(function (i) { return i.value; }).join('');
-                if (code.length !== 6) {
-                    document.querySelector('.notice').textContent = 'Please enter all 6 digits of the verification code.';
-                    return;
-                }
-                document.querySelector('.notice').textContent = 'Code verified. Redirecting to set a new password...';
-                setTimeout(function () { navigate('reset-password.html'); }, 700);
-            });
-            document.querySelector('#resend').addEventListener('click', function () {
-                document.querySelector('.notice').textContent = 'Verification code resent (demo).';
-            });
-            playEnter();
-        })();
-    </script>
-</body>
-
-</html>
