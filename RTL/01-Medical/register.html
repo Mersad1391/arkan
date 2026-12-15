@@ -682,7 +682,7 @@ header p,.field label,.switch-copy,.notice{overflow-wrap:anywhere}
 
 
 
-/* ARKAN — consolidated iPad layout override (601px–1100px) */
+/* ARKAN — iPad spacing and compact social buttons (601px–1100px) */
 @media screen and (min-width: 601px) and (max-width: 1100px) {
   body {
     min-height: 100svh;
@@ -710,11 +710,24 @@ header p,.field label,.switch-copy,.notice{overflow-wrap:anywhere}
     padding: 6px clamp(28px, 4vw, 40px) 6px !important;
   }
 
+  /* Move the decorative corner pieces inward, toward the form. */
   .piece {
-    width: 68px !important;
-    height: 68px !important;
-    max-width: 68px !important;
-    max-height: 68px !important;
+    width: 56px !important;
+    height: 56px !important;
+    max-width: 56px !important;
+    max-height: 56px !important;
+  }
+  .piece-one {
+    top: 16px !important;
+    left: 16px !important;
+    right: auto !important;
+    bottom: auto !important;
+  }
+  .piece-two {
+    right: 16px !important;
+    bottom: 16px !important;
+    left: auto !important;
+    top: auto !important;
   }
 
   .form-content header,
@@ -734,33 +747,44 @@ header p,.field label,.switch-copy,.notice{overflow-wrap:anywhere}
 
   .form-content .socials {
     display: grid !important;
+    width: 100% !important;
+    min-width: 0 !important;
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
     align-items: stretch;
-    gap: 10px !important;
+    gap: 8px !important;
   }
 
   .form-content .socials button {
-    display: flex;
-    width: auto !important;
+    display: flex !important;
+    width: 100% !important;
     min-width: 0 !important;
     max-width: 100% !important;
-    min-height: 50px;
-    flex: initial !important;
+    min-height: 43px !important;
+    height: 43px !important;
+    flex: none !important;
     box-sizing: border-box !important;
     justify-self: stretch;
     align-items: center;
     justify-content: center;
-    gap: 7px;
-    padding: 9px 8px !important;
-    font-size: 14px;
+    gap: 5px !important;
+    padding: 6px 6px !important;
+    font-size: 12px !important;
+    line-height: 1.2 !important;
     white-space: nowrap;
+    overflow: hidden;
+  }
+
+  .form-content .socials button span {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   .form-content .socials button svg {
     display: block;
-    flex: 0 0 20px;
-    width: 20px !important;
-    height: 20px !important;
+    flex: 0 0 17px !important;
+    width: 17px !important;
+    height: 17px !important;
   }
 
   .form-content .input-wrap,
