@@ -908,6 +908,45 @@ header p,.field label,.switch-copy,.notice{overflow-wrap:anywhere}
   .notice {
     max-width: min(100%, 560px);
   }
+
+  /* Tablet-specific containment: keep provider buttons inside the form
+     and bring the form content closer to the decorative corner pieces. */
+  .form-content {
+    padding: 6px 28px 6px !important;
+    min-width: 0;
+  }
+
+  .socials {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    min-width: 0;
+    gap: 12px;
+  }
+
+  .socials button {
+    display: flex;
+    width: 100%;
+    min-width: 0 !important;
+    max-width: 100%;
+    flex: none !important;
+    box-sizing: border-box;
+    justify-content: center;
+    gap: 8px;
+    padding-inline: 10px;
+    white-space: nowrap;
+  }
+
+  .socials button svg {
+    flex: 0 0 22px;
+    width: 22px;
+    height: 22px;
+  }
+
+  .piece {
+    width: 68px !important;
+    height: 68px !important;
+  }
 }
 
 /* Preserve the mobile layout above; enlarge the composition proportionally
