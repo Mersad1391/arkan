@@ -1500,5 +1500,36 @@ html body.arkan-motion main.auth-container.layout-motion > .glass-card{
 }
 </style>
 
+
+<style id="arkan-motion-mobile-header-bar-shape">
+@media(max-width:760px){
+  html body.arkan-motion .top-header{
+    width:100%!important;
+    margin:0!important;
+    padding:0 15px!important;
+    box-sizing:border-box!important;
+    border:1px solid rgba(105,119,164,.22)!important;
+    border-top:0!important;
+    border-radius:0 0 20px 20px!important;
+    background:linear-gradient(180deg,rgba(13,17,34,.96),rgba(8,11,25,.92))!important;
+    box-shadow:0 8px 24px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.035)!important;
+    overflow:hidden!important;
+  }
+  html body.arkan-motion .top-header .brand-logo-img{
+    border:0!important;
+    box-shadow:none!important;
+    border-radius:11px!important;
+  }
+  html body.arkan-motion .top-header .btn-admin-link{
+    border-color:rgba(125,143,194,.24)!important;
+    border-radius:12px!important;
+    background:rgba(255,255,255,.045)!important;
+  }
+}
+@media(max-width:760px) and (max-height:740px){
+  html body.arkan-motion .top-header{border-radius:0 0 18px 18px!important}
+}
+</style>
+
 </body>
 </html>
