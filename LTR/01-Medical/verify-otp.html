@@ -1012,6 +1012,101 @@ header p,.field label,.switch-copy,.notice{overflow-wrap:anywhere}
   }
 }
 
+
+
+/* ARKAN — consolidated iPad layout override (601px–1100px) */
+@media screen and (min-width: 601px) and (max-width: 1100px) {
+  body {
+    min-height: 100svh;
+    padding: 22px 24px;
+    align-items: center;
+    justify-items: center;
+    overflow-x: hidden;
+  }
+
+  .auth-shell {
+    width: min(760px, calc(100vw - 48px)) !important;
+    max-width: 760px !important;
+    min-width: 0 !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin-inline: auto !important;
+  }
+
+  .form-content {
+    display: block;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+    padding: 32px clamp(28px, 4vw, 40px) 32px !important;
+  }
+
+  .piece {
+    width: 68px !important;
+    height: 68px !important;
+    max-width: 68px !important;
+    max-height: 68px !important;
+  }
+
+  .form-content header,
+  .form-content form,
+  .form-content .field,
+  .form-content .input-wrap,
+  .form-content .options,
+  .form-content .socials,
+  .form-content .divider,
+  .form-content .switch-copy,
+  .form-content .submit {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+
+  .form-content .socials {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    align-items: stretch;
+    gap: 10px !important;
+  }
+
+  .form-content .socials button {
+    display: flex;
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    min-height: 50px;
+    flex: initial !important;
+    box-sizing: border-box !important;
+    justify-self: stretch;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 9px 8px !important;
+    font-size: 14px;
+    white-space: nowrap;
+  }
+
+  .form-content .socials button svg {
+    display: block;
+    flex: 0 0 20px;
+    width: 20px !important;
+    height: 20px !important;
+  }
+
+  .form-content .input-wrap,
+  .form-content .submit {
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .form-content .notice {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+}
+
 </style>
 </head>
 
