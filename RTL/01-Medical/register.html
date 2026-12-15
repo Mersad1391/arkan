@@ -55,8 +55,8 @@ button:hover{filter:brightness(1.14)}
 .transitioning .piece-one{animation:join-one 1.4s cubic-bezier(.22,.75,.25,1) both}
 .transitioning .piece-two{animation:join-two 1.4s cubic-bezier(.22,.75,.25,1) both}
 .transitioning .merge-glow{animation:flash 1.4s ease both}
-@keyframes join-one{0%,12%{transform:translate(0,0)}58%,76%{transform:translate(var(--piece-one-x),var(--piece-one-y))}100%{transform:translate(0,0)}}
-@keyframes join-two{0%,12%{transform:translate(0,0)}58%,76%{transform:translate(var(--piece-two-x),var(--piece-two-y))}100%{transform:translate(0,0)}}
+@keyframes join-one{0%,12%{transform:translate(0,0)}100%{transform:translate(var(--piece-one-x),var(--piece-one-y))}}
+@keyframes join-two{0%,12%{transform:translate(0,0)}100%{transform:translate(var(--piece-two-x),var(--piece-two-y))}}
 @keyframes flash{35%{opacity:0}52%{opacity:1;transform:translate(-50%,-50%) scale(1.5)}70%{opacity:.5}100%{opacity:0}}
 .enter .piece-one{animation:enter-one 1.4s cubic-bezier(.22,.75,.25,1) both}
 .enter .piece-two{animation:enter-two 1.4s cubic-bezier(.22,.75,.25,1) both}
