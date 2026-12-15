@@ -948,13 +948,6 @@ header p,.field label,.switch-copy,.notice{overflow-wrap:anywhere}
     transform-origin: 50% 50%;
   }
 }
-
-/* ARKAN Demo 01 — align login corner with the original 780x720 SVG frame */
-@media (min-width: 901px) and (max-width: 1439px) {
-  .auth-shell { width: min(780px, calc(100vw - 72px)) !important; height: 720px !important; }
-  .piece-one { width: 22.7% !important; height: auto !important; aspect-ratio: 1; top: 0 !important; left: 0 !important; }
-  .piece-one svg { width: 100%; height: 100%; transform: none !important; }
-}
 </style>
 </head>
 <body>
@@ -983,7 +976,7 @@ header p,.field label,.switch-copy,.notice{overflow-wrap:anywhere}
 </svg>
 <main class="auth-shell" aria-label="Sign in">
 <svg class="glass-frame" viewBox="0 0 780 720" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="edge" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#dbdadd" stop-opacity=".7"/><stop offset=".3" stop-color="#a29d94" stop-opacity=".23"/><stop offset=".7" stop-color="#b6a889" stop-opacity=".3"/><stop offset="1" stop-color="#e0cf9e" stop-opacity=".7"/></linearGradient><linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d9d7e5" stop-opacity=".15"/><stop offset=".48" stop-color="#514954" stop-opacity=".13"/><stop offset="1" stop-color="#2b202b" stop-opacity=".22"/></linearGradient></defs><path d="M184 2H750Q780 2 780 32V548Q780 560 770 572L650 710Q642 718 630 718H32Q2 718 2 688V174Q2 162 10 152L126 10Q138 2 150 2Z" fill="url(#glass)" stroke="url(#edge)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>
-<div class="piece piece-one" aria-hidden="true"><svg viewBox="0 0 100 100"><path d="M20 6H71L6 86V20Q6 6 20 6Z"/></svg></div>
+<div class="piece piece-one" aria-hidden="true"><svg viewBox="0 0 100 100"><path d="M26 3H88Q103 3 91 17L17 91Q3 104 3 86V27Q3 3 26 3Z"/></svg></div>
 <div class="piece piece-two" aria-hidden="true"><svg viewBox="0 0 100 100"><path d="M74 97H12Q-3 97 9 83L83 9Q97-4 97 14V73Q97 97 74 97Z"/></svg></div>
 <div class="merge-glow" aria-hidden="true"></div>
 <section class="form-content" id="content">
