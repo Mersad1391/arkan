@@ -56,18 +56,18 @@ button:hover{filter:brightness(1.14)}
 .switch-copy button{border:0;background:none;color:#f2d85b;padding:0;font-weight:650}
 .merge-glow{position:absolute;left:50%;top:50%;width:90px;height:90px;transform:translate(-50%,-50%);background:#ffdf3838;filter:blur(38px);opacity:0;pointer-events:none}
 .transitioning .form-content{opacity:0;transform:translateY(8px);pointer-events:none}
-.transitioning .piece-one{animation:join-one 0.9s cubic-bezier(.65,0,.25,1) both}
-.transitioning .piece-two{animation:join-two 0.9s cubic-bezier(.65,0,.25,1) both}
-.transitioning .merge-glow{animation:flash 0.9s ease both}
-@keyframes join-one{0%,10%{transform:translate(0,0)}43%,65%{transform:translate(var(--piece-one-x),var(--piece-one-y))}100%{transform:translate(0,0)}}
-@keyframes join-two{0%,10%{transform:translate(0,0)}43%,65%{transform:translate(var(--piece-two-x),var(--piece-two-y))}100%{transform:translate(0,0)}}
+.transitioning .piece-one{animation:join-one 1.4s cubic-bezier(.22,.75,.25,1) both}
+.transitioning .piece-two{animation:join-two 1.4s cubic-bezier(.22,.75,.25,1) both}
+.transitioning .merge-glow{animation:flash 1.4s ease both}
+@keyframes join-one{0%,12%{transform:translate(0,0)}58%,76%{transform:translate(var(--piece-one-x),var(--piece-one-y))}100%{transform:translate(0,0)}}
+@keyframes join-two{0%,12%{transform:translate(0,0)}58%,76%{transform:translate(var(--piece-two-x),var(--piece-two-y))}100%{transform:translate(0,0)}}
 @keyframes flash{35%{opacity:0}52%{opacity:1;transform:translate(-50%,-50%) scale(1.5)}70%{opacity:.5}100%{opacity:0}}
-.enter .piece-one{animation:enter-one 0.9s cubic-bezier(.65,0,.25,1) both}
-.enter .piece-two{animation:enter-two 0.9s cubic-bezier(.65,0,.25,1) both}
-.enter .merge-glow{animation:flash-enter 0.9s ease both}
+.enter .piece-one{animation:enter-one 1.4s cubic-bezier(.22,.75,.25,1) both}
+.enter .piece-two{animation:enter-two 1.4s cubic-bezier(.22,.75,.25,1) both}
+.enter .merge-glow{animation:flash-enter 1.4s ease both}
 .enter .form-content{animation:fade-in .5s .35s both}
-@keyframes enter-one{0%{transform:translate(var(--piece-one-x),var(--piece-one-y))}35%,100%{transform:translate(0,0)}}
-@keyframes enter-two{0%{transform:translate(var(--piece-two-x),var(--piece-two-y))}35%,100%{transform:translate(0,0)}}
+@keyframes enter-one{0%{transform:translate(var(--piece-one-x),var(--piece-one-y))}70%,100%{transform:translate(0,0)}}
+@keyframes enter-two{0%{transform:translate(var(--piece-two-x),var(--piece-two-y))}70%,100%{transform:translate(0,0)}}
 @keyframes flash-enter{0%{opacity:.8;transform:translate(-50%,-50%) scale(1.5)}30%{opacity:.5}60%{opacity:0}100%{opacity:0}}
 @keyframes fade-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 .notice{position:absolute;bottom:42px;left:54px;right:54px;font-size:13px;text-align:center;line-height:1.8;color:#ebdb9d}
@@ -1000,7 +1000,7 @@ header p,.field label,.switch-copy,.notice{overflow-wrap:anywhere}
 var shell=document.querySelector('.auth-shell');
 var busy=false;
 var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-var DURATION=reduced?20:900;
+var DURATION=reduced?20:1400;
 function syncPieceGeometry(){
   /* Keep the same corner anchors as desktop; mobile sizing and placement are CSS-only. */
   document.querySelectorAll('.piece').forEach(function(piece){
@@ -1053,7 +1053,7 @@ function navigate(url){
   setTimeout(function(){
     sessionStorage.setItem('arkan-enter','1');
     window.location.href=url;
-  },reduced?10:900);
+  },reduced?10:1400);
 }
 document.querySelectorAll('[data-nav]').forEach(function(el){
   el.addEventListener('click',function(){navigate(el.getAttribute('data-nav'));});
