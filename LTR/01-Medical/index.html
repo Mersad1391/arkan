@@ -84,6 +84,60 @@ html,body{direction:ltr}body{text-align:left}.form-content,header,.field,.notice
 .language-switch svg{width:17px;height:17px;flex:none}
 @media(max-width:600px){.language-switch{top:12px;right:12px;min-height:36px;padding:0 11px;font-size:11px}}
 
+
+/* ARKAN Demo 01 — responsive layout refinement */
+html{min-width:320px}
+body{min-height:100vh;min-height:100svh;min-height:100dvh;padding:clamp(12px,3vw,36px);align-items:center}
+.auth-shell{width:min(780px,100%);height:auto;min-height:0;max-width:100%;min-width:0;margin-inline:auto}
+.form-content{width:100%;min-width:0;padding:clamp(28px,5vw,54px) clamp(18px,6vw,58px) clamp(28px,4vw,46px)}
+header{max-width:100%;margin:0 0 clamp(18px,3vw,26px)}
+h1{font-size:clamp(27px,4.2vw,44px);line-height:1.4;overflow-wrap:anywhere}
+header p,.field label,.switch-copy,.notice{overflow-wrap:anywhere}
+.field,.input-wrap{min-width:0;max-width:100%}.input-wrap{width:100%}
+.input-wrap input,input{min-width:0;max-width:100%}
+.eye{flex:0 0 48px;width:48px}
+.submit,.socials button{min-width:0;max-width:100%;min-height:48px}
+.submit{height:auto;padding:12px 16px}
+.socials{display:flex;flex-wrap:wrap;gap:10px}
+.socials button{flex:1 1 140px;padding:8px 12px}
+.options{flex-wrap:wrap}
+.notice{position:relative;inset:auto;display:block;width:min(100%,420px);margin:14px auto 0;padding:0;transform:none;overflow-wrap:anywhere}
+.notice:empty{display:none}
+.language-switch{max-width:calc(100vw - 24px)}
+.glass-frame{max-width:100%;pointer-events:none}
+.piece{width:clamp(58px,10vw,118px);height:auto;aspect-ratio:1}.piece svg{display:block}
+@media(max-width:600px){
+ body{padding:clamp(10px,3vw,18px);place-items:start center}
+ .auth-shell{width:100%;min-height:0}
+ .form-content{padding:clamp(48px,12vw,58px) clamp(18px,6vw,30px) 28px}
+ header{margin:0 0 20px;max-width:100%}
+ h1{font-size:clamp(27px,7vw,34px);letter-spacing:-.7px;line-height:1.45}
+ header p{font-size:clamp(12px,3.2vw,14px);line-height:1.85}
+ .field{margin-bottom:14px}.field label{font-size:14px}
+ .input-wrap{height:52px}.input-wrap input,input{font-size:16px}
+ .field-icon{width:21px;height:21px;margin-inline:12px 9px}
+ .submit{width:100%;min-height:52px;font-size:15px}
+ .socials{gap:8px}.socials button{flex:1 1 calc(50% - 8px);min-height:48px;font-size:13px}
+ .switch-copy{flex-wrap:wrap;gap:6px;margin-top:18px;font-size:13px;text-align:center}
+ .options{gap:10px}.notice{font-size:12px;line-height:1.8}
+ .piece{width:clamp(54px,19vw,76px)}
+ .language-switch{top:10px;min-height:36px;padding-inline:10px}
+}
+@media(max-width:380px){
+ body{padding:8px}.form-content{padding:48px 16px 24px}
+ .field-icon{width:19px;height:19px;margin-inline:9px 7px}
+ .eye{flex-basis:42px;width:42px}
+ .socials button{font-size:12px;gap:6px}
+ .otp-row{gap:clamp(4px,1.8vw,8px)}
+ .otp-input{font-size:clamp(17px,5vw,20px)}
+}
+@media(max-width:600px){
+ .otp-row{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(5px,2vw,9px);width:100%}
+ .otp-input{width:100%!important;min-width:0;height:clamp(44px,13vw,54px);padding:0;font-size:clamp(17px,5vw,20px)}
+}
+@media(max-height:700px) and (min-width:601px){body{align-items:start}.auth-shell{margin-block:auto}}
+@media(prefers-reduced-motion:reduce){.piece,.form-content,.submit,.language-switch{transition:none!important;animation:none!important}}
+
 </style>
 </head>
 <body>
