@@ -577,6 +577,32 @@ header p,.field label,.switch-copy,.notice{overflow-wrap:anywhere}
   }
 }
 
+
+/* ARKAN Demo 01 — viewport-wide corner clearance system */
+:root {
+  --arkan-piece-size: clamp(48px, 8vw, 104px);
+  --arkan-piece-gap: clamp(18px, 2.5vw, 30px);
+}
+.auth-shell {
+  height: auto;
+  min-height: 0;
+}
+.piece {
+  width: var(--arkan-piece-size) !important;
+  height: var(--arkan-piece-size) !important;
+  aspect-ratio: 1;
+}
+.form-content {
+  padding-top: calc(var(--arkan-piece-size) + var(--arkan-piece-gap)) !important;
+  padding-bottom: calc(var(--arkan-piece-size) + var(--arkan-piece-gap)) !important;
+}
+@media (max-width: 600px) {
+  :root {
+    --arkan-piece-size: clamp(48px, 13vw, 56px);
+    --arkan-piece-gap: 18px;
+  }
+}
+
 </style>
 </head>
 <body>
