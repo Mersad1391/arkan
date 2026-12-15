@@ -5,6 +5,7 @@
 <meta name="theme-color" content="#09080a"><meta name="description" content="Create a new ARKAN account">
 <title>Create account | Get started</title>
 <style>
+
 @font-face{font-family:Vazirmatn;src: url('../../assets/fonts/Vazirmatn.woff2') format('woff2');font-style:normal;font-weight:100 900;font-display:swap}
 :root{color-scheme:dark;font-family:Vazirmatn,Tahoma,sans-serif;color:#e9e6e9;background:#050405;--yellow:#ffe52b;--muted:#aaa6ae}
 *{box-sizing:border-box}
@@ -70,20 +71,20 @@ button:hover{filter:brightness(1.14)}
 .sprite{position:absolute;width:0;height:0;overflow:hidden}
 [hidden]{display:none!important}
 @media(min-width:1200px){.backdrop{transform:scale(1.08)}}
-@media(max-width:600px){body{padding:24px 16px}.form-content{padding:49px 27px 30px}header{margin-left:35px;margin-bottom:24px}h1{font-size:30px}header p{font-size:11px}.piece{width:76px;height:76px}.switch-copy{font-size:12px}.notice{left:30px;right:30px;bottom:35px}}
+
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;animation-delay:0ms!important}}
 html,body{direction:ltr}body{text-align:left}.form-content,header,.field,.notice{direction:ltr;text-align:left}input,button{font-family:inherit}input[dir="ltr"]{text-align:left}.submit svg{transform:scaleX(-1)}
 
 .language-switch{position:fixed;top:22px;right:24px;z-index:1000;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:0 15px;border:1px solid rgba(224,183,105,.55);border-radius:12px;background:rgba(12,10,9,.78);color:#f2d49a;text-decoration:none;font-family:inherit;font-size:12px;font-weight:700;letter-spacing:.04em;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 8px 24px rgba(0,0,0,.24);transition:background .2s ease,border-color .2s ease,transform .2s ease}
 .language-switch:hover{background:rgba(94,62,27,.88);border-color:#f2d49a;transform:translateY(-1px)}
 .language-switch svg{width:17px;height:17px;flex:none}
-@media(max-width:600px){.language-switch{top:12px;right:12px;min-height:36px;padding:0 11px;font-size:11px}}
+
 
 
 /* Provider feedback must never cover or block the sign-in link. */
 .notice{position:fixed;left:50%;right:auto;bottom:20px;z-index:2000;width:min(420px,calc(100vw - 32px));box-sizing:border-box;padding:10px 16px;border:1px solid rgba(224,183,105,.32);border-radius:12px;background:rgba(12,10,9,.94);box-shadow:0 10px 30px rgba(0,0,0,.32);transform:translateX(-50%);pointer-events:none}
 .notice:empty{display:none}
-@media(max-width:600px){.notice{bottom:12px;width:calc(100vw - 32px);left:50%;right:auto}}
+
 
 
 /* ARKAN Demo 01 — responsive layout refinement */
@@ -107,35 +108,9 @@ header p,.field label,.switch-copy,.notice{overflow-wrap:anywhere}
 .language-switch{max-width:calc(100vw - 24px)}
 .glass-frame{max-width:100%;pointer-events:none}
 .piece{width:clamp(58px,10vw,118px);height:auto;aspect-ratio:1}.piece svg{display:block}
-@media(max-width:600px){
- body{padding:clamp(10px,3vw,18px);place-items:start center}
- .auth-shell{width:100%;min-height:0}
- .form-content{padding:clamp(48px,12vw,58px) clamp(18px,6vw,30px) 28px}
- header{margin:0 0 20px;max-width:100%}
- h1{font-size:clamp(27px,7vw,34px);letter-spacing:-.7px;line-height:1.45}
- header p{font-size:clamp(12px,3.2vw,14px);line-height:1.85}
- .field{margin-bottom:14px}.field label{font-size:14px}
- .input-wrap{height:52px}.input-wrap input,input{font-size:16px}
- .field-icon{width:21px;height:21px;margin-inline:12px 9px}
- .submit{width:100%;min-height:52px;font-size:15px}
- .socials{gap:8px}.socials button{flex:1 1 calc(50% - 8px);min-height:48px;font-size:13px}
- .switch-copy{flex-wrap:wrap;gap:6px;margin-top:18px;font-size:13px;text-align:center}
- .options{gap:10px}.notice{font-size:12px;line-height:1.8}
- .piece{width:clamp(54px,19vw,76px)}
- .language-switch{top:10px;min-height:36px;padding-inline:10px}
-}
-@media(max-width:380px){
- body{padding:8px}.form-content{padding:48px 16px 24px}
- .field-icon{width:19px;height:19px;margin-inline:9px 7px}
- .eye{flex-basis:42px;width:42px}
- .socials button{font-size:12px;gap:6px}
- .otp-row{gap:clamp(4px,1.8vw,8px)}
- .otp-input{font-size:clamp(17px,5vw,20px)}
-}
-@media(max-width:600px){
- .otp-row{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(5px,2vw,9px);width:100%}
- .otp-input{width:100%!important;min-width:0;height:clamp(44px,13vw,54px);padding:0;font-size:clamp(17px,5vw,20px)}
-}
+
+
+
 @media(max-height:700px) and (min-width:601px){body{align-items:start}.auth-shell{margin-block:auto}}
 @media(prefers-reduced-motion:reduce){.piece,.form-content,.submit,.language-switch{transition:none!important;animation:none!important}}
 
@@ -155,67 +130,8 @@ header p,.field label,.switch-copy,.notice{overflow-wrap:anywhere}
   .enter .form-content{animation:fade-in .35s ease both}
   .transitioning .form-content{transition:opacity .25s ease,transform .25s ease}
 }
-@media (max-width:600px){
-  html,body{width:100%;min-width:320px}
-  body{
-    display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;
-    min-height:100vh;min-height:100svh;
-    padding:max(10px,env(safe-area-inset-top)) 12px max(22px,env(safe-area-inset-bottom));
-    gap:0;overflow-x:hidden
-  }
-  .language-switch{
-    position:relative!important;top:auto!important;right:auto!important;left:auto!important;
-    inset:auto!important;z-index:20;display:inline-flex;align-self:flex-start;
-    flex:0 0 auto;width:max-content;max-width:100%;min-height:40px;
-    margin:0 0 12px!important;padding:0 12px;font-size:12px
-  }
-  html[dir="ltr"] .language-switch{align-self:flex-end}
-  .auth-shell{
-    display:block;width:100%;max-width:520px;height:auto!important;min-height:0!important;
-    min-width:0;margin:0 auto;flex:0 0 auto;justify-self:center
-  }
-  .glass-frame{position:absolute;inset:0;width:100%;height:100%;max-width:100%;pointer-events:none}
-  .auth-shell:before{inset:1px}
-  .form-content{
-    position:relative;z-index:2;display:block;width:100%;min-width:0;
-    padding:68px clamp(17px,5vw,24px) 24px!important;
-    transition:opacity .28s ease,transform .28s ease!important
-  }
-  .piece{width:clamp(66px,19vw,78px);height:auto;aspect-ratio:1;filter:drop-shadow(0 2px 5px #0005)}
-  .piece-one{top:0;left:0}
-  .piece-two{right:0;bottom:0}
-  .piece svg{display:block;width:100%;height:100%}
-  
-  .enter .form-content{animation:mobile-card-in .34s ease both!important}
-  .transitioning .form-content{opacity:0;transform:translateY(5px);pointer-events:none}
-  @keyframes mobile-card-in{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
-  header{max-width:100%;margin:0 0 20px!important}
-  h1{font-size:clamp(25px,7vw,33px)!important;line-height:1.45!important;letter-spacing:-.6px}
-  header p{font-size:clamp(12px,3.4vw,14px)!important;line-height:1.85}
-  .field{width:100%;min-width:0;margin-bottom:14px}
-  .field label{font-size:14px;line-height:1.7}
-  .input-wrap{width:100%;height:52px;min-width:0}
-  .input-wrap input,input{min-width:0;max-width:100%;font-size:16px}
-  .field-icon{width:20px;height:20px;flex:0 0 auto}
-  .eye{width:44px;flex:0 0 44px}
-  .submit{display:flex;width:100%;min-height:50px;height:auto;justify-content:center;align-items:center;padding:12px 14px;font-size:14px}
-  .socials{display:flex;width:100%;flex-wrap:wrap;gap:8px}
-  .socials button{flex:1 1 calc(50% - 8px);width:auto;min-width:0;min-height:48px;padding:9px 8px;font-size:12px}
-  .options{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:9px}
-  .switch-copy{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:6px;margin:18px 0 0;font-size:13px;text-align:center}
-  .notice{position:relative!important;inset:auto!important;display:block;width:100%;max-width:100%;margin:14px auto 0;padding:0;text-align:center;font-size:12px;line-height:1.8;overflow-wrap:anywhere}
-  .notice:empty{display:none}
-  .otp-row{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(4px,1.7vw,8px);width:100%;min-width:0}
-  .otp-input{width:100%!important;min-width:0;height:clamp(42px,12vw,52px);padding:0;font-size:clamp(16px,5vw,20px)}
-  button,a,input{touch-action:manipulation}
-}
-@media (max-width:380px){
-  body{padding-inline:8px}
-  .form-content{padding-inline:15px!important}
-  .piece{width:66px;height:66px}
-  .socials button{font-size:11px;gap:5px}
-  .otp-row{gap:4px}
-}
+
+
 @media (max-height:520px) and (max-width:900px){
   body{justify-content:flex-start;min-height:100svh}
   .auth-shell{margin-block:0}
@@ -226,356 +142,13 @@ header p,.field label,.switch-copy,.notice{overflow-wrap:anywhere}
 
 
 /* ARKAN Demo 01 — final mobile-only frame and form correction */
-@media (max-width: 600px) {
-  .auth-shell {
-    position: relative;
-    display: block;
-    width: 100%;
-    max-width: 520px;
-    height: auto !important;
-    min-height: 0 !important;
-    min-width: 0;
-    margin: 0 auto;
-    overflow: visible;
-    box-sizing: border-box;
-    isolation: isolate;
-  }
 
-  /* Use a responsive CSS outline instead of stretching the desktop SVG frame
-     over a tall mobile card. The diagonal cuts match the physical corner pieces. */
-  .glass-frame {
-    display: none !important;
-  }
-  .auth-shell:before {
-    content: "";
-    position: absolute;
-    inset: 8px !important;
-    z-index: -1;
-    clip-path: polygon(var(--arkan-piece-size) 0, 100% 0, 100% calc(100% - var(--arkan-piece-size)), calc(100% - var(--arkan-piece-size)) 100%, 0 100%, 0 var(--arkan-piece-size));
-    border-radius: 8px 18px 8px 18px;
-    background: linear-gradient(
-      145deg,
-      rgba(235, 222, 194, .10),
-      rgba(65, 53, 43, .055) 48%,
-      rgba(225, 207, 166, .09)
-    );
-    border: 1px solid rgba(226, 215, 190, .42);
-    box-shadow: inset 0 0 0 1px rgba(255,255,255,.035);
-    backdrop-filter: blur(15px);
-    -webkit-backdrop-filter: blur(15px);
-    pointer-events: none;
-  }
 
-  .piece {
-    position: absolute;
-    z-index: 3;
-    width: clamp(84px, 25vw, 96px);
-    height: clamp(84px, 25vw, 96px);
-    aspect-ratio: 1;
-    filter: drop-shadow(0 2px 5px rgba(0,0,0,.32));
-    pointer-events: none;
-  }
-  .piece-one {
-    top: 0;
-    left: 0;
-    right: auto;
-    bottom: auto;
-  }
-  .piece-two {
-    right: 0;
-    bottom: 0;
-    left: auto;
-    top: auto;
-  }
-  .piece svg {
-    display: block;
-    width: 100%;
-    height: 100%;
-    overflow: visible;
-  }
 
-  .form-content {
-    position: relative;
-    z-index: 2;
-    display: block;
-    width: calc(100% - 24px);
-    max-width: 100%;
-    min-width: 0;
-    margin: 8px auto;
-    border-radius: 8px 18px 8px 18px;
-    box-sizing: border-box;
-    padding: 104px clamp(18px, 5vw, 28px) 96px !important;
-  }
-
-  header, form, .field, .input-wrap, .options, .socials,
-  .switch-copy, .notice {
-    min-width: 0;
-    max-width: 100%;
-    box-sizing: border-box;
-  }
-  header {
-    margin: 0 0 20px !important;
-  }
-  h1 {
-    max-width: 100%;
-    font-size: clamp(25px, 7vw, 33px) !important;
-    line-height: 1.45 !important;
-    letter-spacing: -.5px;
-    overflow-wrap: anywhere;
-  }
-  header p {
-    font-size: clamp(12px, 3.4vw, 14px) !important;
-    line-height: 1.85;
-    overflow-wrap: anywhere;
-  }
-  .field {
-    width: 100%;
-    margin-bottom: 14px;
-  }
-  .field label {
-    display: block;
-    font-size: 14px;
-    line-height: 1.7;
-  }
-  .input-wrap {
-    display: flex;
-    width: 100%;
-    height: 52px;
-    min-height: 52px;
-    align-items: center;
-  }
-  .input-wrap input {
-    flex: 1 1 0;
-    width: 0;
-    min-width: 0;
-    max-width: 100%;
-    box-sizing: border-box;
-    font-size: 16px;
-  }
-  .field-icon {
-    flex: 0 0 20px;
-    width: 20px;
-    height: 20px;
-  }
-  .eye {
-    flex: 0 0 44px;
-    width: 44px;
-    min-width: 44px;
-  }
-  .submit {
-    display: flex;
-    width: 100%;
-    max-width: 100%;
-    min-width: 0;
-    min-height: 50px;
-    height: auto;
-    align-items: center;
-    justify-content: center;
-    padding: 12px 14px;
-    box-sizing: border-box;
-  }
-  .socials {
-    display: flex;
-    width: 100%;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-  .socials button {
-    flex: 1 1 calc(50% - 8px);
-    width: auto;
-    min-width: 0;
-    min-height: 48px;
-    padding: 9px 8px;
-    font-size: 12px;
-  }
-  .options {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 9px;
-  }
-  .switch-copy {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin: 18px 0 0;
-    font-size: 13px;
-    text-align: center;
-    overflow-wrap: anywhere;
-  }
-  .notice {
-    position: relative !important;
-    inset: auto !important;
-    display: block;
-    width: 100%;
-    max-width: 100%;
-    margin: 14px auto 0;
-    padding: 0;
-    transform: none !important;
-    font-size: 12px;
-    line-height: 1.8;
-    text-align: center;
-    overflow-wrap: anywhere;
-  }
-  .notice:empty { display: none; }
-  .otp-row {
-    display: grid !important;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-    gap: clamp(4px, 1.7vw, 8px);
-    width: 100%;
-    min-width: 0;
-  }
-  .otp-input {
-    width: 100% !important;
-    min-width: 0;
-    height: clamp(42px, 12vw, 52px);
-    padding: 0;
-    box-sizing: border-box;
-    font-size: clamp(16px, 5vw, 20px);
-  }
-  .language-switch {
-    max-width: calc(100vw - 24px);
-  }
-  button, a, input { touch-action: manipulation; }
-}
-@media (max-width: 380px) {
-  .form-content {
-    padding-right: 16px !important;
-    padding-left: 16px !important;
-  }
-  .piece {
-    width: 84px;
-    height: 84px;
-  }
-  .socials button {
-    font-size: 11px;
-    gap: 5px;
-  }
-  .otp-row { gap: 4px; }
-}
-@media (max-height: 520px) and (max-width: 600px) {
-  body {
-    justify-content: flex-start;
-    min-height: 100svh;
-  }
-  .auth-shell { margin-block: 0; }
-}
 
 /* ARKAN Demo 01 — compact mobile form with clear corner spacing */
-@media (max-width: 600px) {
-  .auth-shell {
-    width: 100%;
-    max-width: 480px;
-    margin-inline: auto;
-    overflow: visible;
-  }
-  .piece {
-    width: 60px !important;
-    height: 60px !important;
-  }
-  .form-content {
-    width: calc(100% - 40px) !important;
-    max-width: 420px !important;
-    margin-inline: auto !important;
-    padding: 68px 12px 66px !important;
-    box-sizing: border-box !important;
-  }
-  .form-content header {
-    margin: 0 0 12px !important;
-  }
-  .form-content h1 {
-    font-size: clamp(22px, 6vw, 27px) !important;
-    line-height: 1.35 !important;
-    letter-spacing: -.3px !important;
-  }
-  .form-content header p {
-    font-size: 11px !important;
-    line-height: 1.65 !important;
-  }
-  .form-content .field {
-    margin-bottom: 9px !important;
-  }
-  .form-content .field label {
-    font-size: 12px !important;
-    line-height: 1.5 !important;
-    margin-bottom: 3px !important;
-  }
-  .form-content .input-wrap {
-    height: 44px !important;
-    min-height: 44px !important;
-  }
-  .form-content .input-wrap input {
-    min-height: 42px !important;
-    font-size: 14px !important;
-  }
-  .form-content .field-icon {
-    width: 18px !important;
-    height: 18px !important;
-  }
-  .form-content .eye {
-    width: 38px !important;
-    min-width: 38px !important;
-    flex-basis: 38px !important;
-  }
-  .form-content .options {
-    gap: 6px !important;
-    font-size: 11px !important;
-    margin-block: 4px 8px !important;
-  }
-  .form-content .submit {
-    min-height: 44px !important;
-    height: auto !important;
-    padding: 9px 10px !important;
-    font-size: 13px !important;
-  }
-  .form-content .divider {
-    margin: 8px 0 !important;
-    font-size: 10px !important;
-  }
-  .form-content .socials {
-    gap: 6px !important;
-  }
-  .form-content .socials button {
-    min-height: 38px !important;
-    padding: 6px !important;
-    font-size: 10px !important;
-  }
-  .form-content .switch-copy {
-    margin-top: 10px !important;
-    font-size: 11px !important;
-    line-height: 1.5 !important;
-  }
-  .form-content .otp-row {
-    gap: 4px !important;
-  }
-  .form-content .otp-input {
-    height: 40px !important;
-    min-height: 40px !important;
-    font-size: 16px !important;
-  }
-  .form-content .resend-row {
-    margin: 7px 0 !important;
-    font-size: 11px !important;
-  }
-  .form-content .notice {
-    margin-top: 9px !important;
-    font-size: 10px !important;
-    line-height: 1.5 !important;
-  }
-}
-@media (max-width: 380px) {
-  .piece {
-    width: 56px !important;
-    height: 56px !important;
-  }
-  .form-content {
-    width: calc(100% - 32px) !important;
-    padding: 64px 10px 62px !important;
-  }
-}
+
+
 
 
 /* ARKAN Demo 01 — viewport-wide corner clearance refinement */
@@ -598,12 +171,7 @@ header p,.field label,.switch-copy,.notice{overflow-wrap:anywhere}
   padding-top: calc(var(--arkan-piece-size) + var(--arkan-piece-gap)) !important;
   padding-bottom: calc(var(--arkan-piece-size) + var(--arkan-piece-gap)) !important;
 }
-@media (max-width: 600px) {
-  :root {
-    --arkan-piece-size: clamp(48px, min(13vw, 8vh), 56px);
-    --arkan-piece-gap: clamp(12px, min(3.2vw, 2.4vh), 17px);
-  }
-}
+
 
 
 
@@ -657,90 +225,8 @@ header p,.field label,.switch-copy,.notice{overflow-wrap:anywhere}
   .piece-one { top: 0; left: 0; }
   .piece-two { right: 0; bottom: 0; }
 }
-@media (max-width: 600px) {
-  :root {
-    --arkan-piece-size: clamp(64px, 19.5vw, 76px);
-    --arkan-piece-gap: 12px;
-  }
-  body {
-    padding: max(10px, env(safe-area-inset-top)) 12px max(22px, env(safe-area-inset-bottom));
-  }
-  .auth-shell {
-    width: 100%;
-    max-width: 520px;
-    height: auto !important;
-    min-height: 0 !important;
-    margin: 0 auto;
-    overflow: visible;
-    isolation: isolate;
-  }
-  .glass-frame { display: none !important; }
-  .auth-shell:before {
-    content: "";
-    position: absolute;
-    inset: 1px !important;
-    z-index: -1;
-    clip-path: polygon(
-      var(--arkan-piece-size) 0,
-      100% 0,
-      100% calc(100% - var(--arkan-piece-size)),
-      calc(100% - var(--arkan-piece-size)) 100%,
-      0 100%,
-      0 var(--arkan-piece-size)
-    );
-    border: 1px solid rgba(226,215,190,.42);
-    border-radius: 8px 18px 8px 18px;
-    background: linear-gradient(145deg,rgba(235,222,194,.10),rgba(65,53,43,.055) 48%,rgba(225,207,166,.09));
-    box-shadow: inset 0 0 0 1px rgba(255,255,255,.035);
-    backdrop-filter: blur(15px);
-    -webkit-backdrop-filter: blur(15px);
-    pointer-events: none;
-  }
-  .piece {
-    width: var(--arkan-piece-size) !important;
-    height: var(--arkan-piece-size) !important;
-    filter: drop-shadow(0 2px 5px rgba(0,0,0,.32));
-  }
-  .piece-one { top: 0; left: 0; right: auto; bottom: auto; }
-  .piece-two { right: 0; bottom: 0; left: auto; top: auto; }
-  .form-content {
-    position: relative;
-    z-index: 2;
-    display: block;
-    width: 100% !important;
-    max-width: 100%;
-    min-width: 0;
-    margin: 0 !important;
-    padding: 49px clamp(18px, 6vw, 30px) 30px !important;
-    border-radius: 8px 18px 8px 18px;
-    box-sizing: border-box;
-  }
-  .form-content header { margin: 0 0 20px !important; }
-  .form-content h1 {
-    font-size: clamp(25px, 7vw, 34px) !important;
-    line-height: 1.45 !important;
-    letter-spacing: -.6px;
-  }
-  .form-content header p {
-    font-size: clamp(12px, 3.4vw, 14px) !important;
-    line-height: 1.85;
-  }
-  .form-content .field { margin-bottom: 14px !important; }
-  .form-content .field label { font-size: 14px !important; }
-  .form-content .input-wrap { height: 52px !important; min-height: 52px; }
-  .form-content .input-wrap input { font-size: 16px !important; }
-  .form-content .submit { min-height: 50px; }
-  .form-content .socials { gap: 8px; }
-  .form-content .socials button { min-height: 46px; }
-  .form-content .switch-copy { margin-top: 16px; }
-  .piece, .form-content { backface-visibility: hidden; }
-}
-@media (max-width: 380px) {
-  .form-content {
-    padding-left: 16px !important;
-    padding-right: 16px !important;
-  }
-}
+
+
 @media (prefers-reduced-motion: reduce) {
   .piece, .form-content { animation: none !important; transition: none !important; }
 }
@@ -748,10 +234,13 @@ header p,.field label,.switch-copy,.notice{overflow-wrap:anywhere}
 
 
 /* ARKAN Demo 01 — final mobile layout only */
+
+
+/* ARKAN Demo 01 — consolidated mobile layout */
 @media (max-width: 600px) {
   :root {
-    --arkan-piece-size: clamp(52px, 16vw, 64px);
-    --arkan-piece-gap: 12px;
+    --arkan-piece-size: clamp(50px, 15vw, 60px);
+    --arkan-corner-space: 12px;
   }
 
   html, body {
@@ -761,12 +250,15 @@ header p,.field label,.switch-copy,.notice{overflow-wrap:anywhere}
   }
 
   body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
     box-sizing: border-box;
     min-height: 100vh;
     min-height: 100svh;
-    padding: max(10px, env(safe-area-inset-top)) 12px max(22px, env(safe-area-inset-bottom));
-    align-items: stretch;
-    justify-content: flex-start;
+    padding: max(10px, env(safe-area-inset-top)) 12px max(24px, env(safe-area-inset-bottom));
+    gap: 0;
   }
 
   .language-switch {
@@ -778,6 +270,7 @@ header p,.field label,.switch-copy,.notice{overflow-wrap:anywhere}
     max-width: 100%;
     min-height: 38px;
     margin: 0 0 12px !important;
+    padding-inline: 12px;
   }
   html[dir="ltr"] .language-switch { align-self: flex-end; }
 
@@ -795,30 +288,54 @@ header p,.field label,.switch-copy,.notice{overflow-wrap:anywhere}
     isolation: isolate;
   }
 
-  /* A compact rounded mobile frame; the desktop SVG remains untouched. */
   .glass-frame { display: none !important; }
+
+  /* Keep the two diagonal corner cuts from the desktop identity,
+     but scale them for the narrow mobile card. */
   .auth-shell:before {
     content: "";
     position: absolute;
-    inset: 1px !important;
+    inset: 0 !important;
     z-index: 0;
     display: block;
-    clip-path: none !important;
-    border: 1px solid rgba(226, 215, 190, .42);
-    border-radius: 18px;
+    clip-path: polygon(
+      var(--arkan-piece-size) 0,
+      100% 0,
+      100% calc(100% - var(--arkan-piece-size)),
+      calc(100% - var(--arkan-piece-size)) 100%,
+      0 100%,
+      0 var(--arkan-piece-size)
+    );
+    border: 1px solid rgba(226, 215, 190, .46);
+    border-radius: 12px;
     background: linear-gradient(145deg,
-      rgba(235, 222, 194, .10),
-      rgba(65, 53, 43, .055) 48%,
-      rgba(225, 207, 166, .09));
+      rgba(235, 222, 194, .105),
+      rgba(65, 53, 43, .06) 48%,
+      rgba(225, 207, 166, .095));
     box-shadow: inset 0 0 0 1px rgba(255,255,255,.035);
     backdrop-filter: blur(15px);
     -webkit-backdrop-filter: blur(15px);
     pointer-events: none;
   }
 
+  .form-content {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0;
+    margin: 0 !important;
+    padding: calc(var(--arkan-piece-size) + var(--arkan-corner-space))
+      clamp(17px, 5vw, 25px)
+      calc(var(--arkan-piece-size) + 22px) !important;
+    box-sizing: border-box !important;
+    border-radius: 0 !important;
+  }
+
   .piece {
     position: absolute;
-    z-index: 3;
+    z-index: 2;
     width: var(--arkan-piece-size) !important;
     height: var(--arkan-piece-size) !important;
     filter: drop-shadow(0 2px 5px rgba(0,0,0,.32));
@@ -828,19 +345,6 @@ header p,.field label,.switch-copy,.notice{overflow-wrap:anywhere}
   .piece-two { right: 0; bottom: 0; left: auto; top: auto; }
   .piece svg { display: block; width: 100%; height: 100%; overflow: visible; }
   .piece path { stroke-linejoin: round; stroke-linecap: round; }
-
-  .form-content {
-    position: relative;
-    z-index: 2;
-    display: block;
-    width: 100% !important;
-    max-width: 100% !important;
-    min-width: 0;
-    margin: 0 !important;
-    padding: calc(var(--arkan-piece-size) + var(--arkan-piece-gap)) clamp(16px, 5vw, 24px) calc(var(--arkan-piece-size) + var(--arkan-piece-gap)) !important;
-    box-sizing: border-box !important;
-    border-radius: 0 !important;
-  }
 
   .form-content header,
   .form-content form,
@@ -856,48 +360,55 @@ header p,.field label,.switch-copy,.notice{overflow-wrap:anywhere}
     box-sizing: border-box;
   }
 
-  .form-content header { margin: 0 0 16px !important; }
+  .form-content header { margin: 0 0 17px !important; }
   .form-content h1 {
     max-width: 100%;
-    font-size: clamp(24px, 6.5vw, 30px) !important;
-    line-height: 1.4 !important;
-    letter-spacing: -.4px !important;
+    font-size: clamp(25px, 6.7vw, 31px) !important;
+    line-height: 1.42 !important;
+    letter-spacing: -.45px !important;
     overflow-wrap: anywhere;
   }
   .form-content header p {
     font-size: clamp(12px, 3.5vw, 14px) !important;
-    line-height: 1.8 !important;
+    line-height: 1.85 !important;
     overflow-wrap: anywhere;
   }
 
-  .form-content .field { margin: 0 0 12px !important; }
+  .form-content .field {
+    width: 100%;
+    margin: 0 0 13px !important;
+  }
   .form-content .field label {
     display: block;
-    margin-bottom: 5px !important;
-    font-size: 13px !important;
-    line-height: 1.6;
+    margin: 0 0 6px !important;
+    font-size: 14px !important;
+    line-height: 1.65;
   }
   .form-content .input-wrap {
     display: flex;
     width: 100%;
-    height: 50px !important;
-    min-height: 50px !important;
+    height: 52px !important;
+    min-height: 52px !important;
+    align-items: center;
   }
   .form-content .input-wrap input {
-    width: 100%;
+    flex: 1 1 0;
+    width: 0;
     min-width: 0;
-    min-height: 48px !important;
+    max-width: 100%;
+    min-height: 48px;
+    box-sizing: border-box;
     font-size: 16px !important;
   }
   .form-content .field-icon {
     flex: 0 0 auto;
-    width: 20px !important;
-    height: 20px !important;
+    width: 21px !important;
+    height: 21px !important;
   }
   .form-content .eye {
-    flex: 0 0 40px;
-    width: 40px !important;
-    min-width: 40px !important;
+    flex: 0 0 42px;
+    width: 42px !important;
+    min-width: 42px !important;
   }
 
   .form-content .options {
@@ -909,62 +420,119 @@ header p,.field label,.switch-copy,.notice{overflow-wrap:anywhere}
     margin: 8px 0 14px;
   }
   .form-content .options > * { min-width: 0; }
-  .form-content .text-button { max-width: 100%; white-space: normal; }
-  .form-content .submit {
-    width: 100%;
-    min-height: 50px;
-    box-sizing: border-box;
+  .form-content .text-button {
+    max-width: 100%;
+    white-space: normal;
+    text-align: start;
   }
+
+  .form-content .submit {
+    display: flex;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    min-height: 52px;
+    height: auto;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    padding: 12px 14px;
+    font-size: 15px;
+  }
+
   .form-content .socials {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
+    width: 100%;
+    gap: 9px;
   }
   .form-content .socials button {
-    flex: 1 1 calc(50% - 8px);
+    flex: 1 1 calc(50% - 9px);
+    width: auto;
     min-width: 0;
-    min-height: 46px;
+    min-height: 48px;
     box-sizing: border-box;
+    padding: 9px 8px;
+    font-size: 13px;
+    gap: 7px;
   }
+
+  .form-content .divider { gap: 10px; margin: 16px 0; }
   .form-content .switch-copy {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 5px;
-    margin-top: 16px;
+    align-items: center;
+    gap: 5px 7px;
+    margin: 17px 0 0;
+    font-size: 13px;
+    line-height: 1.8;
     text-align: center;
     overflow-wrap: anywhere;
   }
 
   .otp-row {
-    display: flex;
+    display: grid !important;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
     width: 100%;
     max-width: 100%;
-    gap: clamp(4px, 1.5vw, 8px);
+    gap: clamp(4px, 1.5vw, 7px);
   }
+  .otp-row .otp-input,
   .otp-row input {
-    flex: 1 1 0;
-    width: 0;
+    width: 100% !important;
     min-width: 0;
+    height: 48px !important;
+    padding: 0;
+    box-sizing: border-box;
+    font-size: clamp(16px, 5vw, 19px) !important;
+  }
+
+  .resend-row {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    margin: 13px 0 0;
+  }
+  .hint {
+    font-size: 12px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
   }
 
   .notice {
-    position: relative;
-    inset: auto;
-    width: 100%;
-    margin: 12px 0 0;
-    font-size: 12px;
-    line-height: 1.8;
+    position: absolute !important;
+    z-index: 3;
+    right: calc(var(--arkan-piece-size) + 8px) !important;
+    bottom: 13px !important;
+    left: calc(var(--arkan-piece-size) + 8px) !important;
+    inset-block-start: auto !important;
+    width: auto !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0;
+    font-size: 11px;
+    line-height: 1.7;
+    text-align: center;
+    overflow-wrap: anywhere;
   }
+  .notice:empty { display: none !important; }
+
   .piece, .form-content { backface-visibility: hidden; }
+  button, a, input { touch-action: manipulation; }
 }
 
 @media (max-width: 380px) {
-  .form-content {
-    padding-left: 15px !important;
-    padding-right: 15px !important;
-  }
+  :root { --arkan-piece-size: 50px; --arkan-corner-space: 9px; }
+  body { padding-left: 8px; padding-right: 8px; }
+  .form-content { padding-left: 15px !important; padding-right: 15px !important; }
   .form-content .socials button { font-size: 12px; }
+  .form-content .eye { flex-basis: 40px; width: 40px !important; min-width: 40px !important; }
+}
+
+@media (max-height: 520px) and (max-width: 600px) {
+  body { justify-content: flex-start; }
+  .auth-shell { margin-block: 0; }
 }
 
 </style>
