@@ -310,7 +310,7 @@ function navigate(url){
   setTimeout(function(){
     sessionStorage.setItem('arkan-enter','1');
     window.location.href=url;
-  },reduced?10:DURATION);
+  },reduced?10:940);
 }
 document.querySelectorAll('[data-nav]').forEach(function(el){
   el.addEventListener('click',function(){navigate(el.getAttribute('data-nav'));});
