@@ -627,10 +627,10 @@ header p,.field label,.switch-copy,.notice{overflow-wrap:anywhere}
   .auth-shell:before {
     content: "";
     position: absolute;
-    inset: 0 !important;
+    inset: 8px !important;
     z-index: -1;
     clip-path: polygon(var(--arkan-piece-size) 0, 100% 0, 100% calc(100% - var(--arkan-piece-size)), calc(100% - var(--arkan-piece-size)) 100%, 0 100%, 0 var(--arkan-piece-size));
-    border-radius: 0;
+    border-radius: 0 18px 0 18px;
     background: linear-gradient(
       145deg,
       rgba(235, 222, 194, .10),
@@ -676,9 +676,11 @@ header p,.field label,.switch-copy,.notice{overflow-wrap:anywhere}
     position: relative;
     z-index: 2;
     display: block;
-    width: 100%;
+    width: calc(100% - 24px);
     max-width: 100%;
     min-width: 0;
+    margin: 8px auto;
+    border-radius: 0 18px 0 18px;
     box-sizing: border-box;
     padding: 104px clamp(18px, 5vw, 28px) 96px !important;
   }
