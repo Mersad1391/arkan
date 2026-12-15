@@ -284,6 +284,7 @@ header p,.field label,.switch-copy,.notice{overflow-wrap:anywhere}
   }
 
   .glass-frame { display: none !important; }
+  .piece { display: none !important; }
 
   /* Keep only the two corner ornaments; remove the extra rounded side frame. */
   .auth-shell::before,
@@ -337,9 +338,7 @@ header p,.field label,.switch-copy,.notice{overflow-wrap:anywhere}
     max-width: 100% !important;
     min-width: 0;
     margin: 0 !important;
-    padding: calc(var(--arkan-mobile-piece) + var(--arkan-mobile-clearance))
-      clamp(16px, 5vw, 24px)
-      calc(var(--arkan-mobile-piece) + var(--arkan-mobile-clearance)) !important;
+    padding: 28px clamp(16px, 5vw, 24px) !important;
     box-sizing: border-box !important;
     border-radius: 17px !important;
   }
@@ -601,6 +600,10 @@ function computeTravel(){
   }
 }
 function playEnter(){
+  if(window.matchMedia('(max-width: 600px)').matches){
+    sessionStorage.removeItem('arkan-enter');
+    return;
+  }
   var key=sessionStorage.getItem('arkan-enter');
   if(!key){return;}
   sessionStorage.removeItem('arkan-enter');
@@ -611,6 +614,10 @@ function playEnter(){
 function navigate(url){
   if(busy){return;}
   busy=true;
+  if(window.matchMedia('(max-width: 600px)').matches){
+    window.location.href=url;
+    return;
+  }
   computeTravel();
   shell.classList.add('transitioning');
   setTimeout(function(){
