@@ -298,3 +298,98 @@ html[dir="rtl"] .auth:has(#regForm) #regForm{text-align:right}
  .auth:has(#regForm) .card-head h2{font-size:22px!important}
  .auth:has(#regForm) .form-wrap{padding:28px 14px 38px!important}
 }
+
+
+/* Final visual cleanup for registration: separate logo/text and prevent panel bleed */
+.auth:has(#regForm) .brand{
+ position:relative!important;z-index:1!important;
+ overflow:visible!important
+}
+.auth:has(#regForm) .brand-body{
+ top:8%!important;left:45.5%!important;right:auto!important;
+ width:97%!important;height:84%!important;
+ padding:clamp(120px,14vh,165px) clamp(30px,4vw,58px) 48px!important;
+ justify-content:center!important;gap:0!important;
+}
+.auth:has(#regForm) .brand-top{
+ top:calc(8% + 5.5%)!important;
+ left:45.5%!important;right:auto!important;
+ width:97%!important;height:auto!important;
+ z-index:6!important;
+}
+.auth:has(#regForm) .brand-body h1{
+ position:relative;z-index:4;
+ margin:0 0 18px!important;
+ max-width:520px!important;
+ line-height:1.55!important;
+ overflow-wrap:normal;word-break:normal;
+}
+.auth:has(#regForm) .brand-body p{
+ position:relative;z-index:4;
+ max-width:520px!important;
+ margin:0!important;
+ line-height:2.05!important;
+}
+.auth:has(#regForm) .brand-body .checklist{
+ position:relative;z-index:4;
+ display:flex!important;
+ flex-direction:column;gap:13px;
+ width:min(100%,500px);
+ margin:28px auto 0!important;
+}
+.auth:has(#regForm) .brand-body .checkitem{
+ display:flex;align-items:flex-start;gap:11px;
+ font-size:13.5px;line-height:1.8;
+ text-align:start;
+}
+.auth:has(#regForm) .brand-body .checkitem span{min-width:0}
+.auth:has(#regForm) .brand-body::before{z-index:0!important}
+.auth:has(#regForm) .brand-body>*{position:relative;z-index:2}
+.auth:has(#regForm) .form-wrap{
+ z-index:8!important;
+ background:#fff!important;
+ position:relative!important;
+ isolation:isolate;
+}
+.auth:has(#regForm) .card{
+ z-index:9!important;
+ background:#fff!important;
+ border:1px solid #e1e7ef!important;
+ box-shadow:0 12px 34px rgba(13,31,54,.09)!important;
+}
+html[dir="ltr"] .auth:has(#regForm) .brand-body{
+ left:auto!important;right:45.5%!important
+}
+html[dir="ltr"] .auth:has(#regForm) .brand-top{
+ left:auto!important;right:45.5%!important
+}
+@media(max-width:1050px){
+ .auth:has(#regForm) .brand{overflow:hidden!important}
+ .auth:has(#regForm) .brand-body{
+  top:22px!important;left:50%!important;right:auto!important;
+  width:min(560px,calc(100% - 44px))!important;
+  height:346px!important;min-height:0!important;
+  padding:102px 28px 30px!important;
+  transform:translateX(-50%);
+ }
+ .auth:has(#regForm) .brand-top{
+  top:43px!important;left:50%!important;right:auto!important;
+  width:min(560px,calc(100% - 44px))!important;
+  transform:translateX(-50%);
+ }
+ .auth:has(#regForm) .brand-body .checklist{display:none!important}
+ .auth:has(#regForm) .brand-body h1{font-size:clamp(21px,3vw,27px)!important;margin-bottom:10px!important}
+ .auth:has(#regForm) .brand-body p{font-size:13px!important;line-height:1.85!important}
+}
+@media(max-width:620px){
+ .auth:has(#regForm) .brand{height:390px!important;min-height:390px!important}
+ .auth:has(#regForm) .brand-body{
+  top:18px!important;width:calc(100% - 28px)!important;
+  height:354px!important;padding:92px 20px 28px!important
+ }
+ .auth:has(#regForm) .brand-top{
+  top:37px!important;width:calc(100% - 28px)!important
+ }
+ .auth:has(#regForm) .brand-body h1{font-size:20px!important;line-height:1.5!important}
+ .auth:has(#regForm) .brand-body p{font-size:12.5px!important;line-height:1.9!important}
+}
