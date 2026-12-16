@@ -1,75 +1,166 @@
-/* ARKAN Demo 03 — Corporate split-screen identity */
-:root{--corp-ink:#111827;--corp-muted:#6b7280;--corp-line:#e5e7eb;--corp-blue:#173b68;--corp-blue-2:#0e294b}
+/* ARKAN 03 Corporate — reference-matched composition */
+:root{--corp-accent:#193b5d;--corp-deep:#0b1728;--corp-muted:#7b8490}
+*{box-sizing:border-box}
 html,body{min-height:100%;background:#fff}
-body{font-family:inherit;background:#fff;color:var(--corp-ink)}
-.auth{min-height:100vh;min-height:100svh;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:#fff;overflow:hidden}
-.brand{isolation:isolate;min-height:100vh;min-height:100svh;padding:clamp(28px,4vw,64px);justify-content:center;align-items:center;text-align:center;background:#071a31 url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1800&q=88') center/cover no-repeat;color:#f8fafc}
-.brand::before{inset:0;z-index:-1;width:auto;height:auto;border-radius:0;filter:none;opacity:1;background:linear-gradient(180deg,rgba(3,13,28,.74),rgba(4,17,36,.78)),linear-gradient(135deg,rgba(10,36,68,.22),rgba(0,0,0,.3))}
-.brand::after{display:none}
-.brand-top{width:100%;justify-content:center;margin:0 0 clamp(28px,5vh,58px)}
-.logo{justify-content:center;gap:12px}
+body{background:#fff}
+.auth{
+ direction:ltr!important;
+ display:grid!important;
+ grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+ min-height:100vh;min-height:100svh;
+ overflow:hidden;
+ background:#fff
+}
+/* Left half: solid dark strip behind a smaller photographic panel */
+.brand{
+ direction:inherit;
+ position:relative;
+ min-width:0;
+ min-height:100vh;min-height:100svh;
+ padding:0!important;
+ display:flex!important;
+ align-items:center!important;
+ justify-content:center!important;
+ overflow:hidden;
+ color:#f8fafc;
+ background:#14243a!important
+}
+.brand::before,.brand::after{display:none!important}
+.brand-body{
+ position:relative!important;
+ z-index:1;
+ width:min(560px,calc(100% - 64px));
+ height:min(660px,76vh);
+ min-height:500px;
+ max-width:560px!important;
+ margin:0!important;
+ padding:clamp(34px,4vw,58px) clamp(28px,4vw,52px);
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ text-align:center;
+ overflow:hidden;
+ isolation:isolate;
+ background:#0b1728 url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1400&q=88') center/cover no-repeat;
+ box-shadow:0 24px 70px rgba(4,14,29,.22)
+}
+.brand-body::before{
+ content:"";position:absolute;inset:0;z-index:-1;
+ background:linear-gradient(180deg,rgba(5,15,29,.78),rgba(7,20,37,.74) 55%,rgba(4,13,25,.86))
+}
+.brand-body::after{display:none!important}
+.brand-top{
+ position:absolute!important;
+ z-index:2;
+ top:calc(50% - min(330px,38vh) + 92px);
+ left:50%;
+ transform:translateX(-50%);
+ width:min(560px,calc(100% - 64px));
+ display:flex!important;
+ justify-content:center!important;
+ align-items:center;
+ margin:0!important;
+ pointer-events:none
+}
+.logo{display:flex;align-items:center;justify-content:center;gap:12px}
 .logo svg{width:42px;height:42px}
-.logo-text{font-size:25px;letter-spacing:.14em}
-.logo-text small{color:#a9bdd5}
-.brand-body{width:min(100%,560px);max-width:560px;margin:0 auto}
-.brand-body h1{font-size:clamp(27px,2.4vw,38px);line-height:1.45;margin:0 0 18px;color:#fff;text-wrap:balance}
-.brand-body p{max-width:540px;margin:0 auto;color:rgba(244,248,255,.86);font-size:clamp(14px,1.05vw,16px);line-height:2}
+.logo-text{font-size:25px;letter-spacing:.14em;color:#fff}
+.logo-text small{color:#c0cede}
+.brand-body h1{
+ max-width:500px;
+ margin:0 0 18px!important;
+ color:#fff!important;
+ font-size:clamp(27px,2.4vw,36px)!important;
+ line-height:1.5!important;
+ font-weight:700
+}
+.brand-body p{
+ max-width:500px;
+ margin:0!important;
+ color:rgba(245,248,252,.88)!important;
+ font-size:clamp(14px,1.05vw,16px)!important;
+ line-height:2!important
+}
 .features{display:none!important}
-.brand-body::after{content:"f     ♥     in     ▶";display:block;margin:clamp(34px,6vh,68px) auto 0;color:#fff;font-family:Arial,sans-serif;font-size:17px;font-weight:700;letter-spacing:7px;white-space:pre;text-shadow:0 2px 14px rgba(0,0,0,.35)}
-.brand-foot{display:none}
-.form-wrap{min-width:0;min-height:100vh;min-height:100svh;padding:clamp(28px,5vw,76px);display:flex;align-items:center;justify-content:center;background:#fff}
-.card{width:100%;max-width:460px;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none}
-.card-head{margin:0 0 34px}
-.card-head h2{font-size:clamp(23px,2vw,29px);font-weight:700;color:#172033;margin-bottom:8px}
-.card-head p{font-size:14px;line-height:1.9;color:#7b8493}
-.field{margin-bottom:22px}
-.field label{font-size:14px;color:#343d4c;margin-bottom:10px}
-.input input{min-height:54px;padding:14px 46px;border:0;border-bottom:1px solid #dfe3e9;border-radius:0;background:#fff;color:#202938;font-size:15px;box-shadow:none!important}
-.input input:focus{border-bottom-color:var(--corp-blue);background:#fff}
-.input input::placeholder{color:#9aa2ad;opacity:1}
-.input svg.lead{color:#8792a2}
+.brand-foot{display:none!important}
+/* Right half: clean, centered sign-in form */
+.form-wrap{
+ direction:inherit;
+ min-width:0;
+ min-height:100vh;min-height:100svh;
+ padding:clamp(34px,5vw,76px);
+ display:flex!important;
+ align-items:center!important;
+ justify-content:center!important;
+ background:#fff!important
+}
+.card{
+ width:100%;max-width:430px!important;
+ padding:0!important;
+ border:0!important;border-radius:0!important;
+ background:transparent!important;box-shadow:none!important
+}
+.card-head{margin:0 0 34px!important}
+.card-head h2{color:#172033!important;font-size:clamp(24px,2vw,29px)!important;font-weight:700}
+.card-head p{color:#7b8490!important;font-size:14px;line-height:1.9}
+.field{margin-bottom:22px!important}
+.field label{color:#343d4c!important;font-size:14px!important;margin-bottom:10px!important}
+.input input{
+ min-height:54px;padding:14px 46px!important;
+ border:0!important;border-bottom:1px solid #dfe3e9!important;
+ border-radius:0!important;background:#fff!important;
+ color:#202938!important;font-size:15px!important;box-shadow:none!important
+}
+.input input:focus{border-bottom-color:var(--corp-accent)!important;outline:none}
+.input input::placeholder{color:#9aa2ad!important;opacity:1}
+.input svg.lead{color:#8792a2!important}
 .toggle-pass{border-radius:7px}
-.row{margin:2px 0 24px}
-.link,.foot-note a{color:var(--corp-blue)}
-.btn{min-height:54px;border-radius:5px;font-size:15px}
-.btn-primary{background:var(--corp-blue);box-shadow:none}
-.btn-primary:hover{background:var(--corp-blue-2);transform:translateY(-1px)}
-.btn-ghost{border-radius:5px}
+.row{margin:2px 0 24px!important}
+.link,.foot-note a{color:var(--corp-accent)!important}
+.btn{min-height:54px;border-radius:5px!important;font-size:15px}
+.btn-primary{background:var(--corp-accent)!important;box-shadow:none!important;color:#fff}
+.btn-primary:hover{background:#102b47!important;transform:translateY(-1px)}
+.btn-ghost{border-radius:5px!important}
 .divider{margin:22px 0}
 .foot-note{margin-top:30px;font-size:14px}
 .alert{border-radius:6px}
-.lang-switch{top:22px;left:22px;right:auto;background:rgba(255,255,255,.92);color:#142b49;border-color:rgba(20,43,73,.12)}
-html[dir="ltr"] .lang-switch{left:auto;right:22px}
+.lang-switch{top:22px!important;left:22px!important;right:auto!important;background:rgba(255,255,255,.94)!important;color:#14243a!important;border-color:rgba(20,36,58,.12)!important}
+html[dir="ltr"] .lang-switch{left:auto!important;right:22px!important}
+html[dir="rtl"] .brand,html[dir="rtl"] .form-wrap{direction:rtl}
+html[dir="ltr"] .brand,html[dir="ltr"] .form-wrap{direction:ltr}
 @media(max-width:900px){
- .auth{grid-template-columns:1fr;grid-template-rows:auto 1fr;overflow:visible}
- .brand{min-height:clamp(250px,36vh,340px);padding:38px 24px 30px}
- .brand-top{margin:0 0 18px}
- .brand-top .logo svg{width:34px;height:34px}
+ .auth{grid-template-columns:1fr!important;grid-template-rows:auto 1fr!important;overflow:visible}
+ .brand{min-height:0!important;padding:28px 0!important}
+ .brand-body{width:min(560px,calc(100% - 40px));height:auto;min-height:310px;padding:94px 26px 36px}
+ .brand-top{top:52px;width:min(560px,calc(100% - 40px))}
+ .logo svg{width:34px;height:34px}
  .logo-text{font-size:21px}
- .brand-body h1{font-size:clamp(22px,4vw,29px);margin-bottom:10px}
- .brand-body p{font-size:13px;line-height:1.8}
- .brand-body::after{margin-top:18px;font-size:14px}
+ .brand-body h1{font-size:clamp(22px,4vw,29px)!important;margin-bottom:10px!important}
+ .brand-body p{font-size:13px!important;line-height:1.9!important}
  .form-wrap{min-height:0;padding:48px 24px 56px}
- .card{max-width:460px}
- .lang-switch{top:14px;left:14px}
- html[dir="ltr"] .lang-switch{left:auto;right:14px}
+ .card{max-width:460px!important}
+ .lang-switch{top:12px!important;left:12px!important}
+ html[dir="ltr"] .lang-switch{left:auto!important;right:12px!important}
 }
 @media(max-width:480px){
- .brand{min-height:245px;padding:34px 20px 24px}
- .brand-body h1{font-size:21px}
- .brand-body p{font-size:12.5px}
- .brand-body::after{margin-top:16px}
+ .brand{padding:22px 0!important}
+ .brand-body{width:calc(100% - 28px);min-height:285px;padding:88px 20px 30px}
+ .brand-top{top:43px;width:calc(100% - 28px)}
+ .brand-body h1{font-size:21px!important}
+ .brand-body p{font-size:12.5px!important}
  .form-wrap{padding:38px 22px 44px}
- .card-head{margin-bottom:27px}
- .card-head h2{font-size:22px}
- .field{margin-bottom:18px}
- .input input{min-height:50px;font-size:14px}
+ .card-head{margin-bottom:27px!important}
+ .card-head h2{font-size:22px!important}
+ .field{margin-bottom:18px!important}
+ .input input{min-height:50px;font-size:14px!important}
  .btn{min-height:50px;font-size:14px}
  .row{font-size:12px;gap:12px;flex-wrap:wrap}
  .foot-note{font-size:13px}
 }
 @media(min-width:1500px){
- .brand{padding-inline:clamp(64px,6vw,112px)}
+ .brand-body{width:min(620px,calc(100% - 90px));height:min(700px,78vh)}
+ .brand-top{top:calc(50% - min(350px,39vh) + 104px);width:min(620px,calc(100% - 90px))}
  .form-wrap{padding-inline:clamp(72px,7vw,128px)}
- .card{max-width:500px}
+ .card{max-width:470px!important}
 }
