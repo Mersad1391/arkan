@@ -394,53 +394,97 @@ html[dir="ltr"] .auth:has(#regForm) .brand-top{
  .auth:has(#regForm) .brand-body p{font-size:12.5px!important;line-height:1.9!important}
 }
 
-/* Alignment correction: keep the corporate visual background full-height,
-   with its top edge aligned to the brand rail instead of appearing clipped. */
+/* Reference composition: full-height navy rail + inset photo/text panel.
+   Keep the photo panel overlapping the rail and the white form area. */
+.auth:has(#regForm) .brand{
+  position:relative!important;
+  min-height:100vh;min-height:100svh;
+  overflow:visible!important;
+  background:linear-gradient(180deg,#17263b 0%,#0d192b 100%)!important;
+}
 .auth:has(#regForm) .brand-body{
- top:0!important;
- left:0!important;
- right:auto!important;
- width:100%!important;
- height:100%!important;
- min-height:100%!important;
- transform:none!important;
+  position:absolute!important;
+  top:8%!important;left:45.5%!important;right:auto!important;
+  width:97%!important;height:84%!important;min-height:0!important;
+  padding:clamp(120px,14vh,165px) clamp(30px,4vw,58px) 48px!important;
+  transform:none!important;
+  overflow:hidden!important;
 }
 .auth:has(#regForm) .brand-top{
- top:clamp(28px,5vh,54px)!important;
- left:0!important;
- right:auto!important;
- width:100%!important;
+  position:absolute!important;
+  top:clamp(28px,5vh,54px)!important;
+  left:45.5%!important;right:auto!important;
+  width:97%!important;height:auto!important;
+  transform:none!important;
+  z-index:6!important;
 }
+.auth:has(#regForm) .brand-body h1,
+.auth:has(#regForm) .brand-body p,
+.auth:has(#regForm) .brand-body .checklist{
+  position:relative;z-index:2;
+}
+.auth:has(#regForm) .brand-body h1{
+  max-width:520px!important;margin:0 0 18px!important;
+  line-height:1.55!important;overflow-wrap:normal;word-break:normal;
+}
+.auth:has(#regForm) .brand-body p{
+  max-width:520px!important;margin:0!important;line-height:2.05!important;
+}
+.auth:has(#regForm) .brand-body .checklist{
+  display:flex!important;flex-direction:column;gap:13px;
+  width:min(100%,500px);margin:28px auto 0!important;
+}
+.auth:has(#regForm) .brand-body .checkitem{
+  display:flex;align-items:flex-start;gap:11px;
+  font-size:13.5px;line-height:1.8;text-align:start;
+}
+.auth:has(#regForm) .brand-body .checkitem span{min-width:0}
+.auth:has(#regForm) .brand-body::before{z-index:0!important}
 html[dir="ltr"] .auth:has(#regForm) .brand-body{
- left:0!important;
- right:auto!important;
+  left:auto!important;right:45.5%!important;
 }
 html[dir="ltr"] .auth:has(#regForm) .brand-top{
- left:0!important;
- right:auto!important;
+  left:auto!important;right:45.5%!important;
 }
 @media(max-width:1050px){
- .auth:has(#regForm) .brand-body{
-  top:0!important;left:0!important;right:auto!important;
-  width:100%!important;height:100%!important;min-height:100%!important;
-  padding:102px 28px 30px!important;
-  transform:none!important;
- }
- .auth:has(#regForm) .brand-top{
-  top:43px!important;left:0!important;right:auto!important;
-  width:100%!important;transform:none!important;
- }
- html[dir="ltr"] .auth:has(#regForm) .brand-body,
- html[dir="ltr"] .auth:has(#regForm) .brand-top{
-  left:0!important;right:auto!important;
- }
+  .auth:has(#regForm) .brand{
+    min-height:390px!important;height:390px!important;overflow:hidden!important;
+  }
+  .auth:has(#regForm) .brand-body{
+    top:22px!important;left:50%!important;right:auto!important;
+    width:min(560px,calc(100% - 44px))!important;
+    height:346px!important;min-height:0!important;
+    padding:102px 28px 30px!important;
+    transform:translateX(-50%)!important;
+  }
+  .auth:has(#regForm) .brand-top{
+    top:43px!important;left:50%!important;right:auto!important;
+    width:min(560px,calc(100% - 44px))!important;
+    transform:translateX(-50%)!important;
+  }
+  html[dir="ltr"] .auth:has(#regForm) .brand-body,
+  html[dir="ltr"] .auth:has(#regForm) .brand-top{
+    left:50%!important;right:auto!important;
+  }
+  .auth:has(#regForm) .brand-body .checklist{display:none!important}
+  .auth:has(#regForm) .brand-body h1{font-size:clamp(21px,3vw,27px)!important;margin-bottom:10px!important}
+  .auth:has(#regForm) .brand-body p{font-size:13px!important;line-height:1.85!important}
 }
 @media(max-width:620px){
- .auth:has(#regForm) .brand-body{
-  top:0!important;width:100%!important;height:100%!important;
-  padding:92px 20px 28px!important;
- }
- .auth:has(#regForm) .brand-top{
-  top:37px!important;width:100%!important;
- }
+  .auth:has(#regForm) .brand{height:390px!important;min-height:390px!important}
+  .auth:has(#regForm) .brand-body{
+    top:18px!important;left:50%!important;right:auto!important;
+    width:calc(100% - 28px)!important;height:354px!important;
+    padding:92px 20px 28px!important;
+  }
+  .auth:has(#regForm) .brand-top{
+    top:37px!important;left:50%!important;right:auto!important;
+    width:calc(100% - 28px)!important;
+  }
+  html[dir="ltr"] .auth:has(#regForm) .brand-body,
+  html[dir="ltr"] .auth:has(#regForm) .brand-top{
+    left:50%!important;right:auto!important;
+  }
+  .auth:has(#regForm) .brand-body h1{font-size:20px!important;line-height:1.5!important}
+  .auth:has(#regForm) .brand-body p{font-size:12.5px!important;line-height:1.9!important}
 }
