@@ -489,3 +489,117 @@ html[dir="ltr"] .auth:has(#regForm) .brand-top{
   .auth:has(#regForm) .brand-body h1{font-size:20px!important;line-height:1.5!important}
   .auth:has(#regForm) .brand-body p{font-size:12.5px!important;line-height:1.9!important}
 }
+
+
+/* Final logo and background-copy alignment — shared by sign-in and registration */
+.auth .brand-top{
+  position:absolute!important;
+  top:clamp(28px,5vh,54px)!important;
+  left:45.5%!important;
+  right:auto!important;
+  width:97%!important;
+  height:auto!important;
+  min-height:42px;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  margin:0!important;
+  z-index:8!important;
+  transform:none!important;
+  pointer-events:none;
+}
+html[dir="ltr"] .auth .brand-top{
+  left:auto!important;
+  right:45.5%!important;
+}
+.auth .brand-top .logo{
+  display:inline-flex!important;
+  flex:0 0 auto;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:12px!important;
+  max-width:100%;
+  margin:0!important;
+  line-height:1!important;
+  white-space:nowrap;
+}
+.auth .brand-top .logo svg{
+  display:block!important;
+  flex:0 0 42px;
+  width:42px!important;
+  height:42px!important;
+  margin:0!important;
+}
+.auth .brand-top .logo-text{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:flex-start!important;
+  justify-content:center!important;
+  gap:4px!important;
+  margin:0!important;
+  padding:0!important;
+  font-size:25px!important;
+  font-weight:700!important;
+  line-height:1.05!important;
+  letter-spacing:.14em!important;
+  white-space:nowrap!important;
+}
+.auth .brand-top .logo-text small{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  font-size:10px!important;
+  line-height:1.2!important;
+  letter-spacing:.3em!important;
+}
+.auth .brand-body h1,
+.auth .brand-body p{
+  position:relative!important;
+  z-index:2!important;
+  width:100%;
+  overflow-wrap:break-word;
+  word-break:normal;
+}
+.auth .brand-body h1{
+  margin-top:0!important;
+  margin-bottom:16px!important;
+}
+.auth .brand-body p{
+  margin-top:0!important;
+  margin-bottom:0!important;
+}
+
+/* Keep logo clear of the copy on tablet and mobile */
+@media(max-width:1050px){
+  .auth .brand-top{
+    top:43px!important;
+    left:50%!important;
+    right:auto!important;
+    width:min(560px,calc(100% - 44px))!important;
+    min-height:34px;
+    transform:translateX(-50%)!important;
+  }
+  .auth .brand-top .logo{gap:10px!important}
+  .auth .brand-top .logo svg{
+    flex-basis:34px;width:34px!important;height:34px!important;
+  }
+  .auth .brand-top .logo-text{font-size:21px!important}
+  .auth .brand-body{
+    padding-top:102px!important;
+  }
+}
+@media(max-width:620px){
+  .auth .brand-top{
+    top:37px!important;
+    width:calc(100% - 28px)!important;
+  }
+  .auth .brand-top .logo{gap:9px!important}
+  .auth .brand-top .logo svg{
+    flex-basis:30px;width:30px!important;height:30px!important;
+  }
+  .auth .brand-top .logo-text{font-size:19px!important}
+  .auth .brand-top .logo-text small{font-size:8px!important}
+  .auth .brand-body{padding:92px 20px 28px!important}
+  .auth .brand-body h1{line-height:1.5!important}
+  .auth .brand-body p{line-height:1.85!important}
+}
