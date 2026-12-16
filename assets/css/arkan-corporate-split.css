@@ -494,7 +494,7 @@ html[dir="ltr"] .auth:has(#regForm) .brand-top{
 /* Final logo and background-copy alignment — shared by sign-in and registration */
 .auth .brand-top{
   position:absolute!important;
-  top:clamp(28px,5vh,54px)!important;
+  top:calc(8% + 28px)!important;
   left:45.5%!important;
   right:auto!important;
   width:97%!important;
