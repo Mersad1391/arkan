@@ -174,34 +174,86 @@ html[dir="ltr"] .form-wrap{direction:ltr}
  .card{max-width:470px!important}
 }
 
-/* Registration page: balanced two-column fields and language-mirrored composition */
-.auth:has(#regForm) .form-wrap{align-items:center!important;padding-top:48px;padding-bottom:48px}
-.auth:has(#regForm) .card{max-width:620px!important}
-.auth:has(#regForm) .card-head{margin-bottom:28px!important}
+/* Registration layout — visible card, stable grid, mirrored desktop sides */
+.auth:has(#regForm){position:relative;overflow:visible}
+.auth:has(#regForm) .brand{z-index:1;min-width:0}
+.auth:has(#regForm) .brand-body{z-index:2}
+.auth:has(#regForm) .brand-top{z-index:3}
+.auth:has(#regForm) .form-wrap{
+ position:relative!important;z-index:4!important;
+ align-items:center!important;justify-content:center!important;
+ min-width:0;background:transparent!important;
+ padding:42px clamp(22px,3vw,54px)!important
+}
+.auth:has(#regForm) .card{
+ position:relative;z-index:5;
+ width:min(100%,650px)!important;max-width:650px!important;
+ padding:30px 32px!important;
+ background:#fff!important;
+ border:1px solid #e5eaf1!important;
+ border-radius:16px!important;
+ box-shadow:0 16px 42px rgba(13,31,54,.10)!important
+}
+.auth:has(#regForm) .card-head{margin:0 0 24px!important}
+.auth:has(#regForm) .card-head h2{font-size:25px!important;line-height:1.5;margin:0 0 5px}
+.auth:has(#regForm) .card-head p{font-size:14px;line-height:1.8}
 .auth:has(#regForm) #regForm{
  display:grid!important;
- grid-template-columns:minmax(0,1fr) minmax(0,1fr);
- column-gap:22px;row-gap:0
+ grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ column-gap:18px!important;row-gap:0!important;
+ width:100%;min-width:0
 }
-.auth:has(#regForm) #regForm>.grid2,
+.auth:has(#regForm) #regForm>.grid2{
+ display:contents!important
+}
+.auth:has(#regForm) #regForm .field{
+ min-width:0;width:100%;margin:0 0 17px!important
+}
+.auth:has(#regForm) #regForm .field label{
+ display:block;margin:0 0 7px!important;font-size:13.5px!important;
+ line-height:1.7;font-weight:600
+}
+.auth:has(#regForm) #regForm .input{width:100%;min-width:0}
+.auth:has(#regForm) #regForm .input input{
+ display:block;width:100%;min-width:0;height:49px;min-height:49px;
+ padding:11px 43px!important;border:1px solid #d9e1eb!important;
+ border-radius:9px!important;background:#f9fbfd!important;
+ color:#172337!important;font-size:14px!important;line-height:1.5;
+ box-shadow:none!important
+}
+.auth:has(#regForm) #regForm .input input:focus{
+ border-color:#31577f!important;background:#fff!important;
+ box-shadow:0 0 0 3px rgba(49,87,127,.10)!important
+}
+.auth:has(#regForm) #regForm .input input::placeholder{color:#8b97a7!important;opacity:1}
+html[dir="rtl"] .auth:has(#regForm) #regForm .input svg.lead{right:13px!important;left:auto!important}
+html[dir="rtl"] .auth:has(#regForm) #regForm .toggle-pass{left:7px!important;right:auto!important}
+html[dir="ltr"] .auth:has(#regForm) #regForm .input svg.lead{left:13px!important;right:auto!important}
+html[dir="ltr"] .auth:has(#regForm) #regForm .toggle-pass{right:7px!important;left:auto!important}
+.auth:has(#regForm) #regForm>.field:nth-of-type(3),
+.auth:has(#regForm) #regForm>.field:nth-of-type(4),
+.auth:has(#regForm) #regForm>.field:nth-of-type(5),
+.auth:has(#regForm) #regForm>.field:nth-of-type(6){grid-column:auto}
 .auth:has(#regForm) #regForm>.check,
 .auth:has(#regForm) #regForm>.btn,
 .auth:has(#regForm) #regForm>.divider,
+.auth:has(#regForm) #regForm>.btn-ghost,
 .auth:has(#regForm) #regForm>.foot-note{grid-column:1/-1}
-.auth:has(#regForm) #regForm>.field{min-width:0;margin-bottom:20px!important}
-.auth:has(#regForm) #regForm>.field .input input{min-width:0}
-.auth:has(#regForm) #regForm>.grid2{gap:22px;margin-bottom:0}
-.auth:has(#regForm) #regForm>.grid2 .field{margin-bottom:20px}
-.auth:has(#regForm) #regForm>.check{margin-top:0}
-.auth:has(#regForm) #regForm>.divider{margin:18px 0}
-.auth:has(#regForm) #regForm>.btn-ghost{margin-top:0}
-.auth:has(#regForm) #regForm>.foot-note{margin-top:22px}
+.auth:has(#regForm) #regForm>.check{padding:2px 0 8px;margin:0!important}
+.auth:has(#regForm) #regForm .check-row{font-size:12.5px;line-height:1.8;gap:9px}
+.auth:has(#regForm) #regForm .btn{min-height:49px;height:auto;margin-top:3px}
+.auth:has(#regForm) #regForm .divider{margin:14px 0!important}
+.auth:has(#regForm) #regForm .btn-ghost{margin-top:0!important}
+.auth:has(#regForm) #regForm .btn-ghost svg{width:19px;height:19px}
+.auth:has(#regForm) #regForm .foot-note{margin:17px 0 0!important;font-size:13px}
+.auth:has(#regForm) #regForm .pass-meter{margin-top:7px}
+.auth:has(#regForm) #regForm .pass-meter-label{font-size:11.5px;margin-top:4px}
 html[dir="rtl"] .auth:has(#regForm){direction:ltr!important;grid-template-columns:35% 65%!important}
-html[dir="rtl"] .auth:has(#regForm) .brand{grid-column:1}
-html[dir="rtl"] .auth:has(#regForm) .form-wrap{grid-column:2}
+html[dir="rtl"] .auth:has(#regForm)>.brand{grid-column:1;grid-row:1}
+html[dir="rtl"] .auth:has(#regForm)>.form-wrap{grid-column:2;grid-row:1}
 html[dir="ltr"] .auth:has(#regForm){direction:ltr!important;grid-template-columns:65% 35%!important}
-html[dir="ltr"] .auth:has(#regForm) .form-wrap{grid-column:1}
-html[dir="ltr"] .auth:has(#regForm) .brand{grid-column:2}
+html[dir="ltr"] .auth:has(#regForm)>.form-wrap{grid-column:1;grid-row:1}
+html[dir="ltr"] .auth:has(#regForm)>.brand{grid-column:2;grid-row:1}
 html[dir="ltr"] .auth:has(#regForm) .brand-body{
  left:auto!important;right:45.5%!important
 }
@@ -212,25 +264,15 @@ html[dir="ltr"] .auth:has(#regForm) .brand-body::after{
  right:auto!important;left:-1px!important;
  border-right:0!important;border-left:21px solid #fff!important
 }
-html[dir="ltr"] .auth:has(#regForm) .lang-switch{
- left:22px!important;right:auto!important
-}
-html[dir="ltr"] .auth:has(#regForm) .input svg.lead{
- right:auto!important;left:14px!important
-}
-html[dir="ltr"] .auth:has(#regForm) .input input{
- padding:14px 44px 14px 44px!important;text-align:left!important
-}
-html[dir="ltr"] .auth:has(#regForm) .toggle-pass{
- left:auto!important;right:10px!important
-}
-html[dir="ltr"] .auth:has(#regForm) .check-row{text-align:left}
-@media(max-width:960px){
- .auth:has(#regForm){grid-template-columns:1fr!important;grid-template-rows:auto 1fr!important}
- html[dir="ltr"] .auth:has(#regForm) .brand,
- html[dir="rtl"] .auth:has(#regForm) .brand{grid-column:1;grid-row:1}
- html[dir="ltr"] .auth:has(#regForm) .form-wrap,
- html[dir="rtl"] .auth:has(#regForm) .form-wrap{grid-column:1;grid-row:2}
+html[dir="ltr"] .auth:has(#regForm) .lang-switch{left:22px!important;right:auto!important}
+html[dir="ltr"] .auth:has(#regForm) #regForm{text-align:left}
+html[dir="rtl"] .auth:has(#regForm) #regForm{text-align:right}
+@media(max-width:1050px){
+ .auth:has(#regForm){grid-template-columns:1fr!important;grid-template-rows:auto auto!important}
+ html[dir="rtl"] .auth:has(#regForm)>.brand,
+ html[dir="ltr"] .auth:has(#regForm)>.brand{grid-column:1!important;grid-row:1!important}
+ html[dir="rtl"] .auth:has(#regForm)>.form-wrap,
+ html[dir="ltr"] .auth:has(#regForm)>.form-wrap{grid-column:1!important;grid-row:2!important}
  html[dir="ltr"] .auth:has(#regForm) .brand-body{
   left:50%!important;right:auto!important;transform:translateX(-50%)
  }
@@ -242,18 +284,17 @@ html[dir="ltr"] .auth:has(#regForm) .check-row{text-align:left}
   border-left:0!important;border-right:21px solid #fff!important
  }
  html[dir="ltr"] .auth:has(#regForm) .lang-switch{left:auto!important;right:12px!important}
- .auth:has(#regForm) .form-wrap{padding:42px 24px 56px}
- .auth:has(#regForm) .card{max-width:620px!important}
+ .auth:has(#regForm) .form-wrap{padding:36px 22px 48px!important}
+ .auth:has(#regForm) .card{width:min(100%,680px)!important;max-width:680px!important}
 }
-@media(max-width:600px){
- .auth:has(#regForm) #regForm{grid-template-columns:minmax(0,1fr);column-gap:0}
- .auth:has(#regForm) #regForm>.field,
- .auth:has(#regForm) #regForm>.grid2,
+@media(max-width:620px){
+ .auth:has(#regForm) #regForm{grid-template-columns:minmax(0,1fr)!important;column-gap:0!important}
  .auth:has(#regForm) #regForm>.check,
  .auth:has(#regForm) #regForm>.btn,
  .auth:has(#regForm) #regForm>.divider,
- .auth:has(#regForm) #regForm>.foot-note{grid-column:1}
- .auth:has(#regForm) #regForm>.grid2{grid-template-columns:1fr;gap:0}
- .auth:has(#regForm) .form-wrap{padding:34px 18px 44px}
- .auth:has(#regForm) .card{max-width:460px!important}
+ .auth:has(#regForm) #regForm>.btn-ghost,
+ .auth:has(#regForm) #regForm>.foot-note{grid-column:1!important}
+ .auth:has(#regForm) .card{padding:24px 20px!important;border-radius:13px!important}
+ .auth:has(#regForm) .card-head h2{font-size:22px!important}
+ .auth:has(#regForm) .form-wrap{padding:28px 14px 38px!important}
 }
