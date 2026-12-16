@@ -346,12 +346,13 @@ html[dir="rtl"] .auth:has(#regForm) #regForm{text-align:right}
 .auth:has(#regForm) .brand-body::before{z-index:0!important}
 .auth:has(#regForm) .brand-body>*{position:relative;z-index:2}
 .auth:has(#regForm) .form-wrap{
- z-index:8!important;
- background:#fff!important;
+ z-index:1!important;
+ background:transparent!important;
  position:relative!important;
  isolation:isolate;
 }
 .auth:has(#regForm) .card{
+ position:relative!important;
  z-index:9!important;
  background:#fff!important;
  border:1px solid #e1e7ef!important;
