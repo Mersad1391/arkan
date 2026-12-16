@@ -1,104 +1,104 @@
-/* ARKAN 03 Corporate — reference-matched composition */
-:root{--corp-accent:#193b5d;--corp-deep:#0b1728;--corp-muted:#7b8490}
+/* ARKAN 03 Corporate — exact overlapping split composition */
+:root{--corp-navy:#101d31;--corp-deep:#091525;--corp-accent:#193b5d;--corp-muted:#7b8490}
 *{box-sizing:border-box}
 html,body{min-height:100%;background:#fff}
 body{background:#fff}
 .auth{
  direction:ltr!important;
  display:grid!important;
- grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+ grid-template-columns:35% 65%!important;
  min-height:100vh;min-height:100svh;
  overflow:hidden;
+ position:relative;
  background:#fff
 }
-/* Left half: solid dark strip behind a smaller photographic panel */
+/* Full-height dark rail on the left */
 .brand{
- direction:inherit;
- position:relative;
+ grid-column:1;
+ position:relative!important;
  min-width:0;
  min-height:100vh;min-height:100svh;
  padding:0!important;
- display:flex!important;
- align-items:center!important;
- justify-content:center!important;
- overflow:hidden;
+ display:block!important;
+ overflow:visible!important;
  color:#f8fafc;
- background:#14243a!important
+ background:linear-gradient(180deg,#17263b 0%,#0d192b 100%)!important
 }
 .brand::before,.brand::after{display:none!important}
+/* The image panel deliberately overlaps the rail and the white area */
 .brand-body{
- position:relative!important;
- z-index:1;
- width:min(560px,calc(100% - 64px));
- height:min(660px,76vh);
- min-height:500px;
- max-width:560px!important;
+ position:absolute!important;
+ z-index:2!important;
+ top:8%!important;
+ left:45.5%!important;
+ width:97%!important;
+ height:84%!important;
+ min-height:0!important;
+ max-width:none!important;
  margin:0!important;
- padding:clamp(34px,4vw,58px) clamp(28px,4vw,52px);
- display:flex;
- flex-direction:column;
- align-items:center;
- justify-content:center;
- text-align:center;
- overflow:hidden;
+ padding:clamp(34px,4vw,60px) clamp(28px,4vw,54px)!important;
+ display:flex!important;
+ flex-direction:column!important;
+ align-items:center!important;
+ justify-content:center!important;
+ text-align:center!important;
+ overflow:hidden!important;
  isolation:isolate;
- background:#0b1728 url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1400&q=88') center/cover no-repeat;
- box-shadow:0 24px 70px rgba(4,14,29,.22)
+ color:#fff!important;
+ background:#0b1728 url('../../assets/images/demos/corporate-building.jpg') center 48%/cover no-repeat!important;
+ box-shadow:0 18px 48px rgba(5,14,27,.24)
 }
 .brand-body::before{
  content:"";position:absolute;inset:0;z-index:-1;
- background:linear-gradient(180deg,rgba(5,15,29,.78),rgba(7,20,37,.74) 55%,rgba(4,13,25,.86))
+ background:linear-gradient(180deg,rgba(4,13,26,.67),rgba(5,16,31,.72) 52%,rgba(4,12,23,.82))
 }
-.brand-body::after{display:none!important}
+.brand-body::after{
+ content:"";position:absolute;z-index:3;right:-1px;top:21.5%;
+ width:0;height:0;
+ border-top:15px solid transparent;
+ border-bottom:15px solid transparent;
+ border-right:21px solid #fff
+}
 .brand-top{
  position:absolute!important;
- z-index:2;
- top:calc(50% - min(330px,38vh) + 92px);
- left:50%;
- transform:translateX(-50%);
- width:min(560px,calc(100% - 64px));
+ z-index:4!important;
+ top:calc(8% + 20%)!important;
+ left:45.5%!important;
+ width:97%!important;
  display:flex!important;
+ align-items:center!important;
  justify-content:center!important;
- align-items:center;
  margin:0!important;
  pointer-events:none
 }
 .logo{display:flex;align-items:center;justify-content:center;gap:12px}
 .logo svg{width:42px;height:42px}
 .logo-text{font-size:25px;letter-spacing:.14em;color:#fff}
-.logo-text small{color:#c0cede}
+.logo-text small{color:#d0d9e5}
 .brand-body h1{
- max-width:500px;
- margin:0 0 18px!important;
- color:#fff!important;
- font-size:clamp(27px,2.4vw,36px)!important;
- line-height:1.5!important;
- font-weight:700
+ max-width:500px;margin:0 0 18px!important;
+ color:#fff!important;font-size:clamp(27px,2.4vw,36px)!important;
+ line-height:1.5!important;font-weight:700
 }
 .brand-body p{
- max-width:500px;
- margin:0!important;
- color:rgba(245,248,252,.88)!important;
- font-size:clamp(14px,1.05vw,16px)!important;
- line-height:2!important
+ max-width:500px;margin:0!important;
+ color:rgba(245,248,252,.91)!important;
+ font-size:clamp(14px,1.05vw,16px)!important;line-height:2!important
 }
-.features{display:none!important}
-.brand-foot{display:none!important}
-/* Right half: clean, centered sign-in form */
+.features,.brand-foot{display:none!important}
+/* White form area remains on the right, independent from the image panel */
 .form-wrap{
+ grid-column:2;
  direction:inherit;
- min-width:0;
- min-height:100vh;min-height:100svh;
+ position:relative;z-index:1;
+ min-width:0;min-height:100vh;min-height:100svh;
  padding:clamp(34px,5vw,76px);
- display:flex!important;
- align-items:center!important;
- justify-content:center!important;
+ display:flex!important;align-items:center!important;justify-content:center!important;
  background:#fff!important
 }
 .card{
  width:100%;max-width:430px!important;
- padding:0!important;
- border:0!important;border-radius:0!important;
+ padding:0!important;border:0!important;border-radius:0!important;
  background:transparent!important;box-shadow:none!important
 }
 .card-head{margin:0 0 34px!important}
@@ -125,28 +125,38 @@ body{background:#fff}
 .divider{margin:22px 0}
 .foot-note{margin-top:30px;font-size:14px}
 .alert{border-radius:6px}
-.lang-switch{top:22px!important;left:22px!important;right:auto!important;background:rgba(255,255,255,.94)!important;color:#14243a!important;border-color:rgba(20,36,58,.12)!important}
+.lang-switch{top:22px!important;left:22px!important;right:auto!important;z-index:6!important;background:rgba(255,255,255,.94)!important;color:#14243a!important;border-color:rgba(20,36,58,.12)!important}
 html[dir="ltr"] .lang-switch{left:auto!important;right:22px!important}
-html[dir="rtl"] .brand,html[dir="rtl"] .form-wrap{direction:rtl}
-html[dir="ltr"] .brand,html[dir="ltr"] .form-wrap{direction:ltr}
-@media(max-width:900px){
+html[dir="rtl"] .brand-body,html[dir="rtl"] .brand-top{direction:rtl}
+html[dir="ltr"] .brand-body,html[dir="ltr"] .brand-top{direction:ltr}
+html[dir="rtl"] .form-wrap{direction:rtl}
+html[dir="ltr"] .form-wrap{direction:ltr}
+@media(max-width:960px){
  .auth{grid-template-columns:1fr!important;grid-template-rows:auto 1fr!important;overflow:visible}
- .brand{min-height:0!important;padding:28px 0!important}
- .brand-body{width:min(560px,calc(100% - 40px));height:auto;min-height:310px;padding:94px 26px 36px}
- .brand-top{top:52px;width:min(560px,calc(100% - 40px))}
+ .brand{grid-column:1;min-height:390px!important;height:390px!important;overflow:hidden!important}
+ .brand-body{
+  top:28px!important;left:50%!important;transform:translateX(-50%);
+  width:min(560px,calc(100% - 44px))!important;height:330px!important;
+  padding:100px 28px 34px!important
+ }
+ .brand-body::after{right:-1px;top:21.5%;border-right-color:#fff}
+ .brand-top{
+  top:54px!important;left:50%!important;transform:translateX(-50%);
+  width:min(560px,calc(100% - 44px))!important
+ }
  .logo svg{width:34px;height:34px}
  .logo-text{font-size:21px}
  .brand-body h1{font-size:clamp(22px,4vw,29px)!important;margin-bottom:10px!important}
  .brand-body p{font-size:13px!important;line-height:1.9!important}
- .form-wrap{min-height:0;padding:48px 24px 56px}
+ .form-wrap{grid-column:1;min-height:0;padding:48px 24px 56px}
  .card{max-width:460px!important}
  .lang-switch{top:12px!important;left:12px!important}
  html[dir="ltr"] .lang-switch{left:auto!important;right:12px!important}
 }
 @media(max-width:480px){
- .brand{padding:22px 0!important}
- .brand-body{width:calc(100% - 28px);min-height:285px;padding:88px 20px 30px}
- .brand-top{top:43px;width:calc(100% - 28px)}
+ .brand{height:350px!important;min-height:350px!important}
+ .brand-body{top:22px!important;width:calc(100% - 28px)!important;height:306px!important;padding:88px 20px 30px!important}
+ .brand-top{top:43px!important;width:calc(100% - 28px)!important}
  .brand-body h1{font-size:21px!important}
  .brand-body p{font-size:12.5px!important}
  .form-wrap{padding:38px 22px 44px}
@@ -159,8 +169,7 @@ html[dir="ltr"] .brand,html[dir="ltr"] .form-wrap{direction:ltr}
  .foot-note{font-size:13px}
 }
 @media(min-width:1500px){
- .brand-body{width:min(620px,calc(100% - 90px));height:min(700px,78vh)}
- .brand-top{top:calc(50% - min(350px,39vh) + 104px);width:min(620px,calc(100% - 90px))}
+ .brand-body{width:97%!important;height:84%!important}
  .form-wrap{padding-inline:clamp(72px,7vw,128px)}
  .card{max-width:470px!important}
 }
