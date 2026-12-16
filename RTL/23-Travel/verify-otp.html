@@ -3,4 +3,28 @@
 body, .brand, h1, .desc, .field, .links, .links a, .back, .foot, .foot a, .notice, .secondary, .lang, .primary, .eye, .field input, .otp input { color:#80563f !important; }
 .field input::placeholder { color:#9a745f !important; opacity:1; }
 .primary { color:#80563f !important; }
+/* Large desktop and wide-monitor refinement */
+@media (min-width:1440px) and (min-height:800px){
+  body{padding:40px}
+  .card{width:min(480px,100%);padding:86px 44px 40px;border-radius:32px}
+  .head{top:20px;inset-inline:24px}
+  .brand{font-size:14px}
+  .mark{width:34px;height:34px}
+  .lang{font-size:11px;padding:8px 14px}
+  h1{font-size:30px;margin-bottom:12px}
+  .desc{font-size:14px;line-height:2;margin-bottom:26px}
+  .fields{gap:16px}
+  .field{font-size:13px;gap:9px}
+  .field input{height:56px;font-size:14px;padding-inline:20px}
+  .primary{height:56px;font-size:14px;margin-top:8px}
+  .otp{max-width:390px;margin:12px auto;gap:10px}
+  .otp input{height:58px;font-size:23px;border-radius:14px}
+  .secondary{font-size:12px;padding:14px}
+  .back{font-size:12px;margin-top:22px}
+  .notice{font-size:12px;padding:13px}
+}
+@media (min-width:1920px) and (min-height:1000px){
+  .card{width:min(500px,100%);padding:92px 48px 44px}
+  h1{font-size:32px}
+}
 </style></head><body><main class="card"><header class="head"><div class="brand"><span class="mark">A</span>آرکان</div><a class="lang" href="../../LTR/23-Travel/verify-otp.html">English</a></header><h1>تأیید کد یک‌بارمصرف</h1><p class="desc">ایمیل یا شماره موبایل خود را وارد کنید تا کد تأیید دریافت کنید.</p><form class="fields" id="contact"><label class="field">شماره موبایل<input type="tel" inputmode="tel" pattern="[0-9+() -]{8,18}" required placeholder="مثلاً 09123456789" autocomplete="tel"></label><button class="primary">ارسال کد تأیید</button></form><form class="fields" id="code" hidden><p class="desc">کد ۶ رقمی را وارد کنید.</p><div class="otp"><input maxlength="1" inputmode="numeric" aria-label="digit 1" required><input maxlength="1" inputmode="numeric" aria-label="digit 2" required><input maxlength="1" inputmode="numeric" aria-label="digit 3" required><input maxlength="1" inputmode="numeric" aria-label="digit 4" required><input maxlength="1" inputmode="numeric" aria-label="digit 5" required><input maxlength="1" inputmode="numeric" aria-label="digit 6" required></div><button class="primary">تأیید کد</button><button type="button" class="secondary" id="resend">ارسال دوباره کد</button></form><a class="back" href="index.html">بازگشت به ورود</a><div id="n" class="notice" role="status"></div></main><script>document.querySelectorAll('.eye').forEach(b=>b.addEventListener('click',()=>{let i=b.parentElement.querySelector('input');i.type=i.type==='password'?'text':'password'}));let cf=document.getElementById('contact'),vf=document.getElementById('code'),n=document.getElementById('n'),cells=[...vf.querySelectorAll('input')];let params=new URLSearchParams(location.search);if(params.get('flow')==='reset'){cf.hidden=true;vf.hidden=false;document.querySelector('h1').textContent='کد بازیابی را وارد کنید';document.querySelector('.desc').textContent='کد تأیید ارسال‌شده به شماره '+(params.get('phone')||params.get('contact')||'موبایل شما')+' را وارد کنید.';n.textContent='در حالت پیش‌نمایش، برای ادامه هر ۶ رقم دلخواه را وارد کنید.';n.classList.add('show')}cf.addEventListener('submit',e=>{e.preventDefault();cf.hidden=true;vf.hidden=false;n.textContent="کد نمایشی فعال شد؛ برای آزمایش هر ۶ رقم دلخواه را وارد کنید.";n.classList.add('show');cells[0].focus()});cells.forEach((x,i)=>{x.addEventListener('input',()=>{x.value=x.value.replace(/\D/g,'').slice(0,1);if(x.value&&cells[i+1])cells[i+1].focus()});x.addEventListener('keydown',e=>{if(e.key==='Backspace'&&!x.value&&cells[i-1])cells[i-1].focus()})});vf.addEventListener('submit',e=>{e.preventDefault();if(cells.some(x=>!x.value)){n.textContent="هر ۶ رقم کد را وارد کنید.";n.classList.add('show');return}if(new URLSearchParams(location.search).get('flow')==='reset'){location.href='reset-password.html'}else{n.textContent="کد در حالت نمایشی تأیید شد.";n.classList.add('show')}});document.getElementById('resend').addEventListener('click',()=>{cells.forEach(x=>x.value='');cells[0].focus()});</script></body></html>
