@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | ARKAN</title>
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
+    <style>
+        :root {
+            --primary: #1d4ed8; --primary-dark: #1e3a8a; --bg-white: #ffffff;
+            --text-dark: #1f2937; --text-muted: #6b7280; --border: #e5e7eb;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Vazirmatn', sans-serif; }
+        body { background-color: #f3f4f6; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; }
+        .auth-container { display: flex; width: 100%; max-width: 1000px; height: 650px; background: var(--bg-white); border-radius: 12px; overflow: hidden; box-shadow: 0 20px 40px rgba(0,0,0,0.1); flex-direction: row; /* LTR */ }
+        
+        .visual-panel { flex: 1; background-color: var(--primary); color: white; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 40px; text-align: center; order: 1; /* LTR: Left side */ }
+        .visual-panel h1 { font-size: 42px; font-weight: 800; margin-bottom: 10px; }
+        .visual-panel p { font-size: 18px; opacity: 0.9; margin-bottom: 40px; }
+        .social-btns { width: 100%; max-width: 300px; display: flex; flex-direction: column; gap: 15px; }
+        .social-btn { padding: 12px; background: transparent; border: 1px solid rgba(255,255,255,0.5); color: white; border-radius: 6px; cursor: pointer; font-size: 15px; transition: all 0.3s; }
+        .social-btn:hover { background: rgba(255,255,255,0.1); border-color: white; }
+        
+        .form-panel { flex: 1; padding: 50px; display: flex; flex-direction: column; position: relative; order: 2; /* LTR: Right side */ }
+        .lang-switch { position: absolute; top: 20px; right: 20px; /* LTR: right */ font-size: 14px; color: var(--text-muted); text-decoration: none; border: 1px solid var(--border); padding: 4px 12px; border-radius: 4px; transition: all 0.3s; }
+        .lang-switch:hover { background: var(--primary); color: white; border-color: var(--primary); }
+        
+        .form-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px; margin-top: 20px; }
+        .form-header h2 { font-size: 28px; color: var(--text-dark); font-weight: 700; }
+        .tabs { display: flex; border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
+        .tab { padding: 8px 20px; font-size: 14px; cursor: pointer; background: white; color: var(--text-dark); border: none; transition: all 0.3s; }
+        .tab.active { background: var(--primary); color: white; }
+        
+        .form-group { margin-bottom: 20px; position: relative; }
+        .form-group input { width: 100%; padding: 14px 16px; border: 1px solid var(--border); border-radius: 6px; font-size: 15px; outline: none; transition: border-color 0.3s; background: #f9fafb; }
+        .form-group input:focus { border-color: var(--primary); background: white; }
+        .toggle-password { position: absolute; right: 15px; /* LTR: right */ top: 50%; transform: translateY(-50%); cursor: pointer; color: var(--text-muted); background: none; border: none; font-size: 18px; }
+        
+        .form-options { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; font-size: 14px; }
+        .form-options label { display: flex; align-items: center; gap: 8px; color: var(--text-muted); cursor: pointer; }
+        .form-options a { color: var(--primary); text-decoration: none; }
+        .form-options a:hover { text-decoration: underline; }
+        
+        .btn-primary { width: 100%; padding: 14px; background: var(--primary); color: white; border: none; border-radius: 6px; font-size: 16px; font-weight: 600; cursor: pointer; transition: background 0.3s; }
+        .btn-primary:hover { background: var(--primary-dark); }
+        .bottom-link { text-align: center; margin-top: 20px; font-size: 14px; color: var(--text-muted); }
+        .bottom-link a { color: var(--primary); text-decoration: none; font-weight: 600; }
+
+        @media (max-width: 768px) {
+            .auth-container { flex-direction: column; height: auto; }
+            .visual-panel { padding: 30px 20px; }
+            .form-panel { padding: 30px 20px; }
+            .lang-switch { top: 10px; right: 10px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="auth-container">
+        <div class="visual-panel">
+            <h1>ARKAN</h1>
+            <p>We are an analytical company.</p>
+            <div class="social-btns">
+                <button class="social-btn">Login with Google</button>
+                <button class="social-btn">Login with Facebook</button>
+            </div>
+        </div>
+        
+        <div class="form-panel">
+            <a href="../../RTL/22-Editorial/index.html" class="lang-switch">فارسی</a>
+            <div class="form-header">
+                <h2>Login</h2>
+                <div class="tabs">
+                    <button class="tab active">Login</button>
+                    <button class="tab" onclick="window.location.href='register.html'">Register</button>
+                </div>
+            </div>
+            
+            <form id="loginForm">
+                <div class="form-group">
+                    <input type="email" id="email" placeholder="Email" required>
+                </div>
+                <div class="form-group">
+                    <input type="password" id="password" placeholder="Password" required>
+                    <button type="button" class="toggle-password" onclick="togglePassword('password')">👁</button>
+                </div>
+                <div class="form-options">
+                    <label><input type="checkbox"> Remember me</label>
+                    <a href="forgot-password.html">Forgot password?</a>
+                </div>
+                <button type="submit" class="btn-primary">Login</button>
+                <div class="bottom-link">
+                    Don't have an account? <a href="register.html">Register</a>
+                </div>
+            </form>
+        </div>
+    </div>
+    <script>
+        function togglePassword(id) {
+            const input = document.getElementById(id);
+            input.type = input.type === 'password' ? 'text' : 'password';
+        }
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Login successful (simulated)');
+        });
+    </script>
+</body>
+</html>

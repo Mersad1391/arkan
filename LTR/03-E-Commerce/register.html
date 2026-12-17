@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign Up | ARKAN Store</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css"></noscript>
+<style>
+:root{--bg-color:#0b0e17;--card-bg:rgba(18,24,38,.72);--card-border:rgba(229,109,66,.22);--primary:#e56d42;--accent-cyan:#ffb16f;--text-main:#f8fafc;--text-muted:#94a3b8;--input-bg:rgba(15,23,42,.8);--input-border:rgba(148,163,184,.2);--success:#10b981;--gradient:linear-gradient(135deg,#e56d42,#ffb16f)}
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Vazirmatn',-apple-system,BlinkMacSystemFont,sans-serif}
+body{background-color:var(--bg-color);background-image:radial-gradient(circle at 10% 20%,rgba(229,109,66,.12) 0%,transparent 40%),radial-gradient(circle at 90% 80%,rgba(255,177,111,.1) 0%,transparent 40%);color:var(--text-main);min-height:100vh;display:flex;flex-direction:column;justify-content:space-between;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none}
+input{font-family:inherit}
+.top-header{display:flex;justify-content:space-between;align-items:center;padding:20px 48px}
+.brand-link{display:flex;align-items:center;gap:12px}
+.brand-logo-img{width:44px;height:44px;border-radius:12px;border:1px solid rgba(229,109,66,.4);box-shadow:0 0 16px rgba(229,109,66,.4);background:#1a2236;display:grid;place-items:center;color:#ffb16f;font-weight:900;font-size:16px}
+.brand-title{font-size:1.2rem;font-weight:800;color:#fff;display:flex;align-items:center;gap:8px}
+.brand-title .badge{font-size:.72rem;color:var(--accent-cyan);background:rgba(255,177,111,.12);border:1px solid rgba(255,177,111,.3);padding:2px 8px;border-radius:12px}
+.btn-lang{color:var(--text-muted);font-size:.85rem;padding:8px 16px;border-radius:10px;border:1px solid rgba(229,109,66,.2);background:rgba(255,255,255,.03);transition:all .25s;display:flex;align-items:center;gap:6px}
+.btn-lang:hover{color:#fff;background:rgba(255,255,255,.08);border-color:rgba(229,109,66,.5)}
+.btn-lang svg{width:18px;height:18px}
+.auth-container{width:100%;max-width:1120px;margin:10px auto 30px;padding:0 24px;display:grid;grid-template-columns:1.2fr 1fr;gap:36px;align-items:center}
+.glass-card{background:var(--card-bg);border:1px solid var(--card-border);border-radius:24px;padding:36px;backdrop-filter:blur(24px);box-shadow:0 20px 50px rgba(0,0,0,.4),0 0 40px rgba(229,109,66,.1)}
+.card-head{margin-bottom:24px}
+.card-head h2{font-size:1.5rem;font-weight:800;color:#fff;margin-bottom:6px;line-height:1.4}
+.card-head p{font-size:.88rem;color:var(--text-muted);line-height:1.7}
+.alert{display:none;align-items:flex-start;gap:10px;padding:11px 14px;border-radius:12px;font-size:.82rem;margin-bottom:16px;line-height:1.6}
+.alert.show{display:flex}
+.alert svg{width:18px;height:18px;flex-shrink:0;margin-top:2px}
+.alert-err{background:rgba(220,38,38,.12);color:#fca5a5;border:1px solid rgba(220,38,38,.3)}
+.alert-ok{background:rgba(16,185,129,.12);color:#6ee7b7;border:1px solid rgba(16,185,129,.3)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form-group{margin-bottom:16px}
+.form-group label{display:block;font-size:.82rem;font-weight:600;color:var(--text-muted);margin-bottom:8px}
+.input-wrapper{position:relative;display:flex;align-items:center}
+.input-wrapper input{width:100%;background:var(--input-bg);border:1px solid var(--input-border);border-radius:12px;padding:13px 48px 13px 44px;color:#fff;font-size:.9rem;outline:none;transition:all .25s}
+.input-wrapper input::placeholder{color:#64748b}
+.input-wrapper input:focus{border-color:var(--primary);box-shadow:0 0 16px rgba(229,109,66,.3)}
+.input-icon-left{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--text-muted);display:flex;align-items:center;pointer-events:none;z-index:2}
+.toggle-pass{position:absolute;right:10px;top:50%;transform:translateY(-50%);color:var(--text-muted);display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:8px;transition:all .2s;z-index:5}
+.toggle-pass:hover{color:#fff;background:rgba(255,255,255,.08)}
+.pass-meter{display:flex;gap:5px;margin-top:8px}
+.pass-meter span{flex:1;height:5px;border-radius:3px;background:rgba(148,163,184,.25);transition:background .25s}
+.pass-meter.s1 span:nth-child(1){background:#dc2626}
+.pass-meter.s2 span:nth-child(1),.pass-meter.s2 span:nth-child(2){background:#f59e0b}
+.pass-meter.s3 span:nth-child(1),.pass-meter.s3 span:nth-child(2),.pass-meter.s3 span:nth-child(3){background:#10b981}
+.pass-meter.s4 span{background:#10b981}
+.pass-meter-label{font-size:.74rem;color:var(--text-muted);margin-top:6px}
+.checkbox-label{display:flex;align-items:flex-start;gap:8px;color:var(--text-muted);cursor:pointer;user-select:none;font-size:.8rem;margin-bottom:18px}
+.checkbox-label input{width:16px;height:16px;accent-color:var(--primary);cursor:pointer;margin-top:3px;flex-shrink:0}
+.checkbox-label a{color:var(--accent-cyan);font-weight:600}
+.btn-submit{width:100%;padding:13px;border-radius:12px;background:var(--gradient);color:#fff;font-size:.95rem;font-weight:700;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 6px 20px rgba(229,109,66,.35);transition:all .25s}
+.btn-submit:hover{box-shadow:0 8px 26px rgba(229,109,66,.55);transform:translateY(-1px)}
+.btn-submit svg{width:18px;height:18px}
+.divider-text{text-align:center;margin:18px 0;position:relative}
+.divider-text::before{content:"";position:absolute;left:0;top:50%;width:100%;height:1px;background:rgba(255,255,255,.08)}
+.divider-text span{position:relative;background:#111726;padding:0 14px;font-size:.74rem;color:var(--text-muted)}
+.btn-quick{width:100%;padding:11px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid var(--card-border);color:var(--text-main);font-size:.82rem;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px;transition:all .2s}
+.btn-quick:hover{background:rgba(255,255,255,.07);border-color:rgba(229,109,66,.5)}
+.btn-quick svg{width:18px;height:18px}
+.foot-note{text-align:center;font-size:.82rem;color:var(--text-muted);margin-top:18px}
+.foot-note a{color:var(--accent-cyan);font-weight:600}
+.foot-note a:hover{text-decoration:underline}
+.brand-hero-panel{border-radius:24px;overflow:hidden;position:relative;min-height:600px;align-self:stretch;background:#111827}
+.brand-hero-panel .demo-photo{display:block;width:100%;height:100%;min-height:600px;object-fit:cover}
+.hero-copy{position:absolute;inset:auto 0 0 0;padding:36px;background:linear-gradient(to top,rgba(8,13,24,.95),rgba(8,13,24,.6) 50%,transparent);z-index:2}
+.hero-kicker{display:inline-block;font-size:.72rem;letter-spacing:.15em;font-weight:700;color:var(--accent-cyan);margin-bottom:10px}
+.hero-copy h2{font-size:1.6rem;font-weight:900;color:#fff;line-height:1.35;margin-bottom:8px}
+.hero-copy p{font-size:.88rem;color:#cbd5e1;line-height:1.7;margin-bottom:14px}
+.hero-proof{display:inline-flex;align-items:center;gap:6px;font-size:.76rem;color:var(--accent-cyan);font-weight:600}
+.hero-proof svg{width:16px;height:16px}
+.page-footer{text-align:center;padding:20px;font-size:.78rem;color:var(--text-muted);border-top:1px solid rgba(255,255,255,.04)}
+@media(max-width:920px){
+  .auth-container{grid-template-columns:1fr;max-width:520px;gap:22px}
+  .brand-hero-panel{min-height:200px;order:2}
+  .brand-hero-panel .demo-photo{min-height:200px}
+  .hero-copy{padding:20px}
+  .hero-copy h2{font-size:1.15rem}
+  .hero-copy p{font-size:.8rem;margin-bottom:6px}
+  .top-header{padding:16px 20px}
+  .glass-card{padding:28px 24px}
+}
+@media(max-width:430px){
+  .top-header{padding:14px 16px}
+  .brand-title{font-size:1.05rem}
+  .brand-title .badge{font-size:.66rem;padding:2px 6px}
+  .brand-logo-img{width:38px;height:38px}
+  .btn-lang{padding:7px 12px;font-size:.8rem}
+  .auth-container{padding:0 14px}
+  .glass-card{padding:24px 20px;border-radius:20px}
+  .card-head h2{font-size:1.25rem}
+  .grid2{grid-template-columns:1fr;gap:0}
+  .brand-hero-panel{display:none}
+}
+
+.brand-logo-img{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;overflow:hidden!important;display:grid!important;place-items:center!important}
+.brand-logo-img img{display:block;width:100%;height:100%;object-fit:contain;border-radius:inherit}
+</style>
+</head>
+<body>
+
+<header class="top-header">
+  <a href="index.html" class="brand-link">
+    <div class="brand-logo-img"><img src="../../assets/brand/arkan-logo.svg" alt="ARKAN" width="42" height="42"></div>
+    <div class="brand-title"><span>ARKAN</span><span class="badge">Enterprise</span></div>
+  </a>
+  <a href="../../RTL/04-E-Commerce/register.html" class="btn-lang" aria-label="Switch to Persian">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 3 2.5 15 0 18M12 3c-2.5 3-2.5 15 0 18"/></svg>
+    فارسی
+  </a>
+</header>
+
+<main class="auth-container">
+  <div class="glass-card">
+    <div class="card-head">
+      <h2>Create store account</h2>
+      <p>Sign up in seconds and start your online shopping experience.</p>
+    </div>
+
+    <div class="alert alert-err" id="errBox" role="alert">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>
+      <span id="errText"></span>
+    </div>
+    <div class="alert alert-ok" id="okBox" role="status">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>
+      <span>Your account has been created successfully.</span>
+    </div>
+
+    <form id="regForm" novalidate>
+      <div class="grid2">
+        <div class="form-group">
+          <label for="fname">First name</label>
+          <div class="input-wrapper">
+            <span class="input-icon-left"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="3.5"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg></span>
+            <input id="fname" type="text" placeholder="First name" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="lname">Last name</label>
+          <div class="input-wrapper">
+            <span class="input-icon-left"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="3.5"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg></span>
+            <input id="lname" type="text" placeholder="Last name" required>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="phone">Mobile phone</label>
+        <div class="input-wrapper">
+          <span class="input-icon-left"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></svg></span>
+          <input id="phone" type="tel" placeholder="+1 234 567 890" inputmode="numeric" required>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email address</label>
+        <div class="input-wrapper">
+          <span class="input-icon-left"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>
+          <input id="email" type="email" placeholder="name@company.com" autocomplete="email" required>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <div class="input-wrapper">
+          <span class="input-icon-left"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg></span>
+          <input id="password" type="password" placeholder="At least 8 characters" autocomplete="new-password" required>
+          <button type="button" class="toggle-pass" data-target="password" aria-label="Show password"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
+        </div>
+        <div class="pass-meter" id="meter"><span></span><span></span><span></span><span></span></div>
+        <div class="pass-meter-label" id="meterLabel">At least 8 characters with letters and numbers</div>
+      </div>
+
+      <div class="form-group">
+        <label for="password2">Confirm password</label>
+        <div class="input-wrapper">
+          <span class="input-icon-left"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg></span>
+          <input id="password2" type="password" placeholder="••••••••" autocomplete="new-password" required>
+          <button type="button" class="toggle-pass" data-target="password2" aria-label="Show password"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
+        </div>
+      </div>
+
+      <label class="checkbox-label">
+        <input type="checkbox" id="terms">
+        <span>I agree to the <a href="#" onclick="return false">Terms of Service</a> and <a href="#" onclick="return false">Privacy Policy</a> of ARKAN.</span>
+      </label>
+
+      <button type="submit" class="btn-submit">
+        <span>Create account</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg>
+      </button>
+
+      <div class="divider-text"><span>Or sign up with</span></div>
+      <button type="button" class="btn-quick" id="googleBtn">
+        <svg viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/></svg>
+        <span>Google</span>
+      </button>
+
+      <p class="foot-note">Already have an account? <a href="index.html">Back to sign in</a></p>
+    </form>
+  </div>
+
+  <div class="brand-hero-panel">
+    <img class="demo-photo" src="../../assets/images/ecommerce-hero.webp" alt="Online shopping" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='../../assets/images/demos/ecommerce.svg'">
+    <div class="hero-copy">
+      <span class="hero-kicker">START SHOPPING</span>
+      <h2>Join the ARKAN loyalty club</h2>
+      <p>Exclusive offers, faster orders and real-time tracking of your purchases</p>
+      <span class="hero-proof">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+        Secure and personal account
+      </span>
+    </div>
+  </div>
+</main>
+
+<footer class="page-footer">© 2026 ARKAN. All rights reserved.</footer>
+
+<script>
+(function(){
+  document.querySelectorAll('.toggle-pass').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      const input = document.getElementById(btn.dataset.target);
+      const show = input.type === 'password';
+      input.type = show ? 'text' : 'password';
+      btn.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+    });
+  });
+
+  const pass = document.getElementById('password');
+  const meter = document.getElementById('meter');
+  const meterLabel = document.getElementById('meterLabel');
+  pass.addEventListener('input', function(){
+    const v = pass.value;
+    let score = 0;
+    if(v.length >= 8) score++;
+    if(/[A-Z]/.test(v) || /[a-z]/.test(v)) score++;
+    if(/\d/.test(v)) score++;
+    if(/[^A-Za-z0-9]/.test(v)) score++;
+    meter.className = 'pass-meter' + (v ? ' s' + Math.max(1, score) : '');
+    meterLabel.textContent = !v ? 'At least 8 characters with letters and numbers' :
+      score <= 1 ? 'Weak password' : score === 2 ? 'Medium password' : score === 3 ? 'Good password' : 'Strong password';
+  });
+
+  const form = document.getElementById('regForm');
+  const errBox = document.getElementById('errBox');
+  const okBox = document.getElementById('okBox');
+  const errText = document.getElementById('errText');
+
+  function showErr(msg){ okBox.classList.remove('show'); errText.textContent = msg; errBox.classList.add('show'); }
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    const fname = document.getElementById('fname').value.trim();
+    const lname = document.getElementById('lname').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const p1 = pass.value;
+    const p2 = document.getElementById('password2').value;
+    const terms = document.getElementById('terms').checked;
+
+    if(!fname || !lname){ return showErr('Please enter your first and last name.'); }
+    if(phone.replace(/\D/g,'').length < 7){ return showErr('Please enter a valid phone number.'); }
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ return showErr('Please enter a valid email address.'); }
+    if(p1.length < 8){ return showErr('Password must be at least 8 characters.'); }
+    if(p1 !== p2){ return showErr('Passwords do not match.'); }
+    if(!terms){ return showErr('You must accept the terms to continue.'); }
+
+    errBox.classList.remove('show');
+    okBox.classList.add('show');
+  });
+
+  document.getElementById('googleBtn').addEventListener('click', function(){
+    showErr('Google sign-up is simulated in this demo.');
+  });
+})();
+</script>
+</body>
+</html>

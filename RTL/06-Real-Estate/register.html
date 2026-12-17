@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ثبت‌نام | ARKAN</title>
+<meta name="theme-color" content="#0a1a3a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--overlay:#0a1a3a;--overlay-2:#0f2557;--text:#fff;--text-muted:rgba(255,255,255,.78);--text-soft:rgba(255,255,255,.6);--btn-green:#22c55e;--btn-green-hover:#16a34a;--google-red:#ea4335;--twitter-blue:#1da1f2;--facebook-navy:#3b5998;--input-border:rgba(255,255,255,.4);--input-bg:rgba(255,255,255,.06);--input-bg-focus:rgba(255,255,255,.12);--line-soft:rgba(255,255,255,.2);--danger:#ef4444}
+*{box-sizing:border-box;margin:0;padding:0}
+html{min-height:100%}
+body{min-height:100vh;font-family:'Vazirmatn',Tahoma,Arial,sans-serif;color:var(--text);background:var(--overlay);overflow-x:hidden;position:relative}
+body::before{content:"";position:fixed;inset:0;background-image:url('../../assets/images/demos/real-estate-agent.jpg');background-size:cover;background-position:center;background-repeat:no-repeat;z-index:0;background-color:#0a1a3a}
+body::after{content:"";position:fixed;inset:0;background:linear-gradient(135deg,rgba(10,26,58,.92) 0%,rgba(15,37,87,.88) 55%,rgba(10,26,58,.94) 100%);z-index:1;pointer-events:none}
+.page{position:relative;z-index:2;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:60px 20px 40px}
+.wrapper{width:100%;max-width:480px;text-align:center}
+.logo{font-size:42px;font-weight:800;letter-spacing:.5px;color:#fff;margin-bottom:22px;display:inline-block;line-height:1;position:relative}
+.logo span{color:var(--btn-green)}
+.logo::after{content:"";position:absolute;width:6px;height:6px;background:var(--btn-green);border-radius:50%;top:6px;left:-14px}
+html[dir=ltr] .logo::after{left:auto;right:-14px}
+h1{font-size:24px;font-weight:700;color:#fff;margin-bottom:26px;letter-spacing:.2px}
+.auth-form{display:flex;flex-direction:column;gap:16px}
+.field{position:relative;text-align:start}
+.field input{width:100%;height:54px;background:var(--input-bg);border:1px solid var(--input-border);border-radius:6px;color:#fff;font-family:inherit;font-size:14px;padding:0 18px;outline:none;transition:.2s;text-align:start;direction:inherit}
+html[dir=rtl] .field input{text-align:right}
+html[dir=ltr] .field input{text-align:left}
+.field input::placeholder{color:rgba(255,255,255,.55);opacity:1;font-size:14px}
+.field input:focus{background:var(--input-bg-focus);border-color:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.08)}
+.field.has-toggle input{padding-inline-end:52px}
+.toggle-pass{position:absolute;top:50%;transform:translateY(-50%);inset-inline-end:14px;width:36px;height:36px;background:transparent;border:0;color:rgba(255,255,255,.7);cursor:pointer;display:grid;place-items:center;border-radius:6px;transition:.2s}
+.toggle-pass:hover{color:#fff;background:rgba(255,255,255,.1)}
+.toggle-pass svg{width:20px;height:20px}
+.strength{display:flex;gap:5px;margin-top:2px}
+.strength span{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.15);transition:.2s}
+.strength.s1 span:nth-child(1){background:var(--danger)}
+.strength.s2 span:nth-child(1),.strength.s2 span:nth-child(2){background:#f59e0b}
+.strength.s3 span:nth-child(1),.strength.s3 span:nth-child(2),.strength.s3 span:nth-child(3){background:var(--btn-green)}
+.strength.s4 span{background:var(--btn-green)}
+.strength-text{font-size:10.5px;color:var(--text-soft);margin-top:5px;text-align:start}
+.terms{display:flex;align-items:flex-start;gap:8px;font-size:12px;color:var(--text-muted);cursor:pointer;line-height:1.7;text-align:start;margin-top:4px}
+.terms input{width:15px;height:15px;accent-color:var(--btn-green);cursor:pointer;margin:2px 0 0 0;flex-shrink:0}
+.terms a{color:#fff;font-weight:600;text-decoration:underline;text-decoration-color:rgba(255,255,255,.4)}
+.btn-primary{width:100%;height:54px;border:0;border-radius:6px;background:var(--btn-green);color:#fff;font-family:inherit;font-size:15px;font-weight:700;cursor:pointer;transition:.2s;margin-top:8px;letter-spacing:.3px}
+.btn-primary:hover{background:var(--btn-green-hover)}
+.btn-primary:active{transform:translateY(1px)}
+.btn-primary:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.form-foot{margin-top:22px;font-size:13px;color:var(--text-muted)}
+.form-foot a{color:#fff;font-weight:700;text-decoration:none;margin-inline-start:4px;transition:.2s}
+.form-foot a:hover{color:var(--btn-green)}
+.lang-switch{position:absolute;top:24px;inset-inline-end:24px;z-index:3;display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border:1px solid rgba(255,255,255,.3);border-radius:999px;color:#fff;font-size:12px;font-weight:600;text-decoration:none;background:rgba(255,255,255,.08);backdrop-filter:blur(6px);transition:.2s}
+.lang-switch:hover{background:rgba(255,255,255,.18);border-color:#fff}
+.lang-switch svg{width:14px;height:14px}
+.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,20px);background:rgba(15,37,87,.95);border:1px solid rgba(255,255,255,.2);padding:12px 20px;border-radius:8px;color:#fff;font-size:12.5px;z-index:10;opacity:0;pointer-events:none;transition:.25s;max-width:min(90vw,420px);text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:520px){.page{padding:70px 16px 30px}.lang-switch{top:16px;inset-inline-end:16px;padding:6px 11px;font-size:11px}.logo{font-size:34px;margin-bottom:18px}h1{font-size:20px;margin-bottom:22px}.field input{height:50px;font-size:13.5px}.btn-primary{height:50px;font-size:14px}}
+@media(max-width:360px){.page{padding:64px 12px 24px}}
+</style>
+</head>
+<body>
+<a class="lang-switch" href="../../LTR/08-Real-Estate/register.html">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg>
+  ENGLISH
+</a>
+<main class="page">
+  <div class="wrapper">
+    <a href="index.html" class="logo" aria-label="ARKAN">ARKAN</a>
+    <h1>ایجاد حساب کاربری</h1>
+    <form class="auth-form" novalidate>
+      <div class="field">
+        <input id="name" name="name" type="text" placeholder="نام و نام خانوادگی" autocomplete="name" required>
+      </div>
+      <div class="field">
+        <input id="phone" name="phone" type="tel" placeholder="شماره موبایل" autocomplete="tel" required>
+      </div>
+      <div class="field">
+        <input id="email" name="email" type="email" placeholder="ایمیل" autocomplete="email" required>
+      </div>
+      <div class="field has-toggle">
+        <input id="password" name="password" type="password" placeholder="رمز عبور (حداقل ۸ کاراکتر)" autocomplete="new-password" required minlength="8">
+        <button class="toggle-pass" type="button" aria-label="نمایش رمز عبور" data-toggle="password">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+        </button>
+      </div>
+      <div class="strength" id="strength"><span></span><span></span><span></span><span></span></div>
+      <div class="strength-text" id="strengthText">قدرت رمز عبور</div>
+      <div class="field has-toggle">
+        <input id="confirm" name="confirm" type="password" placeholder="تکرار رمز عبور" autocomplete="new-password" required minlength="8">
+        <button class="toggle-pass" type="button" aria-label="نمایش رمز عبور" data-toggle="confirm">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+        </button>
+      </div>
+      <label class="terms"><input type="checkbox" name="terms" required> <span>قوانین و شرایط استفاده از <a href="#">ARKAN</a> را می‌پذیرم.</span></label>
+      <button class="btn-primary" type="submit">ثبت‌نام</button>
+    </form>
+    <p class="form-foot">قبلاً ثبت‌نام کرده‌اید؟ <a href="index.html">وارد شوید</a></p>
+  </div>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+document.querySelectorAll("[data-toggle]").forEach(function(btn){
+  btn.addEventListener("click",function(){
+    var input=document.getElementById(btn.dataset.toggle);
+    if(!input) return;
+    var show=input.type==="password";
+    input.type=show?"text":"password";
+    btn.setAttribute("aria-label",show?"مخفی کردن رمز عبور":"نمایش رمز عبور");
+  });
+});
+var pwd=document.getElementById("password"),strength=document.getElementById("strength"),strengthText=document.getElementById("strengthText");
+pwd.addEventListener("input",function(){
+  var v=pwd.value,score=0;
+  if(v.length>=8)score++;
+  if(/[A-Z]/.test(v))score++;
+  if(/[0-9]/.test(v))score++;
+  if(/[^A-Za-z0-9]/.test(v))score++;
+  strength.className="strength"+(score?" s"+score:"");
+  var labels=["","ضعیف","متوسط","خوب","قوی"];
+  strengthText.textContent=score?labels[score]:"قدرت رمز عبور";
+});
+document.querySelector(".auth-form").addEventListener("submit",function(e){
+  e.preventDefault();
+  var form=e.currentTarget;
+  if(!form.reportValidity())return;
+  var p=form.querySelector("#password").value,c=form.querySelector("#confirm").value,t=document.getElementById("toast");
+  if(p!==c){t.textContent="رمز عبور و تکرار آن یکسان نیستند.";t.classList.add("show");clearTimeout(window.__tT);window.__tT=setTimeout(function(){t.classList.remove("show");},3000);return;}
+  t.textContent="این فرم نمایشی است.";t.classList.add("show");clearTimeout(window.__tT);window.__tT=setTimeout(function(){t.classList.remove("show");},3000);
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ثبت‌نام | ارکان</title>
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
+    <style>
+        :root {
+            --primary: #1d4ed8;
+            --primary-dark: #1e3a8a;
+            --bg-white: #ffffff;
+            --text-dark: #1f2937;
+            --text-muted: #6b7280;
+            --border: #e5e7eb;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Vazirmatn', sans-serif; }
+        body {
+            background-color: #f3f4f6;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .auth-container {
+            display: flex;
+            width: 100%;
+            max-width: 1180px;
+            height: 720px;
+            background: var(--bg-white);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        .visual-panel {
+            flex: 1;
+            background-color: var(--primary);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+            text-align: center;
+        }
+        .visual-panel h1 { font-size: 42px; font-weight: 800; margin-bottom: 10px; }
+        .visual-panel p { font-size: 18px; opacity: 0.9; margin-bottom: 40px; }
+        .social-btns { width: 100%; max-width: 300px; display: flex; flex-direction: column; gap: 15px; }
+        .social-btn {
+            padding: 12px; background: transparent; border: 1px solid rgba(255,255,255,0.5);
+            color: white; border-radius: 6px; cursor: pointer; font-size: 15px; transition: all 0.3s;
+        }
+        .social-btn:hover { background: rgba(255,255,255,0.1); border-color: white; }
+        
+        .form-panel { flex: 1; padding: 50px; display: flex; flex-direction: column; position: relative; }
+        .lang-switch {
+            position: absolute; top: 20px; left: 20px; font-size: 14px; color: var(--text-muted);
+            text-decoration: none; border: 1px solid var(--border); padding: 4px 12px; border-radius: 4px; transition: all 0.3s;
+        }
+        .lang-switch:hover { background: var(--primary); color: white; border-color: var(--primary); }
+        
+        .form-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; margin-top: 20px; }
+        .form-header h2 { font-size: 28px; color: var(--text-dark); font-weight: 700; }
+        .tabs { display: flex; border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
+        .tab {
+            padding: 8px 20px; font-size: 14px; cursor: pointer; background: white;
+            color: var(--text-dark); border: none; transition: all 0.3s;
+        }
+        .tab.active { background: var(--primary); color: white; }
+        
+        .form-row { display: flex; gap: 15px; margin-bottom: 20px; }
+        .form-row .form-group { flex: 1; margin-bottom: 0; }
+        .form-group { margin-bottom: 20px; position: relative; }
+        .form-group input {
+            width: 100%; padding: 14px 16px; border: 1px solid var(--border); border-radius: 6px;
+            font-size: 15px; outline: none; transition: border-color 0.3s; background: #f9fafb;
+        }
+        .form-group input:focus { border-color: var(--primary); background: white; }
+        
+        .btn-primary {
+            width: 100%; padding: 14px; background: var(--primary); color: white; border: none;
+            border-radius: 6px; font-size: 16px; font-weight: 600; cursor: pointer; transition: background 0.3s; margin-top: 10px;
+        }
+        .btn-primary:hover { background: var(--primary-dark); }
+        .bottom-link { text-align: center; margin-top: 20px; font-size: 14px; color: var(--text-muted); }
+        .bottom-link a { color: var(--primary); text-decoration: none; font-weight: 600; }
+
+        @media (max-width: 768px) {
+            .auth-container { flex-direction: column; height: auto; }
+            .visual-panel { padding: 30px 20px; }
+            .visual-panel h1 { font-size: 32px; }
+            .form-panel { padding: 30px 20px; flex: initial; }
+            .form-header { flex-direction: column; align-items: flex-start; gap: 15px; }
+            .form-row { flex-direction: column; gap: 20px; }
+            .lang-switch { top: 10px; left: 10px; }
+        }
+    
+        /* خوانایی بهتر متن‌های نسخه فارسی */
+        .form-panel { color: #111827; font-size: 17px; }
+        .form-header h2 { color: #111827; font-size: 32px; font-weight: 800; line-height: 1.5; }
+        .form-header p { color: #4b5563; font-size: 16px; line-height: 1.9; }
+        .form-group label { color: #1f2937; font-size: 16px; font-weight: 600; }
+        .form-group input { color: #111827; font-size: 17px; }
+        .form-group input::placeholder { color: #6b7280; opacity: 1; }
+        .form-options { font-size: 15px; }
+        .form-options label, .bottom-link, .edit-info a { color: #4b5563; }
+        .bottom-link { font-size: 16px; }
+        .bottom-link a, .form-options a, .edit-info a { font-weight: 700; }
+        .tab { font-size: 15px; font-weight: 600; }
+        .btn-primary { font-size: 17px; font-weight: 700; }
+        .lang-switch { color: #374151; font-size: 15px; font-weight: 600; }
+        .visual-panel p { opacity: 1; font-size: 19px; line-height: 1.9; }
+        .social-btn { font-size: 16px; font-weight: 600; }
+        .resend-timer { color: #4b5563; font-size: 15px; }
+        .edit-info { font-size: 15px; }
+        .toggle-password { color: #4b5563; }
+
+    </style>
+</head>
+<body>
+    <div class="auth-container">
+        <div class="visual-panel">
+            <h1>ارکان</h1>
+            <p>ما یک شرکت تحلیلی هستیم.</p>
+            <div class="social-btns">
+                <button class="social-btn">ورود با گوگل</button>
+                <button class="social-btn">ورود با فیسبوک</button>
+            </div>
+        </div>
+        
+        <div class="form-panel">
+            <a href="../../LTR/22-Editorial/register.html" class="lang-switch">English</a>
+            <div class="form-header">
+                <h2>ثبت‌نام</h2>
+                <div class="tabs">
+                    <button class="tab" onclick="window.location.href='index.html'">ورود</button>
+                    <button class="tab active">ثبت‌نام</button>
+                </div>
+            </div>
+            
+            <form id="registerForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <input type="text" placeholder="نام" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" placeholder="نام خانوادگی" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <input type="email" placeholder="آدرس ایمیل شما" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <input type="password" placeholder="رمز عبور" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="password" placeholder="تایید رمز عبور" required>
+                    </div>
+                </div>
+                <button type="submit" class="btn-primary">ثبت‌نام</button>
+                <div class="bottom-link">
+                    قبلاً عضو هستید؟ <a href="index.html">ورود</a>
+                </div>
+            </form>
+        </div>
+    </div>
+    <script>
+        document.getElementById('registerForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('ثبت‌نام با موفقیت انجام شد (شبیه‌سازی)');
+        });
+    </script>
+</body>
+</html>

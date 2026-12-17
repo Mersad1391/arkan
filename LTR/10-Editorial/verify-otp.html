@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verify OTP | ARKAN</title>
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
+    <style>
+        :root {
+            --primary: #1d4ed8; --primary-dark: #1e3a8a; --bg-white: #ffffff;
+            --text-dark: #1f2937; --text-muted: #6b7280; --border: #e5e7eb;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Vazirmatn', sans-serif; }
+        body { background-color: #f3f4f6; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; }
+        .auth-container { display: flex; width: 100%; max-width: 1000px; height: 550px; background: var(--bg-white); border-radius: 12px; overflow: hidden; box-shadow: 0 20px 40px rgba(0,0,0,0.1); flex-direction: row; }
+        
+        .visual-panel { flex: 1; background-color: var(--primary); color: white; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 40px; text-align: center; order: 1; }
+        .visual-panel h1 { font-size: 42px; font-weight: 800; margin-bottom: 10px; }
+        .visual-panel p { font-size: 18px; opacity: 0.9; margin-bottom: 40px; }
+        .social-btns { width: 100%; max-width: 300px; display: flex; flex-direction: column; gap: 15px; }
+        .social-btn { padding: 12px; background: transparent; border: 1px solid rgba(255,255,255,0.5); color: white; border-radius: 6px; cursor: pointer; font-size: 15px; transition: all 0.3s; }
+        .social-btn:hover { background: rgba(255,255,255,0.1); border-color: white; }
+        
+        .form-panel { flex: 1; padding: 50px; display: flex; flex-direction: column; position: relative; justify-content: center; order: 2; }
+        .lang-switch { position: absolute; top: 20px; right: 20px; font-size: 14px; color: var(--text-muted); text-decoration: none; border: 1px solid var(--border); padding: 4px 12px; border-radius: 4px; transition: all 0.3s; }
+        .lang-switch:hover { background: var(--primary); color: white; border-color: var(--primary); }
+        
+        .form-header h2 { font-size: 28px; color: var(--text-dark); font-weight: 700; margin-bottom: 10px; }
+        .form-header p { font-size: 14px; color: var(--text-muted); margin-bottom: 30px; line-height: 1.6; }
+        .form-header strong { color: var(--text-dark); }
+        
+        .otp-inputs { display: flex; gap: 10px; justify-content: center; margin-bottom: 30px; direction: ltr; }
+        .otp-inputs input {
+            width: 50px; height: 60px; text-align: center; font-size: 24px; font-weight: 700;
+            border: 1px solid var(--border); border-radius: 6px; outline: none; background: #f9fafb;
+            transition: border-color 0.3s;
+        }
+        .otp-inputs input:focus { border-color: var(--primary); background: white; }
+        
+        .btn-primary { width: 100%; padding: 14px; background: var(--primary); color: white; border: none; border-radius: 6px; font-size: 16px; font-weight: 600; cursor: pointer; transition: background 0.3s; }
+        .btn-primary:hover { background: var(--primary-dark); }
+        
+        .resend-timer { text-align: center; font-size: 13px; color: var(--text-muted); margin-top: 20px; }
+        .resend-timer a { color: var(--primary); text-decoration: none; font-weight: 600; pointer-events: none; opacity: 0.5; }
+        .edit-info { text-align: center; font-size: 13px; margin-top: 15px; }
+        .edit-info a { color: var(--text-muted); text-decoration: none; }
+
+        @media (max-width: 768px) {
+            .auth-container { flex-direction: column; height: auto; }
+            .visual-panel { padding: 30px 20px; order: 1; }
+            .form-panel { padding: 30px 20px; order: 2; }
+            .lang-switch { top: 10px; right: 10px; }
+            .otp-inputs input { width: 40px; height: 50px; font-size: 20px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="auth-container">
+        <div class="visual-panel">
+            <h1>ARKAN</h1>
+            <p>We are an analytical company.</p>
+            <div class="social-btns">
+                <button class="social-btn">Login with Google</button>
+                <button class="social-btn">Login with Facebook</button>
+            </div>
+        </div>
+        
+        <div class="form-panel">
+            <a href="../../RTL/22-Editorial/verify-otp.html" class="lang-switch">فارسی</a>
+            <div class="form-header">
+                <h2>Verify Code</h2>
+                <p>Enter the 6-digit code sent to <strong>example@email.com</strong>.</p>
+            </div>
+            
+            <form id="otpForm">
+                <div class="otp-inputs">
+                    <input type="text" maxlength="1" oninput="moveNext(this, 1)">
+                    <input type="text" maxlength="1" oninput="moveNext(this, 2)">
+                    <input type="text" maxlength="1" oninput="moveNext(this, 3)">
+                    <input type="text" maxlength="1" oninput="moveNext(this, 4)">
+                    <input type="text" maxlength="1" oninput="moveNext(this, 5)">
+                    <input type="text" maxlength="1" oninput="moveNext(this, 6)">
+                </div>
+                <button type="submit" class="btn-primary">Verify</button>
+                <div class="resend-timer" id="timerText">
+                    Resend code in <span id="time">02:00</span> <a href="#" id="resendLink">Resend</a>
+                </div>
+                <div class="edit-info">
+                    <a href="forgot-password.html">Edit email or phone number</a>
+                </div>
+            </form>
+        </div>
+    </div>
+    <script>
+        // Logic for OTP inputs
+        const inputs = document.querySelectorAll('.otp-inputs input');
+        inputs.forEach((input, index) => {
+            input.addEventListener('keydown', (e) => {
+                if (e.key === 'Backspace' && !input.value && index > 0) {
+                    inputs[index - 1].focus();
+                }
+            });
+            input.addEventListener('paste', (e) => {
+                e.preventDefault();
+                const pastedData = e.clipboardData.getData('text').slice(0, 6);
+                if (/^\d+$/.test(pastedData)) {
+                    pastedData.split('').forEach((char, i) => {
+                        if (inputs[i]) inputs[i].value = char;
+                    });
+                    inputs[Math.min(pastedData.length, 5)].focus();
+                }
+            });
+        });
+        function moveNext(input, index) {
+            if (input.value.length === 1 && index < 6) {
+                inputs[index].focus();
+            }
+        }
+        
+        // Timer Logic
+        let timeLeft = 120;
+        const timeEl = document.getElementById('time');
+        const timer = setInterval(() => {
+            if (timeLeft <= 0) {
+                clearInterval(timer);
+                timeEl.parentElement.innerHTML = '<a href="#" id="resendLink" style="pointer-events: auto; opacity: 1;">Resend Code</a>';
+                return;
+            }
+            timeLeft--;
+            const m = Math.floor(timeLeft / 60).toString().padStart(2, '0');
+            const s = (timeLeft % 60).toString().padStart(2, '0');
+            timeEl.textContent = `${m}:${s}`;
+        }, 1000);
+
+        document.getElementById('otpForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Code verified (simulated)');
+            window.location.href = 'reset-password.html';
+        });
+    </script>
+</body>
+</html>
