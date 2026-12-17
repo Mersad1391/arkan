@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#080c17">
-<title>ARKAN — مجموعه دموهای احراز هویت (۳۰ دمو · RTL و LTR)</title>
+<title>ARKAN — مجموعه دموهای احراز هویت (۱۱ دمو · RTL و LTR)</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
 <style>
 /* ============================================================
@@ -933,13 +933,13 @@ body{background:#090d16}
         آرکان مجموعه‌ای کامل از صفحات ورود با رمز عبور، ورود پیامکی (OTP)، ثبت‌نام، بازیابی رمز عبور و کنسول ادمین است که برای ۱۰ حوزه کسب‌وکار در دو نسخه فارسی (RTL) و انگلیسی (LTR) طراحی شده است.
       </p>
       <div class="hero-buttons">
-        <a class="btn btn-primary" href="#demos" data-magnetic>مشاهده ۳۰ دمو ←</a>
+        <a class="btn btn-primary" href="#demos" data-magnetic>مشاهده ۱۱ دمو ←</a>
         <a class="btn btn-ghost" href="#features" data-magnetic>ویژگی‌های مجموعه</a>
       </div>
       <div class="hero-stats">
-        <div class="hero-stat"><b data-count="30">۰</b><span>دمو با پالت مستقل</span></div>
-        <div class="hero-stat"><b data-count="60">۰</b><span>نسخه دوزبانه RTL و LTR</span></div>
-        <div class="hero-stat"><b data-count="240">۰</b><span>مسیر ورود، ثبت‌نام، OTP و بازیابی</span></div>
+        <div class="hero-stat"><b data-count="11">۰</b><span>دمو با پالت مستقل</span></div>
+        <div class="hero-stat"><b data-count="22">۰</b><span>نسخه دوزبانه RTL و LTR</span></div>
+        <div class="hero-stat"><b data-count="88">۰</b><span>مسیر ورود، ثبت‌نام، OTP و بازیابی</span></div>
       </div>
     </div>
 
@@ -1140,6 +1140,7 @@ var demoData = [
 {id:'29',dir:'Food',cat:'lifestyle',title:'آرکان | غذا و رستوران',desc:'رنگ‌های گرم و حس منوی کافه',color:'#d45c35',mode:'غذا و رستوران · مستقل',search:'غذا و رستوران رنگ‌های گرم و حس منوی کافه food login auth'},
 {id:'30',dir:'Sports',cat:'lifestyle',title:'آرکان | ورزش',desc:'رابط پرانرژی و تایپوگرافی فشرده',color:'#e04f43',mode:'ورزش · مستقل',search:'ورزش رابط پرانرژی و تایپوگرافی فشرده sports login auth'}
 ];
+demoData = demoData.filter(function(d){ return ["01","03","04","05","06","08","09","10","12","22","26"].indexOf(d.id)!==-1; });
 
 /* ============================================================
    ابزار
