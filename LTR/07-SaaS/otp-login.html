@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign in with a one-time code | ARKAN</title>
+<meta name="theme-color" content="#080b10">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#080b10;--panel:#111923;--orange:#ff5a00;--orange2:#ff7a2f;--muted:#9ba8b5;--line:rgba(255,255,255,.1);--field:#0b1119;--text:#f7f8fa}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg)}body{min-height:100vh;color:var(--text);font-family:Inter,Arial,sans-serif;background:radial-gradient(ellipse at 12% 18%,rgba(255,90,0,.12),transparent 34%),radial-gradient(ellipse at 88% 82%,rgba(255,90,0,.07),transparent 32%),var(--bg)}
+a{color:inherit;text-decoration:none}button,input{font:inherit}
+.topbar{width:min(1440px,calc(100% - 64px));height:78px;margin:auto;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:13px;font-weight:900}.brand-mark,.brand-mark img{width:44px;height:44px;display:block;object-fit:contain}.brand-name{display:block;font-size:18px}.brand-sub{display:block;color:var(--muted);font-size:10px;letter-spacing:1.5px}
+.lang-link{height:42px;padding:0 16px;border:1px solid var(--line);border-radius:12px;display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:800;color:#d9e0e7}.lang-link svg{width:17px;height:17px;color:var(--orange)}
+.page{width:min(1120px,calc(100% - 48px));margin:12px auto 38px}
+.auth-layout{min-height:min(690px,calc(100svh - 132px));display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:28px;overflow:hidden;background:linear-gradient(135deg,rgba(20,29,40,.96),rgba(10,15,22,.98));box-shadow:0 34px 100px rgba(0,0,0,.46)}
+html[dir=rtl] .form-panel{grid-column:2}html[dir=rtl] .visual-panel{grid-column:1}html[dir=ltr] .form-panel{grid-column:1}html[dir=ltr] .visual-panel{grid-column:2}
+.form-panel{display:flex;align-items:center;justify-content:center;padding:clamp(34px,5vw,68px);background:linear-gradient(145deg,rgba(22,31,43,.98),rgba(12,18,26,.98));min-width:0}
+.form-content{width:100%;max-width:440px;margin:auto}.back-link{display:inline-flex;margin-bottom:32px;color:#b8c2cc;font-size:12px;font-weight:700}.back-link:hover{color:var(--orange2)}
+.kicker{margin:0 0 12px;color:var(--orange2);font-size:11px;font-weight:900;letter-spacing:1.5px}
+h1{font-size:clamp(27px,2.7vw,36px);line-height:1.4;margin:0 0 10px;font-weight:900}
+.desc{color:var(--muted);font-size:13px;line-height:2;margin:0 0 28px}
+.field label{display:block;margin-bottom:10px;color:#dce3e9;font-size:13px;font-weight:800}
+.input-wrap{position:relative}.input-wrap svg{position:absolute;top:50%;left:15px;transform:translateY(-50%);width:19px;height:19px;color:#8492a0;pointer-events:none}
+input{width:100%;height:58px;border:1px solid rgba(255,255,255,.13);border-radius:14px;background:var(--field);color:#fff;padding:0 48px 0 14px;outline:none;font-size:15px;direction:ltr;text-align:left}
+html[dir=ltr] input{padding:0 14px 0 48px}input::placeholder{color:#697786}input:focus{border-color:var(--orange);box-shadow:0 0 0 4px rgba(255,90,0,.13)}
+.error{display:none;margin-top:10px;color:#ff9b9b;font-size:12px}.error.show{display:block}
+.primary-btn{width:100%;height:56px;margin-top:18px;border:0;border-radius:14px;background:linear-gradient(100deg,#ff5a00,#ff7a2f);color:#fff;font-size:14px;font-weight:900;cursor:pointer;box-shadow:0 12px 28px rgba(255,90,0,.22);transition:.2s}.primary-btn:hover{transform:translateY(-2px);box-shadow:0 16px 34px rgba(255,90,0,.3)}
+.note{margin:20px 0 0;padding:12px 14px;border:1px solid rgba(255,90,0,.2);background:rgba(255,90,0,.07);border-radius:12px;color:#b9c4ce;font-size:11px;line-height:1.9}
+.visual-panel{position:relative;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;padding:clamp(34px,4.4vw,62px);background:radial-gradient(circle at 76% 34%,rgba(255,90,0,.2),transparent 38%),linear-gradient(150deg,#19232e 0%,#0b1017 78%)}
+.visual-panel:before{content:"";position:absolute;width:460px;height:460px;right:-155px;top:12%;border:1px solid rgba(255,90,0,.2);border-radius:50%;box-shadow:0 0 0 42px rgba(255,90,0,.025),0 0 0 86px rgba(255,90,0,.02)}
+.visual-top,.visual-bottom{position:relative;z-index:1}.visual-label{color:#ffb184;font-size:11px;font-weight:900;letter-spacing:1.6px}
+.visual-title{max-width:440px;margin:20px 0 12px;font-size:clamp(29px,3vw,43px);line-height:1.45;font-weight:900}.visual-title em{font-style:normal;color:var(--orange)}
+.visual-desc{max-width:390px;color:#aab5c0;font-size:13px;line-height:2}
+.visual-bottom{padding-top:18px;border-top:1px solid var(--line);color:#9aa7b4;font-size:11px}
+.toast{position:fixed;z-index:5;bottom:22px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#17222d;border:1px solid rgba(255,90,0,.4);border-radius:12px;padding:13px 18px;color:#fff;font-size:12px;transition:.25s;text-align:center;max-width:90vw}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:900px){.topbar{width:calc(100% - 36px)}.page{width:min(620px,calc(100% - 30px));margin:8px auto 24px}.auth-layout{min-height:0;grid-template-columns:1fr}.form-panel,.visual-panel{grid-column:1!important}.form-panel{grid-row:1;padding:42px 34px}.visual-panel{grid-row:2;padding:25px 32px;min-height:190px}.visual-title{font-size:27px;margin:10px 0 6px}.visual-desc{font-size:12px}.visual-bottom{display:none}}
+@media(max-width:520px){.topbar{width:calc(100% - 26px);height:66px}.brand-mark,.brand-mark img{width:38px;height:38px}.brand-name{font-size:16px}.brand-sub{font-size:9px}.lang-link{height:38px;padding:0 11px;font-size:11px}.page{width:calc(100% - 22px);margin:8px auto 20px}.auth-layout{border-radius:20px}.form-panel{padding:30px 21px}.back-link{margin-bottom:24px}.desc{font-size:12px;margin-bottom:22px}input,.primary-btn{height:53px;font-size:16px}.visual-panel{min-height:155px;padding:21px}.visual-title{font-size:22px}.visual-desc{font-size:11px}}
+@media(max-width:360px){.form-panel{padding:25px 16px}.visual-panel{padding:18px}.lang-link{padding:0 9px}}
+@media(min-width:1600px){.page{width:min(1200px,calc(100% - 100px))}.auth-layout{min-height:720px}.form-content{max-width:470px}}
+</style></head>
+<body>
+<header class="topbar">
+<a class="brand" href="index.html"><span class="brand-mark"><img src="../../assets/brand/arkan-logo.svg" alt="ARKAN"></span><span><span class="brand-name">ARKAN</span><span class="brand-sub">ONLINE STORE</span></span></a>
+<a class="lang-link" href="../../RTL/07-SaaS/otp-login.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0-18"/></svg>فارسی</a>
+</header>
+<main class="page"><div class="auth-layout">
+<section class="form-panel"><div class="form-content">
+<a class="back-link" href="index.html">← Back to sign in</a>
+<p class="kicker">ARKAN / PASSWORDLESS SIGN IN</p>
+<h1>Sign in with a one-time code</h1>
+<p class="desc">Enter your mobile number. We’ll continue to the code verification step.</p>
+<form id="phoneForm" novalidate>
+<div class="field"><label for="phone">Mobile number</label><div class="input-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h4l2 5-3 2a16 16 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2C10 20 4 14 3 5a2 2 0 0 1 2-2Z"/></svg><input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+1 234 567 890" required></div><div class="error" id="error">Enter a valid phone number (7–15 digits).</div></div>
+<button class="primary-btn" type="submit">Continue to verification</button>
+</form>
+<p class="note">Demo only: no real SMS message is sent.</p>
+</div></section>
+<aside class="visual-panel"><div class="visual-top"><span class="visual-label">ARKAN / SECURE ACCESS</span><h2 class="visual-title">A simpler way to <em>sign in</em></h2><p class="visual-desc">No password needed. Verify your mobile number with a one-time code.</p></div><div class="visual-bottom">Secure access experience · ARKAN</div></aside>
+</div></main><div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(function(){var form=document.getElementById("phoneForm"),input=document.getElementById("phone"),error=document.getElementById("error");form.addEventListener("submit",function(e){e.preventDefault();var value=input.value.trim(),digits=value.replace(/\D/g,"");var valid=digits.length>=7&&digits.length<=15;if(!valid){error.classList.add("show");input.focus();return;}error.classList.remove("show");location.href="verify-otp.html?phone="+encodeURIComponent(value);});})();
+</script></body></html>
