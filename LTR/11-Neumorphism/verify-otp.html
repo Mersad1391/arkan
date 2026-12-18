@@ -271,6 +271,176 @@
             .otp-inputs input { max-width: 44px; height: 48px; font-size: 19px; }
         }
         
+    
+        /* ARKAN Neumorphism — responsive layout corrections (palette preserved) */
+        html { width: 100%; min-width: 0; }
+        body {
+            width: 100%;
+            min-width: 0;
+            min-height: 100vh;
+            min-height: 100svh;
+            overflow-x: hidden;
+        }
+        .auth-container {
+            width: min(100%, 1360px) !important;
+            height: auto !important;
+            min-height: min(820px, calc(100svh - 48px));
+            min-width: 0;
+            flex-shrink: 0;
+        }
+        .form-panel, .visual-panel {
+            min-width: 0;
+            box-sizing: border-box;
+        }
+        .form-panel {
+            flex: 1.15 1 0;
+            padding: clamp(30px, 5vw, 72px) !important;
+        }
+        .visual-panel {
+            flex: 1 1 0;
+            padding: clamp(28px, 4vw, 58px) !important;
+        }
+        .form-panel form {
+            width: 100%;
+            max-width: 540px;
+            min-width: 0;
+            margin-inline: auto;
+        }
+        .form-header, .form-group, .form-row { min-width: 0; }
+        .form-row { gap: clamp(10px, 1.5vw, 18px); }
+        .form-row > * { flex: 1 1 0; min-width: 0; }
+        .input-wrapper { width: 100%; min-width: 0; }
+        .input-wrapper input { min-width: 0; width: 100%; }
+        .form-options { gap: 12px; flex-wrap: wrap; }
+        .form-options > * { min-width: 0; }
+        .social-btns { min-width: 0; }
+        .social-btn { min-width: 0; overflow-wrap: anywhere; }
+
+        @media (min-width: 1440px) {
+            .auth-container { max-width: 1400px; }
+            .form-panel { padding-inline: clamp(64px, 6vw, 96px) !important; }
+            .visual-panel { padding-inline: clamp(48px, 5vw, 80px) !important; }
+        }
+
+        @media (min-width: 769px) and (max-width: 1100px) {
+            body { padding: 18px; }
+            .auth-container {
+                min-height: 0;
+                align-items: stretch;
+            }
+            .form-panel { padding: 54px 34px !important; }
+            .visual-panel { padding: 34px 26px !important; }
+            .visual-panel h1 { font-size: clamp(30px, 4vw, 40px); }
+            .visual-panel p { font-size: 15px; line-height: 1.8; }
+            .social-btns { max-width: 280px; gap: 10px; }
+            .form-header h2 { font-size: clamp(25px, 3vw, 32px); }
+        }
+
+        @media (max-width: 900px) {
+            body {
+                align-items: flex-start;
+                padding: 20px 14px 28px;
+            }
+            .auth-container {
+                width: min(100%, 720px) !important;
+                min-height: 0;
+                height: auto !important;
+                flex-direction: column;
+                margin: 0 auto;
+            }
+            .visual-panel {
+                display: flex !important;
+                flex: none;
+                width: 100%;
+                min-height: 205px;
+                padding: 34px 26px !important;
+            }
+            .visual-panel h1 { font-size: clamp(30px, 6vw, 40px); margin-bottom: 10px; }
+            .visual-panel p { margin-bottom: 18px; font-size: 15px; line-height: 1.8; }
+            .social-btns {
+                width: min(100%, 560px);
+                max-width: 560px;
+                flex-direction: row;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 10px;
+            }
+            .social-btn { flex: 1 1 145px; }
+            .form-panel {
+                flex: none;
+                width: 100%;
+                padding: 66px clamp(24px, 7vw, 64px) 42px !important;
+            }
+            .form-panel form { max-width: 540px; }
+            .lang-switch { top: 16px; }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                align-items: flex-start;
+                justify-content: center;
+                padding: 18px 12px 26px;
+            }
+            .auth-container {
+                width: min(100%, 520px) !important;
+                min-height: 0;
+                height: auto !important;
+                border-radius: 20px;
+            }
+            .visual-panel { display: none !important; }
+            .form-panel {
+                display: flex;
+                flex: none;
+                width: 100%;
+                padding: 76px clamp(18px, 5vw, 28px) 32px !important;
+                justify-content: flex-start;
+            }
+            .form-panel form { width: 100%; max-width: 100%; }
+            .form-header { width: 100%; margin-bottom: 24px; }
+            .form-header h2 { font-size: clamp(24px, 6vw, 30px); line-height: 1.45; }
+            .form-header p { font-size: 14px; line-height: 1.85; overflow-wrap: anywhere; }
+            .form-row { flex-direction: column; gap: 0; width: 100%; }
+            .form-row > * { width: 100%; flex: none; }
+            .form-group { width: 100%; margin-bottom: 17px; }
+            .input-wrapper { min-height: 56px; height: 56px; }
+            .input-wrapper input { font-size: 15px; padding-inline: 13px; }
+            .input-wrapper .input-icon { flex-basis: 50px; width: 50px; min-width: 50px; }
+            .btn-primary { min-height: 54px; padding: 13px 16px; line-height: 1.45; }
+            .form-options { align-items: flex-start; }
+            .bottom-link, .edit-info, .resend-timer { line-height: 1.85; overflow-wrap: anywhere; }
+            .otp-inputs { width: 100%; gap: clamp(5px, 2vw, 9px); direction: ltr; }
+            .otp-inputs input {
+                flex: 1 1 0;
+                width: auto !important;
+                min-width: 0;
+                max-width: 54px;
+                height: clamp(46px, 12vw, 56px);
+                padding: 0;
+            }
+        }
+
+        @media (max-width: 380px) {
+            body { padding: 12px 7px 20px; }
+            .auth-container { border-radius: 16px; }
+            .form-panel { padding: 70px 14px 24px !important; }
+            .form-header h2 { font-size: 24px; }
+            .input-wrapper { height: 53px; min-height: 53px; }
+            .input-wrapper .input-icon { flex-basis: 44px; width: 44px; min-width: 44px; }
+            .form-options { flex-direction: column; gap: 9px; }
+            .otp-inputs { gap: 4px; }
+            .otp-inputs input { max-width: 43px; height: 44px; font-size: 18px; }
+        }
+
+        @media (min-width: 769px) and (max-height: 760px) {
+            body { align-items: flex-start; padding-block: 16px; }
+            .auth-container { min-height: 0; height: auto !important; }
+            .form-panel, .visual-panel { padding-block: 34px !important; }
+            .form-header { margin-bottom: 20px; }
+            .form-group { margin-bottom: 14px; }
+            .input-wrapper { height: 56px; min-height: 56px; }
+            .btn-primary { padding-block: 12px; margin-bottom: 14px; }
+        }
+
     </style>
 </head>
 <body>
