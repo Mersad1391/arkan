@@ -127,6 +127,103 @@ input{font-family:inherit}
 
 .brand-logo-img{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;overflow:hidden!important;display:grid!important;place-items:center!important}
 .brand-logo-img img{display:block;width:100%;height:100%;object-fit:contain;border-radius:inherit}
+
+/* ARKAN E-Commerce — editorial retail identity */
+:root{
+ --bg-color:#f3f0e8!important;--card-bg:#fffdf8!important;--card-border:#e6e0d4!important;
+ --primary:#315b45!important;--accent-cyan:#b1844c!important;--text-main:#202820!important;
+ --text-muted:#70776d!important;--input-bg:#f7f6f1!important;--input-border:#dedfd5!important;
+ --success:#28734e!important;--gradient:linear-gradient(120deg,#315b45,#47785d)!important;
+}
+html{min-height:100%;background:#f3f0e8}
+body{
+ min-height:100vh;min-height:100svh;background:#f3f0e8!important;
+ background-image:radial-gradient(circle at 8% 12%,rgba(177,132,76,.12),transparent 28%),radial-gradient(circle at 92% 88%,rgba(49,91,69,.09),transparent 30%)!important;
+ color:#202820!important;justify-content:space-between;overflow-x:hidden;
+}
+.top-header{width:min(1360px,100%);margin:0 auto;padding:20px clamp(18px,4vw,56px)!important}
+.brand-link{gap:12px}
+.brand-logo-img{width:46px;height:46px;border-radius:14px;background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;overflow:hidden!important}
+.brand-logo-img img{width:100%;height:100%;object-fit:contain}
+.brand-title{color:#202820!important;font-size:1.08rem;letter-spacing:-.02em}
+.brand-title .badge{color:#315b45!important;background:#e7eee7!important;border:1px solid #d5e1d5!important;border-radius:5px!important;font-size:.66rem;letter-spacing:.1em;padding:4px 9px!important}
+.btn-lang{color:#315b45!important;border:1px solid #d8ded5!important;background:#fffdf8!important;border-radius:5px!important}
+.btn-lang:hover{background:#e8eee7!important;border-color:#315b45!important;color:#203e2e!important}
+.auth-container{width:min(1280px,100%);max-width:1280px!important;margin:clamp(8px,2vh,24px) auto 28px!important;padding:0 clamp(16px,3vw,34px)!important;grid-template-columns:minmax(0,1.04fr) minmax(360px,.96fr)!important;gap:clamp(24px,4vw,58px)!important;align-items:stretch!important}
+.glass-card{background:#fffdf8!important;border:1px solid #e6e0d4!important;border-radius:8px!important;padding:clamp(26px,3.2vw,48px)!important;backdrop-filter:none!important;box-shadow:0 18px 55px rgba(37,49,38,.08)!important;color:#202820!important}
+.card-head{margin-bottom:26px!important}
+.card-head h2{color:#202820!important;font-size:clamp(1.45rem,2vw,1.9rem)!important;letter-spacing:-.035em;line-height:1.35!important}
+.card-head p{color:#73796f!important;font-size:.9rem!important;line-height:1.9!important}
+.icon-head{width:48px;height:48px;border-radius:5px!important;background:#e8eee7!important;color:#315b45!important;display:grid;place-items:center;margin-bottom:20px}
+.icon-head svg{width:23px;height:23px}
+.form-group label{color:#485449!important;font-size:.84rem!important;font-weight:700!important}
+.input-wrapper input{background:#f7f6f1!important;border:1px solid #dedfd5!important;border-radius:5px!important;color:#202820!important;padding-top:14px!important;padding-bottom:14px!important;min-height:50px}
+.input-wrapper input::placeholder{color:#92988e!important;opacity:1}
+.input-wrapper input:focus{border-color:#315b45!important;box-shadow:0 0 0 3px rgba(49,91,69,.1)!important}
+.input-icon-right,.input-icon-left{color:#788477!important}
+.toggle-pass{color:#6d786c!important}
+.toggle-pass:hover{color:#315b45!important;background:#e8eee7!important}
+.checkbox-label{color:#626d62!important}
+.checkbox-label input{accent-color:#315b45!important}
+.forgot-link,.foot-note a{color:#315b45!important}
+.btn-submit{background:linear-gradient(120deg,#315b45,#47785d)!important;border-radius:5px!important;box-shadow:0 8px 18px rgba(49,91,69,.18)!important;color:#fff!important;min-height:50px}
+.btn-submit:hover{background:#274a38!important;box-shadow:0 10px 24px rgba(49,91,69,.24)!important;transform:translateY(-1px)}
+.btn-quick{background:#fff!important;border:1px solid #dfe3da!important;border-radius:5px!important;color:#27372b!important;min-height:48px}
+.btn-quick:hover{background:#f0f3ed!important;border-color:#9eb19f!important}
+.divider-text::before{background:#e5e5dc!important}
+.divider-text span{background:#fffdf8!important;color:#858b81!important}
+.alert-err{background:#fff1ed!important;color:#a33d2c!important;border-color:#f1d0c8!important}
+.alert-ok{background:#edf6ef!important;color:#276b43!important;border-color:#cfe3d3!important}
+.foot-note{color:#7a8178!important}
+.brand-hero-panel{min-height:clamp(500px,68vh,720px)!important;border-radius:8px!important;background:#243d30!important;box-shadow:0 22px 55px rgba(31,53,39,.14);isolation:isolate}
+.brand-hero-panel::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(17,35,25,.03) 20%,rgba(17,35,25,.2) 48%,rgba(17,35,25,.9) 100%)}
+.brand-hero-panel .demo-photo{min-height:inherit!important;height:100%;object-fit:cover!important;filter:saturate(.82) contrast(1.04)}
+.hero-copy{padding:clamp(26px,4vw,52px)!important;background:none!important;z-index:2}
+.hero-kicker{color:#e4c69b!important;letter-spacing:.16em!important;font-size:.72rem!important}
+.hero-copy h2{color:#fff!important;font-size:clamp(1.65rem,2.7vw,2.45rem)!important;line-height:1.3!important;max-width:13ch;letter-spacing:-.035em}
+.hero-copy p{color:rgba(255,255,255,.82)!important;max-width:38ch;line-height:1.9!important}
+.hero-proof{color:#e4c69b!important}
+.page-footer{color:#7b8178!important;border-top:1px solid #e4e0d7!important;padding:18px!important}
+.pass-meter span{background:#e1e4dc!important}
+.pass-meter.s1 span:nth-child(1){background:#c65b4c!important}
+.pass-meter.s2 span:nth-child(-n+2){background:#c18b43!important}
+.pass-meter.s3 span:nth-child(-n+3),.pass-meter.s4 span{background:#43805a!important}
+.pass-meter-label{color:#73796f!important}
+.otp-wrap input{background:#f7f6f1!important;border-color:#dedfd5!important;color:#202820!important;border-radius:5px!important}
+@media(max-width:920px){
+ .auth-container{grid-template-columns:1fr!important;max-width:620px!important;gap:18px!important}
+ .brand-hero-panel{min-height:210px!important;order:-1}
+ .brand-hero-panel .demo-photo{min-height:210px!important}
+ .hero-copy{padding:24px!important}
+ .hero-copy h2{font-size:1.55rem!important;max-width:none}
+ .glass-card{padding:30px 26px!important}
+}
+@media(max-width:520px){
+ .top-header{padding:14px 16px!important}
+ .brand-title{font-size:.98rem!important}
+ .brand-title .badge{font-size:.58rem!important}
+ .brand-logo-img{width:38px;height:38px}
+ .btn-lang{padding:7px 10px!important;font-size:.74rem!important}
+ .auth-container{padding:0 14px!important;margin:8px auto 20px!important}
+ .glass-card{padding:24px 19px!important;border-radius:7px!important}
+ .card-head h2{font-size:1.35rem!important}
+ .brand-hero-panel{display:block!important;min-height:150px!important;order:-1}
+ .brand-hero-panel .demo-photo{min-height:150px!important}
+ .hero-copy{padding:17px!important}
+ .hero-kicker{font-size:.62rem!important;margin-bottom:5px}
+ .hero-copy h2{font-size:1.15rem!important;margin-bottom:4px}
+ .hero-copy p{font-size:.75rem!important;margin-bottom:5px!important}
+ .hero-proof{font-size:.68rem!important}
+ .grid2{grid-template-columns:1fr!important;gap:0!important}
+ .quick-auth-grid{grid-template-columns:1fr 1fr!important}
+}
+@media(max-width:360px){.quick-auth-grid{grid-template-columns:1fr!important}.brand-title .badge{display:none}}
+@media(min-width:1500px){
+ .auth-container{max-width:1420px!important;grid-template-columns:minmax(0,1.05fr) minmax(500px,.95fr)!important}
+ .glass-card{padding:54px!important}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
 </style>
 </head>
 <body>
@@ -139,7 +236,7 @@ input{font-family:inherit}
       <span class="badge">Enterprise</span>
     </div>
   </a>
-  <a href="../../LTR/04-E-Commerce/index.html" class="btn-lang" aria-label="تغییر زبان به انگلیسی">
+  <a href="../../LTR/03-E-Commerce/index.html" class="btn-lang" aria-label="تغییر زبان به انگلیسی">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 3 2.5 15 0 18M12 3c-2.5 3-2.5 15 0 18"/></svg>
     ENGLISH
   </a>
