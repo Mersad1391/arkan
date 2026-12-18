@@ -448,6 +448,17 @@
             .btn-primary { padding-block: 12px; margin-bottom: 14px; }
         }
 
+    
+        /* Keep the intended split-panel direction and tablet stacking order */
+        html[dir="rtl"] .visual-panel { order: 1; }
+        html[dir="rtl"] .form-panel { order: 2; }
+        html[dir="ltr"] .form-panel { order: 1; }
+        html[dir="ltr"] .visual-panel { order: 2; }
+        @media (max-width: 900px) {
+            .visual-panel { order: 1; }
+            .form-panel { order: 2; }
+        }
+
     </style>
 </head>
 <body>
