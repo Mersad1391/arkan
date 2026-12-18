@@ -263,6 +263,10 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
 }
+
+/* Passwordless sign-in entry point */
+.otp-login-link{display:flex;align-items:center;justify-content:center;min-height:48px;margin-top:12px;border:1px solid rgba(255,122,47,.42);border-radius:13px;color:#ffad7d;font-size:13px;font-weight:800;transition:.2s;background:rgba(255,90,0,.045)}
+.otp-login-link:hover{border-color:var(--orange);background:rgba(255,90,0,.12);color:#fff;transform:translateY(-1px)}
 </style>
 </head>
 <body>
@@ -314,6 +318,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
           </div>
 
           <button class="primary-btn" type="submit">Sign in</button>
+          <a class="otp-login-link" href="otp-login.html">Sign in with a one-time code</a>
         </form>
 
         <p class="form-foot">Don't have an account? <a class="text-link" href="register.html">Create one</a></p>
