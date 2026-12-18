@@ -678,3 +678,169 @@ html[dir="ltr"] .auth:not(:has(#regForm)) .brand-body::after{
   .auth:not(:has(#regForm)) .brand-body h1{font-size:20px!important;line-height:1.5!important}
   .auth:not(:has(#regForm)) .brand-body p{font-size:12.5px!important;line-height:1.85!important}
 }
+
+
+/* Responsive pass for every Corporate authentication page */
+.auth{
+  width:100%;
+  min-width:0;
+  overflow:visible!important;
+}
+.auth > .brand,
+.auth > .form-wrap,
+.auth .card,
+.auth .brand-body,
+.auth .brand-top{min-width:0}
+.auth .form-wrap{min-width:0}
+.auth .card{overflow:visible;overflow-wrap:anywhere}
+.auth .input,
+.auth .input input,
+.auth .btn{min-width:0;max-width:100%}
+.auth .brand-body h1,
+.auth .brand-body p{max-width:100%;text-wrap:pretty}
+.auth .lang-switch{max-width:calc(100% - 24px)}
+
+/* Short laptop viewports: let the page scroll instead of clipping the form */
+@media(min-width:961px) and (max-height:760px){
+  .auth:not(:has(#regForm)) > .form-wrap{
+    min-height:760px!important;
+    padding-top:42px!important;
+    padding-bottom:42px!important;
+  }
+  .auth:not(:has(#regForm)) .brand{
+    min-height:760px!important;
+  }
+  .auth:not(:has(#regForm)) .brand-body{
+    top:7%!important;height:86%!important;
+    padding-top:clamp(100px,17vh,132px)!important;
+    padding-bottom:34px!important;
+  }
+  .auth:not(:has(#regForm)) .brand-top{top:calc(7% + 24px)!important}
+  .auth:has(#regForm) > .form-wrap{min-height:760px!important}
+}
+
+/* Tablet: stack the visual panel and form with a controlled panel height */
+@media(max-width:960px){
+  .auth:not(:has(#regForm)){
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr)!important;
+    grid-template-rows:340px auto!important;
+    min-height:100svh!important;
+    overflow:visible!important;
+  }
+  .auth:not(:has(#regForm)) > .brand{
+    grid-column:1!important;grid-row:1!important;
+    width:100%!important;height:340px!important;min-height:340px!important;
+    padding:0!important;overflow:hidden!important;
+  }
+  .auth:not(:has(#regForm)) .brand-body{
+    position:absolute!important;
+    top:16px!important;left:50%!important;right:auto!important;
+    transform:translateX(-50%)!important;
+    width:min(680px,calc(100% - 40px))!important;
+    height:308px!important;min-height:0!important;
+    padding:88px clamp(22px,5vw,46px) 28px!important;
+    display:flex!important;align-items:center!important;justify-content:center!important;
+    text-align:center!important;overflow:hidden!important;
+  }
+  .auth:not(:has(#regForm)) .brand-top{
+    top:34px!important;left:50%!important;right:auto!important;
+    transform:translateX(-50%)!important;
+    width:min(680px,calc(100% - 40px))!important;
+  }
+  .auth:not(:has(#regForm)) .brand-body h1{
+    width:min(100%,590px)!important;
+    margin:0 0 12px!important;
+    font-size:clamp(22px,3.2vw,29px)!important;
+    line-height:1.45!important;
+  }
+  .auth:not(:has(#regForm)) .brand-body p{
+    width:min(100%,570px)!important;
+    font-size:14px!important;line-height:1.85!important;
+  }
+  .auth:not(:has(#regForm)) .brand-body::after{
+    top:auto!important;bottom:-1px!important;right:50%!important;left:auto!important;
+    transform:translateX(50%)!important;
+    border-top:0!important;border-bottom:0!important;
+    border-left:15px solid transparent!important;
+    border-right:15px solid transparent!important;
+    border-bottom:18px solid #fff!important;
+  }
+  .auth:not(:has(#regForm)) > .form-wrap{
+    grid-column:1!important;grid-row:2!important;
+    width:100%!important;min-height:0!important;
+    padding:42px 24px 56px!important;
+  }
+  .auth:not(:has(#regForm)) .card{width:min(100%,470px)!important;max-width:470px!important}
+  .auth:not(:has(#regForm)) .lang-switch{top:12px!important;left:12px!important;right:auto!important}
+  html[dir="ltr"] .auth:not(:has(#regForm)) .lang-switch{left:auto!important;right:12px!important}
+
+  .auth:has(#regForm){overflow:visible!important}
+  .auth:has(#regForm) > .brand{width:100%!important}
+  .auth:has(#regForm) > .form-wrap{width:100%!important;min-width:0!important}
+}
+
+/* Phones */
+@media(max-width:620px){
+  .auth:not(:has(#regForm)){
+    grid-template-rows:306px auto!important;
+  }
+  .auth:not(:has(#regForm)) > .brand{
+    height:306px!important;min-height:306px!important;
+  }
+  .auth:not(:has(#regForm)) .brand-body{
+    top:12px!important;width:calc(100% - 24px)!important;
+    height:282px!important;padding:80px 20px 24px!important;
+  }
+  .auth:not(:has(#regForm)) .brand-top{
+    top:26px!important;width:calc(100% - 24px)!important;
+  }
+  .auth:not(:has(#regForm)) .brand-top .logo{gap:8px!important}
+  .auth:not(:has(#regForm)) .brand-top .logo svg{
+    flex-basis:29px!important;width:29px!important;height:29px!important;
+  }
+  .auth:not(:has(#regForm)) .brand-top .logo-text{font-size:18px!important}
+  .auth:not(:has(#regForm)) .brand-top .logo-text small{font-size:8px!important}
+  .auth:not(:has(#regForm)) .brand-body h1{
+    font-size:clamp(19px,5.2vw,23px)!important;
+    line-height:1.5!important;margin-bottom:9px!important;
+  }
+  .auth:not(:has(#regForm)) .brand-body p{font-size:12.5px!important;line-height:1.8!important}
+  .auth:not(:has(#regForm)) > .form-wrap{padding:30px 18px 42px!important}
+  .auth:not(:has(#regForm)) .card{max-width:440px!important}
+  .auth:not(:has(#regForm)) .card-head{margin-bottom:24px!important}
+  .auth:not(:has(#regForm)) .card-head h2{font-size:22px!important}
+  .auth:not(:has(#regForm)) .field{margin-bottom:17px!important}
+  .auth:not(:has(#regForm)) .input input{min-height:50px!important;padding-top:12px!important;padding-bottom:12px!important}
+  .auth:not(:has(#regForm)) .row{gap:10px;flex-wrap:wrap;font-size:12px!important}
+  .auth:not(:has(#regForm)) .btn{min-height:49px!important;font-size:14px!important}
+  .auth:not(:has(#regForm)) .foot-note{margin-top:20px!important;font-size:12.5px!important}
+
+  .auth:has(#regForm) > .form-wrap{padding:26px 14px 38px!important}
+  .auth:has(#regForm) .card{width:100%!important;max-width:560px!important}
+}
+
+/* Narrow phones */
+@media(max-width:380px){
+  .auth:not(:has(#regForm)){
+    grid-template-rows:292px auto!important;
+  }
+  .auth:not(:has(#regForm)) > .brand{
+    height:292px!important;min-height:292px!important;
+  }
+  .auth:not(:has(#regForm)) .brand-body{
+    height:270px!important;padding:76px 15px 20px!important;
+  }
+  .auth:not(:has(#regForm)) .brand-top{top:23px!important}
+  .auth:not(:has(#regForm)) .brand-body h1{font-size:19px!important}
+  .auth:not(:has(#regForm)) .brand-body p{font-size:12px!important}
+  .auth:not(:has(#regForm)) > .form-wrap{padding-inline:14px!important}
+  .auth:not(:has(#regForm)) .row{align-items:flex-start!important}
+  .auth:not(:has(#regForm)) .card{padding-inline:18px!important}
+}
+
+/* Wide displays: cap the form width and keep the split balanced */
+@media(min-width:1500px){
+  .auth:not(:has(#regForm)) .form-wrap{padding-inline:clamp(64px,7vw,120px)!important}
+  .auth:not(:has(#regForm)) .card{max-width:480px!important}
+}
