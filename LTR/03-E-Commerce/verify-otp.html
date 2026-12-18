@@ -186,6 +186,9 @@ html[dir="ltr"] .input-wrapper input:not([dir="rtl"]),html[dir="ltr"] textarea,h
 
 <script>
 (function(){
+  const query = new URLSearchParams(window.location.search);
+  const receivedPhone = query.get('phone');
+  if(receivedPhone){ document.getElementById('phoneShow').textContent = receivedPhone; }
   const inputs = Array.from(document.querySelectorAll('#otpWrap input'));
   const form = document.getElementById('otpForm');
   const errBox = document.getElementById('errBox');
@@ -247,7 +250,8 @@ html[dir="ltr"] .input-wrapper input:not([dir="rtl"]),html[dir="ltr"] textarea,h
   });
 
   document.getElementById('editPhone').addEventListener('click', function(){
-    window.location.href = 'index.html';
+    const phone = document.getElementById('phoneShow').textContent.trim();
+    window.location.href = 'index.html?mode=otp&phone=' + encodeURIComponent(phone);
   });
 
   form.addEventListener('submit', function(e){
