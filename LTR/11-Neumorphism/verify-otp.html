@@ -767,6 +767,124 @@
             html[dir="ltr"] .form-group { margin-bottom: 15px; }
         }
 
+    
+        /* Match Persian form dimensions exactly; only direction and typography differ */
+        @media (min-width: 769px) {
+            html[dir="ltr"] .auth-container {
+                width: 100% !important;
+                max-width: 1360px !important;
+                height: 820px !important;
+                min-height: 820px !important;
+            }
+            html[dir="ltr"] .form-panel {
+                flex: 1.2 1 0 !important;
+                padding: 68px 72px !important;
+            }
+            html[dir="ltr"] .form-panel form {
+                width: 100% !important;
+                max-width: none !important;
+                margin: 0 !important;
+            }
+            html[dir="ltr"] .form-header { margin-bottom: 30px !important; }
+            html[dir="ltr"] .form-header h2 {
+                font-size: 34px !important;
+                line-height: 1.45 !important;
+                font-weight: 800 !important;
+            }
+            html[dir="ltr"] .form-header p {
+                font-size: 18px !important;
+                line-height: 1.9 !important;
+            }
+            html[dir="ltr"] .form-group label {
+                font-size: 16px !important;
+                font-weight: 700 !important;
+            }
+            html[dir="ltr"] .input-wrapper {
+                height: 64px !important;
+                min-height: 64px !important;
+            }
+            html[dir="ltr"] .input-wrapper input {
+                min-height: 58px !important;
+                font-size: 17px !important;
+                padding-inline: 22px !important;
+            }
+            html[dir="ltr"] .input-wrapper .input-icon {
+                flex-basis: 62px !important;
+                width: 62px !important;
+                min-width: 62px !important;
+            }
+            html[dir="ltr"] .btn-primary {
+                min-height: 60px !important;
+                font-size: 18px !important;
+                font-weight: 800 !important;
+                padding: 16px !important;
+            }
+            html[dir="ltr"] .form-options,
+            html[dir="ltr"] .bottom-link,
+            html[dir="ltr"] .bottom-link a {
+                font-size: 16px !important;
+            }
+            html[dir="ltr"] .form-panel small,
+            html[dir="ltr"] .form-panel .hint,
+            html[dir="ltr"] .form-panel .resend-timer,
+            html[dir="ltr"] .form-panel .edit-info {
+                font-size: 15px !important;
+            }
+            html[dir="ltr"] .otp-inputs input {
+                width: 58px !important;
+                height: 64px !important;
+                font-size: 24px !important;
+            }
+        }
+        @media (min-width: 1440px) {
+            html[dir="ltr"] .form-panel { padding: 68px 72px !important; }
+        }
+        @media (min-width: 769px) and (max-width: 1100px) {
+            html[dir="ltr"] .auth-container {
+                height: auto !important;
+                min-height: 0 !important;
+            }
+            html[dir="ltr"] .form-panel { padding: 54px 34px !important; }
+        }
+        @media (max-width: 768px) {
+            html[dir="ltr"] .auth-container {
+                width: 100% !important;
+                max-width: 480px !important;
+                height: auto !important;
+                min-height: 0 !important;
+            }
+            html[dir="ltr"] .form-panel {
+                width: 100% !important;
+                padding: 76px 22px 30px !important;
+            }
+            html[dir="ltr"] .form-panel form {
+                width: 100% !important;
+                max-width: none !important;
+            }
+            html[dir="ltr"] .form-header { margin: 0 0 24px !important; }
+            html[dir="ltr"] .form-header h2 { font-size: 27px !important; }
+            html[dir="ltr"] .form-header p { font-size: 14px !important; }
+            html[dir="ltr"] .form-group label { font-size: 14px !important; }
+            html[dir="ltr"] .input-wrapper {
+                height: 58px !important;
+                min-height: 58px !important;
+            }
+            html[dir="ltr"] .input-wrapper input {
+                min-height: 0 !important;
+                font-size: 15px !important;
+                padding-inline: 14px !important;
+            }
+            html[dir="ltr"] .input-wrapper .input-icon {
+                flex-basis: 52px !important;
+                width: 52px !important;
+                min-width: 52px !important;
+            }
+            html[dir="ltr"] .btn-primary {
+                min-height: 56px !important;
+                font-size: 16px !important;
+            }
+        }
+
     </style>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
