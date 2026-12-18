@@ -195,6 +195,130 @@ body{
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 
+
+/* ARKAN E-Commerce — red retail system */
+:root{
+ --bg-color:#f4f4f5!important;--card-bg:#ffffff!important;--card-border:#e7e7e9!important;
+ --primary:#ef394e!important;--accent-cyan:#ef394e!important;--text-main:#242424!important;
+ --text-muted:#707070!important;--input-bg:#ffffff!important;--input-border:#d8d8dc!important;
+ --success:#16834a!important;--gradient:linear-gradient(135deg,#ef394e,#d92d43)!important;
+}
+html{min-height:100%;background:#f4f4f5!important}
+body{
+ min-height:100vh;min-height:100svh;background:#f4f4f5!important;
+ background-image:none!important;color:#242424!important;overflow-x:clip!important;
+}
+.top-header{width:min(1360px,100%);margin:0 auto;padding:18px clamp(16px,4vw,54px)!important}
+.brand-title{color:#242424!important}
+.brand-title .badge{color:#d92d43!important;background:#fff0f1!important;border:1px solid #ffd4d9!important;border-radius:6px!important}
+.btn-lang{color:#343434!important;background:#fff!important;border:1px solid #e1e1e4!important;border-radius:8px!important}
+.btn-lang:hover{color:#d92d43!important;border-color:#ef394e!important;background:#fff5f6!important}
+.auth-container{
+ width:min(1280px,100%)!important;max-width:1280px!important;
+ margin:clamp(10px,2.5vh,28px) auto 30px!important;
+ padding:0 clamp(16px,3vw,34px)!important;
+ display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+ gap:clamp(22px,3vw,42px)!important;align-items:stretch!important;
+}
+.glass-card{
+ min-width:0;background:#fff!important;border:1px solid #e7e7e9!important;
+ border-radius:14px!important;padding:clamp(25px,3vw,44px)!important;
+ backdrop-filter:none!important;box-shadow:0 12px 38px rgba(0,0,0,.055)!important;color:#242424!important;
+}
+.card-head{margin-bottom:24px!important}
+.card-head h2{color:#242424!important;font-size:clamp(1.4rem,2vw,1.85rem)!important;line-height:1.4!important}
+.card-head p{color:#707070!important;line-height:1.9!important}
+.icon-head{background:#fff0f1!important;color:#ef394e!important;border-radius:10px!important}
+.form-group label{color:#424242!important;font-weight:700!important}
+.input-wrapper input,.otp-wrap input{
+ background:#fff!important;border:1px solid #d8d8dc!important;border-radius:8px!important;
+ color:#242424!important;min-height:50px;
+}
+.input-wrapper input::placeholder{color:#999!important;opacity:1}
+.input-wrapper input:focus,.otp-wrap input:focus{
+ border-color:#ef394e!important;box-shadow:0 0 0 3px rgba(239,57,78,.11)!important;outline:none!important;
+}
+.input-icon-right,.input-icon-left,.toggle-pass{color:#777!important}
+.toggle-pass:hover{color:#d92d43!important;background:#fff0f1!important}
+.checkbox-label{color:#626262!important}
+.checkbox-label input{accent-color:#ef394e!important}
+.forgot-link,.foot-note a{color:#d92d43!important}
+.btn-submit{
+ min-height:50px;background:linear-gradient(135deg,#ef394e,#d92d43)!important;
+ color:#fff!important;border-radius:8px!important;box-shadow:0 7px 18px rgba(239,57,78,.2)!important;
+}
+.btn-submit:hover{background:#cf263c!important;box-shadow:0 9px 22px rgba(239,57,78,.26)!important}
+.btn-quick,.btn-ghost{
+ background:#fff!important;border:1px solid #dedee2!important;color:#303030!important;border-radius:8px!important;
+}
+.btn-quick:hover,.btn-ghost:hover{background:#fff5f6!important;border-color:#ef9aa5!important}
+.divider-text::before{background:#e8e8eb!important}
+.divider-text span{background:#fff!important;color:#858585!important}
+.alert-err{background:#fff0f1!important;color:#a52b3c!important;border-color:#ffd0d6!important}
+.alert-ok{background:#effaf3!important;color:#176b3b!important;border-color:#ccebd6!important}
+.foot-note,.pass-meter-label{color:#777!important}
+.brand-hero-panel{
+ min-width:0;min-height:100%!important;position:relative;overflow:hidden;
+ border-radius:14px!important;background:#202124!important;
+ box-shadow:0 16px 42px rgba(0,0,0,.12)!important;isolation:isolate;
+}
+.brand-hero-panel::after{
+ content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+ background:linear-gradient(180deg,rgba(18,18,18,.08) 8%,rgba(18,18,18,.38) 48%,rgba(18,18,18,.92) 100%)!important;
+}
+.brand-hero-panel .demo-photo{
+ display:block;width:100%;height:100%;min-height:560px!important;object-fit:cover!important;
+ filter:saturate(.88) contrast(1.04);
+}
+.hero-copy{padding:clamp(26px,4vw,48px)!important;background:none!important;z-index:2}
+.hero-kicker,.hero-proof{color:#ff8794!important}
+.hero-copy h2{color:#fff!important;font-size:clamp(1.65rem,2.6vw,2.35rem)!important;line-height:1.35!important}
+.hero-copy p{color:rgba(255,255,255,.86)!important;line-height:1.9!important}
+.page-footer{color:#858585!important;border-top:1px solid #e6e6e8!important}
+.pass-meter span{background:#e7e7e9!important}
+.pass-meter.s1 span:nth-child(1){background:#ef394e!important}
+.pass-meter.s2 span:nth-child(-n+2){background:#f0a13b!important}
+.pass-meter.s3 span:nth-child(-n+3),.pass-meter.s4 span{background:#269b5b!important}
+@media(max-width:760px){
+ .auth-container{grid-template-columns:minmax(0,1fr)!important;max-width:620px!important;gap:16px!important;margin:8px auto 22px!important}
+ .brand-hero-panel{display:block!important;order:-1!important;min-height:190px!important}
+ .brand-hero-panel .demo-photo{min-height:190px!important;height:190px!important}
+ .hero-copy{padding:20px!important}
+ .hero-copy h2{font-size:1.35rem!important}
+ .hero-copy p{font-size:.82rem!important;margin-bottom:8px!important}
+ .glass-card{padding:clamp(22px,5vw,32px)!important}
+}
+@media(max-width:480px){
+ .top-header{padding:13px 15px!important}
+ .brand-title{font-size:.94rem!important}
+ .brand-title .badge{font-size:.58rem!important}
+ .brand-logo-img{width:38px!important;height:38px!important}
+ .btn-lang{padding:7px 9px!important;font-size:.72rem!important}
+ .auth-container{padding:0 13px!important}
+ .glass-card{padding:22px 17px!important;border-radius:10px!important}
+ .card-head h2{font-size:1.3rem!important}
+ .brand-hero-panel{min-height:155px!important}
+ .brand-hero-panel .demo-photo{height:155px!important;min-height:155px!important}
+ .hero-copy{padding:15px!important}
+ .hero-kicker{font-size:.62rem!important;margin-bottom:5px!important}
+ .hero-copy h2{font-size:1.12rem!important;margin-bottom:4px!important}
+ .hero-copy p{font-size:.74rem!important;line-height:1.6!important}
+ .hero-proof{font-size:.68rem!important}
+ .quick-auth-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .grid2{grid-template-columns:minmax(0,1fr)!important;gap:0!important}
+}
+@media(max-width:350px){
+ .quick-auth-grid{grid-template-columns:minmax(0,1fr)!important}
+ .brand-title .badge{display:none!important}
+}
+@media(min-width:1500px){
+ .auth-container{max-width:1420px!important;gap:48px!important}
+ .glass-card{padding:48px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+}
+
 </style>
 </head>
 <body>
