@@ -610,3 +610,71 @@ html[dir="ltr"] .auth .brand-top{
 .auth .brand-body > .brand-top .logo{justify-content:center!important}
 @media(max-width:1050px){.auth .brand-body > .brand-top{top:17px!important;left:0!important;right:0!important;width:100%!important;transform:none!important}}
 @media(max-width:620px){.auth .brand-body > .brand-top{top:14px!important}}
+
+
+/* Sign-in composition: mirror the complete desktop layout for English.
+   Keep the registration-specific rules above intact. */
+.auth:not(:has(#regForm)){
+  direction:ltr!important;
+  grid-template-columns:35% 65%!important;
+}
+html[dir="rtl"] .auth:not(:has(#regForm)) > .brand{grid-column:1!important;grid-row:1!important}
+html[dir="rtl"] .auth:not(:has(#regForm)) > .form-wrap{grid-column:2!important;grid-row:1!important}
+html[dir="ltr"] .auth:not(:has(#regForm)){
+  grid-template-columns:65% 35%!important;
+}
+html[dir="ltr"] .auth:not(:has(#regForm)) > .form-wrap{grid-column:1!important;grid-row:1!important}
+html[dir="ltr"] .auth:not(:has(#regForm)) > .brand{grid-column:2!important;grid-row:1!important}
+html[dir="ltr"] .auth:not(:has(#regForm)) .brand-body{
+  left:auto!important;right:45.5%!important;
+}
+html[dir="ltr"] .auth:not(:has(#regForm)) .brand-top{
+  left:auto!important;right:45.5%!important;
+}
+html[dir="ltr"] .auth:not(:has(#regForm)) .brand-body::after{
+  right:auto!important;left:-1px!important;
+  border-right:0!important;border-left:21px solid #fff!important;
+}
+.auth:not(:has(#regForm)) .brand-body{
+  padding:clamp(105px,13vh,145px) clamp(28px,4vw,54px) clamp(34px,4vw,60px)!important;
+  gap:0!important;
+}
+.auth:not(:has(#regForm)) .brand-body h1{
+  width:min(100%,560px)!important;
+  margin:0 0 18px!important;
+  line-height:1.55!important;
+  overflow-wrap:break-word!important;
+  word-break:normal!important;
+  text-wrap:balance;
+}
+.auth:not(:has(#regForm)) .brand-body p{
+  width:min(100%,540px)!important;
+  margin:0!important;
+  line-height:2!important;
+  overflow-wrap:break-word!important;
+  word-break:normal!important;
+  text-wrap:pretty;
+}
+@media(max-width:960px){
+  .auth:not(:has(#regForm)){grid-template-columns:1fr!important;grid-template-rows:auto 1fr!important}
+  html[dir="ltr"] .auth:not(:has(#regForm)) > .brand,
+  html[dir="rtl"] .auth:not(:has(#regForm)) > .brand{grid-column:1!important;grid-row:1!important}
+  html[dir="ltr"] .auth:not(:has(#regForm)) > .form-wrap,
+  html[dir="rtl"] .auth:not(:has(#regForm)) > .form-wrap{grid-column:1!important;grid-row:2!important}
+  html[dir="ltr"] .auth:not(:has(#regForm)) .brand-body,
+  html[dir="ltr"] .auth:not(:has(#regForm)) .brand-top{
+    left:50%!important;right:auto!important;transform:translateX(-50%)!important;
+  }
+  html[dir="ltr"] .auth:not(:has(#regForm)) .brand-body::after{
+    left:auto!important;right:-1px!important;
+    border-left:0!important;border-right:21px solid #fff!important;
+  }
+  .auth:not(:has(#regForm)) .brand-body{
+    padding:100px 28px 34px!important;
+  }
+}
+@media(max-width:620px){
+  .auth:not(:has(#regForm)) .brand-body{padding:92px 20px 28px!important}
+  .auth:not(:has(#regForm)) .brand-body h1{font-size:20px!important;line-height:1.5!important}
+  .auth:not(:has(#regForm)) .brand-body p{font-size:12.5px!important;line-height:1.85!important}
+}
