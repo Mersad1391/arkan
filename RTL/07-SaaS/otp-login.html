@@ -23,7 +23,7 @@ h1{font-size:clamp(27px,2.7vw,36px);line-height:1.4;margin:0 0 10px;font-weight:
 .desc{color:var(--muted);font-size:13px;line-height:2;margin:0 0 28px}
 .field label{display:block;margin-bottom:10px;color:#dce3e9;font-size:13px;font-weight:800}
 .input-wrap{position:relative}.input-wrap svg{position:absolute;top:50%;right:15px;transform:translateY(-50%);width:19px;height:19px;color:#8492a0;pointer-events:none}
-input{width:100%;height:58px;border:1px solid rgba(255,255,255,.13);border-radius:14px;background:var(--field);color:#fff;padding:0 48px 0 14px;outline:none;font-size:15px;direction:rtl;text-align:right}
+input{width:100%;height:58px;border:1px solid rgba(255,255,255,.13);border-radius:14px;background:var(--field);color:#fff;padding:0 48px 0 14px;outline:none;font-size:15px;direction:ltr;text-align:left}
 html[dir=ltr] input{padding:0 14px 0 48px}input::placeholder{color:#697786}input:focus{border-color:var(--orange);box-shadow:0 0 0 4px rgba(255,90,0,.13)}
 .error{display:none;margin-top:10px;color:#ff9b9b;font-size:12px}.error.show{display:block}
 .primary-btn{width:100%;height:56px;margin-top:18px;border:0;border-radius:14px;background:linear-gradient(100deg,#ff5a00,#ff7a2f);color:#fff;font-size:14px;font-weight:900;cursor:pointer;box-shadow:0 12px 28px rgba(255,90,0,.22);transition:.2s}.primary-btn:hover{transform:translateY(-2px);box-shadow:0 16px 34px rgba(255,90,0,.3)}
@@ -60,5 +60,29 @@ html[dir=ltr] input{padding:0 14px 0 48px}input::placeholder{color:#697786}input
 <aside class="visual-panel"><div class="visual-top"><span class="visual-label">ARKAN / SECURE ACCESS</span><h2 class="visual-title">ورود سریع و <em>امن</em> به حساب کاربری</h2><p class="visual-desc">بدون نیاز به رمز عبور، با یک کد یکبارمصرف به حساب خود دسترسی پیدا کنید.</p></div><div class="visual-bottom">تجربه ورود امن و ساده · آرکان</div></aside>
 </div></main><div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
-(function(){var form=document.getElementById("phoneForm"),input=document.getElementById("phone"),error=document.getElementById("error");form.addEventListener("submit",function(e){e.preventDefault();var value=input.value.trim(),digits=value.replace(/\D/g,"");var valid=/^09[0-9]{9}$/.test(digits);if(!valid){error.classList.add("show");input.focus();return;}error.classList.remove("show");location.href="verify-otp.html?phone="+encodeURIComponent(value);});})();
+(function(){
+  var form=document.getElementById("phoneForm");
+  var input=document.getElementById("phone");
+  var error=document.getElementById("error");
+  function normalizeDigits(value){
+    return String(value)
+      .replace(/[۰-۹]/g,function(d){return String("۰۱۲۳۴۵۶۷۸۹".indexOf(d));})
+      .replace(/[٠-٩]/g,function(d){return String("٠١٢٣٤٥٦٧٨٩".indexOf(d));});
+  }
+  input.addEventListener("input",function(){
+    var cursor=input.selectionStart;
+    var normalized=normalizeDigits(input.value).replace(/[^0-9+()\\-\\s]/g,"").slice(0,20);
+    input.value=normalized;
+    error.classList.remove("show");
+  });
+  form.addEventListener("submit",function(e){
+    e.preventDefault();
+    var value=normalizeDigits(input.value).trim();
+    var digits=value.replace(/\\D/g,"");
+    var valid=/^09[0-9]{9}$/.test(digits);
+    if(!valid){error.classList.add("show");input.focus();return;}
+    error.classList.remove("show");
+    location.href="verify-otp.html?phone="+encodeURIComponent(value);
+  });
+})();
 </script></body></html>
