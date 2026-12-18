@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#080c17">
-<title>ARKAN — مجموعه دموهای احراز هویت (۳۰ دمو · RTL و LTR)</title>
+<title>ARKAN — مجموعه دموهای احراز هویت (۱۱ دمو · RTL و LTR)</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
 <style>
 /* ============================================================
@@ -933,13 +933,13 @@ body{background:#090d16}
         آرکان مجموعه‌ای کامل از صفحات ورود با رمز عبور، ورود پیامکی (OTP)، ثبت‌نام، بازیابی رمز عبور و کنسول ادمین است که برای ۱۰ حوزه کسب‌وکار در دو نسخه فارسی (RTL) و انگلیسی (LTR) طراحی شده است.
       </p>
       <div class="hero-buttons">
-        <a class="btn btn-primary" href="#demos" data-magnetic>مشاهده ۳۰ دمو ←</a>
+        <a class="btn btn-primary" href="#demos" data-magnetic>مشاهده ۱۱ دمو ←</a>
         <a class="btn btn-ghost" href="#features" data-magnetic>ویژگی‌های مجموعه</a>
       </div>
       <div class="hero-stats">
-        <div class="hero-stat"><b data-count="30">۰</b><span>دمو با پالت مستقل</span></div>
-        <div class="hero-stat"><b data-count="60">۰</b><span>نسخه دوزبانه RTL و LTR</span></div>
-        <div class="hero-stat"><b data-count="240">۰</b><span>مسیر ورود، ثبت‌نام، OTP و بازیابی</span></div>
+        <div class="hero-stat"><b data-count="11">۰</b><span>دمو با پالت مستقل</span></div>
+        <div class="hero-stat"><b data-count="22">۰</b><span>نسخه دوزبانه RTL و LTR</span></div>
+        <div class="hero-stat"><b data-count="88">۰</b><span>مسیر ورود، ثبت‌نام، OTP و بازیابی</span></div>
       </div>
     </div>
 
@@ -947,13 +947,13 @@ body{background:#090d16}
       <div class="showcase-card" id="showcaseCard">
         <div class="showcase-top">
           <div class="dots"><i></i><i></i><i></i></div>
-          <span class="url-pill" id="stageUrl">RTL/02-Creative/index.html</span>
+          <span class="url-pill" id="stageUrl">RTL/01-Medical/index.html</span>
         </div>
         <div class="showcase-screen">
           <img id="stageImg" src="../assets/images/creative-hero.webp" alt="پیش‌نمایش آرکان">
           <div class="showcase-overlay">
-            <span id="stageTag">۰۲ · خلاقانه و شیشه‌ای</span>
-            <h2 id="stageTitle">ورود مدرن به فضای کاری</h2>
+            <span id="stageTag">۰۱ · هویت دیجیتال</span>
+            <h2 id="stageTitle">ورود امن به هویت دیجیتال</h2>
             <p id="stageDesc">پشتیبانی کامل از ورود رمزدار، کد پیامکی OTP، ثبت‌نام و بازیابی رمز</p>
           </div>
         </div>
@@ -1053,93 +1053,54 @@ body{background:#090d16}
    داده‌ها
    ============================================================ */
 var themes = {
-  creative:   { img:'previews/creative.png?v=20261203-2',    url:'RTL/02-Creative/index.html',   tag:'۰۲ · خلاقانه و شیشه‌ای',  title:'ورود مدرن به فضای کاری',     desc:'هویت شیشه‌ای تیره با نورهای بنفش و فیروزه‌ای',  label:'خلاقانه' },
   medical:    { img:'../assets/images/demos/saas.svg', url:'RTL/01-Medical/index.html', tag:'۰۱ · هویت دیجیتال', title:'ورود امن به هویت دیجیتال', desc:'قاب شیشه‌ای هندسی با پالت سبزآبی و تجربه یکپارچه احراز هویت', label:'هویت دیجیتال' },
-  corporate:  { img:'previews/corporate.png?v=20261203-2',   url:'RTL/03-Corporate/index.html',  tag:'۰۳ · شرکتی و سازمانی',    title:'ورود یکپارچه سازمان',        desc:'هویت رسمی با طیف سرمه‌ای و چیدمان منظم',     label:'شرکتی' },
-  commerce:   { img:'../assets/images/ecommerce-hero.webp',   url:'RTL/04-E-Commerce/index.html', tag:'۰۴ · فروشگاهی و تجارت',   title:'تجربه خرید سریع مشتری',      desc:'رنگ‌بندی گرم مرجانی برای فروشگاه‌های آنلاین',  label:'فروشگاهی' },
-  motion:     { img:'previews/motion.png?v=20261203-2',      url:'RTL/05-Motion/index.html',     tag:'۰۵ · موشن و کهکشانی',    title:'ورود به تجربه‌ای پویا',       desc:'فضای تاریک با جلوه‌های نوری و حال‌وهوای کیهانی', label:'موشن' },
-  education:  { img:'previews/education.png?v=20261203-2',   url:'RTL/06-Education/index.html',  tag:'۰۶ · آموزشی و دانشگاهی',  title:'دسترسی به فضای یادگیری',     desc:'ترکیب بنفش، یاسی و طلایی در فضایی روشن',      label:'آموزشی' },
-  fintech:    { img:'../assets/images/fintech-hero.webp',     url:'RTL/07-Fintech/index.html',    tag:'۰۷ · فین‌تک و مالی',     title:'درگاه امن خدمات مالی',       desc:'طراحی دقیق ترمینال‌گونه با کنتراست زمردی',     label:'فین‌تک' },
-  realestate: { img:'previews/real-estate.png?v=20261203-2', url:'RTL/08-Real-Estate/index.html',tag:'۰۸ · املاک و مستغلات',    title:'ورود به تجربه انتخاب ملک',    desc:'هویت روشن و لوکس با رنگ‌های شامپاینی و طلایی', label:'املاک' },
-  cars:       { img:'previews/cars.png?v=20261203-2',        url:'RTL/09-SaaS/index.html',       tag:'۰۹ · نمایشگاه خودرو',    title:'دسترسی اختصاصی مشتریان',      desc:'ترکیب مشکی و نارنجی برای نمایشگاه خودرو',     label:'خودرو' },
-  beauty:     { img:'../assets/images/demos/beauty.svg', url:'RTL/10-Beauty/index.html', tag:'۱۰ · زیبایی و لوکس', title:'فضای شخصی زیبایی و مراقبت', desc:'طراحی صورتی با قاب قوس‌دار و جزئیات ظریف', label:'زیبایی' }
+  corporate:  { img:'previews/corporate.png?v=20261203-2',   url:'RTL/02-Corporate/index.html',  tag:'۰۳ · شرکتی و سازمانی',    title:'ورود یکپارچه سازمان',        desc:'هویت رسمی با طیف سرمه‌ای و چیدمان منظم',     label:'شرکتی' },
+  commerce:   { img:'../assets/images/ecommerce-hero.webp',   url:'RTL/03-E-Commerce/index.html', tag:'۰۴ · فروشگاهی و تجارت',   title:'تجربه خرید سریع مشتری',      desc:'رنگ‌بندی گرم مرجانی برای فروشگاه‌های آنلاین',  label:'فروشگاهی' },
+  motion:     { img:'previews/motion.png?v=20261203-2',      url:'RTL/04-Motion/index.html',     tag:'۰۵ · موشن و کهکشانی',    title:'ورود به تجربه‌ای پویا',       desc:'فضای تاریک با جلوه‌های نوری و حال‌وهوای کیهانی', label:'موشن' },
+  education:  { img:'previews/education.png?v=20261203-2',   url:'RTL/05-Education/index.html',  tag:'۰۶ · آموزشی و دانشگاهی',  title:'دسترسی به فضای یادگیری',     desc:'ترکیب بنفش، یاسی و طلایی در فضایی روشن',      label:'آموزشی' },
+  realestate: { img:'previews/real-estate.png?v=20261203-2', url:'RTL/06-Real-Estate/index.html',tag:'۰۸ · املاک و مستغلات',    title:'ورود به تجربه انتخاب ملک',    desc:'هویت روشن و لوکس با رنگ‌های شامپاینی و طلایی', label:'املاک' },
+  cars:       { img:'previews/cars.png?v=20261203-2',        url:'RTL/07-SaaS/index.html',       tag:'۰۹ · نمایشگاه خودرو',    title:'دسترسی اختصاصی مشتریان',      desc:'ترکیب مشکی و نارنجی برای نمایشگاه خودرو',     label:'خودرو' },
+  beauty:     { img:'../assets/images/demos/beauty.svg', url:'RTL/08-Beauty/index.html', tag:'۱۰ · زیبایی و لوکس', title:'فضای شخصی زیبایی و مراقبت', desc:'طراحی صورتی با قاب قوس‌دار و جزئیات ظریف', label:'زیبایی' }
 };
 
 var previewImages = {
   '01':'previews/medical.png?v=20261214-2',
-  '02':'previews/creative.png?v=20261203-2',
-  '03':'previews/corporate.png?v=20261203-2',
-  '04':'previews/ecommerce.png?v=20261203-2',
-  '05':'previews/motion.png?v=20261203-2',
-  '06':'previews/education.png?v=20261203-2',
-  '07':'previews/fintech.png?v=20261203-2',
-  '08':'previews/real-estate.png?v=20261203-2',
-  '09':'previews/cars.png?v=20261203-2',
-  '10':'previews/beauty.png?v=20261203-2',
-  '11':'previews/demo-11.png?v=20261209-1',
-  '12':'previews/demo-12.png?v=20261209-1',
-  '13':'previews/demo-13.png?v=20261209-1',
-  '14':'previews/demo-14.png?v=20261209-1',
-  '15':'previews/demo-15.png?v=20261209-1',
-  '16':'previews/demo-16.png?v=20261209-1',
-  '17':'previews/demo-17.png?v=20261209-1',
-  '18':'previews/demo-18.png?v=20261209-1',
-  '19':'previews/demo-19.png?v=20261209-1',
-  '20':'previews/demo-20.png?v=20261209-1',
-  '21':'previews/demo-21.png?v=20261209-1',
-  '22':'previews/demo-22.png?v=20261209-1',
-  '23':'previews/demo-23.png?v=20261209-1',
-  '24':'previews/demo-24.png?v=20261209-1',
-  '25':'previews/demo-25.png?v=20261209-1',
-  '26':'previews/demo-26.png?v=20261209-1',
-  '27':'previews/demo-27.png?v=20261209-1',
-  '28':'previews/demo-28.png?v=20261209-1',
-  '29':'previews/demo-29.png?v=20261209-1',
-  '30':'previews/demo-30.png?v=20261209-1'
+  '02':'previews/corporate.png?v=20261203-2',
+  '03':'previews/ecommerce.png?v=20261203-2',
+  '04':'previews/motion.png?v=20261203-2',
+  '05':'previews/education.png?v=20261203-2',
+  '06':'previews/real-estate.png?v=20261203-2',
+  '07':'previews/cars.png?v=20261203-2',
+  '08':'previews/beauty.png?v=20261203-2',
+  '09':'previews/demo-12.png?v=20261209-1',
+  '10':'previews/demo-22.png?v=20261209-1',
+  '11':'previews/demo-26.png?v=20261209-1',
 };
 var demoData = [
   {id:'01',dir:'Medical',cat:'technology',title:'آرکان | هویت دیجیتال',desc:'تجربه‌ای یکپارچه برای ورود امن، ثبت‌نام و تأیید دومرحله‌ای حساب‌های کاربری.',color:'#0e8574',mode:'روشن · سبزآبی و شیشه‌ای',search:'هویت دیجیتال احراز هویت ورود امن identity authentication'}
 ,
-  {id:'02',dir:'Creative',cat:'technology',title:'آرکان | خلاقانه و هنری',desc:'ترکیب عاجی، آلویی و یاسی برای برندهای خلاق و استودیوها.',color:'#80546d',mode:'روشن · آلویی و یاسی',search:'خلاقانه هنری creative'}
 ,
-  {id:'03',dir:'Corporate',cat:'business',title:'آرکان | شرکتی و سازمانی',desc:'هویت رسمی با طیف سرمه‌ای و ساختار منظم سازمانی.',color:'#263b63',mode:'سرمه‌ای · رسمی',search:'شرکتی رسمی سازمان corporate'}
+  {id:'02',dir:'Corporate',cat:'business',title:'آرکان | شرکتی و سازمانی',desc:'هویت رسمی با طیف سرمه‌ای و ساختار منظم سازمانی.',color:'#263b63',mode:'سرمه‌ای · رسمی',search:'شرکتی رسمی سازمان corporate'}
 ,
-  {id:'04',dir:'E-Commerce',cat:'lifestyle',title:'آرکان | فروشگاهی و تجارت',desc:'تجربه ورود گرم و پرانرژی برای فروشگاه‌های آنلاین.',color:'#e56d42',mode:'تم روشن · گرم',search:'فروشگاهی تجارت آنلاین shop'}
+  {id:'03',dir:'E-Commerce',cat:'lifestyle',title:'آرکان | فروشگاهی و تجارت',desc:'تجربه ورود گرم و پرانرژی برای فروشگاه‌های آنلاین.',color:'#e56d42',mode:'تم روشن · گرم',search:'فروشگاهی تجارت آنلاین shop'}
 ,
-  {id:'05',dir:'Motion',cat:'technology',title:'آرکان | موشن و کهکشانی',desc:'فضای تاریک با جلوه‌های نوری و حال‌وهوای کیهانی.',color:'#8b74ff',mode:'تیره · کهکشانی',search:'موشن انیمیشن پویا motion'}
+  {id:'04',dir:'Motion',cat:'technology',title:'آرکان | موشن و کهکشانی',desc:'فضای تاریک با جلوه‌های نوری و حال‌وهوای کیهانی.',color:'#8b74ff',mode:'تیره · کهکشانی',search:'موشن انیمیشن پویا motion'}
 ,
-  {id:'06',dir:'Education',cat:'business',title:'آرکان | آموزشی و دانشگاهی',desc:'ترکیب بنفش و طلایی برای مدارس و پلتفرم‌های یادگیری.',color:'#7546d8',mode:'یاسی · آکادمیک',search:'آموزش دانشگاه مدرسه education'}
+  {id:'05',dir:'Education',cat:'business',title:'آرکان | آموزشی و دانشگاهی',desc:'ترکیب بنفش و طلایی برای مدارس و پلتفرم‌های یادگیری.',color:'#7546d8',mode:'یاسی · آکادمیک',search:'آموزش دانشگاه مدرسه education'}
 ,
-  {id:'07',dir:'Fintech',cat:'technology',title:'آرکان | فین‌تک و مالی',desc:'رابط دقیق و باکنتراست برای خدمات مالی و پرداخت.',color:'#15946d',mode:'تیره · ترمینال',search:'فین تک مالی بانک fintech'}
 ,
-  {id:'08',dir:'Real-Estate',cat:'business',title:'آرکان | املاک و مستغلات',desc:'هویت لوکس با طیف عاجی و طلایی برای معرفی ملک.',color:'#c6a56a',mode:'روشن · طلایی',search:'املاک خانه معماری real estate'}
+  {id:'06',dir:'Real-Estate',cat:'business',title:'آرکان | املاک و مستغلات',desc:'هویت لوکس با طیف عاجی و طلایی برای معرفی ملک.',color:'#c6a56a',mode:'روشن · طلایی',search:'املاک خانه معماری real estate'}
 ,
-  {id:'09',dir:'SaaS',cat:'lifestyle',title:'آرکان | نمایشگاه خودرو',desc:'ترکیب مشکی و نارنجی برای نمایشگاه‌های تخصصی خودرو.',color:'#ff5a00',mode:'مشکی و نارنجی · خودرو',search:'خودرو نمایشگاه اتومبیل car'}
+  {id:'07',dir:'SaaS',cat:'lifestyle',title:'آرکان | نمایشگاه خودرو',desc:'ترکیب مشکی و نارنجی برای نمایشگاه‌های تخصصی خودرو.',color:'#ff5a00',mode:'مشکی و نارنجی · خودرو',search:'خودرو نمایشگاه اتومبیل car'}
 ,
-  {id:'10',dir:'Beauty',cat:'lifestyle',title:'آرکان | زیبایی و لوکس',desc:'رنگ‌های رز و قاب قوس‌دار برای برندهای زیبایی.',color:'#e85f91',mode:'تم روشن · ظریف',search:'زیبایی لوکس مراقبت پوست beauty'}
+  {id:'08',dir:'Beauty',cat:'lifestyle',title:'آرکان | زیبایی و لوکس',desc:'رنگ‌های رز و قاب قوس‌دار برای برندهای زیبایی.',color:'#e85f91',mode:'تم روشن · ظریف',search:'زیبایی لوکس مراقبت پوست beauty'}
 ,
-
-{id:'11',dir:'Minimal',cat:'business',title:'آرکان | مینیمال',desc:'فرم خلوت و تایپوگرافی دقیق',color:'#252a32',mode:'مینیمال · مستقل',search:'مینیمال فرم خلوت و تایپوگرافی دقیق minimal login auth'},
-{id:'12',dir:'Cyberpunk',cat:'technology',title:'آرکان | سایبرپانک',desc:'فضای نئونی آینده‌گرا',color:'#00e6c3',mode:'سایبرپانک · مستقل',search:'سایبرپانک فضای نئونی آینده‌گرا cyberpunk login auth'},
-{id:'13',dir:'Social',cat:'lifestyle',title:'آرکان | شبکه اجتماعی',desc:'چیدمان اپلیکیشنی و کارت‌های تعاملی',color:'#6750e8',mode:'شبکه اجتماعی · مستقل',search:'شبکه اجتماعی چیدمان اپلیکیشنی و کارت‌های تعاملی social login auth'},
-{id:'14',dir:'Retro',cat:'lifestyle',title:'آرکان | رترو',desc:'هویت نوستالژیک کرم و آجری',color:'#c65b3b',mode:'رترو · مستقل',search:'رترو هویت نوستالژیک کرم و آجری retro login auth'},
-{id:'15',dir:'Glass',cat:'lifestyle',title:'آرکان | گلس‌مورفیسم',desc:'لایه‌های شیشه‌ای و نورهای محو',color:'#8975ff',mode:'گلس‌مورفیسم · مستقل',search:'گلس‌مورفیسم لایه‌های شیشه‌ای و نورهای محو glass login auth'},
-{id:'16',dir:'Brutalist',cat:'lifestyle',title:'آرکان | بروتالیست',desc:'شبکه نامتقارن و تایپوگرافی جسور',color:'#e6dc36',mode:'بروتالیست · مستقل',search:'بروتالیست شبکه نامتقارن و تایپوگرافی جسور brutalist login auth'},
-{id:'17',dir:'Nature',cat:'lifestyle',title:'آرکان | طبیعت',desc:'پالت خاکی و سبز ارگانیک',color:'#56745b',mode:'طبیعت · مستقل',search:'طبیعت پالت خاکی و سبز ارگانیک nature login auth'},
-{id:'18',dir:'Art-Deco',cat:'lifestyle',title:'آرکان | آرت‌دکو',desc:'قاب هندسی طلایی و سرمه‌ای',color:'#c8a45d',mode:'آرت‌دکو · مستقل',search:'آرت‌دکو قاب هندسی طلایی و سرمه‌ای art-deco login auth'},
-{id:'19',dir:'Gradient',cat:'lifestyle',title:'آرکان | گرادینت',desc:'فرم شناور با رنگ‌های طیفی',color:'#fa6b8b',mode:'گرادینت · مستقل',search:'گرادینت فرم شناور با رنگ‌های طیفی gradient login auth'},
-{id:'20',dir:'Zen',cat:'business',title:'آرکان | ذن',desc:'فضای خلوت سنگی و بژ',color:'#8b927d',mode:'ذن · مستقل',search:'ذن فضای خلوت سنگی و بژ zen login auth'},
-{id:'21',dir:'Gaming',cat:'technology',title:'آرکان | گیمینگ',desc:'پنل HUD تیره و لهجه لیمویی',color:'#c6ff3d',mode:'گیمینگ · مستقل',search:'گیمینگ پنل HUD تیره و لهجه لیمویی gaming login auth'},
-{id:'22',dir:'Editorial',cat:'business',title:'آرکان | ادیتوریال',desc:'چیدمان مجله‌ای و سریف',color:'#9c463b',mode:'ادیتوریال · مستقل',search:'ادیتوریال چیدمان مجله‌ای و سریف editorial login auth'},
-{id:'23',dir:'Travel',cat:'lifestyle',title:'آرکان | سفر',desc:'کارت مقصد با آبی و شن',color:'#167f9d',mode:'سفر · مستقل',search:'سفر کارت مقصد با آبی و شن travel login auth'},
-{id:'24',dir:'Portfolio',cat:'lifestyle',title:'آرکان | نمونه‌کار',desc:'ساختار شخصی و بلوک‌های بزرگ',color:'#ff704d',mode:'نمونه‌کار · مستقل',search:'نمونه‌کار ساختار شخصی و بلوک‌های بزرگ portfolio login auth'},
-{id:'25',dir:'App-UI',cat:'technology',title:'آرکان | اپلیکیشن',desc:'رابط موبایل‌محور و فشرده',color:'#4267e8',mode:'اپلیکیشن · مستقل',search:'اپلیکیشن رابط موبایل‌محور و فشرده app-ui login auth'},
-{id:'26',dir:'Neumorphism',cat:'lifestyle',title:'آرکان | نئومورفیسم',desc:'سطوح برجسته و سایه نرم',color:'#617d91',mode:'نئومورفیسم · مستقل',search:'نئومورفیسم سطوح برجسته و سایه نرم neumorphism login auth'},
-{id:'27',dir:'Architecture',cat:'business',title:'آرکان | معماری',desc:'شبکه هندسی و خاکستری-نارنجی',color:'#d66b3d',mode:'معماری · مستقل',search:'معماری شبکه هندسی و خاکستری-نارنجی architecture login auth'},
-{id:'28',dir:'Music',cat:'technology',title:'آرکان | موسیقی',desc:'فضای تیره و موج صوتی بنفش',color:'#b56cff',mode:'موسیقی · مستقل',search:'موسیقی فضای تیره و موج صوتی بنفش music login auth'},
-{id:'29',dir:'Food',cat:'lifestyle',title:'آرکان | غذا و رستوران',desc:'رنگ‌های گرم و حس منوی کافه',color:'#d45c35',mode:'غذا و رستوران · مستقل',search:'غذا و رستوران رنگ‌های گرم و حس منوی کافه food login auth'},
-{id:'30',dir:'Sports',cat:'lifestyle',title:'آرکان | ورزش',desc:'رابط پرانرژی و تایپوگرافی فشرده',color:'#e04f43',mode:'ورزش · مستقل',search:'ورزش رابط پرانرژی و تایپوگرافی فشرده sports login auth'}
+{id:'09',dir:'Cyberpunk',cat:'technology',title:'آرکان | سایبرپانک',desc:'فضای نئونی آینده‌گرا',color:'#00e6c3',mode:'سایبرپانک · مستقل',search:'سایبرپانک فضای نئونی آینده‌گرا cyberpunk login auth'},
+{id:'10',dir:'Editorial',cat:'business',title:'آرکان | ادیتوریال',desc:'چیدمان مجله‌ای و سریف',color:'#9c463b',mode:'ادیتوریال · مستقل',search:'ادیتوریال چیدمان مجله‌ای و سریف editorial login auth'},
+{id:'11',dir:'Neumorphism',cat:'lifestyle',title:'آرکان | نئومورفیسم',desc:'سطوح برجسته و سایه نرم',color:'#617d91',mode:'نئومورفیسم · مستقل',search:'نئومورفیسم سطوح برجسته و سایه نرم neumorphism login auth'},
 ];
+demoData = demoData.filter(function(d){ return ["01","02","03","04","05","06","07","08","09","10","11"].indexOf(d.id)!==-1; });
+
 
 /* ============================================================
    ابزار
@@ -1268,15 +1229,15 @@ var filters = $$('.filter');
   var titleEl= $('#stageTitle');
   var descEl = $('#stageDesc');
   var wrap   = $('#stageSwitcher');
-  var current = 'creative';
+  var current = 'medical';
   var autoplayTimer = null;
 
   Object.keys(themes).forEach(function(key){
     var b=document.createElement('button');
     b.type='button';
-    b.className='stage-pill'+(key==='creative'?' active':'');
+    b.className='stage-pill'+(key==='medical'?' active':'');
     b.setAttribute('data-theme',key);
-    b.setAttribute('aria-pressed',key==='creative'?'true':'false');
+    b.setAttribute('aria-pressed',key==='medical'?'true':'false');
     b.textContent = themes[key].label;
     b.addEventListener('click',function(){ setTheme(key); restartAutoplay(); });
     wrap.appendChild(b);
@@ -1314,7 +1275,7 @@ var filters = $$('.filter');
     card.addEventListener('mouseenter',function(){ clearInterval(autoplayTimer); });
     card.addEventListener('mouseleave',restartAutoplay);
   }
-  setTheme('creative');
+  setTheme('medical');
   restartAutoplay();
   document.addEventListener('visibilitychange',function(){ if(document.hidden){clearInterval(autoplayTimer);} else {restartAutoplay();} });
 

@@ -603,3 +603,10 @@ html[dir="ltr"] .auth .brand-top{
   .auth .brand-body h1{line-height:1.5!important}
   .auth .brand-body p{line-height:1.85!important}
 }
+
+
+/* Corporate logo stays inside the inset photo panel */
+.auth .brand-body > .brand-top{position:absolute!important;top:clamp(20px,3.2vh,38px)!important;left:0!important;right:0!important;width:100%!important;min-height:42px!important;height:auto!important;margin:0!important;padding:0!important;display:flex!important;align-items:center!important;justify-content:center!important;z-index:8!important;transform:none!important;pointer-events:none!important}
+.auth .brand-body > .brand-top .logo{justify-content:center!important}
+@media(max-width:1050px){.auth .brand-body > .brand-top{top:17px!important;left:0!important;right:0!important;width:100%!important;transform:none!important}}
+@media(max-width:620px){.auth .brand-body > .brand-top{top:14px!important}}

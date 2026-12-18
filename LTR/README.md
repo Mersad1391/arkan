@@ -1,5 +1,5 @@
 # ARKAN Left-to-Right Demos (LTR)
 
-English versions of all ten demos will live here. Keep the same feature coverage while adapting layout, typography, spacing, and direction for LTR.
+The eleven English demos are included in this directory. Each demo is independent and maintains the same feature coverage while adapting layout, typography, spacing, and direction for LTR.
 
-Demos: 01-Medical, 02-Creative, 03-Corporate, 04-E-Commerce, 05-Motion, 06-Education, 07-Fintech, 08-Real-Estate, 09-SaaS, 10-Beauty.
+Demos: 01-Medical, 02-Corporate, 03-E-Commerce, 04-Motion, 05-Education, 06-Real-Estate, 07-SaaS, 08-Beauty, 09-Cyberpunk, 10-Editorial, 11-Neumorphism.

@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ورود | ARKAN</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0b1f3a; --navy-2:#102a4c; --blue:#2563eb; --blue-2:#1d4ed8;
+  --ink:#0f172a; --muted:#64748b; --line:#e2e8f0; --bg:#f6f8fb;
+  --white:#ffffff; --ok:#16a34a; --err:#dc2626; --radius:16px;
+  --shadow:0 20px 50px -20px rgba(11,31,58,.25);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  font-family:'Vazirmatn',system-ui,sans-serif;
+  background:var(--bg); color:var(--ink);
+  -webkit-font-smoothing:antialiased; line-height:1.6;
+}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none}
+input{font-family:inherit}
+
+/* Layout */
+.auth{display:grid;grid-template-columns:1.05fr 1fr;min-height:100vh}
+
+/* Brand panel */
+.brand{
+  position:relative;overflow:hidden;
+  background:linear-gradient(160deg,#0b1f3a 0%,#102a4c 55%,#0e2444 100%);
+  color:#e6edf7;padding:56px 56px;display:flex;flex-direction:column;justify-content:space-between;
+}
+.brand::before,.brand::after{
+  content:"";position:absolute;border-radius:50%;filter:blur(60px);opacity:.35;
+}
+.brand::before{width:420px;height:420px;background:#2563eb;top:-120px;left:-120px}
+.brand::after{width:360px;height:360px;background:#1e40af;bottom:-140px;right:-80px;opacity:.25}
+.brand-top{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:12px}
+.logo svg{width:38px;height:38px}
+.logo-text{font-weight:700;font-size:22px;letter-spacing:.18em;color:#fff}
+.logo-text small{display:block;font-size:10px;letter-spacing:.3em;color:#93b4e6;font-weight:400}
+.brand-body{position:relative;z-index:1;max-width:480px}
+.brand-body h1{font-size:34px;line-height:1.35;font-weight:700;color:#fff;margin-bottom:16px}
+.brand-body p{color:#b9cbe6;font-size:15.5px;margin-bottom:32px}
+.features{display:flex;flex-direction:column;gap:14px}
+.feature{display:flex;align-items:flex-start;gap:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);padding:14px 16px;border-radius:12px}
+.feature svg{width:22px;height:22px;flex-shrink:0;color:#60a5fa;margin-top:2px}
+.feature b{display:block;color:#fff;font-size:14.5px;font-weight:600}
+.feature span{color:#9fb4d4;font-size:13px}
+.brand-foot{position:relative;z-index:1;font-size:12.5px;color:#7f97b8}
+
+/* Form panel */
+.form-wrap{display:flex;align-items:center;justify-content:center;padding:40px 24px}
+.card{
+  width:100%;max-width:440px;background:var(--white);border:1px solid var(--line);
+  border-radius:var(--radius);box-shadow:var(--shadow);padding:40px 36px;
+}
+.card-head{margin-bottom:28px}
+.card-head h2{font-size:24px;font-weight:700;color:var(--navy);margin-bottom:8px}
+.card-head p{color:var(--muted);font-size:14px}
+
+.field{margin-bottom:18px}
+.field label{display:block;font-size:13.5px;font-weight:600;color:var(--navy);margin-bottom:8px}
+.input{position:relative;display:flex;align-items:center}
+.input svg.lead{position:absolute;right:14px;width:18px;height:18px;color:var(--muted);pointer-events:none}
+.input input{
+  width:100%;padding:13px 44px 13px 44px;border:1px solid var(--line);
+  border-radius:10px;font-size:14.5px;background:#fbfcfe;color:var(--ink);
+  transition:border-color .2s,box-shadow .2s,background .2s;
+}
+.input input::placeholder{color:#9aa8bd}
+.input input:focus{outline:none;border-color:var(--blue);background:#fff;box-shadow:0 0 0 4px rgba(37,99,235,.12)}
+.toggle-pass{position:absolute;left:10px;width:34px;height:34px;display:grid;place-items:center;border-radius:8px;color:var(--muted)}
+.toggle-pass:hover{background:#f1f5fb;color:var(--blue)}
+.toggle-pass svg{width:19px;height:19px}
+
+.row{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px;font-size:13.5px}
+.check{display:flex;align-items:center;gap:8px;color:var(--muted);cursor:pointer;user-select:none}
+.check input{width:16px;height:16px;accent-color:var(--blue);cursor:pointer}
+.link{color:var(--blue);font-weight:600}
+.link:hover{color:var(--blue-2);text-decoration:underline}
+
+.btn{
+  width:100%;padding:13px;border-radius:10px;font-weight:600;font-size:15px;
+  display:flex;align-items:center;justify-content:center;gap:8px;transition:all .2s;
+}
+.btn-primary{background:var(--blue);color:#fff;box-shadow:0 8px 20px -8px rgba(37,99,235,.6)}
+.btn-primary:hover{background:var(--blue-2);transform:translateY(-1px)}
+.btn-ghost{background:#fff;color:var(--navy);border:1px solid var(--line);margin-top:14px}
+.btn-ghost:hover{background:#f8fafc;border-color:#cbd5e1}
+.btn-ghost svg{width:18px;height:18px}
+
+.divider{display:flex;align-items:center;gap:12px;margin:22px 0;color:#9aa8bd;font-size:12.5px}
+.divider::before,.divider::after{content:"";flex:1;height:1px;background:var(--line)}
+
+.foot-note{text-align:center;font-size:13.5px;color:var(--muted);margin-top:22px}
+.foot-note a{color:var(--blue);font-weight:600}
+
+/* Alert */
+.alert{display:none;align-items:flex-start;gap:10px;padding:11px 14px;border-radius:10px;font-size:13px;margin-bottom:18px}
+.alert.show{display:flex}
+.alert svg{width:18px;height:18px;flex-shrink:0;margin-top:1px}
+.alert-err{background:#fef2f2;color:#b91c1c;border:1px solid #fecaca}
+.alert-ok{background:#f0fdf4;color:#15803d;border:1px solid #bbf7d0}
+
+/* Lang switch */
+.lang-switch{
+  position:absolute;top:20px;left:20px;z-index:5;
+  display:inline-flex;align-items:center;gap:6px;
+  background:rgba(255,255,255,.9);border:1px solid var(--line);
+  padding:7px 12px;border-radius:999px;font-size:12.5px;font-weight:600;color:var(--navy);
+  backdrop-filter:blur(8px);
+}
+.lang-switch:hover{background:#fff;border-color:#cbd5e1}
+.lang-switch svg{width:15px;height:15px}
+
+/* Responsive */
+@media (max-width: 960px){
+  .auth{grid-template-columns:1fr}
+  .brand{padding:36px 28px 28px;min-height:auto}
+  .brand-body h1{font-size:24px}
+  .brand-body p{font-size:14px;margin-bottom:20px}
+  .features{display:none}
+  .brand-foot{display:none}
+  .form-wrap{padding:28px 16px 40px}
+  .lang-switch{top:14px;left:14px;background:rgba(255,255,255,.95)}
+}
+@media (max-width: 430px){
+  .brand{padding:28px 20px 22px}
+  .brand-body h1{font-size:20px}
+  .brand-body p{font-size:13px}
+  .card{padding:28px 22px;border-radius:14px}
+  .card-head h2{font-size:20px}
+  .input input{padding:12px 42px 12px 42px;font-size:14px}
+  .btn{font-size:14.5px;padding:12px}
+}
+</style>
+<link rel="stylesheet" href="../../assets/css/arkan-corporate-split.css">
+</head>
+<body>
+<div class="auth">
+
+  <!-- Brand side -->
+  <aside class="brand">
+    <a class="lang-switch" href="../../LTR/03-Corporate/index.html" aria-label="تغییر زبان به انگلیسی">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 3 2.5 15 0 18M12 3c-2.5 3-2.5 15 0 18"/></svg>
+      EN
+    </a>
+
+    <div class="brand-body">
+      <div class="brand-top">
+      <div class="logo">
+        <svg viewBox="0 0 40 40" fill="none">
+          <rect x="2" y="2" width="36" height="36" rx="10" stroke="#60a5fa" stroke-width="2"/>
+          <path d="M12 28 L20 12 L28 28" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M15 23 H25" stroke="#60a5fa" stroke-width="2.4" stroke-linecap="round"/>
+        </svg>
+        <div class="logo-text">ARKAN<small>ENTERPRISE</small></div>
+      </div>
+
+      <h1>مدیریت هویت سازمانی، با امنیتی که به آن اعتماد دارید</h1>
+      <p>پلتفرم احراز هویت ARKAN دسترسی امن، سریع و یکپارچه به تمام سامانه‌های سازمانی شما را فراهم می‌کند.</p>
+      <div class="features">
+        <div class="feature">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+          <div><b>امنیت حساب</b><span>رمزنگاری پیشرفته و احراز هویت چندمرحله‌ای</span></div>
+        </div>
+        <div class="feature">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg>
+          <div><b>ورود سریع</b><span>دسترسی در چند ثانیه بدون پیچیدگی</span></div>
+        </div>
+        <div class="feature">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 4a3 3 0 010 6M18 20c0-2.2-1-4.2-2.5-5.5"/></svg>
+          <div><b>مدیریت دسترسی</b><span>کنترل نقش‌ها و سطوح دسترسی سازمانی</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="brand-foot">© ۲۰۲۵ ARKAN — تمامی حقوق محفوظ است.</div>
+  </aside>
+
+  <!-- Form side -->
+  <main class="form-wrap">
+    <div class="card">
+      <div class="card-head">
+        <h2>خوش آمدید</h2>
+        <p>برای ادامه، وارد حساب سازمانی خود شوید.</p>
+      </div>
+
+      <div class="alert alert-err" id="errBox" role="alert">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>
+        <span id="errText">اطلاعات وارد شده صحیح نیست.</span>
+      </div>
+      <div class="alert alert-ok" id="okBox" role="status">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>
+        <span id="okText">ورود با موفقیت انجام شد.</span>
+      </div>
+
+      <form id="loginForm" novalidate>
+        <div class="field">
+          <label for="email">ایمیل یا شماره تلفن</label>
+          <div class="input">
+            <svg class="lead" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+            <input id="email" type="text" placeholder="name@company.com" autocomplete="username" required>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="password">رمز عبور</label>
+          <div class="input">
+            <svg class="lead" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg>
+            <input id="password" type="password" placeholder="••••••••" autocomplete="current-password" required>
+            <button type="button" class="toggle-pass" id="togglePass" aria-label="نمایش رمز عبور">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" id="eyeIcon"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="row">
+          <label class="check"><input type="checkbox" id="remember"> مرا به خاطر بسپار</label>
+          <a class="link" href="forgot-password.html">فراموشی رمز عبور؟</a>
+        </div>
+
+        <button type="submit" class="btn btn-primary">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="18" height="18"><path d="M15 3h4a2 2 0 012 2v14a2 2 0 01-2 2h-4"/><path d="M10 17l5-5-5-5M15 12H3"/></svg>
+          ورود به حساب
+        </button>
+
+        <div class="divider">یا</div>
+
+        <button type="button" class="btn btn-ghost" id="googleBtn">
+          <svg viewBox="0 0 24 24"><path fill="#4285F4" d="M22.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h5.9c-.3 1.4-1 2.6-2.2 3.4v2.8h3.5c2-1.9 3.3-4.7 3.3-8.4z"/><path fill="#34A853" d="M12 23c2.9 0 5.4-1 7.2-2.6l-3.5-2.8c-1 .7-2.2 1-3.7 1-2.9 0-5.3-1.9-6.2-4.5H2.2v2.8C4 20.5 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.8 14.1c-.2-.7-.4-1.4-.4-2.1s.1-1.4.4-2.1V7.1H2.2C1.4 8.6 1 10.3 1 12s.4 3.4 1.2 4.9l3.6-2.8z"/><path fill="#EA4335" d="M12 5.4c1.6 0 3 .5 4.1 1.6l3.1-3.1C17.4 2.1 14.9 1 12 1 7.7 1 4 3.5 2.2 7.1l3.6 2.8C6.7 7.3 9.1 5.4 12 5.4z"/></svg>
+          ورود با حساب Google
+        </button>
+
+        <p class="foot-note">حساب ندارید؟ <a href="register.html">ایجاد حساب سازمانی</a></p>
+      </form>
+    </div>
+  </main>
+</div>
+
+<script>
+(function(){
+  const pass = document.getElementById('password');
+  const toggle = document.getElementById('togglePass');
+  const eye = document.getElementById('eyeIcon');
+  toggle.addEventListener('click', function(){
+    const show = pass.type === 'password';
+    pass.type = show ? 'text' : 'password';
+    toggle.setAttribute('aria-label', show ? 'مخفی‌سازی رمز عبور' : 'نمایش رمز عبور');
+    eye.innerHTML = show
+      ? '<path d="M17.9 17.9A10 10 0 0112 19c-6.5 0-10-7-10-7a18.6 18.6 0 015.1-5.9M9.9 5.2A10 10 0 0112 5c6.5 0 10 7 10 7a18.5 18.5 0 01-2.2 3.2M1 1l22 22"/><circle cx="12" cy="12" r="3"/>'
+      : '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>';
+  });
+
+  const form = document.getElementById('loginForm');
+  const errBox = document.getElementById('errBox');
+  const okBox = document.getElementById('okBox');
+  const errText = document.getElementById('errText');
+
+  function showErr(msg){
+    okBox.classList.remove('show');
+    errText.textContent = msg;
+    errBox.classList.add('show');
+  }
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    const email = document.getElementById('email').value.trim();
+    const password = pass.value.trim();
+    if(!email){ showErr('لطفاً ایمیل یا شماره تلفن خود را وارد کنید.'); return; }
+    if(!password){ showErr('لطفاً رمز عبور خود را وارد کنید.'); return; }
+    if(password.length < 6){ showErr('رمز عبور باید حداقل ۶ کاراکتر باشد.'); return; }
+    errBox.classList.remove('show');
+    okBox.classList.add('show');
+  });
+
+  document.getElementById('googleBtn').addEventListener('click', function(){
+    showErr('ورود با Google در این دمو شبیه‌سازی شده است.');
+  });
+})();
+</script>
+</body>
+</html>
