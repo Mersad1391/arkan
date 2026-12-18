@@ -63,12 +63,51 @@ input { font-family: inherit; }
   .otp-wrap input { font-size: 1.2rem; border-radius: 10px; }
   .btn { padding: 13px; font-size: 0.95rem; }
 }
+
+/* ARKAN Education responsive refinements */
+body { min-width: 320px; }
+.auth-card { width: min(100%, 480px); min-width: 0; margin: auto; }
+.auth-card form, .field, .input-wrap { min-width: 0; }
+.input-wrap input { min-width: 0; }
+.otp-wrap { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(5px, 2vw, 10px); }
+.otp-wrap input { min-width: 0; width: 100%; aspect-ratio: 1 / 1; }
+@media (min-width: 1440px) {
+  .auth-card { max-width: 500px; padding: 56px 48px; }
+  .form-header h2 { font-size: 1.8rem; }
+}
+@media (min-width: 1920px) {
+  .auth-card { max-width: 540px; padding: 64px 56px; }
+  .form-header h2 { font-size: 2rem; }
+}
+@media (max-width: 600px) {
+  body { align-items: flex-start; padding: 16px 12px; }
+  .auth-card { width: 100%; max-width: 460px; padding: 42px 24px 28px; border-radius: 22px; }
+  .form-header { margin-bottom: 24px; }
+  .form-header h2 { font-size: 1.4rem; }
+  .form-header p { overflow-wrap: anywhere; }
+  .alert { padding: 10px 12px; margin-bottom: 18px; }
+  .field { margin-bottom: 16px; }
+  .input-wrap input { font-size: 16px; }
+  .meta-row { gap: 12px; flex-wrap: wrap; }
+  .otp-wrap { gap: 6px; }
+  .otp-wrap input { font-size: clamp(1rem, 5vw, 1.25rem); border-radius: 10px; }
+  .btn { padding: 13px 10px; font-size: .92rem; }
+}
+@media (max-width: 360px) {
+  .auth-card { padding: 40px 16px 24px; }
+  .otp-wrap { gap: 4px; }
+  .otp-wrap input { border-radius: 8px; }
+}
+@media (max-height: 680px) and (min-width: 601px) {
+  body { align-items: flex-start; padding-top: 16px; padding-bottom: 16px; }
+}
+
 </style>
 </head>
 <body>
 
 <div class="auth-card">
-  <a href="../../RTL/06-Education/verify-otp.html" class="lang-switch">
+  <a href="../../RTL/05-Education/verify-otp.html" class="lang-switch">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 3 2.5 15 0 18M12 3c-2.5 3-2.5 15 0 18"/></svg>
     فارسی
   </a>
