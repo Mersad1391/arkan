@@ -1,162 +1,80 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>تأیید کد | پورتال آموزشی آرکان</title>
-<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تأیید کد ورود | آرکان</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root {
-  --bg-main: #FAF9FF; --card-bg: #FFFFFF; --primary: #6D28D9; --primary-hover: #5B21B6;
-  --text-main: #1E1B4B; --text-muted: #6B7280; --border: #EDE9FE;
-  --input-bg: #F5F3FF; --input-border: #DDD6FE;
-  --shadow-card: 0 20px 60px -15px rgba(109, 40, 217, 0.15);
-  --font-fa: 'Vazirmatn', sans-serif;
-}
-* { box-sizing: border-box; margin: 0; padding: 0; }
-body { font-family: var(--font-fa); background-color: var(--bg-main); background-image: radial-gradient(circle at 10% 20%, rgba(109, 40, 217, 0.05) 0%, transparent 40%), radial-gradient(circle at 90% 80%, rgba(245, 158, 11, 0.05) 0%, transparent 40%); color: var(--text-main); min-height: 100vh; display: flex; align-items: center; justify-content: center; overflow-x: hidden; padding: 20px; }
-a { color: inherit; text-decoration: none; }
-button { font-family: inherit; cursor: pointer; border: none; background: none; }
-input { font-family: inherit; }
-
-.auth-card { width: 100%; max-width: 440px; background: var(--card-bg); border-radius: 28px; padding: 48px 40px; box-shadow: var(--shadow-card); position: relative; border: 1px solid rgba(255,255,255,0.5); }
-.lang-switch { position: absolute; top: 24px; left: 24px; display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 10px; background: var(--bg-main); border: 1px solid var(--border); font-size: 0.75rem; color: var(--text-muted); font-weight: 600; transition: all 0.2s; }
-.lang-switch:hover { background: #EDE9FE; color: var(--primary); border-color: #DDD6FE; }
-.lang-switch svg { width: 14px; height: 14px; }
-
-.icon-head { width: 64px; height: 64px; background: var(--input-bg); color: var(--primary); border-radius: 20px; display: grid; place-items: center; margin: 0 auto 24px; }
-.icon-head svg { width: 32px; height: 32px; }
-
-.form-header { text-align: center; margin-bottom: 32px; }
-.form-header h2 { font-size: 1.6rem; font-weight: 800; color: var(--text-main); margin-bottom: 8px; }
-.form-header p { font-size: 0.9rem; color: var(--text-muted); line-height: 1.6; }
-.form-header p b { color: var(--text-main); font-family: monospace; font-size: 1rem; }
-.form-header p a { color: var(--primary); font-weight: 700; }
-
-.alert { display: none; align-items: center; gap: 10px; padding: 12px 16px; border-radius: 12px; font-size: 0.85rem; margin-bottom: 24px; }
-.alert.show { display: flex; }
-.alert svg { width: 20px; height: 20px; flex-shrink: 0; }
-.alert-err { background: #FEF2F2; color: #991B1B; border: 1px solid #FECACA; }
-.alert-ok { background: #F0FDF4; color: #166534; border: 1px solid #BBF7D0; }
-
-.otp-wrap { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; margin-bottom: 16px; direction: ltr; }
-.otp-wrap input { width: 100%; aspect-ratio: 1; text-align: center; font-size: 1.5rem; font-weight: 800; font-family: monospace; border: 1.5px solid var(--input-border); border-radius: 14px; background: var(--input-bg); color: var(--text-main); transition: all 0.2s; outline: none; }
-.otp-wrap input:focus { border-color: var(--primary); background: #fff; box-shadow: 0 0 0 4px rgba(109,40,217,0.1); transform: translateY(-2px); }
-.otp-wrap input.filled { border-color: var(--primary); background: #fff; }
-.otp-wrap input.err { border-color: #EF4444; background: #FEF2F2; }
-
-.meta-row { display: flex; justify-content: space-between; align-items: center; font-size: 0.82rem; color: var(--text-muted); margin-bottom: 24px; }
-.meta-row a { color: var(--primary); font-weight: 700; cursor: pointer; }
-.meta-row a:hover { text-decoration: underline; }
-
-.btn { width: 100%; padding: 15px; border-radius: 14px; font-size: 1rem; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 8px; transition: all 0.2s; font-family: var(--font-fa); }
-.btn-primary { background: var(--primary); color: #fff; box-shadow: 0 8px 20px -6px rgba(109,40,217,0.4); }
-.btn-primary:hover { background: var(--primary-hover); transform: translateY(-2px); box-shadow: 0 12px 24px -6px rgba(109,40,217,0.5); }
-.btn-ghost { background: #fff; color: var(--text-main); border: 1.5px solid var(--border); margin-top: 12px; }
-.btn-ghost:hover { background: var(--bg-main); border-color: #DDD6FE; }
-.btn svg { width: 20px; height: 20px; }
-
-@media (max-width: 480px) {
-  .auth-card { padding: 32px 24px; border-radius: 24px; }
-  .form-header h2 { font-size: 1.4rem; }
-  .otp-wrap { gap: 6px; }
-  .otp-wrap input { font-size: 1.2rem; border-radius: 10px; }
-  .btn { padding: 13px; font-size: 0.95rem; }
-}
-
-/* ARKAN Education responsive refinements */
-body { min-width: 320px; }
-.auth-card { width: min(100%, 480px); min-width: 0; margin: auto; }
-.auth-card form, .field, .input-wrap { min-width: 0; }
-.input-wrap input { min-width: 0; }
-.otp-wrap { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(5px, 2vw, 10px); }
-.otp-wrap input { min-width: 0; width: 100%; aspect-ratio: 1 / 1; }
-@media (min-width: 1440px) {
-  .auth-card { max-width: 500px; padding: 56px 48px; }
-  .form-header h2 { font-size: 1.8rem; }
-}
-@media (min-width: 1920px) {
-  .auth-card { max-width: 540px; padding: 64px 56px; }
-  .form-header h2 { font-size: 2rem; }
-}
-@media (max-width: 600px) {
-  body { align-items: flex-start; padding: 16px 12px; }
-  .auth-card { width: 100%; max-width: 460px; padding: 42px 24px 28px; border-radius: 22px; }
-  .form-header { margin-bottom: 24px; }
-  .form-header h2 { font-size: 1.4rem; }
-  .form-header p { overflow-wrap: anywhere; }
-  .alert { padding: 10px 12px; margin-bottom: 18px; }
-  .field { margin-bottom: 16px; }
-  .input-wrap input { font-size: 16px; }
-  .meta-row { gap: 12px; flex-wrap: wrap; }
-  .otp-wrap { gap: 6px; }
-  .otp-wrap input { font-size: clamp(1rem, 5vw, 1.25rem); border-radius: 10px; }
-  .btn { padding: 13px 10px; font-size: .92rem; }
-}
-@media (max-width: 360px) {
-  .auth-card { padding: 40px 16px 24px; }
-  .otp-wrap { gap: 4px; }
-  .otp-wrap input { border-radius: 8px; }
-}
-@media (max-height: 680px) and (min-width: 601px) {
-  body { align-items: flex-start; padding-top: 16px; padding-bottom: 16px; }
-}
-
+:root{--page:#FAF9FF;--surface:#fff;--primary:#6D28D9;--primary-hover:#5B21B6;--ink:#1E1B4B;--muted:#6B7280;--border:#EDE9FE;--input:#F5F3FF;--input-border:#DDD6FE;--shadow:0 24px 70px -18px rgba(109,40,217,.18)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Vazirmatn',sans-serif;background:var(--page);color:var(--ink);min-width:320px;min-height:100vh;padding:32px;display:flex;align-items:center;justify-content:center;overflow-x:hidden}
+a{color:inherit;text-decoration:none}button,input{font:inherit}
+.verify-shell{width:min(100%,1480px);min-height:min(820px,calc(100vh - 64px));display:grid;grid-template-columns:minmax(0,1.18fr) minmax(440px,.82fr);background:var(--surface);border-radius:30px;overflow:hidden;box-shadow:var(--shadow);border:1px solid rgba(255,255,255,.8)}
+.visual{position:relative;min-height:760px;background:#F5F3FF;overflow:hidden}
+.visual img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+.visual:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(30,27,75,.72),rgba(30,27,75,.04) 72%)}
+.visual-copy{position:absolute;z-index:1;bottom:clamp(44px,6vw,88px);right:clamp(34px,5vw,76px);width:min(78%,650px);color:#fff;text-align:right}
+.visual-copy .eyebrow{display:inline-flex;padding:9px 14px;border:1px solid rgba(255,255,255,.34);border-radius:999px;background:rgba(255,255,255,.14);backdrop-filter:blur(12px);font-size:.84rem;margin-bottom:20px}
+.visual-copy h1{font-size:clamp(2rem,3vw,3.35rem);line-height:1.45;font-weight:800;margin-bottom:14px}
+.visual-copy p{font-size:clamp(.95rem,1.15vw,1.12rem);line-height:2;color:rgba(255,255,255,.9);max-width:580px}
+.verify-panel{position:relative;display:flex;align-items:center;justify-content:center;padding:clamp(42px,5vw,84px)}
+.lang-switch{position:absolute;top:30px;left:30px;display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:11px;background:var(--page);border:1px solid var(--border);font-size:.82rem;color:var(--muted);font-weight:700}
+.lang-switch:hover{background:#EDE9FE;color:var(--primary)}
+.lang-switch svg{width:16px;height:16px}
+.verify-content{width:100%;max-width:590px}
+.back-link{display:inline-flex;align-items:center;gap:9px;color:var(--muted);font-size:.9rem;font-weight:600;margin-bottom:clamp(34px,4vw,58px)}
+.back-link:hover{color:var(--primary)}
+.icon-head{width:76px;height:76px;background:var(--input);color:var(--primary);border-radius:23px;display:grid;place-items:center;margin-bottom:28px}
+.icon-head svg{width:36px;height:36px}
+.form-header{text-align:right;margin-bottom:34px}
+.form-header h2{font-size:clamp(1.75rem,2vw,2.35rem);font-weight:800;margin-bottom:12px;line-height:1.4}
+.form-header p{font-size:clamp(.9rem,1vw,1.02rem);color:var(--muted);line-height:1.9;overflow-wrap:anywhere}
+.form-header p b{color:var(--ink);font-family:monospace;font-size:1.05em;direction:ltr;unicode-bidi:embed;display:inline-block}
+.form-header p a{color:var(--primary);font-weight:800;white-space:nowrap;margin-inline-start:5px}
+.alert{display:none;align-items:center;gap:10px;padding:13px 16px;border-radius:13px;font-size:.88rem;margin-bottom:22px}
+.alert.show{display:flex}.alert svg{width:20px;height:20px;flex-shrink:0}
+.alert-err{background:#FEF2F2;color:#991B1B;border:1px solid #FECACA}.alert-ok{background:#F0FDF4;color:#166534;border:1px solid #BBF7D0}
+.otp-wrap{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(9px,1vw,15px);margin-bottom:20px;direction:ltr;max-width:540px}
+.otp-wrap input{width:100%;min-width:0;height:clamp(62px,5vw,82px);text-align:center;font-size:clamp(1.55rem,2vw,2rem);font-weight:800;font-family:monospace;border:1.5px solid var(--input-border);border-radius:16px;background:var(--input);color:var(--ink);transition:.2s;outline:none}
+.otp-wrap input:focus{border-color:var(--primary);background:#fff;box-shadow:0 0 0 4px rgba(109,40,217,.1);transform:translateY(-2px)}
+.otp-wrap input.filled{border-color:var(--primary);background:#fff}.otp-wrap input.err{border-color:#EF4444;background:#FEF2F2}
+.meta-row{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;font-size:.88rem;color:var(--muted);margin-bottom:28px}
+.meta-row b{color:var(--primary);font-family:monospace;font-size:1.05rem}
+.meta-row a{color:var(--primary);font-weight:800;cursor:pointer}.meta-row a:hover{text-decoration:underline}
+.btn{width:100%;min-height:58px;padding:15px 18px;border-radius:15px;font-size:1rem;font-weight:800;display:flex;align-items:center;justify-content:center;gap:10px;transition:.2s}
+.btn-primary{background:var(--primary);color:#fff;box-shadow:0 10px 24px -8px rgba(109,40,217,.48)}
+.btn-primary:hover{background:var(--primary-hover);transform:translateY(-2px)}
+.btn-ghost{background:#fff;color:var(--ink);border:1.5px solid var(--border);margin-top:13px}
+.btn-ghost:hover{background:var(--page);border-color:#DDD6FE}.btn svg{width:20px;height:20px}
+@media(min-width:1700px){.verify-shell{max-width:1640px;min-height:860px;grid-template-columns:minmax(0,1.2fr) minmax(540px,.8fr)}.visual{min-height:820px}.verify-panel{padding:90px}.verify-content{max-width:640px}.otp-wrap{max-width:590px}.otp-wrap input{height:88px;font-size:2.2rem}.form-header h2{font-size:2.5rem}}
+@media(max-width:1100px) and (min-width:901px){body{padding:20px}.verify-shell{grid-template-columns:minmax(0,1fr) minmax(390px,.95fr);min-height:700px}.visual{min-height:700px}.verify-panel{padding:44px 34px}.otp-wrap{gap:8px}.otp-wrap input{height:62px}}
+@media(max-width:900px){body{padding:18px;align-items:flex-start}.verify-shell{width:min(100%,680px);min-height:0;grid-template-columns:1fr;margin:auto;border-radius:24px}.visual{min-height:clamp(190px,30vw,270px)}.visual-copy{bottom:24px;right:28px;width:calc(100% - 56px)}.visual-copy .eyebrow{font-size:.75rem;margin-bottom:10px}.visual-copy h1{font-size:clamp(1.35rem,4vw,1.8rem);margin-bottom:4px}.visual-copy p{font-size:.85rem;line-height:1.7}.verify-panel{padding:76px 40px 42px}.verify-content{max-width:560px}.back-link{margin-bottom:28px}.icon-head{width:62px;height:62px;border-radius:18px;margin-bottom:22px}.icon-head svg{width:30px;height:30px}.form-header{margin-bottom:26px}}
+@media(max-width:520px){body{padding:10px}.verify-shell{border-radius:19px}.visual{min-height:165px}.visual-copy{bottom:17px;right:19px;width:calc(100% - 38px)}.visual-copy .eyebrow{display:none}.visual-copy h1{font-size:1.22rem}.visual-copy p{font-size:.76rem}.verify-panel{padding:70px 20px 26px}.lang-switch{top:18px;left:18px;padding:7px 10px;font-size:.75rem}.back-link{font-size:.82rem;margin-bottom:24px}.icon-head{width:52px;height:52px;margin-bottom:18px;border-radius:15px}.icon-head svg{width:26px;height:26px}.form-header h2{font-size:1.45rem}.form-header p{font-size:.84rem}.otp-wrap{gap:6px;margin-bottom:16px}.otp-wrap input{height:clamp(48px,13vw,62px);font-size:1.35rem;border-radius:10px}.meta-row{font-size:.78rem;margin-bottom:20px}.btn{min-height:52px;font-size:.92rem}}
+@media(max-width:360px){.verify-panel{padding-inline:15px}.otp-wrap{gap:4px}.otp-wrap input{height:46px;border-radius:8px}.meta-row{gap:8px}}
+@media(max-height:700px) and (min-width:901px){body{align-items:flex-start}.verify-shell{min-height:680px}.visual{min-height:680px}.verify-panel{padding-top:76px;padding-bottom:50px}.back-link{margin-bottom:24px}.icon-head{margin-bottom:18px}.form-header{margin-bottom:22px}.otp-wrap input{height:58px}}
 </style>
 </head>
 <body>
-
-<div class="auth-card">
-  <a href="../../LTR/05-Education/verify-otp.html" class="lang-switch">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 3 2.5 15 0 18M12 3c-2.5 3-2.5 15 0 18"/></svg>
-    English
-  </a>
-
-  <div class="icon-head">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
-  </div>
-
-  <div class="form-header">
-    <h2>تأیید کد ورود</h2>
-    <p>کد ۶ رقمی ارسال شده به <b id="phoneShow">0912 345 6789</b> را وارد کنید. <a id="editPhone">ویرایش</a></p>
-  </div>
-
-  <div class="alert alert-err" id="errBox">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>
-    <span id="errText"></span>
-  </div>
-  <div class="alert alert-ok" id="okBox">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>
-    <span>کد تأیید با موفقیت ثبت شد.</span>
-  </div>
-
-  <form id="otpForm" novalidate>
-    <div class="otp-wrap" id="otpWrap">
-      <input type="text" inputmode="numeric" maxlength="1" autocomplete="one-time-code">
-      <input type="text" inputmode="numeric" maxlength="1">
-      <input type="text" inputmode="numeric" maxlength="1">
-      <input type="text" inputmode="numeric" maxlength="1">
-      <input type="text" inputmode="numeric" maxlength="1">
-      <input type="text" inputmode="numeric" maxlength="1">
-    </div>
-
-    <div class="meta-row">
-      <span>زمان باقی‌مانده: <b id="timer" style="color:var(--primary); font-family:monospace;">02:00</b></span>
-      <a id="resend" style="pointer-events:none; opacity:.5;">ارسال مجدد</a>
-    </div>
-
-    <button type="submit" class="btn btn-primary">
-      تأیید و ورود
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
-    </button>
-
-    <a href="index.html" class="btn btn-ghost">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
-      بازگشت به ورود
-    </a>
-  </form>
+<main class="verify-shell">
+<section class="visual"><img src="../../assets/images/demos/education-hero.png" alt="محیط دانشگاه" onerror="this.style.display='none'"><div class="visual-copy"><span class="eyebrow">ARKAN · EDUCATION PORTAL</span><h1>امنیت حساب شما، اولویت ماست</h1><p>کد یکبار مصرف را وارد کنید تا با امنیت بیشتری به سامانه آموزشی آرکان دسترسی داشته باشید.</p></div></section>
+<section class="verify-panel">
+<a href="../../LTR/05-Education/verify-otp.html" class="lang-switch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 3 2.5 15 0 18M12 3c-2.5 3-2.5 15 0-18"/></svg>English</a>
+<div class="verify-content">
+<a href="index.html" class="back-link">بازگشت به ورود</a>
+<div class="icon-head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg></div>
+<div class="form-header"><h2>تأیید کد ورود</h2><p>کد ۶ رقمی ارسال شده به <b id="phoneShow">0912 345 6789</b> را وارد کنید. <a id="editPhone">ویرایش شماره</a></p></div>
+<div class="alert alert-err" id="errBox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg><span id="errText"></span></div>
+<div class="alert alert-ok" id="okBox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg><span>کد تأیید با موفقیت ثبت شد.</span></div>
+<form id="otpForm" novalidate>
+<div class="otp-wrap" id="otpWrap">
+<input type="text" inputmode="numeric" maxlength="1" autocomplete="one-time-code"><input type="text" inputmode="numeric" maxlength="1"><input type="text" inputmode="numeric" maxlength="1"><input type="text" inputmode="numeric" maxlength="1"><input type="text" inputmode="numeric" maxlength="1"><input type="text" inputmode="numeric" maxlength="1">
 </div>
-
+<div class="meta-row"><span>زمان باقی‌مانده: <b id="timer">02:00</b></span><a id="resend" style="pointer-events:none;opacity:.5">ارسال مجدد</a></div>
+<button type="submit" class="btn btn-primary">تأیید و ورود<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg></button>
+<a href="index.html" class="btn btn-ghost">بازگشت به صفحه ورود</a>
+</form>
+</div></section></main>
 <script>
 (function(){
 
