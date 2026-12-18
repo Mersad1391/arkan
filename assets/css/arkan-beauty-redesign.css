@@ -1559,3 +1559,58 @@ body.arkan-beauty:not(.arkan-forgot-beauty) .otp-digit-box:focus{
     padding:8px 5px!important;
   }
 }
+
+
+/* Final auth CTA sizing: prevent Persian/English labels and icons from escaping. */
+body.arkan-beauty:not(.arkan-forgot-beauty) .auth-container.layout-beauty > .glass-card #formLogin .btn-submit,
+body.arkan-beauty:not(.arkan-forgot-beauty) .auth-container.layout-beauty > .glass-card #formRegister .btn-submit {
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:8px!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:100%!important;
+  min-height:48px!important;
+  height:auto!important;
+  padding:11px 14px!important;
+  box-sizing:border-box!important;
+  white-space:normal!important;
+  overflow:hidden!important;
+  line-height:1.65!important;
+  text-align:center!important;
+}
+body.arkan-beauty:not(.arkan-forgot-beauty) .auth-container.layout-beauty > .glass-card #formLogin .btn-submit > span:first-child,
+body.arkan-beauty:not(.arkan-forgot-beauty) .auth-container.layout-beauty > .glass-card #formRegister .btn-submit > span:first-child {
+  display:block!important;
+  flex:0 1 auto!important;
+  min-width:0!important;
+  max-width:100%!important;
+  white-space:normal!important;
+  overflow-wrap:anywhere!important;
+  word-break:normal!important;
+  line-height:1.65!important;
+}
+body.arkan-beauty:not(.arkan-forgot-beauty) .auth-container.layout-beauty > .glass-card #formLogin .btn-submit .material-symbols-outlined,
+body.arkan-beauty:not(.arkan-forgot-beauty) .auth-container.layout-beauty > .glass-card #formRegister .btn-submit .material-symbols-outlined {
+  flex:0 0 auto!important;
+  line-height:1!important;
+}
+@media(max-width:760px) {
+  body.arkan-beauty:not(.arkan-forgot-beauty) .auth-container.layout-beauty > .glass-card #formLogin .btn-submit,
+  body.arkan-beauty:not(.arkan-forgot-beauty) .auth-container.layout-beauty > .glass-card #formRegister .btn-submit {
+    width:100%!important;
+    min-height:42px!important;
+    margin:8px 0 0!important;
+    padding:8px 7px!important;
+    font-size:clamp(.68rem,2vw,.82rem)!important;
+    gap:5px!important;
+  }
+}
+@media(max-width:390px) {
+  body.arkan-beauty:not(.arkan-forgot-beauty) .auth-container.layout-beauty > .glass-card #formLogin .btn-submit,
+  body.arkan-beauty:not(.arkan-forgot-beauty) .auth-container.layout-beauty > .glass-card #formRegister .btn-submit {
+    padding:7px 5px!important;
+    font-size:.66rem!important;
+  }
+}
