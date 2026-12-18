@@ -9,9 +9,11 @@
   --ed-green-deep: #183629;
   --ed-gold: #bd9254;
 }
+* { box-sizing: border-box; }
 html { min-height: 100%; background: var(--ed-paper); }
 body {
   min-height: 100vh;
+  margin: 0;
   padding: clamp(14px, 3vw, 42px) !important;
   background:
     radial-gradient(circle at 8% 12%, rgba(189,146,84,.10), transparent 25%),
@@ -19,9 +21,10 @@ body {
   color: var(--ed-ink);
 }
 .auth-container {
-  width: min(100%, 1160px) !important;
+  display: flex;
+  width: min(100%, 1240px) !important;
+  min-height: min(740px, calc(100svh - 84px));
   height: auto !important;
-  min-height: min(720px, calc(100vh - 60px));
   margin: 0 auto;
   border: 0 !important;
   border-radius: 30px !important;
@@ -33,13 +36,13 @@ body {
   flex: 0 0 43% !important;
   min-width: 0;
   min-height: 100%;
+  display: flex;
+  flex-direction: column;
   align-items: flex-start !important;
   justify-content: center !important;
   padding: clamp(34px, 5vw, 72px) !important;
   text-align: start !important;
-  background:
-    linear-gradient(145deg, rgba(24,54,41,.96), rgba(36,75,59,.98)),
-    var(--ed-green) !important;
+  background: linear-gradient(145deg, rgba(24,54,41,.96), rgba(36,75,59,.98)) !important;
   position: relative;
   isolation: isolate;
 }
@@ -76,7 +79,12 @@ body {
   font-size: clamp(15px, 1.4vw, 18px) !important;
   line-height: 2;
 }
-.social-btns { max-width: 360px !important; gap: 10px !important; }
+.social-btns {
+  display: flex;
+  flex-wrap: wrap;
+  max-width: 360px !important;
+  gap: 10px !important;
+}
 .social-btn {
   min-height: 48px;
   padding: 12px 18px !important;
@@ -96,13 +104,33 @@ body {
 .form-panel {
   flex: 1 1 57% !important;
   min-width: 0;
+  display: flex;
+  flex-direction: column;
   justify-content: center;
-  padding: clamp(34px, 5vw, 76px) !important;
+  padding: clamp(30px, 4.5vw, 68px) !important;
   background: var(--ed-white) !important;
   color: var(--ed-ink) !important;
+  position: relative;
 }
-.form-panel form { width: 100%; max-width: 470px; margin-inline: auto; }
-.form-header { margin-top: 30px !important; margin-bottom: 34px !important; gap: 18px; }
+.form-panel form {
+  position: relative;
+  width: 100%;
+  max-width: 500px;
+  margin: 0 auto;
+  padding: clamp(24px, 3.2vw, 38px) !important;
+  border: 0 !important;
+  border-radius: 24px !important;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(189,146,84,.10), transparent 36%),
+    linear-gradient(145deg, #fffefa 0%, #f8f8f1 100%) !important;
+  box-shadow: 0 22px 55px rgba(31,52,40,.10), 0 5px 16px rgba(31,52,40,.045), inset 0 1px 0 rgba(255,255,255,.95) !important;
+}
+.form-header {
+  width: 100%;
+  max-width: 500px;
+  margin: 30px auto 28px !important;
+  gap: 18px;
+}
 .form-header h2 {
   color: var(--ed-ink) !important;
   font-size: clamp(28px, 3vw, 38px) !important;
@@ -118,19 +146,30 @@ body {
 }
 .tabs {
   flex-shrink: 0;
-  border: 1px solid var(--ed-line) !important;
-  border-radius: 12px !important;
-  background: #f8f6f0;
+  padding: 4px;
+  border: 0 !important;
+  border-radius: 13px !important;
+  background: #eeefe7 !important;
 }
 .tab {
   min-height: 40px;
   padding: 8px 17px !important;
-  border-radius: 9px !important;
+  border-radius: 10px !important;
   background: transparent !important;
   color: var(--ed-muted) !important;
 }
-.tab.active { background: var(--ed-green) !important; color: white !important; }
-.form-group { margin-bottom: 22px !important; }
+.tab.active {
+  background: var(--ed-green) !important;
+  color: white !important;
+  box-shadow: 0 3px 9px rgba(24,54,41,.18);
+}
+.form-row {
+  display: flex;
+  gap: 14px;
+  width: 100%;
+}
+.form-row > .form-group { flex: 1 1 0; min-width: 0; }
+.form-group { min-width: 0; margin-bottom: 20px !important; }
 .form-group label {
   display: block;
   margin-bottom: 9px;
@@ -139,28 +178,35 @@ body {
   font-weight: 700 !important;
 }
 .form-group input {
+  display: block;
   min-height: 54px;
   width: 100%;
+  min-width: 0;
   padding: 14px 16px !important;
-  border: 1px solid var(--ed-line) !important;
+  border: 1px solid #e2e5dc !important;
   border-radius: 12px !important;
-  background: #faf9f5 !important;
+  background: #f7f7f1 !important;
   color: var(--ed-ink) !important;
   font-size: 15px !important;
   text-align: start;
   transition: border-color .2s ease, box-shadow .2s ease, background .2s ease;
 }
+.form-group input:hover { border-color: #c5d0c4 !important; }
 .form-group input:focus {
   border-color: var(--ed-green) !important;
   background: #fff !important;
-  box-shadow: 0 0 0 3px rgba(36,75,59,.09);
+  box-shadow: 0 0 0 4px rgba(36,75,59,.085) !important;
+  outline: none;
 }
 .form-group input::placeholder { color: #8a938c !important; opacity: 1; }
-.toggle-password { color: var(--ed-muted) !important; }
+.toggle-password { color: var(--ed-muted) !important; border-radius: 9px; }
 .form-options {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   gap: 12px;
   flex-wrap: wrap;
-  margin-bottom: 26px !important;
+  margin-bottom: 24px !important;
   color: var(--ed-muted);
 }
 .form-options label, .bottom-link, .edit-info { color: var(--ed-muted) !important; }
@@ -171,6 +217,8 @@ body {
 }
 .form-options a:hover, .bottom-link a:hover, .edit-info a:hover { text-decoration: underline; }
 .btn-primary {
+  display: block;
+  width: 100%;
   min-height: 54px;
   padding: 14px 20px !important;
   border: 0 !important;
@@ -188,11 +236,13 @@ body {
   box-shadow: 0 12px 25px rgba(24,54,41,.23);
   transform: translateY(-2px);
 }
-.bottom-link { margin-top: 22px !important; line-height: 1.8; }
+.bottom-link { margin-top: 20px !important; line-height: 1.8; }
 .lang-switch {
+  position: absolute;
   top: 22px !important;
   inset-inline-end: 22px !important;
   inset-inline-start: auto !important;
+  z-index: 2;
   padding: 8px 15px !important;
   border: 0 !important;
   border-radius: 999px !important;
@@ -203,107 +253,110 @@ body {
   box-shadow: 0 5px 16px rgba(0,0,0,.09);
 }
 .lang-switch:hover { background: var(--ed-green) !important; color: #fff !important; }
-.otp-inputs { gap: clamp(6px, 1.2vw, 12px) !important; }
+.otp-inputs {
+  display: flex;
+  justify-content: center;
+  flex-wrap: nowrap;
+  gap: clamp(6px, 1.2vw, 12px) !important;
+  width: 100%;
+  margin-bottom: 24px;
+}
 .otp-inputs input {
-  width: clamp(38px, 4vw, 54px) !important;
+  flex: 1 1 0;
+  width: auto !important;
+  max-width: 58px;
+  min-width: 0;
   height: 58px !important;
   border: 1px solid var(--ed-line) !important;
   border-radius: 12px !important;
   background: #faf9f5 !important;
   color: var(--ed-ink) !important;
+  text-align: center;
 }
-.otp-inputs input:focus { border-color: var(--ed-green) !important; box-shadow: 0 0 0 3px rgba(36,75,59,.09); }
-.resend-timer { color: var(--ed-muted) !important; }
+.otp-inputs input:focus { border-color: var(--ed-green) !important; box-shadow: 0 0 0 3px rgba(36,75,59,.09); outline: none; }
+.resend-timer { color: var(--ed-muted) !important; text-align: center; line-height: 1.9; margin-top: 18px; }
+.edit-info { margin-top: 12px; text-align: center; }
 
-/* Borderless elevated form surface */
-.form-panel form {
-  position: relative;
-  padding: clamp(24px, 3.2vw, 38px) !important;
-  border: 0 !important;
-  border-radius: 24px !important;
-  background:
-    radial-gradient(circle at 100% 0%, rgba(189,146,84,.10), transparent 36%),
-    linear-gradient(145deg, #fffefa 0%, #f8f8f1 100%) !important;
-  box-shadow:
-    0 22px 55px rgba(31,52,40,.10),
-    0 5px 16px rgba(31,52,40,.045),
-    inset 0 1px 0 rgba(255,255,255,.95) !important;
+/* Short laptop viewports */
+@media (min-width: 901px) and (max-height: 820px) {
+  body { padding-block: 18px !important; }
+  .auth-container { min-height: 650px; }
+  .visual-panel, .form-panel { padding-block: 34px !important; }
+  .form-header { margin-block: 18px 20px !important; }
+  .form-panel form { padding-block: 24px !important; }
+  .form-group { margin-bottom: 14px !important; }
+  .form-group input { min-height: 48px; }
+  .btn-primary { min-height: 49px; }
 }
-.form-panel form .form-group input {
-  border-radius: 12px !important;
-  border-color: #e2e5dc !important;
-  background: #f7f7f1 !important;
-  box-shadow: inset 0 1px 2px rgba(30,48,37,.025);
-}
-.form-panel form .form-group input:hover { border-color: #c5d0c4 !important; }
-.form-panel form .form-group input:focus {
-  border-color: var(--ed-green) !important;
-  background: #fff !important;
-  box-shadow: 0 0 0 4px rgba(36,75,59,.085) !important;
-}
-.form-panel form .btn-primary { border-radius: 13px !important; }
-.form-panel .tabs {
-  padding: 4px;
-  border: 0 !important;
-  border-radius: 13px !important;
-  background: #eeefe7 !important;
-}
-.form-panel .tab { border-radius: 10px !important; }
-.form-panel .tab.active { box-shadow: 0 3px 9px rgba(24,54,41,.18); }
-.form-panel .toggle-password { border-radius: 9px; }
-.form-panel .otp-inputs input { border-radius: 12px !important; }
-.form-panel .bottom-link { margin-top: 20px !important; }
 
-@media (min-width: 1440px) {
-  .auth-container { max-width: 1240px !important; min-height: 760px; }
-  .visual-panel { flex-basis: 44% !important; }
-  .form-panel { padding-inline: clamp(70px, 7vw, 110px) !important; }
-}
+/* Tablet: stacked panels, form remains comfortably readable */
 @media (max-width: 900px) {
-  body { padding: 16px !important; }
-  .auth-container { min-height: 0; }
-  .visual-panel { flex-basis: 40% !important; padding: 46px 30px !important; }
-  .form-panel { padding: 54px 34px !important; }
-  .form-header { align-items: flex-start; }
-}
-@media (max-width: 700px) {
-  body { display: block; padding: 12px !important; }
+  body { padding: 18px !important; }
   .auth-container {
-    display: flex;
-    flex-direction: column;
+    width: min(100%, 720px) !important;
     min-height: 0;
-    height: auto !important;
-    border-radius: 22px !important;
+    flex-direction: column;
+    border-radius: 26px !important;
   }
   .visual-panel {
     flex: none !important;
-    min-height: 220px;
-    padding: 58px 28px 28px !important;
+    min-height: 250px;
+    padding: 58px 38px 34px !important;
     align-items: center !important;
     text-align: center !important;
   }
-  .visual-panel::before { top: 24px; inset-inline-start: 0; width: 100%; text-align: center; }
-  .visual-panel::after { inset: 10px; border-radius: 15px; }
-  .visual-panel h1 { font-size: 38px !important; }
-  .visual-panel p { margin-bottom: 18px !important; font-size: 14px !important; }
-  .social-btns { max-width: 320px !important; flex-direction: row !important; }
-  .social-btn { flex: 1; min-width: 0; padding: 10px 8px !important; font-size: 12px !important; }
-  .form-panel { flex: none !important; padding: 58px 24px 30px !important; }
-  .form-panel form { padding: 22px 17px !important; border-radius: 19px !important; }
-  .form-header { flex-direction: column; align-items: stretch !important; margin: 16px 0 26px !important; }
-  .form-header h2 { font-size: 29px !important; }
-  .form-row { flex-direction: column !important; gap: 0 !important; }
-  .form-row .form-group { margin-bottom: 20px !important; }
-  .form-group input { min-height: 52px; }
-  .form-options { align-items: flex-start !important; }
-  .lang-switch { top: 14px !important; inset-inline-end: 14px !important; }
+  .visual-panel::before { top: 25px; inset-inline: 0; text-align: center; }
+  .visual-panel::after { inset: 12px; border-radius: 17px; }
+  .visual-panel p { margin-bottom: 22px !important; }
+  .social-btns { justify-content: center; }
+  .form-panel { flex: none !important; padding: 62px clamp(28px, 7vw, 70px) 42px !important; }
+  .form-header { margin-top: 0 !important; }
 }
-@media (max-width: 380px) {
-  body { padding: 7px !important; }
-  .visual-panel { min-height: 205px; padding-inline: 18px !important; }
-  .form-panel { padding-inline: 17px !important; }
-  .social-btns { flex-direction: column !important; }
-  .otp-inputs { gap: 5px !important; }
-  .otp-inputs input { width: 37px !important; height: 48px !important; }
-  .form-options { font-size: 13px; }
+
+/* Mobile */
+@media (max-width: 600px) {
+  body { display: block; min-height: 100svh; padding: 10px !important; }
+  .auth-container { width: 100% !important; border-radius: 21px !important; }
+  .visual-panel { min-height: 205px; padding: 55px 22px 25px !important; }
+  .visual-panel h1 { font-size: clamp(34px, 10vw, 42px) !important; }
+  .visual-panel p { max-width: 320px; margin-bottom: 17px !important; font-size: 14px !important; line-height: 1.8; }
+  .social-btns { width: 100%; max-width: 330px !important; gap: 8px !important; }
+  .social-btn { flex: 1 1 0; min-width: 0; min-height: 43px; padding: 9px 7px !important; font-size: 12px !important; }
+  .form-panel { padding: 56px 14px 24px !important; }
+  .form-panel form { padding: 22px 16px !important; border-radius: 19px !important; }
+  .form-header { flex-direction: column; align-items: stretch !important; margin: 0 auto 22px !important; gap: 13px; }
+  .form-header h2 { font-size: 28px !important; }
+  .form-header p { font-size: 14px !important; }
+  .form-header .tabs { align-self: flex-start; max-width: 100%; }
+  .form-row { flex-direction: column !important; gap: 0 !important; }
+  .form-row > .form-group { width: 100%; }
+  .form-group { margin-bottom: 16px !important; }
+  .form-group input { min-height: 50px; font-size: 14px !important; }
+  .form-options { align-items: flex-start !important; font-size: 13px; }
+  .btn-primary { min-height: 50px; }
+  .lang-switch { top: 13px !important; inset-inline-end: 13px !important; padding: 7px 12px !important; }
+  .otp-inputs { gap: clamp(5px, 2vw, 9px) !important; }
+  .otp-inputs input { height: 49px !important; max-width: 48px; font-size: 18px; }
+}
+
+/* Narrow phones */
+@media (max-width: 360px) {
+  body { padding: 6px !important; }
+  .auth-container { border-radius: 17px !important; }
+  .visual-panel { min-height: 190px; padding-inline: 16px !important; }
+  .visual-panel::after { inset: 8px; }
+  .social-btns { flex-direction: column; max-width: 230px !important; }
+  .social-btn { flex: none; width: 100%; }
+  .form-panel { padding-inline: 9px !important; }
+  .form-panel form { padding: 19px 13px !important; }
+  .form-options { flex-direction: column; gap: 8px; }
+  .otp-inputs { gap: 4px !important; }
+  .otp-inputs input { height: 43px !important; max-width: 40px; }
+}
+
+/* Extra-wide desktop screens */
+@media (min-width: 1600px) {
+  .auth-container { max-width: 1320px !important; min-height: 780px; }
+  .visual-panel { flex-basis: 44% !important; }
+  .form-panel { padding-inline: clamp(76px, 7vw, 120px) !important; }
 }
