@@ -60,5 +60,29 @@ html[dir=ltr] input{padding:0 14px 0 48px}input::placeholder{color:#697786}input
 <aside class="visual-panel"><div class="visual-top"><span class="visual-label">ARKAN / SECURE ACCESS</span><h2 class="visual-title">A simpler way to <em>sign in</em></h2><p class="visual-desc">No password needed. Verify your mobile number with a one-time code.</p></div><div class="visual-bottom">Secure access experience · ARKAN</div></aside>
 </div></main><div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
-(function(){var form=document.getElementById("phoneForm"),input=document.getElementById("phone"),error=document.getElementById("error");form.addEventListener("submit",function(e){e.preventDefault();var value=input.value.trim(),digits=value.replace(/\D/g,"");var valid=digits.length>=7&&digits.length<=15;if(!valid){error.classList.add("show");input.focus();return;}error.classList.remove("show");location.href="verify-otp.html?phone="+encodeURIComponent(value);});})();
+(function(){
+  var form=document.getElementById("phoneForm");
+  var input=document.getElementById("phone");
+  var error=document.getElementById("error");
+  function normalizeDigits(value){
+    return String(value)
+      .replace(/[۰-۹]/g,function(d){return String("۰۱۲۳۴۵۶۷۸۹".indexOf(d));})
+      .replace(/[٠-٩]/g,function(d){return String("٠١٢٣٤٥٦٧٨٩".indexOf(d));});
+  }
+  input.addEventListener("input",function(){
+    var cursor=input.selectionStart;
+    var normalized=normalizeDigits(input.value).replace(/[^0-9+()\\-\\s]/g,"").slice(0,20);
+    input.value=normalized;
+    error.classList.remove("show");
+  });
+  form.addEventListener("submit",function(e){
+    e.preventDefault();
+    var value=normalizeDigits(input.value).trim();
+    var digits=value.replace(/\\D/g,"");
+    var valid=digits.length>=7&&digits.length<=15;
+    if(!valid){error.classList.add("show");input.focus();return;}
+    error.classList.remove("show");
+    location.href="verify-otp.html?phone="+encodeURIComponent(value);
+  });
+})();
 </script></body></html>
