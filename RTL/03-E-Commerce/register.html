@@ -95,6 +95,36 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 @media(max-width:600px){.top-header{padding:11px 14px}.brand-logo-img{width:38px;height:38px;flex-basis:38px}.brand-title{font-size:.98rem}.brand-title .badge{font-size:.6rem;padding:3px 6px}.btn-lang{min-height:35px;padding:6px 9px;font-size:.75rem}.auth-container{display:block;width:calc(100% - 24px);max-width:460px;margin:8px auto 18px}.brand-hero-panel{display:none}.glass-card{padding:23px 18px;border-radius:11px}.card-head{margin-bottom:17px}.card-head h1,.card-head h2{font-size:1.32rem}.card-head p{font-size:.83rem}.form-group{margin-bottom:14px}.input-wrapper input{height:48px}.btn-submit,.btn-quick,.btn-ghost{min-height:46px}.quick-auth-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.page-footer{font-size:.7rem;padding:10px}}
 @media(max-width:380px){.auth-container{width:calc(100% - 18px)}.glass-card{padding:19px 14px}.quick-auth-grid,.grid2{grid-template-columns:minmax(0,1fr)}.brand-title .badge{display:none}.otp-wrap{gap:5px}.otp-wrap input{height:47px;font-size:1rem}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+
+/* Direction-aware fields and responsive refinements */
+html[dir="rtl"] .input-wrapper input:not([dir="ltr"]),html[dir="rtl"] textarea,html[dir="rtl"] select{direction:rtl;text-align:right}
+html[dir="ltr"] .input-wrapper input:not([dir="rtl"]),html[dir="ltr"] textarea,html[dir="ltr"] select{direction:ltr;text-align:left}
+.input-wrapper input[dir="ltr"]{direction:ltr;text-align:left}
+.input-wrapper input[dir="rtl"]{direction:rtl;text-align:right}
+.form-group label{text-align:start}
+.input-wrapper input{padding-inline:44px 14px}
+@media(max-width:700px){.grid2{grid-template-columns:minmax(0,1fr);gap:0}.auth-container{gap:12px}.glass-card{padding:22px 20px}.form-group{margin-bottom:12px}.card-head{margin-bottom:16px}.input-wrapper input{height:47px}}
+@media(max-width:420px){.glass-card{padding:19px 15px}.input-wrapper input{height:45px;font-size:.88rem}.form-group label{font-size:.82rem}}
+
+
+/* Compact registration layout */
+#regForm{display:flex;flex-direction:column;gap:0}
+#regForm .grid2{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:13px;row-gap:0}
+#regForm .form-group{margin-bottom:11px}
+#regForm .input-wrapper input{height:46px}
+#regForm .card-head{margin-bottom:15px}
+#regForm .pass-meter{margin:6px 0 3px}
+#regForm .pass-meter-label{font-size:.71rem}
+#regForm .checkbox-label{margin:3px 0 12px;align-items:flex-start;line-height:1.7}
+#regForm .btn-submit{min-height:45px}
+#regForm .divider-text{margin:13px 0}
+#regForm .btn-quick{min-height:43px}
+#regForm .foot-note{margin-top:12px}
+@media(max-width:900px){#regForm .grid2{column-gap:10px}#regForm .glass-card{padding:23px}}
+@media(max-width:700px){#regForm .grid2{grid-template-columns:minmax(0,1fr);column-gap:0}#regForm .form-group{margin-bottom:10px}#regForm .input-wrapper input{height:45px}}
+@media(min-width:701px) and (max-width:1100px){#regForm .grid2{grid-template-columns:repeat(2,minmax(0,1fr))}#regForm .form-group{margin-bottom:9px}#regForm .input-wrapper input{height:43px}}
+@media(max-width:420px){#regForm .grid2{grid-template-columns:minmax(0,1fr)}#regForm .checkbox-label{font-size:.76rem}}
 </style>
 </head>
 <body>
@@ -144,6 +174,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
         </div>
       </div>
 
+      <div class="grid2">
       <div class="form-group">
         <label for="phone">شماره موبایل</label>
         <div class="input-wrapper">
@@ -159,7 +190,9 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
           <input id="email" type="email" placeholder="name@company.com" dir="ltr" autocomplete="email" required>
         </div>
       </div>
+      </div>
 
+      <div class="grid2">
       <div class="form-group">
         <label for="password">کلمه عبور</label>
         <div class="input-wrapper">
@@ -178,6 +211,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
           <input id="password2" type="password" placeholder="••••••••" dir="ltr" autocomplete="new-password" required>
           <button type="button" class="toggle-pass" data-target="password2" aria-label="نمایش رمز"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
         </div>
+      </div>
       </div>
 
       <label class="checkbox-label">
