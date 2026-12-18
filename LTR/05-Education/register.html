@@ -109,6 +109,68 @@ input { font-family: inherit; }
   .grid2 { grid-template-columns: 1fr; gap: 0; }
   .btn { padding: 13px; font-size: 0.9rem; }
 }
+
+/* ARKAN Education responsive refinements */
+body { min-width: 320px; padding: 24px 0; align-items: flex-start; }
+.auth-container { width: calc(100% - 48px); margin: 0 auto; min-height: 0; }
+.brand-panel, .form-panel { min-width: 0; }
+.brand-img { max-width: 100%; }
+.form-panel { min-width: 0; }
+.input-wrap, .field, form { min-width: 0; }
+.input-wrap input { min-width: 0; }
+.grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 16px; }
+@media (min-width: 901px) {
+  .auth-container { max-width: 1180px; }
+  .brand-panel { min-height: 650px; }
+  .form-panel { padding: clamp(36px, 4vw, 64px); }
+}
+@media (min-width: 1440px) {
+  .auth-container { max-width: 1280px; }
+  .brand-panel { padding: 56px; }
+  .form-panel { padding: 64px 72px; }
+}
+@media (min-width: 1920px) {
+  .auth-container { max-width: 1400px; }
+  .brand-panel { min-height: 720px; padding: 64px; }
+  .form-panel { padding: 72px 84px; }
+  .hero-text h1 { font-size: clamp(2.2rem, 2vw, 2.8rem); }
+  .form-header h2 { font-size: clamp(1.8rem, 1.5vw, 2.2rem); }
+}
+@media (max-width: 900px) {
+  body { padding: 20px 0; }
+  .auth-container { width: calc(100% - 40px); max-width: 620px; grid-template-columns: minmax(0, 1fr); }
+  .brand-panel { min-height: 230px; padding: 30px 28px; }
+  .brand-content { min-height: 170px; }
+  .hero-text { margin-top: 24px; margin-bottom: 0; }
+  .hero-text p { display: block; max-width: 100%; }
+  .form-panel { padding: 36px 32px; }
+}
+@media (max-width: 600px) {
+  body { padding: 12px 0; }
+  .auth-container { width: calc(100% - 24px); margin: 0 auto; border-radius: 20px; }
+  .brand-panel { min-height: 190px; padding: 24px 20px; }
+  .brand-content { min-height: 145px; }
+  .hero-text { margin-top: 18px; }
+  .hero-text h1 { font-size: 1.35rem; line-height: 1.45; }
+  .hero-text p { font-size: .82rem; line-height: 1.7; }
+  .form-panel { padding: 32px 20px 24px; }
+  .form-header { margin: 28px 0 22px; }
+  .grid2 { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .field { margin-bottom: 16px; }
+  .input-wrap input { font-size: 16px; }
+  .form-options { flex-wrap: wrap; gap: 12px; }
+}
+@media (max-width: 360px) {
+  .brand-panel { padding: 20px 16px; }
+  .form-panel { padding: 28px 16px 20px; }
+  .lang-switch { max-width: calc(100% - 32px); }
+}
+@media (max-height: 760px) and (min-width: 901px) {
+  body { padding-top: 16px; padding-bottom: 16px; }
+  .auth-container { margin-top: 0; margin-bottom: 0; }
+  .brand-panel { min-height: 590px; }
+}
+
 </style>
 </head>
 <body>
@@ -139,7 +201,7 @@ input { font-family: inherit; }
   </div>
 
   <div class="form-panel">
-    <a href="../../RTL/06-Education/register.html" class="lang-switch">
+    <a href="../../RTL/05-Education/register.html" class="lang-switch">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 3 2.5 15 0 18M12 3c-2.5 3-2.5 15 0 18"/></svg>
       فارسی
     </a>
