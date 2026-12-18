@@ -243,14 +243,7 @@ body { min-width: 320px; padding: 24px 0; align-items: flex-start; }
 .brand-img { object-position: center center; }
 .form-panel { padding: clamp(30px, 3vw, 48px); }
 .form-panel > form { width: 100%; max-width: 410px; margin-inline: auto; }
-.form-header { width: 100%; max-width: 410px; margin: 0 auto 26px; }
-.otp-start { margin-top: 12px; }
-.otp-phone-panel { width: 100%; max-width: 410px; margin: 14px auto 0; padding: 18px; border: 1px solid var(--border); border-radius: 16px; background: #FBFAFF; }
-.otp-phone-panel[hidden] { display: none; }
-.otp-phone-panel label { display: block; margin-bottom: 8px; color: var(--text-main); font-size: .86rem; font-weight: 700; }
-.otp-phone-panel .input-wrap input { direction: ltr; text-align: left; padding: 13px 15px; }
-.otp-phone-panel .btn { margin-top: 12px; }
-.otp-hint { margin-top: 10px; color: var(--text-muted); font-size: .76rem; line-height: 1.7; }
+.form-header { width: 100%; max-width: 410px; margin: 0 auto 26px; } 
 @media (min-width: 901px) {
   .auth-container { grid-template-columns: minmax(0, 1.25fr) minmax(340px, .75fr); }
   .brand-panel { min-height: 680px; }
@@ -259,7 +252,7 @@ body { min-width: 320px; padding: 24px 0; align-items: flex-start; }
 @media (max-width: 900px) {
   .auth-container { grid-template-columns: minmax(0, 1fr); }
   .brand-panel { min-height: 240px; }
-  .form-panel > form, .form-header, .otp-phone-panel { max-width: 520px; }
+  .form-panel > form, .form-header
 }
 
 </style>
@@ -351,15 +344,10 @@ body { min-width: 320px; padding: 24px 0; align-items: flex-start; }
       </button>
 
       
-      <button type="button" class="btn btn-ghost otp-start" id="otpStart">
+      <a href="otp-login.html" class="btn btn-ghost otp-start">
         ورود با کد یکبار مصرف
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M9 18h6"/></svg>
-      </button>
-      <div class="otp-phone-panel" id="otpPhonePanel" hidden>
-        <label for="otpPhone">شماره موبایل</label>
-        <div class="input-wrap">
-          <input id="otpPhone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="۰۹۱۲۳۴۵۶۷۸۹" dir="ltr">
-        </div>
+      </a>
         <button type="button" class="btn btn-primary" id="otpContinue">تأیید شماره و دریافت کد</button>
         <p class="otp-hint">کد تأیید ۶ رقمی برای ورود آزمایشی نمایش داده می‌شود.</p>
       </div>
@@ -402,27 +390,7 @@ body { min-width: 320px; padding: 24px 0; align-items: flex-start; }
 
   document.getElementById('googleBtn').addEventListener('click', () => showErr('ورود با حساب دانشگاه شبیه‌سازی شده است.'));
 
-  const entryParams = new URLSearchParams(window.location.search);
-  if(entryParams.get('otp') === '1'){
-    document.getElementById('otpPhonePanel').hidden = false;
-    const savedPhone = entryParams.get('phone');
-    if(savedPhone) document.getElementById('otpPhone').value = savedPhone;
-  }
 
-  const otpPanel = document.getElementById('otpPhonePanel');
-  const otpPhone = document.getElementById('otpPhone');
-  document.getElementById('otpStart').addEventListener('click', function(){
-    otpPanel.hidden = !otpPanel.hidden;
-    if(!otpPanel.hidden) otpPhone.focus();
-  });
-  document.getElementById('otpPhone').addEventListener('keydown', function(e){
-    if(e.key === 'Enter'){ e.preventDefault(); document.getElementById('otpContinue').click(); }
-  });
-  document.getElementById('otpContinue').addEventListener('click', function(){
-    const phone = otpPhone.value.replace(/[^0-9]/g, '');
-    if(!/^09[0-9]{9}$/.test(phone)){ return showErr('شماره موبایل باید ۱۱ رقم و با ۰۹ شروع شود.'); }
-    window.location.href = 'verify-otp.html?phone=' + encodeURIComponent(phone);
-  });
 })();
 </script>
 </body>
