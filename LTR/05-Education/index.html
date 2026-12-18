@@ -329,11 +329,21 @@ body { min-width: 320px; padding: 24px 0; align-items: flex-start; }
 
   document.getElementById('googleBtn').addEventListener('click', () => showErr('University account sign-in is simulated.'));
  
+  const entryParams = new URLSearchParams(window.location.search);
+  if(entryParams.get('otp') === '1'){
+    document.getElementById('otpPhonePanel').hidden = false;
+    const savedPhone = entryParams.get('phone');
+    if(savedPhone) document.getElementById('otpPhone').value = savedPhone;
+  }
+
   const otpPanel = document.getElementById('otpPhonePanel');
   const otpPhone = document.getElementById('otpPhone');
   document.getElementById('otpStart').addEventListener('click', function(){
     otpPanel.hidden = !otpPanel.hidden;
     if(!otpPanel.hidden) otpPhone.focus();
+  });
+  document.getElementById('otpPhone').addEventListener('keydown', function(e){
+    if(e.key === 'Enter'){ e.preventDefault(); document.getElementById('otpContinue').click(); }
   });
   document.getElementById('otpContinue').addEventListener('click', function(){
     const phone = otpPhone.value.trim();
