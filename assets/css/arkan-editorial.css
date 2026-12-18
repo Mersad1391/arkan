@@ -23,11 +23,11 @@ body {
   height: auto !important;
   min-height: min(720px, calc(100vh - 60px));
   margin: 0 auto;
-  border: 1px solid rgba(36,75,59,.08);
-  border-radius: 4px !important;
+  border: 0 !important;
+  border-radius: 30px !important;
   overflow: hidden;
   background: var(--ed-white) !important;
-  box-shadow: 0 28px 70px rgba(28,43,34,.12) !important;
+  box-shadow: 0 30px 85px rgba(28,43,34,.14), 0 8px 24px rgba(28,43,34,.06) !important;
 }
 .visual-panel {
   flex: 0 0 43% !important;
@@ -57,6 +57,7 @@ body {
   position: absolute;
   inset: 18px;
   border: 1px solid rgba(255,255,255,.15);
+  border-radius: 20px;
   pointer-events: none;
   z-index: -1;
 }
@@ -80,7 +81,7 @@ body {
   min-height: 48px;
   padding: 12px 18px !important;
   border: 1px solid rgba(255,255,255,.35) !important;
-  border-radius: 2px !important;
+  border-radius: 12px !important;
   background: rgba(255,255,255,.06) !important;
   color: #fffdf6 !important;
   text-align: center;
@@ -118,12 +119,13 @@ body {
 .tabs {
   flex-shrink: 0;
   border: 1px solid var(--ed-line) !important;
-  border-radius: 2px !important;
+  border-radius: 12px !important;
   background: #f8f6f0;
 }
 .tab {
   min-height: 40px;
   padding: 8px 17px !important;
+  border-radius: 9px !important;
   background: transparent !important;
   color: var(--ed-muted) !important;
 }
@@ -141,7 +143,7 @@ body {
   width: 100%;
   padding: 14px 16px !important;
   border: 1px solid var(--ed-line) !important;
-  border-radius: 2px !important;
+  border-radius: 12px !important;
   background: #faf9f5 !important;
   color: var(--ed-ink) !important;
   font-size: 15px !important;
@@ -171,32 +173,34 @@ body {
 .btn-primary {
   min-height: 54px;
   padding: 14px 20px !important;
-  border: 1px solid var(--ed-green) !important;
-  border-radius: 2px !important;
-  background: var(--ed-green) !important;
+  border: 0 !important;
+  border-radius: 13px !important;
+  background: linear-gradient(135deg, #2d6049, #183d2d) !important;
   color: #fff !important;
   font-size: 15px !important;
   font-weight: 700 !important;
   letter-spacing: .01em;
+  box-shadow: 0 9px 20px rgba(36,75,59,.19);
   transition: background .2s ease, transform .2s ease, box-shadow .2s ease;
 }
 .btn-primary:hover {
-  background: var(--ed-green-deep) !important;
-  box-shadow: 0 8px 18px rgba(24,54,41,.16);
-  transform: translateY(-1px);
+  background: linear-gradient(135deg, #244f3b, #123323) !important;
+  box-shadow: 0 12px 25px rgba(24,54,41,.23);
+  transform: translateY(-2px);
 }
 .bottom-link { margin-top: 22px !important; line-height: 1.8; }
 .lang-switch {
   top: 22px !important;
   inset-inline-end: 22px !important;
   inset-inline-start: auto !important;
-  padding: 7px 13px !important;
-  border: 1px solid var(--ed-line) !important;
-  border-radius: 2px !important;
-  background: var(--ed-white);
+  padding: 8px 15px !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  background: #fffefa;
   color: var(--ed-green) !important;
   font-size: 13px !important;
   font-weight: 700;
+  box-shadow: 0 5px 16px rgba(0,0,0,.09);
 }
 .lang-switch:hover { background: var(--ed-green) !important; color: #fff !important; }
 .otp-inputs { gap: clamp(6px, 1.2vw, 12px) !important; }
@@ -204,12 +208,52 @@ body {
   width: clamp(38px, 4vw, 54px) !important;
   height: 58px !important;
   border: 1px solid var(--ed-line) !important;
-  border-radius: 2px !important;
+  border-radius: 12px !important;
   background: #faf9f5 !important;
   color: var(--ed-ink) !important;
 }
 .otp-inputs input:focus { border-color: var(--ed-green) !important; box-shadow: 0 0 0 3px rgba(36,75,59,.09); }
 .resend-timer { color: var(--ed-muted) !important; }
+
+/* Borderless elevated form surface */
+.form-panel form {
+  position: relative;
+  padding: clamp(24px, 3.2vw, 38px) !important;
+  border: 0 !important;
+  border-radius: 24px !important;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(189,146,84,.10), transparent 36%),
+    linear-gradient(145deg, #fffefa 0%, #f8f8f1 100%) !important;
+  box-shadow:
+    0 22px 55px rgba(31,52,40,.10),
+    0 5px 16px rgba(31,52,40,.045),
+    inset 0 1px 0 rgba(255,255,255,.95) !important;
+}
+.form-panel form .form-group input {
+  border-radius: 12px !important;
+  border-color: #e2e5dc !important;
+  background: #f7f7f1 !important;
+  box-shadow: inset 0 1px 2px rgba(30,48,37,.025);
+}
+.form-panel form .form-group input:hover { border-color: #c5d0c4 !important; }
+.form-panel form .form-group input:focus {
+  border-color: var(--ed-green) !important;
+  background: #fff !important;
+  box-shadow: 0 0 0 4px rgba(36,75,59,.085) !important;
+}
+.form-panel form .btn-primary { border-radius: 13px !important; }
+.form-panel .tabs {
+  padding: 4px;
+  border: 0 !important;
+  border-radius: 13px !important;
+  background: #eeefe7 !important;
+}
+.form-panel .tab { border-radius: 10px !important; }
+.form-panel .tab.active { box-shadow: 0 3px 9px rgba(24,54,41,.18); }
+.form-panel .toggle-password { border-radius: 9px; }
+.form-panel .otp-inputs input { border-radius: 12px !important; }
+.form-panel .bottom-link { margin-top: 20px !important; }
+
 @media (min-width: 1440px) {
   .auth-container { max-width: 1240px !important; min-height: 760px; }
   .visual-panel { flex-basis: 44% !important; }
@@ -229,7 +273,7 @@ body {
     flex-direction: column;
     min-height: 0;
     height: auto !important;
-    border-radius: 3px !important;
+    border-radius: 22px !important;
   }
   .visual-panel {
     flex: none !important;
@@ -239,12 +283,13 @@ body {
     text-align: center !important;
   }
   .visual-panel::before { top: 24px; inset-inline-start: 0; width: 100%; text-align: center; }
-  .visual-panel::after { inset: 10px; }
+  .visual-panel::after { inset: 10px; border-radius: 15px; }
   .visual-panel h1 { font-size: 38px !important; }
   .visual-panel p { margin-bottom: 18px !important; font-size: 14px !important; }
   .social-btns { max-width: 320px !important; flex-direction: row !important; }
   .social-btn { flex: 1; min-width: 0; padding: 10px 8px !important; font-size: 12px !important; }
   .form-panel { flex: none !important; padding: 58px 24px 30px !important; }
+  .form-panel form { padding: 22px 17px !important; border-radius: 19px !important; }
   .form-header { flex-direction: column; align-items: stretch !important; margin: 16px 0 26px !important; }
   .form-header h2 { font-size: 29px !important; }
   .form-row { flex-direction: column !important; gap: 0 !important; }
@@ -261,69 +306,4 @@ body {
   .otp-inputs { gap: 5px !important; }
   .otp-inputs input { width: 37px !important; height: 48px !important; }
   .form-options { font-size: 13px; }
-}
-
-
-/* Editorial refinement — rounded, elevated form surfaces */
-.form-panel form {
-  position: relative;
-  padding: clamp(22px, 3vw, 34px) !important;
-  border: 1px solid rgba(36,75,59,.11) !important;
-  border-radius: 20px !important;
-  background: linear-gradient(160deg, #fffefa 0%, #fbfaf6 100%) !important;
-  box-shadow:
-    0 16px 38px rgba(31,52,40,.075),
-    0 2px 7px rgba(31,52,40,.035),
-    inset 0 1px 0 rgba(255,255,255,.9) !important;
-}
-.form-panel form .form-group input {
-  border-radius: 11px !important;
-  border-color: #e2e5dc !important;
-  background: #f7f7f1 !important;
-  box-shadow: inset 0 1px 2px rgba(30,48,37,.025);
-}
-.form-panel form .form-group input:hover {
-  border-color: #c5d0c4 !important;
-}
-.form-panel form .form-group input:focus {
-  border-color: var(--ed-green) !important;
-  background: #fff !important;
-  box-shadow: 0 0 0 4px rgba(36,75,59,.085) !important;
-}
-.form-panel form .btn-primary {
-  border-radius: 11px !important;
-  box-shadow: 0 7px 16px rgba(36,75,59,.16);
-}
-.form-panel form .btn-primary:hover {
-  box-shadow: 0 10px 22px rgba(36,75,59,.2);
-}
-.form-panel .tabs {
-  padding: 4px;
-  border-radius: 12px !important;
-  background: #f1f1e9 !important;
-}
-.form-panel .tab {
-  border-radius: 9px !important;
-}
-.form-panel .tab.active {
-  box-shadow: 0 2px 7px rgba(24,54,41,.16);
-}
-.form-panel .lang-switch {
-  border-radius: 999px !important;
-  box-shadow: 0 3px 10px rgba(31,52,40,.05);
-}
-.form-panel .toggle-password {
-  border-radius: 8px;
-}
-.form-panel .otp-inputs input {
-  border-radius: 11px !important;
-}
-.form-panel .bottom-link {
-  margin-top: 20px !important;
-}
-@media (max-width: 700px) {
-  .form-panel form {
-    padding: 20px 16px !important;
-    border-radius: 16px !important;
-  }
 }
