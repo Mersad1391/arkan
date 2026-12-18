@@ -165,7 +165,7 @@ body { min-width: 320px; }
   if(phoneParam){
     document.getElementById('phoneShow').textContent = phoneParam;
   }
-  document.getElementById('editPhone').href = 'index.html?otp=1' + (phoneParam ? '&phone=' + encodeURIComponent(phoneParam) : '');
+  document.getElementById('editPhone').href = 'otp-login.html' + (phoneParam ? '?phone=' + encodeURIComponent(phoneParam) : '');
 
   const inputs = Array.from(document.querySelectorAll('#otpWrap input'));
   const form = document.getElementById('otpForm');
