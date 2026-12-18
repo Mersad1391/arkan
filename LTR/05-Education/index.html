@@ -166,24 +166,19 @@ body { min-width: 320px; padding: 24px 0; align-items: flex-start; }
 }
 
 
-/* Education: image-led split layout */
-.auth-container { grid-template-columns: minmax(0, 1.25fr) minmax(340px, .75fr); max-width: 1240px; }
-.brand-panel { min-height: 680px; }
-.brand-img { object-position: center center; }
-.form-panel { padding: clamp(30px, 3vw, 48px); }
-.form-panel > form { width: 100%; max-width: 410px; margin-inline: auto; }
-.form-header { width: 100%; max-width: 410px; margin: 0 auto 26px; } 
-@media (min-width: 901px) {
-  .auth-container { grid-template-columns: minmax(0, 1.25fr) minmax(340px, .75fr); }
-  .brand-panel { min-height: 680px; }
-  .form-panel { justify-content: center; }
-}
-@media (max-width: 900px) {
-  .auth-container { grid-template-columns: minmax(0, 1fr); }
-  .brand-panel { min-height: 240px; }
-  .form-panel > form, .form-header
-}
-
+/* Education: balanced desktop layout and responsive form */
+.auth-container{grid-template-columns:minmax(0,1.25fr) minmax(340px,.75fr);width:min(100% - 48px,1320px);max-width:1320px;min-height:680px;margin:0 auto}
+.brand-panel{min-height:680px}
+.brand-img{object-position:center center}
+.form-panel{padding:clamp(30px,3vw,54px);justify-content:center}
+.form-panel>form{width:100%;max-width:420px;margin-inline:auto}
+.form-header{width:100%;max-width:420px;margin:0 auto 26px}
+.btn-register{margin-top:12px;background:#F5F3FF;color:var(--primary);border:1.5px solid #DDD6FE}
+.btn-register:hover{background:#EDE9FE;border-color:#C4B5FD}
+@media(min-width:1600px){.auth-container{max-width:1480px;min-height:760px}.brand-panel{min-height:760px;padding:clamp(52px,4vw,76px)}.form-panel{padding:clamp(48px,4vw,76px)}.form-panel>form,.form-header{max-width:460px}.form-header h2{font-size:clamp(1.9rem,1.5vw,2.25rem)}}
+@media(max-width:900px){body{padding:20px 0;align-items:flex-start}.auth-container{width:calc(100% - 40px);max-width:640px;grid-template-columns:minmax(0,1fr);min-height:0}.brand-panel{min-height:230px;padding:30px 28px}.brand-content{min-height:170px}.hero-text{margin-top:24px;margin-bottom:0}.hero-text p{display:block;max-width:100%}.form-panel{padding:36px 32px}.form-panel>form,.form-header{max-width:520px}}
+@media(max-width:600px){body{padding:12px 0}.auth-container{width:calc(100% - 24px);border-radius:20px}.brand-panel{min-height:190px;padding:24px 20px}.brand-content{min-height:145px}.hero-text{margin-top:18px}.hero-text h1{font-size:1.35rem;line-height:1.45}.hero-text p{font-size:.82rem;line-height:1.7}.form-panel{padding:32px 20px 24px}.form-header{margin:28px 0 22px}.field{margin-bottom:16px}.input-wrap input{font-size:16px}.form-options{flex-wrap:wrap;gap:12px}.btn{padding:13px;font-size:.95rem}}
+@media(max-width:360px){.brand-panel{padding:20px 16px}.form-panel{padding:28px 16px 20px}.lang-switch{max-width:calc(100% - 32px)}}
 </style>
 </head>
 <body>
@@ -275,11 +270,8 @@ body { min-width: 320px; padding: 24px 0; align-items: flex-start; }
         Sign in with one-time code
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M9 18h6"/></svg>
       </a>
-        <button type="button" class="btn btn-primary" id="otpContinue">Confirm number and continue</button>
-        <p class="otp-hint">A six-digit demo verification code will be shown.</p>
-      </div>
+      <a href="register.html" class="btn btn-register">Create a new student account</a>
 
-      <p class="foot-note">New student? <a href="register.html">Create an account</a></p>
     </form>
   </div>
 </div>
