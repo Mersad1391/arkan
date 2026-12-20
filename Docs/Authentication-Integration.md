@@ -1,6 +1,6 @@
 # BEFARMA Authentication UI Kit
 
-BEFARMA is a static HTML/CSS/JavaScript authentication interface kit. The included forms and admin screens are front-end demonstrations; they are not a production identity provider.
+BEFARMA is a static HTML/CSS/JavaScript authentication interface kit. The included authentication forms are front-end demonstrations; they are not a production identity provider.
 
 ## Demo authentication flow
 
@@ -46,7 +46,7 @@ Open the desired file directly or serve the package through a local static web s
 
 ## Standalone demo routes
 
-Each of the 10 demos in both RTL and LTR includes these route entry files:
+Each of the 11 demos in both RTL and LTR includes these route entry files:
 
 - `register.html` opens the registration tab in that demo's `index.html`.
 - `verify-otp.html` opens the OTP phone-verification flow in that demo's `index.html`.
