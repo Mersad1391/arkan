@@ -41,7 +41,7 @@ jobs:
 
           changed = []
           for path in root.rglob("*"):
-              if not path.is_file() or ".git" in path.parts:
+              if not path.is_file() or ".git" in path.parts or ".github" in path.parts:
                   continue
               if path.suffix.lower() not in extensions:
                   continue
@@ -58,7 +58,7 @@ jobs:
 
           renamed = []
           all_paths = sorted(
-              [p for p in root.rglob("*") if p.is_file() and ".git" not in p.parts],
+              [p for p in root.rglob("*") if p.is_file() and ".git" not in p.parts and ".github" not in p.parts],
               key=lambda p: len(p.parts),
               reverse=True
           )
