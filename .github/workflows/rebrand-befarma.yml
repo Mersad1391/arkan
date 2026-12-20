@@ -1,0 +1,93 @@
+name: BEFARMA full project rebrand
+
+on:
+  push:
+    branches:
+      - work/arkan-development
+
+permissions:
+  contents: write
+
+jobs:
+  rebrand:
+    if: contains(github.event.head_commit.message, 'Enable BEFARMA rebrand automation')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout project
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 0
+
+      - name: Replace brand references across the project
+        shell: bash
+        run: |
+          python3 <<'PY'
+          from pathlib import Path
+          import os
+
+          root = Path(".")
+          replacements = [
+              ("آرکان", "بفرما"),
+              ("ARKAN", "BEFARMA"),
+              ("Arkan", "Befarma"),
+              ("arkan", "befarma"),
+          ]
+          extensions = {
+              ".html", ".htm", ".css", ".js", ".mjs", ".cjs", ".json",
+              ".md", ".txt", ".xml", ".svg", ".yml", ".yaml", ".webmanifest",
+              ".php", ".scss", ".sass", ".less", ".ts", ".tsx", ".jsx"
+          }
+
+          changed = []
+          for path in root.rglob("*"):
+              if not path.is_file() or ".git" in path.parts:
+                  continue
+              if path.suffix.lower() not in extensions:
+                  continue
+              try:
+                  content = path.read_text(encoding="utf-8")
+              except (UnicodeDecodeError, OSError):
+                  continue
+              updated = content
+              for old, new in replacements:
+                  updated = updated.replace(old, new)
+              if updated != content:
+                  path.write_text(updated, encoding="utf-8", newline="")
+                  changed.append(str(path))
+
+          renamed = []
+          all_paths = sorted(
+              [p for p in root.rglob("*") if p.is_file() and ".git" not in p.parts],
+              key=lambda p: len(p.parts),
+              reverse=True
+          )
+          for path in all_paths:
+              new_name = path.name
+              for old, new in [("arkan", "befarma"), ("ARKAN", "BEFARMA"), ("Arkan", "Befarma")]:
+                  new_name = new_name.replace(old, new)
+              if new_name != path.name:
+                  target = path.with_name(new_name)
+                  if target.exists():
+                      raise SystemExit(f"Refusing to overwrite existing path: {target}")
+                  path.rename(target)
+                  renamed.append((str(path), str(target)))
+
+          print(f"Updated text files: {len(changed)}")
+          print(f"Renamed paths: {len(renamed)}")
+          for item in renamed:
+              print(f"{item[0]} -> {item[1]}")
+          PY
+
+      - name: Commit and push BEFARMA rebrand
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No brand references needed updating."
+            exit 0
+          fi
+          git commit -m "Rebrand all project assets and demos to BEFARMA"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
