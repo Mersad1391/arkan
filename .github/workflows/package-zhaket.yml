@@ -1,4 +1,4 @@
-name: Build ARKAN Jakat Package
+name: Build BEFARMA Jakat Package
 
 on:
   push:
@@ -70,13 +70,13 @@ jobs:
 
       - name: Build release ZIP
         run: |
-          zip -r ARKAN-1.0.0-Zhaket.zip . \
+          zip -r BEFARMA-1.0.0-Zhaket.zip . \
             -x '.git/*' '.github/*' 'node_modules/*' 'kit1-zhaket.zip' '*.log'
 
       - name: Upload release package
         uses: actions/upload-artifact@v4
         with:
-          name: ARKAN-1.0.0-Zhaket
-          path: ARKAN-1.0.0-Zhaket.zip
+          name: BEFARMA-1.0.0-Zhaket
+          path: BEFARMA-1.0.0-Zhaket.zip
           if-no-files-found: error
           retention-days: 30
