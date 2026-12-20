@@ -1,5 +1,5 @@
-/* ARKAN Real Estate — complete visual direction (RTL + LTR) */
-body.arkan-estate{
+/* BEFARMA Real Estate — complete visual direction (RTL + LTR) */
+body.befarma-estate{
   --estate-ink:#182820;
   --estate-muted:#718077;
   --estate-green:#285744;
@@ -16,159 +16,159 @@ body.arkan-estate{
     #f4f2e9!important;
   font-family:inherit;
 }
-body.arkan-estate .top-header{
+body.befarma-estate .top-header{
   width:min(1440px,100%);
   margin:0 auto!important;
   padding:24px clamp(22px,5vw,76px)!important;
   border-bottom:1px solid rgba(40,87,68,.12);
 }
-body.arkan-estate .brand-link{gap:13px!important}
-body.arkan-estate .brand-logo-img{
+body.befarma-estate .brand-link{gap:13px!important}
+body.befarma-estate .brand-logo-img{
   width:46px!important;height:46px!important;border-radius:14px!important;
   border:1px solid rgba(40,87,68,.18)!important;box-shadow:0 6px 18px rgba(28,66,48,.12)!important;
 }
-body.arkan-estate .brand-title{color:#1d3026!important;font-size:1.05rem!important;letter-spacing:.2px!important}
-body.arkan-estate .brand-title .badge{
+body.befarma-estate .brand-title{color:#1d3026!important;font-size:1.05rem!important;letter-spacing:.2px!important}
+body.befarma-estate .brand-title .badge{
   color:#315d47!important;background:#e4ece1!important;border:1px solid #d2dfd0!important;
   border-radius:999px!important;padding:4px 10px!important;font-size:.64rem!important;letter-spacing:1px;
 }
-body.arkan-estate .btn-admin-link{
+body.befarma-estate .btn-admin-link{
   color:#315744!important;background:rgba(255,255,255,.62)!important;
   border:1px solid #d8e2d6!important;border-radius:999px!important;padding:10px 17px!important;
   font-weight:700;transition:transform .2s ease,background .2s ease!important;
 }
-body.arkan-estate .btn-admin-link:hover{background:#fff!important;transform:translateY(-2px)}
-body.arkan-estate .auth-container{
+body.befarma-estate .btn-admin-link:hover{background:#fff!important;transform:translateY(-2px)}
+body.befarma-estate .auth-container{
   width:min(1320px,calc(100% - 48px))!important;max-width:1320px!important;
   margin:42px auto 48px!important;padding:0!important;
   display:grid!important;grid-template-columns:minmax(430px,.88fr) minmax(0,1.12fr)!important;
   gap:24px!important;align-items:stretch!important;
 }
-body.arkan-estate .glass-card{
+body.befarma-estate .glass-card{
   position:relative;z-index:2;min-width:0!important;
   padding:clamp(25px,3vw,42px)!important;border:1px solid rgba(255,255,255,.92)!important;
   border-radius:26px!important;background:rgba(255,255,255,.91)!important;
   box-shadow:0 24px 70px rgba(31,58,43,.10)!important;
   backdrop-filter:blur(18px)!important;
 }
-body.arkan-estate .tab-pills{
+body.befarma-estate .tab-pills{
   display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
   gap:5px!important;padding:5px!important;margin-bottom:30px!important;
   background:#f0f3ed!important;border:1px solid #e5ebe2!important;border-radius:15px!important;
 }
-body.arkan-estate .tab-pill{
+body.befarma-estate .tab-pill{
   min-width:0;padding:11px 7px!important;border-radius:11px!important;
   color:#718077!important;font-size:.75rem!important;font-weight:750!important;
   line-height:1.6;transition:all .22s ease!important;
 }
-body.arkan-estate .tab-pill.active{
+body.befarma-estate .tab-pill.active{
   color:#fff!important;background:linear-gradient(135deg,#326b50,#214b39)!important;
   box-shadow:0 6px 15px rgba(37,87,63,.18)!important;
 }
-body.arkan-estate .form-group{margin-bottom:19px!important}
-body.arkan-estate .form-group label{color:#354b3d!important;font-size:.82rem!important;font-weight:750!important;margin-bottom:9px!important}
-body.arkan-estate .input-wrapper input{
+body.befarma-estate .form-group{margin-bottom:19px!important}
+body.befarma-estate .form-group label{color:#354b3d!important;font-size:.82rem!important;font-weight:750!important;margin-bottom:9px!important}
+body.befarma-estate .input-wrapper input{
   min-height:54px!important;padding-top:13px!important;padding-bottom:13px!important;
   color:#21372b!important;background:#f8faf6!important;border:1px solid #dfe7dc!important;
   border-radius:13px!important;font-size:.88rem!important;transition:border-color .2s,box-shadow .2s!important;
 }
-body.arkan-estate .input-wrapper input::placeholder{color:#a1ada3!important}
-body.arkan-estate .input-wrapper input:focus{
+body.befarma-estate .input-wrapper input::placeholder{color:#a1ada3!important}
+body.befarma-estate .input-wrapper input:focus{
   border-color:#6e9a7b!important;box-shadow:0 0 0 4px rgba(71,126,87,.11)!important;
 }
-body.arkan-estate .input-icon-right{color:#789080!important}
-body.arkan-estate .password-toggle-btn{color:#728779!important}
-body.arkan-estate .password-toggle-btn:hover{color:#285744!important;background:#eaf1e9!important}
-body.arkan-estate .form-options{gap:12px!important;color:#66786b!important}
-body.arkan-estate .checkbox-label{color:#68796e!important}
-body.arkan-estate .forgot-link{color:#2c6548!important;font-weight:750!important}
-body.arkan-estate .btn-submit{
+body.befarma-estate .input-icon-right{color:#789080!important}
+body.befarma-estate .password-toggle-btn{color:#728779!important}
+body.befarma-estate .password-toggle-btn:hover{color:#285744!important;background:#eaf1e9!important}
+body.befarma-estate .form-options{gap:12px!important;color:#66786b!important}
+body.befarma-estate .checkbox-label{color:#68796e!important}
+body.befarma-estate .forgot-link{color:#2c6548!important;font-weight:750!important}
+body.befarma-estate .btn-submit{
   min-height:54px!important;border-radius:13px!important;
   color:#fff!important;background:linear-gradient(115deg,#326b50,#214b39)!important;
   box-shadow:0 10px 22px rgba(37,87,63,.18)!important;font-weight:800!important;
   transition:transform .2s ease,box-shadow .2s ease!important;
 }
-body.arkan-estate .btn-submit:hover{transform:translateY(-2px)!important;box-shadow:0 14px 28px rgba(37,87,63,.24)!important}
-body.arkan-estate .divider-text:before{background:#e5ebe3!important}
-body.arkan-estate .divider-text span{background:#fff!important;color:#8a998e!important}
-body.arkan-estate .btn-quick{
+body.befarma-estate .btn-submit:hover{transform:translateY(-2px)!important;box-shadow:0 14px 28px rgba(37,87,63,.24)!important}
+body.befarma-estate .divider-text:before{background:#e5ebe3!important}
+body.befarma-estate .divider-text span{background:#fff!important;color:#8a998e!important}
+body.befarma-estate .btn-quick{
   min-height:48px!important;color:#385544!important;background:#f8faf6!important;
   border:1px solid #e1e8df!important;border-radius:12px!important;font-weight:700!important;
 }
-body.arkan-estate .btn-quick:hover{background:#eef4ed!important;border-color:#c8d9c8!important}
-body.arkan-estate .otp-digit-box{
+body.befarma-estate .btn-quick:hover{background:#eef4ed!important;border-color:#c8d9c8!important}
+body.befarma-estate .otp-digit-box{
   color:#244a35!important;background:#f6f9f4!important;border:1px solid #d8e4d7!important;border-radius:12px!important;
 }
-body.arkan-estate .otp-digit-box:focus{border-color:#6e9a7b!important;box-shadow:0 0 0 4px rgba(71,126,87,.1)!important}
-body.arkan-estate .otp-timer-bar{color:#728276!important}
-body.arkan-estate .brand-hero-panel{
+body.befarma-estate .otp-digit-box:focus{border-color:#6e9a7b!important;box-shadow:0 0 0 4px rgba(71,126,87,.1)!important}
+body.befarma-estate .otp-timer-bar{color:#728276!important}
+body.befarma-estate .brand-hero-panel{
   position:relative!important;isolation:isolate;overflow:hidden!important;
   min-height:690px!important;border-radius:28px!important;
   display:flex!important;align-items:flex-end!important;padding:clamp(30px,5vw,64px)!important;
   background:#203b2e!important;box-shadow:0 28px 75px rgba(31,58,43,.17)!important;
 }
-body.arkan-estate .brand-hero-panel .demo-photo{
+body.befarma-estate .brand-hero-panel .demo-photo{
   position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
   object-fit:cover!important;z-index:-2!important;filter:saturate(.78) contrast(1.02)!important;
   transform:scale(1.015);
 }
-body.arkan-estate .brand-hero-panel:before{
+body.befarma-estate .brand-hero-panel:before{
   content:"";position:absolute;inset:0;z-index:-1;
   background:linear-gradient(180deg,rgba(17,42,29,.06) 0%,rgba(17,42,29,.18) 32%,rgba(12,35,25,.91) 100%);
 }
-body.arkan-estate .brand-hero-panel:after{
+body.befarma-estate .brand-hero-panel:after{
   content:"";position:absolute;inset:24px;border:1px solid rgba(255,255,255,.28);
   border-radius:20px;pointer-events:none;
 }
-body.arkan-estate .hero-copy{position:relative;z-index:1;max-width:620px!important;color:#fff!important}
-body.arkan-estate .hero-kicker{
+body.befarma-estate .hero-copy{position:relative;z-index:1;max-width:620px!important;color:#fff!important}
+body.befarma-estate .hero-kicker{
   display:inline-flex;align-items:center;gap:9px;color:#e3d2ae!important;
   font-size:.75rem!important;font-weight:800!important;letter-spacing:2px!important;
 }
-body.arkan-estate .hero-kicker:before{content:"";width:28px;height:1px;background:#d7bc87}
-body.arkan-estate .hero-copy h2{
+body.befarma-estate .hero-kicker:before{content:"";width:28px;height:1px;background:#d7bc87}
+body.befarma-estate .hero-copy h2{
   max-width:580px;font-size:clamp(34px,4.2vw,58px)!important;line-height:1.35!important;
   font-weight:850!important;letter-spacing:-1.3px;margin:17px 0!important;color:#fff!important;
 }
-body.arkan-estate .hero-copy p{max-width:440px;color:rgba(255,255,255,.78)!important;font-size:15px!important;line-height:2.1!important}
-body.arkan-estate .hero-proof{
+body.befarma-estate .hero-copy p{max-width:440px;color:rgba(255,255,255,.78)!important;font-size:15px!important;line-height:2.1!important}
+body.befarma-estate .hero-proof{
   display:inline-flex;align-items:center;gap:9px;margin-top:28px;padding:11px 16px;
   color:#f3e8d0!important;background:rgba(255,255,255,.11);border:1px solid rgba(255,255,255,.2);
   border-radius:999px;font-size:.8rem;font-weight:700;backdrop-filter:blur(12px);
 }
-body.arkan-estate .page-footer{
+body.befarma-estate .page-footer{
   padding:20px 24px!important;color:#7e8d80!important;border-top:1px solid rgba(40,87,68,.1);
   text-align:center;font-size:.76rem!important;
 }
-body.arkan-estate .otp-step-phone [style],body.arkan-estate #otpStepPhone>div[style],
-body.arkan-estate #otpStepVerify>div[style]{
+body.befarma-estate .otp-step-phone [style],body.befarma-estate #otpStepPhone>div[style],
+body.befarma-estate #otpStepVerify>div[style]{
   color:#52695a!important;
 }
 @media(max-width:980px){
-  body.arkan-estate .auth-container{grid-template-columns:minmax(0,1fr)!important;width:min(760px,calc(100% - 32px))!important;margin:28px auto!important}
-  body.arkan-estate .brand-hero-panel{grid-row:1;min-height:360px!important}
-  body.arkan-estate .glass-card{grid-row:2}
+  body.befarma-estate .auth-container{grid-template-columns:minmax(0,1fr)!important;width:min(760px,calc(100% - 32px))!important;margin:28px auto!important}
+  body.befarma-estate .brand-hero-panel{grid-row:1;min-height:360px!important}
+  body.befarma-estate .glass-card{grid-row:2}
 }
 @media(max-width:600px){
-  body.arkan-estate .top-header{padding:16px 18px!important}
-  body.arkan-estate .brand-title .badge{display:none}
-  body.arkan-estate .btn-admin-link{padding:9px 12px!important;font-size:.72rem}
-  body.arkan-estate .auth-container{width:calc(100% - 24px)!important;margin:16px auto 28px!important;gap:14px!important}
-  body.arkan-estate .brand-hero-panel{min-height:300px!important;padding:28px!important;border-radius:21px!important}
-  body.arkan-estate .brand-hero-panel:after{inset:12px;border-radius:14px}
-  body.arkan-estate .hero-copy h2{font-size:30px!important}
-  body.arkan-estate .hero-copy p{font-size:12px!important}
-  body.arkan-estate .glass-card{padding:22px 17px!important;border-radius:21px!important}
-  body.arkan-estate .tab-pill{font-size:.68rem!important;padding:10px 4px!important;gap:4px!important}
-  body.arkan-estate .tab-pill .material-symbols-outlined{font-size:16px!important}
-  body.arkan-estate .quick-auth-grid{grid-template-columns:1fr!important}
+  body.befarma-estate .top-header{padding:16px 18px!important}
+  body.befarma-estate .brand-title .badge{display:none}
+  body.befarma-estate .btn-admin-link{padding:9px 12px!important;font-size:.72rem}
+  body.befarma-estate .auth-container{width:calc(100% - 24px)!important;margin:16px auto 28px!important;gap:14px!important}
+  body.befarma-estate .brand-hero-panel{min-height:300px!important;padding:28px!important;border-radius:21px!important}
+  body.befarma-estate .brand-hero-panel:after{inset:12px;border-radius:14px}
+  body.befarma-estate .hero-copy h2{font-size:30px!important}
+  body.befarma-estate .hero-copy p{font-size:12px!important}
+  body.befarma-estate .glass-card{padding:22px 17px!important;border-radius:21px!important}
+  body.befarma-estate .tab-pill{font-size:.68rem!important;padding:10px 4px!important;gap:4px!important}
+  body.befarma-estate .tab-pill .material-symbols-outlined{font-size:16px!important}
+  body.befarma-estate .quick-auth-grid{grid-template-columns:1fr!important}
 }
 @media(prefers-reduced-motion:reduce){
-  body.arkan-estate *,body.arkan-estate *:before,body.arkan-estate *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  body.befarma-estate *,body.befarma-estate *:before,body.befarma-estate *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
 
 /* Recovery page shares the same premium residential palette. */
-body.arkan-forgot-estate{
+body.befarma-forgot-estate{
   --estate-ink:#182820;--estate-muted:#718077;--estate-green:#285744;--estate-green-deep:#173d30;
   background:
     radial-gradient(ellipse at 12% 15%,rgba(204,220,200,.58),transparent 36%),
@@ -176,44 +176,44 @@ body.arkan-forgot-estate{
     #f4f2e9!important;
   color:#182820!important;
 }
-body.arkan-forgot-estate > main.layout,
-body.arkan-forgot-estate > main.frame{
+body.befarma-forgot-estate > main.layout,
+body.befarma-forgot-estate > main.frame{
   width:min(560px,calc(100vw - 32px))!important;min-height:560px!important;aspect-ratio:1/1!important;
   display:flex!important;justify-content:center!important;align-items:stretch!important;
   border:1px solid #fff!important;border-radius:28px!important;background:rgba(255,255,255,.94)!important;
   box-shadow:0 28px 80px rgba(31,58,43,.13)!important;overflow:hidden!important;
 }
-body.arkan-forgot-estate > main.layout > .content,
-body.arkan-forgot-estate > main.frame > .form{
+body.befarma-forgot-estate > main.layout > .content,
+body.befarma-forgot-estate > main.frame > .form{
   width:100%!important;min-height:0!important;padding:clamp(30px,6vw,52px)!important;
   color:#182820!important;background:transparent!important;
 }
-body.arkan-forgot-estate .brand{color:#1d3026!important;margin-bottom:28px!important}
-body.arkan-forgot-estate .brand img{width:42px!important;height:42px!important}
-body.arkan-forgot-estate .eyebrow,
-body.arkan-forgot-estate .kicker{color:#47775a!important}
-body.arkan-forgot-estate h1{color:#1d3026!important}
-body.arkan-forgot-estate .desc{color:#718077!important}
-body.arkan-forgot-estate .field label{color:#354b3d!important}
-body.arkan-forgot-estate #recover input{
+body.befarma-forgot-estate .brand{color:#1d3026!important;margin-bottom:28px!important}
+body.befarma-forgot-estate .brand img{width:42px!important;height:42px!important}
+body.befarma-forgot-estate .eyebrow,
+body.befarma-forgot-estate .kicker{color:#47775a!important}
+body.befarma-forgot-estate h1{color:#1d3026!important}
+body.befarma-forgot-estate .desc{color:#718077!important}
+body.befarma-forgot-estate .field label{color:#354b3d!important}
+body.befarma-forgot-estate #recover input{
   height:54px!important;background:#f8faf6!important;border:1px solid #dfe7dc!important;
   border-radius:13px!important;color:#21372b!important;
 }
-body.arkan-forgot-estate #recover button{
+body.befarma-forgot-estate #recover button{
   min-height:54px!important;border-radius:13px!important;color:#fff!important;
   background:linear-gradient(115deg,#326b50,#214b39)!important;
   box-shadow:0 10px 22px rgba(37,87,63,.18)!important;
 }
-body.arkan-forgot-estate .back{color:#2c6548!important}
-body.arkan-forgot-estate .note{
+body.befarma-forgot-estate .back{color:#2c6548!important}
+body.befarma-forgot-estate .note{
   color:#718077!important;background:#f5f8f3!important;border:1px solid #e1e9df!important;
 }
-body.arkan-forgot-estate .toast{background:#1e3e2e!important;color:#fff!important}
+body.befarma-forgot-estate .toast{background:#1e3e2e!important;color:#fff!important}
 @media(max-width:600px){
-  body.arkan-forgot-estate > main.layout,body.arkan-forgot-estate > main.frame{
+  body.befarma-forgot-estate > main.layout,body.befarma-forgot-estate > main.frame{
     width:min(480px,calc(100vw - 28px))!important;min-height:480px!important;aspect-ratio:auto!important;
   }
-  body.arkan-forgot-estate > main.layout > .content,body.arkan-forgot-estate > main.frame > .form{
+  body.befarma-forgot-estate > main.layout > .content,body.befarma-forgot-estate > main.frame > .form{
     min-height:480px!important;padding:28px 23px!important;
   }
 }
@@ -289,8 +289,8 @@ body:has(>.admin-sidebar) .admin-toast{color:#20352a!important}
 }
 
 
-/* ARKAN Real Estate — champagne / ivory luxury direction */
-body.arkan-estate{
+/* BEFARMA Real Estate — champagne / ivory luxury direction */
+body.befarma-estate{
   --estate-ink:#29251f!important;
   --estate-muted:#82786d!important;
   --estate-green:#a77b45!important;
@@ -305,56 +305,56 @@ body.arkan-estate{
     radial-gradient(ellipse at 94% 88%,rgba(236,225,209,.56),transparent 36%),
     #faf7f1!important;
 }
-body.arkan-estate .top-header{border-color:#e9dfd1!important}
-body.arkan-estate .brand-title{color:#30271f!important}
-body.arkan-estate .brand-title .badge{background:#f1e5d3!important;color:#8a653d!important;border-color:#e5d3ba!important}
-body.arkan-estate .btn-admin-link{color:#76552f!important;background:#fffaf3!important;border:1px solid #dfc9aa!important;box-shadow:0 5px 16px rgba(89,63,34,.06)!important}
-body.arkan-estate .btn-admin-link:hover{background:#f5eadb!important}
-body.arkan-estate .glass-card{background:rgba(255,255,255,.96)!important;border:1px solid #eadfce!important;box-shadow:0 24px 70px rgba(91,67,41,.10)!important}
-body.arkan-estate .tab-pills{background:#f5efe6!important;border:1px solid #eee3d5!important}
-body.arkan-estate .tab-pill{color:#817568!important}
-body.arkan-estate .tab-pill.active{color:#fff!important;background:linear-gradient(135deg,#9c7040,#c6a16d)!important;box-shadow:0 7px 18px rgba(153,108,58,.2)!important}
-body.arkan-estate .form-group label{color:#4d4032!important}
-body.arkan-estate .input-wrapper input{color:#30271f!important;background:#fffdf9!important;border:1px solid #e8ddce!important}
-body.arkan-estate .input-wrapper input::placeholder{color:#b0a394!important}
-body.arkan-estate .input-wrapper input:focus{border-color:#b58a55!important;box-shadow:0 0 0 4px rgba(181,138,85,.13)!important}
-body.arkan-estate .input-icon-right,body.arkan-estate .password-toggle-btn{color:#a18a70!important}
-body.arkan-estate .password-toggle-btn:hover{color:#8b6336!important;background:#f6eee3!important}
-body.arkan-estate .form-options,body.arkan-estate .checkbox-label{color:#82776a!important}
-body.arkan-estate .forgot-link{color:#946b3e!important}
-body.arkan-estate .btn-submit{color:#fff!important;background:linear-gradient(135deg,#896037,#bd945d)!important;box-shadow:0 12px 25px rgba(137,96,55,.2)!important}
-body.arkan-estate .btn-submit:hover{box-shadow:0 15px 30px rgba(137,96,55,.27)!important}
-body.arkan-estate .divider-text:before{background:#eee5d9!important}
-body.arkan-estate .divider-text span{background:#fff!important;color:#a29687!important}
-body.arkan-estate .btn-quick{color:#5d5145!important;background:#fffdf9!important;border-color:#e8ddce!important}
-body.arkan-estate .btn-quick:hover{background:#f8f0e5!important;border-color:#d8c3a6!important}
-body.arkan-estate .otp-digit-box{color:#493a2b!important;background:#fffdf9!important;border-color:#e5d8c6!important}
-body.arkan-estate .otp-digit-box:focus{border-color:#b58a55!important;box-shadow:0 0 0 4px rgba(181,138,85,.12)!important}
-body.arkan-estate .otp-timer-bar{color:#8e806f!important}
-body.arkan-estate .brand-hero-panel{background:#4b3b2b!important;box-shadow:0 24px 60px rgba(73,54,34,.18)!important}
-body.arkan-estate .brand-hero-panel .demo-photo{filter:saturate(.88) contrast(1.02)!important}
-body.arkan-estate .brand-hero-panel:before{background:linear-gradient(115deg,rgba(32,24,17,.14),rgba(32,24,17,.62))!important}
-body.arkan-estate .brand-hero-panel:after{border-color:rgba(255,244,226,.5)!important}
-body.arkan-estate .hero-kicker{color:#f0d7b4!important}
-body.arkan-estate .hero-kicker:before{background:#e5c28f!important}
-body.arkan-estate .hero-copy h2{color:#fffaf2!important}
-body.arkan-estate .hero-copy p{color:rgba(255,248,237,.82)!important}
-body.arkan-estate .hero-proof{color:#fff8ec!important;background:rgba(255,249,239,.13)!important;border-color:rgba(255,249,239,.28)!important}
-body.arkan-estate .page-footer{color:#938576!important}
-body.arkan-estate .page-footer a{color:#946b3e!important}
+body.befarma-estate .top-header{border-color:#e9dfd1!important}
+body.befarma-estate .brand-title{color:#30271f!important}
+body.befarma-estate .brand-title .badge{background:#f1e5d3!important;color:#8a653d!important;border-color:#e5d3ba!important}
+body.befarma-estate .btn-admin-link{color:#76552f!important;background:#fffaf3!important;border:1px solid #dfc9aa!important;box-shadow:0 5px 16px rgba(89,63,34,.06)!important}
+body.befarma-estate .btn-admin-link:hover{background:#f5eadb!important}
+body.befarma-estate .glass-card{background:rgba(255,255,255,.96)!important;border:1px solid #eadfce!important;box-shadow:0 24px 70px rgba(91,67,41,.10)!important}
+body.befarma-estate .tab-pills{background:#f5efe6!important;border:1px solid #eee3d5!important}
+body.befarma-estate .tab-pill{color:#817568!important}
+body.befarma-estate .tab-pill.active{color:#fff!important;background:linear-gradient(135deg,#9c7040,#c6a16d)!important;box-shadow:0 7px 18px rgba(153,108,58,.2)!important}
+body.befarma-estate .form-group label{color:#4d4032!important}
+body.befarma-estate .input-wrapper input{color:#30271f!important;background:#fffdf9!important;border:1px solid #e8ddce!important}
+body.befarma-estate .input-wrapper input::placeholder{color:#b0a394!important}
+body.befarma-estate .input-wrapper input:focus{border-color:#b58a55!important;box-shadow:0 0 0 4px rgba(181,138,85,.13)!important}
+body.befarma-estate .input-icon-right,body.befarma-estate .password-toggle-btn{color:#a18a70!important}
+body.befarma-estate .password-toggle-btn:hover{color:#8b6336!important;background:#f6eee3!important}
+body.befarma-estate .form-options,body.befarma-estate .checkbox-label{color:#82776a!important}
+body.befarma-estate .forgot-link{color:#946b3e!important}
+body.befarma-estate .btn-submit{color:#fff!important;background:linear-gradient(135deg,#896037,#bd945d)!important;box-shadow:0 12px 25px rgba(137,96,55,.2)!important}
+body.befarma-estate .btn-submit:hover{box-shadow:0 15px 30px rgba(137,96,55,.27)!important}
+body.befarma-estate .divider-text:before{background:#eee5d9!important}
+body.befarma-estate .divider-text span{background:#fff!important;color:#a29687!important}
+body.befarma-estate .btn-quick{color:#5d5145!important;background:#fffdf9!important;border-color:#e8ddce!important}
+body.befarma-estate .btn-quick:hover{background:#f8f0e5!important;border-color:#d8c3a6!important}
+body.befarma-estate .otp-digit-box{color:#493a2b!important;background:#fffdf9!important;border-color:#e5d8c6!important}
+body.befarma-estate .otp-digit-box:focus{border-color:#b58a55!important;box-shadow:0 0 0 4px rgba(181,138,85,.12)!important}
+body.befarma-estate .otp-timer-bar{color:#8e806f!important}
+body.befarma-estate .brand-hero-panel{background:#4b3b2b!important;box-shadow:0 24px 60px rgba(73,54,34,.18)!important}
+body.befarma-estate .brand-hero-panel .demo-photo{filter:saturate(.88) contrast(1.02)!important}
+body.befarma-estate .brand-hero-panel:before{background:linear-gradient(115deg,rgba(32,24,17,.14),rgba(32,24,17,.62))!important}
+body.befarma-estate .brand-hero-panel:after{border-color:rgba(255,244,226,.5)!important}
+body.befarma-estate .hero-kicker{color:#f0d7b4!important}
+body.befarma-estate .hero-kicker:before{background:#e5c28f!important}
+body.befarma-estate .hero-copy h2{color:#fffaf2!important}
+body.befarma-estate .hero-copy p{color:rgba(255,248,237,.82)!important}
+body.befarma-estate .hero-proof{color:#fff8ec!important;background:rgba(255,249,239,.13)!important;border-color:rgba(255,249,239,.28)!important}
+body.befarma-estate .page-footer{color:#938576!important}
+body.befarma-estate .page-footer a{color:#946b3e!important}
 
 /* Recovery pages share the same warm ivory and champagne palette */
-body.arkan-forgot-estate{background:#faf7f1!important;color:#29251f!important}
-body.arkan-forgot-estate h1{color:#30271f!important}
-body.arkan-forgot-estate .brand{color:#30271f!important}
-body.arkan-forgot-estate .eyebrow,body.arkan-forgot-estate .kicker{color:#9a7144!important}
-body.arkan-forgot-estate .desc,body.arkan-forgot-estate .note{color:#82786d!important}
-body.arkan-forgot-estate .field label{color:#4d4032!important}
-body.arkan-forgot-estate #recover input{background:#fffdf9!important;color:#30271f!important;border-color:#e8ddce!important}
-body.arkan-forgot-estate #recover input:focus{border-color:#b58a55!important;box-shadow:0 0 0 4px rgba(181,138,85,.12)!important}
-body.arkan-forgot-estate #recover button{background:linear-gradient(135deg,#896037,#bd945d)!important;color:#fff!important}
-body.arkan-forgot-estate .back{color:#946b3e!important}
-body.arkan-forgot-estate .toast{background:#493725!important;color:#fff!important}
+body.befarma-forgot-estate{background:#faf7f1!important;color:#29251f!important}
+body.befarma-forgot-estate h1{color:#30271f!important}
+body.befarma-forgot-estate .brand{color:#30271f!important}
+body.befarma-forgot-estate .eyebrow,body.befarma-forgot-estate .kicker{color:#9a7144!important}
+body.befarma-forgot-estate .desc,body.befarma-forgot-estate .note{color:#82786d!important}
+body.befarma-forgot-estate .field label{color:#4d4032!important}
+body.befarma-forgot-estate #recover input{background:#fffdf9!important;color:#30271f!important;border-color:#e8ddce!important}
+body.befarma-forgot-estate #recover input:focus{border-color:#b58a55!important;box-shadow:0 0 0 4px rgba(181,138,85,.12)!important}
+body.befarma-forgot-estate #recover button{background:linear-gradient(135deg,#896037,#bd945d)!important;color:#fff!important}
+body.befarma-forgot-estate .back{color:#946b3e!important}
+body.befarma-forgot-estate .toast{background:#493725!important;color:#fff!important}
 
 /* Admin dashboard: coordinated ivory, charcoal and champagne */
 body:has(>.admin-sidebar){background:#faf7f1!important;color:#30271f!important}
@@ -387,74 +387,74 @@ body:has(>.admin-sidebar) .admin-toast{color:#30271f!important}
 
 /* Mobile refinement v2 — Luxury / Real Estate auth layout (RTL/LTR). */
 @media(max-width:760px){
-  body.arkan-estate .top-header{
+  body.befarma-estate .top-header{
     width:calc(100% - 28px)!important;max-width:100%!important;
     margin:12px auto 0!important;padding:12px 14px!important;min-height:64px!important;
     box-sizing:border-box!important;border-radius:16px!important;gap:10px!important;
   }
-  body.arkan-estate .auth-container{
+  body.befarma-estate .auth-container{
     display:flex!important;flex-direction:column!important;align-items:stretch!important;
     width:calc(100% - 28px)!important;max-width:560px!important;
     margin:14px auto 22px!important;padding:0!important;gap:12px!important;
   }
-  body.arkan-estate .brand-hero-panel{
+  body.befarma-estate .brand-hero-panel{
     order:0!important;position:relative!important;width:100%!important;
     height:clamp(168px,48vw,205px)!important;min-height:0!important;max-height:205px!important;
     margin:0!important;padding:0!important;box-sizing:border-box!important;
     border-radius:20px!important;overflow:hidden!important;
   }
-  body.arkan-estate .brand-hero-panel .demo-photo{
+  body.befarma-estate .brand-hero-panel .demo-photo{
     position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
     min-height:0!important;object-fit:cover!important;object-position:center 42%!important;
     opacity:.82!important;border-radius:0!important;
   }
-  body.arkan-estate .brand-hero-panel:after{
+  body.befarma-estate .brand-hero-panel:after{
     inset:9px!important;border-radius:13px!important;
   }
-  body.arkan-estate .hero-copy{
+  body.befarma-estate .hero-copy{
     position:absolute!important;inset:auto 0 0!important;z-index:3!important;
     width:100%!important;max-width:none!important;padding:16px 18px!important;
     box-sizing:border-box!important;
   }
-  body.arkan-estate .hero-kicker{font-size:.64rem!important;margin-bottom:5px!important}
-  body.arkan-estate .hero-copy h2{
+  body.befarma-estate .hero-kicker{font-size:.64rem!important;margin-bottom:5px!important}
+  body.befarma-estate .hero-copy h2{
     font-size:clamp(1.08rem,4.8vw,1.35rem)!important;line-height:1.45!important;
     margin:0 0 4px!important;
   }
-  body.arkan-estate .hero-copy p{
+  body.befarma-estate .hero-copy p{
     max-width:100%!important;font-size:.72rem!important;line-height:1.7!important;margin:0!important;
   }
-  body.arkan-estate .hero-proof{display:none!important}
-  body.arkan-estate .glass-card{
+  body.befarma-estate .hero-proof{display:none!important}
+  body.befarma-estate .glass-card{
     order:1!important;width:100%!important;max-width:none!important;min-height:0!important;
     margin:0!important;padding:23px 18px!important;box-sizing:border-box!important;
     border-radius:21px!important;box-shadow:0 14px 36px rgba(91,67,41,.09)!important;
   }
-  body.arkan-estate .tab-pills{
+  body.befarma-estate .tab-pills{
     display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
     gap:5px!important;padding:4px!important;margin-bottom:18px!important;
   }
-  body.arkan-estate .tab-pill{
+  body.befarma-estate .tab-pill{
     display:flex!important;flex-direction:column!important;align-items:center!important;
     justify-content:center!important;gap:4px!important;min-width:0!important;min-height:58px!important;
     padding:7px 3px!important;font-size:.66rem!important;line-height:1.45!important;
     white-space:normal!important;text-align:center!important;border-radius:10px!important;
   }
-  body.arkan-estate .tab-pill .material-symbols-outlined{font-size:17px!important}
-  body.arkan-estate .form-group{margin-bottom:14px!important}
-  body.arkan-estate .input-wrapper input{
+  body.befarma-estate .tab-pill .material-symbols-outlined{font-size:17px!important}
+  body.befarma-estate .form-group{margin-bottom:14px!important}
+  body.befarma-estate .input-wrapper input{
     width:100%!important;min-height:50px!important;box-sizing:border-box!important;
     font-size:16px!important;border-radius:11px!important;
   }
-  body.arkan-estate .btn-submit{
+  body.befarma-estate .btn-submit{
     width:100%!important;min-height:50px!important;border-radius:11px!important;
   }
-  body.arkan-estate .quick-auth-grid{grid-template-columns:1fr!important;gap:9px!important}
-  body.arkan-estate .page-footer{padding:15px 12px!important;font-size:.72rem!important;line-height:1.8!important}
+  body.befarma-estate .quick-auth-grid{grid-template-columns:1fr!important;gap:9px!important}
+  body.befarma-estate .page-footer{padding:15px 12px!important;font-size:.72rem!important;line-height:1.8!important}
 }
 @media(max-width:390px){
-  body.arkan-estate .auth-container{width:calc(100% - 22px)!important}
-  body.arkan-estate .glass-card{padding:20px 14px!important}
-  body.arkan-estate .tab-pill{font-size:.61rem!important}
-  body.arkan-estate .hero-copy{padding:13px 15px!important}
+  body.befarma-estate .auth-container{width:calc(100% - 22px)!important}
+  body.befarma-estate .glass-card{padding:20px 14px!important}
+  body.befarma-estate .tab-pill{font-size:.61rem!important}
+  body.befarma-estate .hero-copy{padding:13px 15px!important}
 }

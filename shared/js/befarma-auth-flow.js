@@ -1,7 +1,7 @@
 'use strict';
 
 /**
- * ARKAN Demo Authentication Flow
+ * BEFARMA Demo Authentication Flow
  * Front-end demonstration only. No credentials, OTPs or accounts are sent to a server.
  */
 (() => {
@@ -28,10 +28,10 @@
     .replace(/[٠-٩]/g, digit => String('٠١٢٣٤٥٦٧٨٩'.indexOf(digit)));
 
   function toast(message) {
-    let node = document.getElementById('arkanDemoToast') || document.getElementById('toast');
+    let node = document.getElementById('befarmaDemoToast') || document.getElementById('toast');
     if (!node) {
       node = document.createElement('div');
-      node.id = 'arkanDemoToast';
+      node.id = 'befarmaDemoToast';
       node.setAttribute('role', 'status');
       node.setAttribute('aria-live', 'polite');
       Object.assign(node.style, {
@@ -272,9 +272,9 @@
   };
 
   const otpPanel = document.getElementById('otpStepVerify');
-  if (otpPanel && !otpPanel.querySelector('[data-arkan-demo-code]')) {
+  if (otpPanel && !otpPanel.querySelector('[data-befarma-demo-code]')) {
     const hint = document.createElement('p');
-    hint.setAttribute('data-arkan-demo-code', '');
+    hint.setAttribute('data-befarma-demo-code', '');
     hint.textContent = document.documentElement.lang === 'fa'
       ? 'کد آزمایشی برای پیش‌نمایش: ۱۲۳۴۵ — پیامک واقعی ارسال نمی‌شود.'
       : 'Preview code: 12345 — no real SMS is sent.';
@@ -308,7 +308,7 @@
   }
   window.addEventListener('hashchange', applyDemoRoute);
 
-  window.ArkanDemoAuth = Object.freeze({
+  window.BefarmaDemoAuth = Object.freeze({
     isDemo: true,
     demoOtp: DEMO_OTP,
     resetRecovery: () => {
@@ -324,8 +324,8 @@
   if (!document.documentElement || document.documentElement.dir !== "ltr") return;
   const activeScript = document.currentScript;
   const source = activeScript && activeScript.src
-    ? new URL("arkan-ltr-localization.js", activeScript.src).href
-    : "../../shared/js/arkan-ltr-localization.js";
+    ? new URL("befarma-ltr-localization.js", activeScript.src).href
+    : "../../shared/js/befarma-ltr-localization.js";
   const localizationScript = document.createElement("script");
   localizationScript.src = source;
   document.head.appendChild(localizationScript);

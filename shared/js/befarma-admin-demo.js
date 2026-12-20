@@ -1,17 +1,17 @@
 'use strict';
 
 /**
- * ARKAN admin preview controls.
+ * BEFARMA admin preview controls.
  * Settings are stored only in this browser; no server changes are made.
  */
 (() => {
-  const storageKey = 'arkan-admin-preview:' + location.pathname;
+  const storageKey = 'befarma-admin-preview:' + location.pathname;
 
   // Responsive layout shared by all RTL/LTR admin preview pages.
   function installResponsiveAdminLayout() {
-    if (document.getElementById('arkan-admin-responsive-style')) return;
+    if (document.getElementById('befarma-admin-responsive-style')) return;
     const style = document.createElement('style');
-    style.id = 'arkan-admin-responsive-style';
+    style.id = 'befarma-admin-responsive-style';
     style.textContent = `
       @media (max-width: 900px) {
         body { min-width: 0; }
@@ -67,10 +67,10 @@
       notify.timer = setTimeout(() => box.classList.remove('show'), 3500);
       return;
     }
-    let node = document.getElementById('arkanAdminPreviewToast');
+    let node = document.getElementById('befarmaAdminPreviewToast');
     if (!node) {
       node = document.createElement('div');
-      node.id = 'arkanAdminPreviewToast';
+      node.id = 'befarmaAdminPreviewToast';
       Object.assign(node.style, {
         position: 'fixed', zIndex: '99999', bottom: '20px', left: '50%',
         transform: 'translateX(-50%)', maxWidth: '92vw', padding: '12px 16px',
@@ -147,7 +147,7 @@
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.download = 'arkan-session-preview.csv';
+    link.download = 'befarma-session-preview.csv';
     document.body.appendChild(link);
     link.click();
     link.remove();
@@ -334,8 +334,8 @@
   if (!document.documentElement || document.documentElement.dir !== "ltr") return;
   const activeScript = document.currentScript;
   const source = activeScript && activeScript.src
-    ? new URL("arkan-ltr-localization.js", activeScript.src).href
-    : "../../shared/js/arkan-ltr-localization.js";
+    ? new URL("befarma-ltr-localization.js", activeScript.src).href
+    : "../../shared/js/befarma-ltr-localization.js";
   const localizationScript = document.createElement("script");
   localizationScript.src = source;
   document.head.appendChild(localizationScript);

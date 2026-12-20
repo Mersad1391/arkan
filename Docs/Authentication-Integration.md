@@ -1,6 +1,6 @@
-# ARKAN Authentication UI Kit
+# BEFARMA Authentication UI Kit
 
-ARKAN is a static HTML/CSS/JavaScript authentication interface kit. The included forms and admin screens are front-end demonstrations; they are not a production identity provider.
+BEFARMA is a static HTML/CSS/JavaScript authentication interface kit. The included forms and admin screens are front-end demonstrations; they are not a production identity provider.
 
 ## Demo authentication flow
 
@@ -11,7 +11,7 @@ ARKAN is a static HTML/CSS/JavaScript authentication interface kit. The included
 - Google sign-in is a UI placeholder and requires a real OAuth client, callback endpoint, and server-side token validation.
 - No credentials, passwords, OTP values, or user records are transmitted to a server by the demo script.
 
-The shared front-end flow is located at `shared/js/arkan-auth-flow.js` and is included by the RTL/LTR demo login and recovery pages.
+The shared front-end flow is located at `shared/js/befarma-auth-flow.js` and is included by the RTL/LTR demo login and recovery pages.
 
 ## Production integration
 

@@ -1,4 +1,4 @@
-/* ARKAN Editorial — shared visual system */
+/* BEFARMA Editorial — shared visual system */
 :root {
   --ed-ink: #172820;
   --ed-muted: #65736b;
@@ -47,7 +47,7 @@ body {
   isolation: isolate;
 }
 .visual-panel::before {
-  content: "THE EDITION  /  ARKAN JOURNAL";
+  content: "THE EDITION  /  BEFARMA JOURNAL";
   position: absolute;
   top: 34px;
   inset-inline-start: clamp(34px, 5vw, 72px);

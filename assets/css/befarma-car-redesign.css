@@ -1,0 +1,228 @@
+/* BEFARMA Automotive Demo — black & vivid orange art direction */
+body.befarma-cars{
+  --primary:#ff5a00;--accent-cyan:#ff9a4a;--text-main:#fff;--text-muted:#b8b8b8;
+  --card-bg:rgba(20,20,20,.96);--card-border:rgba(255,90,0,.32);
+  --input-bg:#171717;--input-border:rgba(255,255,255,.14);
+  background:#080808!important;color:#fff!important;
+  background-image:radial-gradient(circle at 12% 18%,rgba(255,90,0,.19),transparent 34%),radial-gradient(circle at 88% 82%,rgba(255,90,0,.11),transparent 38%)!important;
+}
+body.befarma-cars .top-header{max-width:1320px;width:100%;margin:0 auto;padding:18px 28px}
+body.befarma-cars .brand-logo-img{border-color:#ff5a00;box-shadow:0 0 18px #ff5a0066}
+body.befarma-cars .brand-title .badge{color:#ff9a4a;background:#ff5a001c;border-color:#ff5a0066}
+body.befarma-cars .btn-admin-link{color:#fff;border-color:#ff5a0066;background:#171717}
+body.befarma-cars .btn-admin-link:hover{color:#ff7a2c;border-color:#ff5a00;background:#21140e}
+body.befarma-cars .auth-container.layout-cars{
+  width:min(1320px,calc(100% - 48px))!important;max-width:1320px!important;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:26px!important;
+  align-items:stretch!important;margin:12px auto 34px!important;padding:0!important;
+}
+body.befarma-cars .glass-card{
+  background:linear-gradient(155deg,#1b1b1b,#101010)!important;
+  border:1px solid rgba(255,90,0,.38)!important;border-radius:22px!important;
+  box-shadow:0 24px 70px #000b,0 0 34px #ff5a0018!important;
+  padding:clamp(24px,3vw,38px)!important;color:#fff!important;
+}
+body.befarma-cars .tab-pills{background:#101010;border:1px solid #ffffff16}
+body.befarma-cars .tab-pill{color:#bdbdbd}
+body.befarma-cars .tab-pill.active{background:linear-gradient(135deg,#ff4b00,#ff7900)!important;color:#fff!important;box-shadow:0 5px 20px #ff5a0055!important}
+body.befarma-cars .form-group label,body.befarma-cars .checkbox-label{color:#dedede}
+body.befarma-cars .input-wrapper input{background:#111!important;border:1px solid #ffffff24!important;color:#fff!important}
+body.befarma-cars .input-wrapper input:focus{border-color:#ff5a00!important;box-shadow:0 0 0 3px #ff5a002c!important}
+body.befarma-cars .input-icon-right,body.befarma-cars .password-toggle-btn{color:#ff9a4a}
+body.befarma-cars .forgot-link{color:#ff7a2c}
+body.befarma-cars .btn-submit{background:linear-gradient(110deg,#ff4b00,#ff7900)!important;color:#fff!important;box-shadow:0 8px 26px #ff5a0045!important}
+body.befarma-cars .btn-submit:hover{box-shadow:0 10px 32px #ff5a0070!important}
+body.befarma-cars .btn-quick{background:#171717!important;border-color:#ff5a0055!important;color:#fff!important}
+body.befarma-cars .btn-quick:hover{background:#24150e!important;border-color:#ff5a00!important}
+body.befarma-cars .divider-text span{background:#171717;color:#aaa}
+body.befarma-cars .otp-digit-box{background:#111;border-color:#ffffff30;color:#fff}
+body.befarma-cars .otp-digit-box:focus{border-color:#ff5a00;box-shadow:0 0 14px #ff5a0055}
+body.befarma-cars .brand-hero-panel.demo-photo-panel{
+  display:block!important;position:relative!important;overflow:hidden!important;isolation:isolate;
+  min-height:650px!important;height:auto!important;align-self:stretch!important;
+  border:1px solid #ff5a0066!important;border-radius:22px!important;
+  background:#090909!important;box-shadow:0 24px 70px #000b,0 0 35px #ff5a0020!important;
+}
+body.befarma-cars .brand-hero-panel.demo-photo-panel>.demo-photo{
+  position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+  min-height:100%!important;object-fit:cover!important;object-position:center!important;
+  opacity:1;z-index:0!important;filter:saturate(1.12) contrast(1.08);
+}
+body.befarma-cars .brand-hero-panel.demo-photo-panel:before{
+  content:"";position:absolute;inset:0;z-index:1;
+  background:linear-gradient(180deg,rgba(0,0,0,.32),rgba(0,0,0,.52) 48%,rgba(0,0,0,.92))!important;
+}
+body.befarma-cars .brand-hero-panel .hero-copy{
+  position:relative!important;inset:auto!important;max-width:none!important;
+  padding:48px 42px 18px!important;display:flex!important;flex-direction:column;
+  align-items:flex-start;justify-content:flex-start;min-height:360px;z-index:2;
+}
+body.befarma-cars[dir="rtl"] .brand-hero-panel .hero-copy{text-align:right}
+body.befarma-cars[dir="ltr"] .brand-hero-panel .hero-copy{text-align:left}
+body.befarma-cars .hero-kicker{display:inline-flex!important;color:#ff8a45!important;background:#ff5a0026!important;border:1px solid #ff5a0080!important;border-radius:30px;padding:8px 14px!important;font-weight:800;letter-spacing:.04em}
+body.befarma-cars .brand-hero-panel .hero-copy h2{color:#fff!important;font-size:clamp(1.8rem,3vw,2.7rem)!important;font-weight:900!important;line-height:1.35!important;margin:22px 0 12px!important;text-shadow:0 3px 20px #000}
+body.befarma-cars .brand-hero-panel .hero-copy p{color:#e0e0e0!important;line-height:1.9!important;max-width:480px;font-size:1rem!important}
+body.befarma-cars .hero-proof{display:inline-flex!important;align-items:center;gap:8px;color:#ff9a4a!important;margin-top:18px;font-weight:700}
+body.befarma-cars .car-photo-grid{
+  position:absolute;z-index:3;left:22px;right:22px;bottom:22px;
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;
+}
+body.befarma-cars .car-photo-grid img{
+  display:block;width:100%;height:145px;object-fit:cover;border-radius:14px;
+  border:1px solid #ff6a26a6;box-shadow:0 10px 28px #0009;
+  transition:transform .25s ease,border-color .25s ease;
+}
+body.befarma-cars .car-photo-grid img:hover{transform:translateY(-5px);border-color:#ff9a4a}
+body.befarma-cars .page-footer{color:#999;border-color:#ffffff12}
+body.befarma-cars .feature-pill{background:#151515;border-color:#ffffff18}
+body.befarma-cars .feature-pill-icon{background:#ff5a0026;color:#ff9a4a}
+body.befarma-cars .hero-heading span.gradient-txt{background:linear-gradient(120deg,#ff4b00,#ff9a4a)!important;-webkit-background-clip:text!important;-webkit-text-fill-color:transparent!important}
+
+/* Recovery pages */
+body.befarma-cars.befarma-forgot-cars{background:#090909!important;color:#fff!important;padding:24px}
+body.befarma-cars.befarma-forgot-cars .layout,
+body.befarma-cars.befarma-forgot-cars .frame{
+  background:#151515!important;border:1px solid #ff5a0066!important;
+  box-shadow:0 28px 90px #000c,0 0 38px #ff5a0020!important;
+}
+body.befarma-cars.befarma-forgot-cars .content,
+body.befarma-cars.befarma-forgot-cars .form{background:#151515!important;color:#fff!important}
+body.befarma-cars.befarma-forgot-cars .eyebrow,
+body.befarma-cars.befarma-forgot-cars .kicker{color:#ff8a45!important}
+body.befarma-cars.befarma-forgot-cars h1{color:#fff!important}
+body.befarma-cars.befarma-forgot-cars .desc,
+body.befarma-cars.befarma-forgot-cars .note{color:#bdbdbd!important}
+body.befarma-cars.befarma-forgot-cars .field input,
+body.befarma-cars.befarma-forgot-cars input{background:#0d0d0d!important;color:#fff!important;border-color:#ffffff2b!important}
+body.befarma-cars.befarma-forgot-cars button[type="submit"],
+body.befarma-cars.befarma-forgot-cars form button{background:linear-gradient(110deg,#ff4b00,#ff7900)!important;color:#fff!important}
+body.befarma-cars.befarma-forgot-cars .back{color:#ff8a45!important}
+body.befarma-cars.befarma-forgot-cars .art,
+body.befarma-cars.befarma-forgot-cars .visual{
+  background-image:linear-gradient(180deg,#0005,#000b),url("https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1400&q=88")!important;
+  background-size:cover!important;background-position:center!important;
+}
+
+/* Admin console */
+body.befarma-cars-admin{--primary-neon:#ff5a00;--cyan-neon:#ff9a4a;--card-border:rgba(255,90,0,.3);--bg-dark:#090909;--card-bg:rgba(22,22,22,.94)}
+body.befarma-cars-admin{background:#090909!important;background-image:radial-gradient(circle at 15% 20%,#ff5a0026,transparent 42%),radial-gradient(circle at 85% 75%,#ff5a0018,transparent 45%)!important}
+body.befarma-cars-admin .admin-sidebar{background:#101010!important;border-color:#ff5a0055!important}
+body.befarma-cars-admin .brand-crown-img{border-color:#ff5a00!important;box-shadow:0 0 18px #ff5a0055!important}
+body.befarma-cars-admin .brand-info span{color:#ff9a4a!important}
+body.befarma-cars-admin .nav-item.active,
+body.befarma-cars-admin .nav-item:hover{background:#ff5a0022!important;border-color:#ff5a0080!important;color:#ff9a4a!important}
+body.befarma-cars-admin .stat-card,
+body.befarma-cars-admin .panel-card,
+body.befarma-cars-admin .chart-card,
+body.befarma-cars-admin .content-card{border-color:#ff5a003d!important;background:#171717!important}
+body.befarma-cars-admin .cluster-tag{color:#ff9a4a!important;background:#ff5a0020!important;border-color:#ff5a0066!important}
+body.befarma-cars-admin .btn-primary,
+body.befarma-cars-admin .save-btn,
+body.befarma-cars-admin button.primary{background:linear-gradient(110deg,#ff4b00,#ff7900)!important;border-color:#ff5a00!important;color:#fff!important}
+body.befarma-cars-admin .material-symbols-outlined{--icon-accent:#ff7a2c}
+@media(max-width:920px){
+ body.befarma-cars .auth-container.layout-cars{width:calc(100% - 28px)!important;display:flex!important;flex-direction:column!important;gap:18px!important}
+ body.befarma-cars .glass-card{order:1!important;width:100%!important}
+ body.befarma-cars .brand-hero-panel.demo-photo-panel{order:2!important;width:100%!important;min-height:450px!important;height:450px!important}
+ body.befarma-cars .brand-hero-panel .hero-copy{min-height:260px;padding:30px 24px 10px!important}
+ body.befarma-cars .car-photo-grid{left:14px;right:14px;bottom:14px;gap:8px}
+ body.befarma-cars .car-photo-grid img{height:105px}
+}
+@media(max-width:560px){
+ body.befarma-cars .top-header{padding:14px 16px}
+ body.befarma-cars .auth-container.layout-cars{width:calc(100% - 20px)!important}
+ body.befarma-cars .glass-card{padding:22px 16px!important}
+ body.befarma-cars .brand-hero-panel.demo-photo-panel{min-height:390px!important;height:390px!important}
+ body.befarma-cars .brand-hero-panel .hero-copy{min-height:220px;padding:24px 18px 8px!important}
+ body.befarma-cars .brand-hero-panel .hero-copy h2{font-size:1.55rem!important}
+ body.befarma-cars .car-photo-grid img{height:90px}
+}
+@media(prefers-reduced-motion:reduce){body.befarma-cars .car-photo-grid img{transition:none}}
+
+
+/* Final cleanup: keep the automotive hero focused on the car and copy */
+body.befarma-cars .car-photo-grid{
+  display:none!important;
+}
+body.befarma-cars .brand-hero-panel .hero-proof{
+  display:inline-flex!important;
+  padding:0!important;
+  margin-top:18px!important;
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+  color:#ffad75!important;
+}
+body.befarma-cars .brand-hero-panel .hero-proof .material-symbols-outlined{
+  display:none!important;
+}
+body.befarma-cars .brand-hero-panel .hero-kicker{
+  box-shadow:none!important;
+}
+
+/* Consistent readable foreground colors for every interactive hover/focus state */
+body.befarma-cars .tab-pill,
+body.befarma-cars .tab-pill:hover,
+body.befarma-cars .tab-pill:focus-visible,
+body.befarma-cars .tab-pill:active{
+  color:#f5f5f5!important;
+}
+body.befarma-cars .tab-pill.active,
+body.befarma-cars .tab-pill.active:hover,
+body.befarma-cars .tab-pill.active:focus-visible{
+  color:#fff!important;
+  background:linear-gradient(135deg,#ff4b00,#ff7900)!important;
+}
+body.befarma-cars .tab-pill .material-symbols-outlined,
+body.befarma-cars .tab-pill:hover .material-symbols-outlined,
+body.befarma-cars .tab-pill:focus-visible .material-symbols-outlined{
+  color:inherit!important;
+}
+body.befarma-cars .btn-quick,
+body.befarma-cars .btn-quick:hover,
+body.befarma-cars .btn-quick:focus-visible,
+body.befarma-cars .btn-quick:active{
+  color:#fff!important;
+  background:#24150e!important;
+  border-color:#ff5a00!important;
+}
+body.befarma-cars .btn-quick .material-symbols-outlined,
+body.befarma-cars .btn-quick:hover .material-symbols-outlined{
+  color:#ff9a4a!important;
+}
+body.befarma-cars .btn-admin-link,
+body.befarma-cars .btn-admin-link:hover,
+body.befarma-cars .btn-admin-link:focus-visible,
+body.befarma-cars .btn-admin-link:active{
+  color:#fff!important;
+  background:#21140e!important;
+  border-color:#ff5a00!important;
+}
+body.befarma-cars .btn-admin-link .material-symbols-outlined,
+body.befarma-cars .btn-admin-link:hover .material-symbols-outlined{
+  color:#ff9a4a!important;
+}
+body.befarma-cars .password-toggle-btn,
+body.befarma-cars .password-toggle-btn:hover,
+body.befarma-cars .password-toggle-btn:focus-visible,
+body.befarma-cars .password-toggle-btn:active{
+  color:#ffad75!important;
+  background:#ff5a001c!important;
+}
+body.befarma-cars .forgot-link,
+body.befarma-cars .forgot-link:hover,
+body.befarma-cars .forgot-link:focus-visible,
+body.befarma-cars .forgot-link:active{
+  color:#ffad75!important;
+}
+body.befarma-cars .btn-submit,
+body.befarma-cars .btn-submit:hover,
+body.befarma-cars .btn-submit:focus-visible,
+body.befarma-cars .btn-submit:active{
+  color:#fff!important;
+}
+body.befarma-cars button:focus-visible,
+body.befarma-cars a:focus-visible{
+  outline:2px solid #ff9a4a!important;
+  outline-offset:3px!important;
+}

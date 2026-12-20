@@ -1,9 +1,9 @@
-/* ARKAN BEAUTY ADMIN — mobile layout v3
+/* BEFARMA BEAUTY ADMIN — mobile layout v3
    Mobile-only. Restores a coherent dark navy / rose palette and improves
    hierarchy, spacing and overflow without touching desktop styles. */
 
 @media (max-width: 700px) {
-  html body.arkan-beauty-admin {
+  html body.befarma-beauty-admin {
     display: flex !important;
     flex-direction: column !important;
     align-items: stretch !important;
@@ -18,7 +18,7 @@
     overflow-x: hidden !important;
   }
 
-  html body.arkan-beauty-admin .admin-sidebar {
+  html body.befarma-beauty-admin .admin-sidebar {
     position: relative !important;
     inset: auto !important;
     display: block !important;
@@ -34,11 +34,11 @@
     backdrop-filter: blur(18px) !important;
   }
 
-  html body.arkan-beauty-admin .admin-sidebar > div:first-child {
+  html body.befarma-beauty-admin .admin-sidebar > div:first-child {
     display: block !important;
   }
 
-  html body.arkan-beauty-admin .admin-sidebar .brand-box {
+  html body.befarma-beauty-admin .admin-sidebar .brand-box {
     display: flex !important;
     align-items: center !important;
     gap: 11px !important;
@@ -46,30 +46,30 @@
     border-bottom: 1px solid rgba(255,255,255,.07) !important;
   }
 
-  html body.arkan-beauty-admin .admin-sidebar .brand-crown-img {
+  html body.befarma-beauty-admin .admin-sidebar .brand-crown-img {
     flex: 0 0 40px !important;
     width: 40px !important;
     height: 40px !important;
   }
 
-  html body.arkan-beauty-admin .admin-sidebar .brand-info {
+  html body.befarma-beauty-admin .admin-sidebar .brand-info {
     min-width: 0 !important;
   }
 
-  html body.arkan-beauty-admin .admin-sidebar .brand-info h2 {
+  html body.befarma-beauty-admin .admin-sidebar .brand-info h2 {
     color: #fff !important;
     font-size: 15px !important;
     line-height: 1.5 !important;
   }
 
-  html body.arkan-beauty-admin .admin-sidebar .brand-info span {
+  html body.befarma-beauty-admin .admin-sidebar .brand-info span {
     display: block !important;
     color: #f4a9ca !important;
     font-size: 10px !important;
     line-height: 1.6 !important;
   }
 
-  html body.arkan-beauty-admin .admin-sidebar .nav-menu {
+  html body.befarma-beauty-admin .admin-sidebar .nav-menu {
     display: flex !important;
     flex-flow: row nowrap !important;
     align-items: center !important;
@@ -83,17 +83,17 @@
     -webkit-overflow-scrolling: touch !important;
   }
 
-  html body.arkan-beauty-admin .admin-sidebar .nav-menu::-webkit-scrollbar {
+  html body.befarma-beauty-admin .admin-sidebar .nav-menu::-webkit-scrollbar {
     display: none !important;
   }
 
-  html body.arkan-beauty-admin .admin-sidebar .nav-label,
-  html body.arkan-beauty-admin .admin-sidebar > div:last-child,
-  html body.arkan-beauty-admin .admin-sidebar .nav-menu a[href="#forms"] {
+  html body.befarma-beauty-admin .admin-sidebar .nav-label,
+  html body.befarma-beauty-admin .admin-sidebar > div:last-child,
+  html body.befarma-beauty-admin .admin-sidebar .nav-menu a[href="#forms"] {
     display: none !important;
   }
 
-  html body.arkan-beauty-admin .admin-sidebar .nav-item {
+  html body.befarma-beauty-admin .admin-sidebar .nav-item {
     display: inline-flex !important;
     flex: 0 0 auto !important;
     align-items: center !important;
@@ -110,17 +110,17 @@
     white-space: nowrap !important;
   }
 
-  html body.arkan-beauty-admin .admin-sidebar .nav-item.active {
+  html body.befarma-beauty-admin .admin-sidebar .nav-item.active {
     color: #ffe1ed !important;
     background: linear-gradient(135deg, rgba(214,106,156,.25), rgba(244,169,202,.09)) !important;
     border-color: rgba(214,106,156,.5) !important;
   }
 
-  html body.arkan-beauty-admin .admin-sidebar .nav-item .material-symbols-outlined {
+  html body.befarma-beauty-admin .admin-sidebar .nav-item .material-symbols-outlined {
     font-size: 17px !important;
   }
 
-  html body.arkan-beauty-admin .admin-main {
+  html body.befarma-beauty-admin .admin-main {
     width: 100% !important;
     max-width: none !important;
     min-width: 0 !important;
@@ -128,7 +128,7 @@
     overflow: visible !important;
   }
 
-  html body.arkan-beauty-admin .top-bar {
+  html body.befarma-beauty-admin .top-bar {
     display: flex !important;
     flex-direction: column !important;
     align-items: stretch !important;
@@ -138,12 +138,12 @@
     border-bottom: 1px solid rgba(255,255,255,.08) !important;
   }
 
-  html body.arkan-beauty-admin .top-bar > div:first-child {
+  html body.befarma-beauty-admin .top-bar > div:first-child {
     min-width: 0 !important;
     width: 100% !important;
   }
 
-  html body.arkan-beauty-admin .top-bar > div:first-child > div:first-child {
+  html body.befarma-beauty-admin .top-bar > div:first-child > div:first-child {
     display: flex !important;
     flex-wrap: wrap !important;
     align-items: center !important;
@@ -151,28 +151,28 @@
     margin-bottom: 7px !important;
   }
 
-  html body.arkan-beauty-admin .top-bar h1 {
+  html body.befarma-beauty-admin .top-bar h1 {
     flex: 0 0 100% !important;
     color: #fff !important;
     font-size: 18px !important;
     line-height: 1.55 !important;
   }
 
-  html body.arkan-beauty-admin .top-bar p {
+  html body.befarma-beauty-admin .top-bar p {
     color: #a7b0c1 !important;
     font-size: 11px !important;
     line-height: 1.9 !important;
     overflow-wrap: anywhere !important;
   }
 
-  html body.arkan-beauty-admin .cluster-tag {
+  html body.befarma-beauty-admin .cluster-tag {
     color: #f4a9ca !important;
     background: rgba(214,106,156,.12) !important;
     border-color: rgba(214,106,156,.3) !important;
     font-size: 10px !important;
   }
 
-  html body.arkan-beauty-admin .header-actions {
+  html body.befarma-beauty-admin .header-actions {
     display: grid !important;
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
     align-items: stretch !important;
@@ -180,7 +180,7 @@
     width: 100% !important;
   }
 
-  html body.arkan-beauty-admin .header-actions > div:first-child {
+  html body.befarma-beauty-admin .header-actions > div:first-child {
     grid-column: 1 / -1 !important;
     display: flex !important;
     justify-content: space-between !important;
@@ -195,7 +195,7 @@
     font-size: 10px !important;
   }
 
-  html body.arkan-beauty-admin .header-actions .btn-action {
+  html body.befarma-beauty-admin .header-actions .btn-action {
     display: inline-flex !important;
     align-items: center !important;
     justify-content: center !important;
@@ -211,26 +211,26 @@
     text-align: center !important;
   }
 
-  html body.arkan-beauty-admin .btn-outline-glass {
+  html body.befarma-beauty-admin .btn-outline-glass {
     color: #f1dce7 !important;
     background: rgba(255,255,255,.045) !important;
     border-color: rgba(214,106,156,.27) !important;
   }
 
-  html body.arkan-beauty-admin .btn-glow-primary {
+  html body.befarma-beauty-admin .btn-glow-primary {
     color: #fff !important;
     background: linear-gradient(135deg, #d66a9c, #f4a9ca) !important;
     box-shadow: 0 5px 16px rgba(214,106,156,.22) !important;
   }
 
-  html body.arkan-beauty-admin .stats-grid {
+  html body.befarma-beauty-admin .stats-grid {
     display: grid !important;
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
     gap: 9px !important;
     margin: 0 0 15px !important;
   }
 
-  html body.arkan-beauty-admin .stat-card {
+  html body.befarma-beauty-admin .stat-card {
     display: flex !important;
     flex-direction: column !important;
     align-items: stretch !important;
@@ -243,7 +243,7 @@
     box-shadow: 0 8px 22px rgba(0,0,0,.14) !important;
   }
 
-  html body.arkan-beauty-admin .stat-card-header {
+  html body.befarma-beauty-admin .stat-card-header {
     display: flex !important;
     align-items: flex-start !important;
     justify-content: space-between !important;
@@ -254,29 +254,29 @@
     line-height: 1.7 !important;
   }
 
-  html body.arkan-beauty-admin .stat-val {
+  html body.befarma-beauty-admin .stat-val {
     margin: 0 0 4px !important;
     color: #fff !important;
     font-size: clamp(20px, 6vw, 25px) !important;
     line-height: 1.35 !important;
   }
 
-  html body.arkan-beauty-admin .stat-sub {
+  html body.befarma-beauty-admin .stat-sub {
     color: #a7b0c1 !important;
     font-size: 9px !important;
     line-height: 1.75 !important;
     overflow-wrap: anywhere !important;
   }
 
-  html body.arkan-beauty-admin .dashboard-two-cols {
+  html body.befarma-beauty-admin .dashboard-two-cols {
     display: grid !important;
     grid-template-columns: minmax(0, 1fr) !important;
     gap: 12px !important;
     margin: 0 0 14px !important;
   }
 
-  html body.arkan-beauty-admin .panel-box,
-  html body.arkan-beauty-admin .table-container {
+  html body.befarma-beauty-admin .panel-box,
+  html body.befarma-beauty-admin .table-container {
     width: 100% !important;
     min-width: 0 !important;
     margin: 0 0 13px !important;
@@ -288,7 +288,7 @@
     box-shadow: 0 8px 22px rgba(0,0,0,.13) !important;
   }
 
-  html body.arkan-beauty-admin .panel-title {
+  html body.befarma-beauty-admin .panel-title {
     display: flex !important;
     flex-wrap: wrap !important;
     align-items: center !important;
@@ -302,7 +302,7 @@
     line-height: 1.7 !important;
   }
 
-  html body.arkan-beauty-admin .method-row {
+  html body.befarma-beauty-admin .method-row {
     display: flex !important;
     align-items: center !important;
     justify-content: space-between !important;
@@ -315,24 +315,24 @@
     border-radius: 12px !important;
   }
 
-  html body.arkan-beauty-admin .method-row > div {
+  html body.befarma-beauty-admin .method-row > div {
     min-width: 0 !important;
     overflow-wrap: anywhere !important;
   }
 
-  html body.arkan-beauty-admin .table-tools {
+  html body.befarma-beauty-admin .table-tools {
     display: flex !important;
     flex-direction: column !important;
     align-items: stretch !important;
     gap: 9px !important;
   }
 
-  html body.arkan-beauty-admin .search-input-box {
+  html body.befarma-beauty-admin .search-input-box {
     width: 100% !important;
     max-width: none !important;
   }
 
-  html body.arkan-beauty-admin .search-input-box input {
+  html body.befarma-beauty-admin .search-input-box input {
     width: 100% !important;
     min-height: 44px !important;
     color: #f8fafc !important;
@@ -341,35 +341,35 @@
     font-size: 12px !important;
   }
 
-  html body.arkan-beauty-admin .table-container {
+  html body.befarma-beauty-admin .table-container {
     overflow-x: auto !important;
     overflow-y: hidden !important;
     -webkit-overflow-scrolling: touch !important;
     overscroll-behavior-inline: contain !important;
   }
 
-  html body.arkan-beauty-admin .table-container table {
+  html body.befarma-beauty-admin .table-container table {
     width: 100% !important;
     min-width: 640px !important;
   }
 
-  html body.arkan-beauty-admin .table-container th {
+  html body.befarma-beauty-admin .table-container th {
     color: #f4c4d8 !important;
     background: rgba(214,106,156,.1) !important;
   }
 
-  html body.arkan-beauty-admin .table-container td {
+  html body.befarma-beauty-admin .table-container td {
     color: #dce3ee !important;
     border-color: rgba(255,255,255,.07) !important;
   }
 
-  html body.arkan-beauty-admin .theme-color-palette {
+  html body.befarma-beauty-admin .theme-color-palette {
     display: flex !important;
     flex-wrap: wrap !important;
     gap: 9px !important;
   }
 
-  html body.arkan-beauty-admin .modal-overlay {
+  html body.befarma-beauty-admin .modal-overlay {
     position: fixed !important;
     inset: 0 !important;
     display: flex !important;
@@ -379,7 +379,7 @@
     overflow-y: auto !important;
   }
 
-  html body.arkan-beauty-admin .modal-card {
+  html body.befarma-beauty-admin .modal-card {
     width: 100% !important;
     max-width: 480px !important;
     max-height: calc(100svh - 24px) !important;
@@ -390,7 +390,7 @@
     border: 1px solid rgba(214,106,156,.28) !important;
   }
 
-  html body.arkan-beauty-admin .toast-box {
+  html body.befarma-beauty-admin .toast-box {
     right: 12px !important;
     left: 12px !important;
     bottom: calc(12px + env(safe-area-inset-bottom, 0px)) !important;
@@ -398,47 +398,47 @@
     max-width: none !important;
   }
 
-  html body.arkan-beauty-admin #forms,
-  html body.arkan-beauty-admin #fieldModal {
+  html body.befarma-beauty-admin #forms,
+  html body.befarma-beauty-admin #fieldModal {
     display: none !important;
   }
 }
 
 @media (max-width: 390px) {
-  html body.arkan-beauty-admin .admin-main {
+  html body.befarma-beauty-admin .admin-main {
     padding-right: 10px !important;
     padding-left: 10px !important;
   }
 
-  html body.arkan-beauty-admin .admin-sidebar {
+  html body.befarma-beauty-admin .admin-sidebar {
     padding-right: 10px !important;
     padding-left: 10px !important;
   }
 
-  html body.arkan-beauty-admin .stats-grid {
+  html body.befarma-beauty-admin .stats-grid {
     gap: 7px !important;
   }
 
-  html body.arkan-beauty-admin .stat-card {
+  html body.befarma-beauty-admin .stat-card {
     padding: 11px 9px !important;
   }
 
-  html body.arkan-beauty-admin .stat-card-header {
+  html body.befarma-beauty-admin .stat-card-header {
     font-size: 9px !important;
   }
 
-  html body.arkan-beauty-admin .stat-sub {
+  html body.befarma-beauty-admin .stat-sub {
     font-size: 8px !important;
   }
 }
 
 @media (max-width: 350px) {
-  html body.arkan-beauty-admin .stats-grid,
-  html body.arkan-beauty-admin .header-actions {
+  html body.befarma-beauty-admin .stats-grid,
+  html body.befarma-beauty-admin .header-actions {
     grid-template-columns: minmax(0, 1fr) !important;
   }
 
-  html body.arkan-beauty-admin .header-actions > div:first-child {
+  html body.befarma-beauty-admin .header-actions > div:first-child {
     grid-column: auto !important;
   }
 }

@@ -3,7 +3,7 @@
   if (!document.documentElement || document.documentElement.dir !== "ltr") return;
 
   const pairs = [
-    ["آرکـان (ARKAN)", "ARKAN"], ["لوگوی آرکان", "ARKAN logo"], ["کنسول مدیریت ادمین", "Admin Console"],
+    ["آرکـان (BEFARMA)", "BEFARMA"], ["لوگوی بفرما", "BEFARMA logo"], ["کنسول مدیریت ادمین", "Admin Console"],
     ["نمایش/پنهان رمز", "Show or hide password"], ["فراموشی Password؟", "Forgot password?"],
     ["← بازگشت به ورود با Password", "Back to password sign-in"], ["← بازگشت به مرحله قبل", "Back to previous step"],
     ["کد تایید ۵ رقمی ورود امن برای Mobile phone number شما پیامک خواهد شد.", "A 5-digit sign-in code will be sent to your mobile phone."],
@@ -90,13 +90,13 @@
     ["Searchی کاربر، ایمیل، IP...", "Search users, email, IP..."],
     ["تم رنگی تغییر یافت", "Color theme updated"], [" به‌عنوان پوسته اصلی Active گردید.", " is now the active color theme."],
     ["پیکربندی با موفقیت Save شد", "Configuration saved"], ["تنظیمات Reset شد", "Settings reset"],
-    ["پیکربندی پنل Manage آرکان به مقادیر پیش‌فرض پایدار بازگردانده شد.", "ARKAN demo settings have been restored to their defaults."],
+    ["پیکربندی پنل Manage بفرما به مقادیر پیش‌فرض پایدار بازگردانده شد.", "BEFARMA demo settings have been restored to their defaults."],
     ["● Blocked دستی", "● Manually blocked"], ["نشست Blocked شد", "Session blocked"],
     ["دسترسی کاربر مورد نظر به پورتال سازمانی بلافاصله قطع گردید.", "The selected user's demo access has been blocked."],
     ["● Active شد", "● Active"], ["آزاد شد", "Unblocked"], ["رفع Blockedیت انجام شد", "User unblocked"],
     ["دسترسی مجدد به کاربر با موفقیت اعطا شد.", "Demo access has been restored for this user."],
     ["Sign outی اکسل صادر شد", "CSV export prepared"],
-    ["فایل گزارش کامل نشست‌های امنیتی Users آرکان با موفقیت دانلود شد.", "The demo security-session CSV has been prepared for download."],
+    ["فایل گزارش کامل نشست‌های امنیتی Users بفرما با موفقیت دانلود شد.", "The demo security-session CSV has been prepared for download."],
     ["فیلد جدید", "New field"], ["رشته متنی", "Text"], ["نوع:", "Type:"], ["فیلد اضافه شد", "Field added"],
     ["فیلد «", "Field “"], ["» با موفقیت در فرم ثبت‌نام پورتال ادغام گردید.", "” was added to the demo registration form."],
     ["تنظیمات پیش‌نمایش ذخیره شد", "Preview settings saved"],
@@ -171,13 +171,13 @@
   }
 
   function installStyles() {
-    if (document.getElementById("arkan-ltr-polish")) return;
+    if (document.getElementById("befarma-ltr-polish")) return;
     const font = document.createElement("link");
     font.rel = "stylesheet";
     font.href = "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap";
     document.head.appendChild(font);
     const style = document.createElement("style");
-    style.id = "arkan-ltr-polish";
+    style.id = "befarma-ltr-polish";
     style.textContent = [
       "html[dir='ltr'],html[dir='ltr'] body{direction:ltr!important;text-align:left!important}",
       "html[dir='ltr'] body *:not(.material-symbols-outlined){font-family:Inter,Arial,sans-serif!important}",

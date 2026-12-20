@@ -1,4 +1,4 @@
-# ARKAN Left-to-Right Demos (LTR)
+# BEFARMA Left-to-Right Demos (LTR)
 
 The eleven English demos are included in this directory. Each demo is independent and maintains the same feature coverage while adapting layout, typography, spacing, and direction for LTR.
 

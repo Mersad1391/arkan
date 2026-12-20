@@ -1,6 +1,6 @@
-@import url("./arkan-performance.css");
+@import url("./befarma-performance.css");
 /* ==========================================================================
-   ARKAN — Final Production Art Direction
+   BEFARMA — Final Production Art Direction
    10 Genuinely Distinct Layouts (Medical untouched, Minimal SaaS photo-free,
    Corporate formal, Animated Planet & Orbit Motion, Centered Real Estate...)
    ========================================================================== */
@@ -25,7 +25,7 @@
 }
 
 /* Base Body */
-body[class*="arkan-"] {
+body[class*="befarma-"] {
   min-height: 100vh;
   margin: 0;
   font-family: 'Vazirmatn', 'Inter', Tahoma, -apple-system, BlinkMacSystemFont, sans-serif;
@@ -37,14 +37,14 @@ body[class*="arkan-"] {
   -webkit-font-smoothing: antialiased;
 }
 
-html[dir="rtl"] body[class*="arkan-"] * {
+html[dir="rtl"] body[class*="befarma-"] * {
   letter-spacing: 0 !important;
 }
 
 /* ==========================================================================
    TOP HEADER
    ========================================================================== */
-body[class*="arkan-"] .top-header {
+body[class*="befarma-"] .top-header {
   position: relative;
   z-index: 30;
   width: 92%;
@@ -59,14 +59,14 @@ body[class*="arkan-"] .top-header {
   background: transparent;
 }
 
-body[class*="arkan-"] .brand-link {
+body[class*="befarma-"] .brand-link {
   display: flex;
   align-items: center;
   gap: 11px;
   text-decoration: none;
 }
 
-body[class*="arkan-"] .brand-logo-img {
+body[class*="befarma-"] .brand-logo-img {
   width: 40px;
   height: 40px;
   border-radius: 11px;
@@ -76,7 +76,7 @@ body[class*="arkan-"] .brand-logo-img {
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
 }
 
-body[class*="arkan-"] .brand-title {
+body[class*="befarma-"] .brand-title {
   display: flex;
   align-items: center;
   gap: 8px;
@@ -84,12 +84,12 @@ body[class*="arkan-"] .brand-title {
   font-weight: 800;
 }
 
-body[class*="arkan-"] .brand-title,
-body[class*="arkan-"] .brand-title span:first-child {
+body[class*="befarma-"] .brand-title,
+body[class*="befarma-"] .brand-title span:first-child {
   color: var(--ad-ink) !important;
 }
 
-body[class*="arkan-"] .brand-title span.badge {
+body[class*="befarma-"] .brand-title span.badge {
   font-size: 0.7rem;
   font-weight: 700;
   padding: 3px 10px;
@@ -99,7 +99,7 @@ body[class*="arkan-"] .brand-title span.badge {
   border: 1px solid var(--ad-line) !important;
 }
 
-body[class*="arkan-"] .btn-admin-link {
+body[class*="befarma-"] .btn-admin-link {
   display: inline-flex;
   align-items: center;
   gap: 7px;
@@ -116,7 +116,7 @@ body[class*="arkan-"] .btn-admin-link {
   transition: transform 0.2s ease, border-color 0.2s ease;
 }
 
-body[class*="arkan-"] .btn-admin-link:hover {
+body[class*="befarma-"] .btn-admin-link:hover {
   border-color: var(--ad-primary);
   transform: translateY(-1px);
 }
@@ -124,7 +124,7 @@ body[class*="arkan-"] .btn-admin-link:hover {
 /* ==========================================================================
    BASE CONTAINER & CLEAN FORM SYSTEM
    ========================================================================== */
-body[class*="arkan-"] .auth-container {
+body[class*="befarma-"] .auth-container {
   position: relative;
   z-index: 10;
   width: 92% !important;
@@ -138,7 +138,7 @@ body[class*="arkan-"] .auth-container {
   align-items: center !important;
 }
 
-body[class*="arkan-"] .auth-container > .glass-card {
+body[class*="befarma-"] .auth-container > .glass-card {
   position: relative;
   z-index: 12;
   order: 1;
@@ -156,11 +156,11 @@ body[class*="arkan-"] .auth-container > .glass-card {
   -webkit-backdrop-filter: blur(24px);
 }
 
-html[dir="rtl"] body[class*="arkan-"] .glass-card { direction: rtl; text-align: right; }
-html[dir="ltr"] body[class*="arkan-"] .glass-card { direction: ltr; text-align: left; }
+html[dir="rtl"] body[class*="befarma-"] .glass-card { direction: rtl; text-align: right; }
+html[dir="ltr"] body[class*="befarma-"] .glass-card { direction: ltr; text-align: left; }
 
 /* Segmented Tabs */
-body[class*="arkan-"] .tab-pills {
+body[class*="befarma-"] .tab-pills {
   display: flex;
   gap: 4px;
   padding: 5px;
@@ -170,7 +170,7 @@ body[class*="arkan-"] .tab-pills {
   border: 1px solid var(--ad-line);
 }
 
-body[class*="arkan-"] .tab-pill {
+body[class*="befarma-"] .tab-pill {
   flex: 1;
   display: flex;
   align-items: center;
@@ -187,20 +187,20 @@ body[class*="arkan-"] .tab-pill {
   transition: all 0.2s ease;
 }
 
-body[class*="arkan-"] .tab-pill:hover { color: var(--ad-ink); }
-body[class*="arkan-"] .tab-pill.active {
+body[class*="befarma-"] .tab-pill:hover { color: var(--ad-ink); }
+body[class*="befarma-"] .tab-pill.active {
   background: var(--ad-tab-active-bg) !important;
   color: var(--ad-tab-active-ink) !important;
   font-weight: 700;
   box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
 }
-body[class*="arkan-"] .tab-pill.active .material-symbols-outlined {
+body[class*="befarma-"] .tab-pill.active .material-symbols-outlined {
   color: var(--ad-primary);
 }
 
 /* Inputs */
-body[class*="arkan-"] .form-group { margin-bottom: 18px; }
-body[class*="arkan-"] .form-group label {
+body[class*="befarma-"] .form-group { margin-bottom: 18px; }
+body[class*="befarma-"] .form-group label {
   display: block;
   color: var(--ad-ink);
   opacity: 0.88;
@@ -208,18 +208,18 @@ body[class*="arkan-"] .form-group label {
   font-weight: 700;
   margin-bottom: 8px;
 }
-body[class*="arkan-"] .checkbox-label {
+body[class*="befarma-"] .checkbox-label {
   color: var(--ad-muted);
   font-size: 0.81rem;
   font-weight: 500;
   gap: 8px;
 }
-body[class*="arkan-"] .input-wrapper {
+body[class*="befarma-"] .input-wrapper {
   position: relative;
   display: flex;
   align-items: center;
 }
-body[class*="arkan-"] .input-wrapper input {
+body[class*="befarma-"] .input-wrapper input {
   width: 100%;
   min-height: 50px;
   border-radius: 11px;
@@ -230,52 +230,52 @@ body[class*="arkan-"] .input-wrapper input {
   outline: none;
   transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
 }
-body[class*="arkan-"] .input-wrapper input::placeholder {
+body[class*="befarma-"] .input-wrapper input::placeholder {
   color: var(--ad-muted);
   opacity: 0.65;
 }
-body[class*="arkan-"] .input-wrapper input:focus {
+body[class*="befarma-"] .input-wrapper input:focus {
   background: var(--ad-input-focus);
   border-color: var(--ad-primary);
   box-shadow: 0 0 0 4px var(--ad-glow);
 }
 
 /* Directional Icon Alignment */
-html[dir="rtl"] body[class*="arkan-"] .input-wrapper input { padding: 13px 44px 13px 46px !important; }
-html[dir="rtl"] body[class*="arkan-"] .input-icon-right { right: 14px !important; left: auto !important; }
-html[dir="rtl"] body[class*="arkan-"] .password-toggle-btn { left: 9px !important; right: auto !important; }
+html[dir="rtl"] body[class*="befarma-"] .input-wrapper input { padding: 13px 44px 13px 46px !important; }
+html[dir="rtl"] body[class*="befarma-"] .input-icon-right { right: 14px !important; left: auto !important; }
+html[dir="rtl"] body[class*="befarma-"] .password-toggle-btn { left: 9px !important; right: auto !important; }
 
-html[dir="ltr"] body[class*="arkan-"] .input-wrapper input { padding: 13px 46px 13px 44px !important; }
-html[dir="ltr"] body[class*="arkan-"] .input-icon-right { left: 14px !important; right: auto !important; }
-html[dir="ltr"] body[class*="arkan-"] .password-toggle-btn { right: 9px !important; left: auto !important; }
-html[dir="ltr"] body[class*="arkan-"] .btn-submit .material-symbols-outlined { transform: scaleX(-1); }
+html[dir="ltr"] body[class*="befarma-"] .input-wrapper input { padding: 13px 46px 13px 44px !important; }
+html[dir="ltr"] body[class*="befarma-"] .input-icon-right { left: 14px !important; right: auto !important; }
+html[dir="ltr"] body[class*="befarma-"] .password-toggle-btn { right: 9px !important; left: auto !important; }
+html[dir="ltr"] body[class*="befarma-"] .btn-submit .material-symbols-outlined { transform: scaleX(-1); }
 
-body[class*="arkan-"] .input-icon-right,
-body[class*="arkan-"] .password-toggle-btn {
+body[class*="befarma-"] .input-icon-right,
+body[class*="befarma-"] .password-toggle-btn {
   color: var(--ad-muted);
   transition: color 0.2s ease;
 }
-body[class*="arkan-"] .input-wrapper:focus-within .input-icon-right { color: var(--ad-primary); }
-body[class*="arkan-"] .password-toggle-btn:hover {
+body[class*="befarma-"] .input-wrapper:focus-within .input-icon-right { color: var(--ad-primary); }
+body[class*="befarma-"] .password-toggle-btn:hover {
   color: var(--ad-ink);
   background: rgba(148, 163, 184, 0.14);
 }
 
-body[class*="arkan-"] .form-options {
+body[class*="befarma-"] .form-options {
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 12px;
   margin: 4px 0 22px;
 }
-body[class*="arkan-"] .forgot-link {
+body[class*="befarma-"] .forgot-link {
   color: var(--ad-primary) !important;
   font-size: 0.81rem;
   font-weight: 700;
 }
 
 /* Submit Button */
-body[class*="arkan-"] .btn-submit {
+body[class*="befarma-"] .btn-submit {
   width: 100%;
   min-height: 52px;
   border: 0;
@@ -287,21 +287,21 @@ body[class*="arkan-"] .btn-submit {
   box-shadow: 0 10px 22px -6px var(--ad-glow);
   transition: transform 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease;
 }
-body[class*="arkan-"] .btn-submit:hover {
+body[class*="befarma-"] .btn-submit:hover {
   filter: brightness(1.06);
   transform: translateY(-1px);
   box-shadow: 0 14px 28px -6px var(--ad-glow);
 }
 
 /* Clean Divider */
-body[class*="arkan-"] .divider-text {
+body[class*="befarma-"] .divider-text {
   display: flex !important;
   align-items: center !important;
   gap: 14px !important;
   margin: 24px 0 20px !important;
 }
-body[class*="arkan-"] .divider-text::before,
-body[class*="arkan-"] .divider-text::after {
+body[class*="befarma-"] .divider-text::before,
+body[class*="befarma-"] .divider-text::after {
   content: "" !important;
   position: static !important;
   flex: 1 !important;
@@ -309,7 +309,7 @@ body[class*="arkan-"] .divider-text::after {
   height: 1px !important;
   background: var(--ad-line) !important;
 }
-body[class*="arkan-"] .divider-text span {
+body[class*="befarma-"] .divider-text span {
   position: static !important;
   background: transparent !important;
   padding: 0 !important;
@@ -319,8 +319,8 @@ body[class*="arkan-"] .divider-text span {
 }
 
 /* Quick Auth */
-body[class*="arkan-"] .quick-auth-grid { gap: 12px; }
-body[class*="arkan-"] .btn-quick {
+body[class*="befarma-"] .quick-auth-grid { gap: 12px; }
+body[class*="befarma-"] .btn-quick {
   min-height: 46px;
   background: var(--ad-input);
   border: 1.5px solid var(--ad-line);
@@ -330,31 +330,31 @@ body[class*="arkan-"] .btn-quick {
   font-weight: 600;
   transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
 }
-body[class*="arkan-"] .btn-quick:hover {
+body[class*="befarma-"] .btn-quick:hover {
   background: var(--ad-input-focus);
   border-color: var(--ad-primary);
   transform: translateY(-1px);
 }
 
 /* OTP */
-body[class*="arkan-"] #otpStepPhone > div:first-child {
+body[class*="befarma-"] #otpStepPhone > div:first-child {
   background: rgba(148, 163, 184, 0.1) !important;
   border: 1px solid var(--ad-line) !important;
   border-radius: 12px !important;
   padding: 13px 14px !important;
   color: var(--ad-ink) !important;
 }
-body[class*="arkan-"] #otpStepPhone > div:first-child * { color: var(--ad-ink) !important; }
-body[class*="arkan-"] #otpStepPhone > div:first-child .material-symbols-outlined { color: var(--ad-primary) !important; }
-body[class*="arkan-"] #otpStepVerify > div:first-child {
+body[class*="befarma-"] #otpStepPhone > div:first-child * { color: var(--ad-ink) !important; }
+body[class*="befarma-"] #otpStepPhone > div:first-child .material-symbols-outlined { color: var(--ad-primary) !important; }
+body[class*="befarma-"] #otpStepVerify > div:first-child {
   background: var(--ad-input) !important;
   border: 1px solid var(--ad-line) !important;
   border-radius: 12px !important;
   color: var(--ad-ink) !important;
 }
-body[class*="arkan-"] #otpStepVerify #displayOtpPhone { color: var(--ad-primary) !important; }
-body[class*="arkan-"] .otp-digits-wrap { gap: 10px; margin: 18px 0; }
-body[class*="arkan-"] .otp-digit-box {
+body[class*="befarma-"] #otpStepVerify #displayOtpPhone { color: var(--ad-primary) !important; }
+body[class*="befarma-"] .otp-digits-wrap { gap: 10px; margin: 18px 0; }
+body[class*="befarma-"] .otp-digit-box {
   width: 50px;
   height: 56px;
   border-radius: 12px;
@@ -364,15 +364,15 @@ body[class*="arkan-"] .otp-digit-box {
   font-size: 1.35rem;
   font-weight: 800;
 }
-body[class*="arkan-"] .otp-digit-box:focus {
+body[class*="befarma-"] .otp-digit-box:focus {
   background: var(--ad-input-focus);
   border-color: var(--ad-primary);
   box-shadow: 0 0 0 4px var(--ad-glow);
 }
-body[class*="arkan-"] .otp-timer-bar { color: var(--ad-muted); font-size: 0.8rem; }
+body[class*="befarma-"] .otp-timer-bar { color: var(--ad-muted); font-size: 0.8rem; }
 
 /* Hero Panel Base */
-body[class*="arkan-"] .auth-container > .brand-hero-panel.demo-photo-panel {
+body[class*="befarma-"] .auth-container > .brand-hero-panel.demo-photo-panel {
   position: relative !important;
   order: 2;
   isolation: isolate;
@@ -386,7 +386,7 @@ body[class*="arkan-"] .auth-container > .brand-hero-panel.demo-photo-panel {
   border: 1px solid var(--ad-line) !important;
   background-color: #0f172a !important;
 }
-body[class*="arkan-"] .auth-container > .brand-hero-panel.demo-photo-panel > img.demo-photo {
+body[class*="befarma-"] .auth-container > .brand-hero-panel.demo-photo-panel > img.demo-photo {
   display: block !important;
   visibility: visible !important;
   opacity: 1 !important;
@@ -400,7 +400,7 @@ body[class*="arkan-"] .auth-container > .brand-hero-panel.demo-photo-panel > img
   object-position: center !important;
   border-radius: inherit !important;
 }
-body[class*="arkan-"] .auth-container > .brand-hero-panel.demo-photo-panel::before {
+body[class*="befarma-"] .auth-container > .brand-hero-panel.demo-photo-panel::before {
   content: "";
   position: absolute;
   top: 0; right: 0; bottom: 0; left: 0;
@@ -408,7 +408,7 @@ body[class*="arkan-"] .auth-container > .brand-hero-panel.demo-photo-panel::befo
   pointer-events: none;
   background: linear-gradient(180deg, rgba(6, 11, 24, 0.08) 12%, rgba(6, 11, 24, 0.86) 100%);
 }
-body[class*="arkan-"] .auth-container > .brand-hero-panel > .hero-copy {
+body[class*="befarma-"] .auth-container > .brand-hero-panel > .hero-copy {
   position: absolute !important;
   bottom: 0 !important; right: 0 !important; left: 0 !important;
   z-index: 3 !important;
@@ -419,10 +419,10 @@ body[class*="arkan-"] .auth-container > .brand-hero-panel > .hero-copy {
   padding: 36px !important;
   color: #ffffff;
 }
-html[dir="rtl"] body[class*="arkan-"] .hero-copy { direction: rtl; text-align: right; }
-html[dir="ltr"] body[class*="arkan-"] .hero-copy { direction: ltr; text-align: left; }
+html[dir="rtl"] body[class*="befarma-"] .hero-copy { direction: rtl; text-align: right; }
+html[dir="ltr"] body[class*="befarma-"] .hero-copy { direction: ltr; text-align: left; }
 
-body[class*="arkan-"] .hero-copy .hero-kicker {
+body[class*="befarma-"] .hero-copy .hero-kicker {
   display: inline-flex;
   align-items: center;
   padding: 5px 13px;
@@ -434,21 +434,21 @@ body[class*="arkan-"] .hero-copy .hero-kicker {
   font-size: 11px;
   font-weight: 700;
 }
-body[class*="arkan-"] .hero-copy h2 {
+body[class*="befarma-"] .hero-copy h2 {
   margin: 0;
   color: #ffffff;
   font-size: 28px;
   font-weight: 900;
   line-height: 1.35;
 }
-body[class*="arkan-"] .hero-copy p {
+body[class*="befarma-"] .hero-copy p {
   margin: 0;
   max-width: 450px;
   color: rgba(241, 245, 249, 0.94);
   font-size: 14px;
   line-height: 1.8;
 }
-body[class*="arkan-"] .hero-copy .hero-proof {
+body[class*="befarma-"] .hero-copy .hero-proof {
   display: inline-flex;
   align-items: center;
   gap: 7px;
@@ -461,7 +461,7 @@ body[class*="arkan-"] .hero-copy .hero-proof {
   font-size: 12px;
   font-weight: 600;
 }
-body[class*="arkan-"] .page-footer {
+body[class*="befarma-"] .page-footer {
   position: relative;
   z-index: 10;
   width: 92%;
@@ -477,7 +477,7 @@ body[class*="arkan-"] .page-footer {
 /* ==========================================================================
    01 — MEDICAL (PRESERVED EXACTLY AS REQUESTED)
    ========================================================================== */
-body.arkan-medical {
+body.befarma-medical {
   --ad-primary: #159b83;
   --ad-secondary: #22b89b;
   --ad-ink: #113530;
@@ -493,37 +493,37 @@ body.arkan-medical {
   --ad-glow: rgba(21, 155, 131, 0.22);
   background: #ffffff !important;
 }
-body.arkan-medical .top-header {
+body.befarma-medical .top-header {
   position: absolute; top: 0; left: 0; right: 0;
   width: 100%; max-width: none; padding: 18px 36px;
 }
-body.arkan-medical .btn-admin-link { color: #ffffff; border-color: rgba(255, 255, 255, 0.28); }
-body.arkan-medical .auth-container.layout-medical {
+body.befarma-medical .btn-admin-link { color: #ffffff; border-color: rgba(255, 255, 255, 0.28); }
+body.befarma-medical .auth-container.layout-medical {
   width: 100% !important; max-width: none !important; min-height: 100vh !important;
   margin: 0 !important; padding: 0 !important;
   grid-template-columns: 1fr 1fr !important; gap: 0 !important; align-items: stretch !important;
 }
-body.arkan-medical .auth-container.layout-medical > .glass-card {
+body.befarma-medical .auth-container.layout-medical > .glass-card {
   max-width: none !important; width: 100% !important; height: 100%;
   border-radius: 0 !important; border: 0 !important; box-shadow: none !important;
   display: flex; flex-direction: column; justify-content: center;
   padding: 90px 44px 50px !important;
 }
-body.arkan-medical .auth-container.layout-medical > .glass-card > * {
+body.befarma-medical .auth-container.layout-medical > .glass-card > * {
   width: 100%; max-width: 420px; margin-left: auto; margin-right: auto;
 }
-body.arkan-medical .auth-container.layout-medical > .brand-hero-panel.demo-photo-panel {
+body.befarma-medical .auth-container.layout-medical > .brand-hero-panel.demo-photo-panel {
   border-radius: 0 !important; border: 0 !important; min-height: 100vh !important; box-shadow: none !important;
 }
-body.arkan-medical .auth-container.layout-medical > .brand-hero-panel.demo-photo-panel::before {
+body.befarma-medical .auth-container.layout-medical > .brand-hero-panel.demo-photo-panel::before {
   background: linear-gradient(180deg, rgba(6, 56, 48, 0.14) 15%, rgba(5, 42, 36, 0.85) 100%) !important;
 }
-body.arkan-medical .page-footer { display: none; }
+body.befarma-medical .page-footer { display: none; }
 
 /* ==========================================================================
    02 — CREATIVE: True Full-Screen Abstract Liquid Glass + Frosted Card
    ========================================================================== */
-body.arkan-creative {
+body.befarma-creative {
   --ad-primary: #8b74ff;
   --ad-secondary: #06b6d4;
   --ad-ink: #f8fafc;
@@ -541,13 +541,13 @@ body.arkan-creative {
   --ad-shadow: 0 32px 90px rgba(0, 0, 0, 0.65);
   background: #070a15 !important;
 }
-body.arkan-creative .auth-container.layout-creative {
+body.befarma-creative .auth-container.layout-creative {
   display: flex !important;
   align-items: center !important;
   justify-content: flex-start !important;
   max-width: 1200px !important;
 }
-body.arkan-creative .auth-container.layout-creative > .brand-hero-panel.demo-photo-panel {
+body.befarma-creative .auth-container.layout-creative > .brand-hero-panel.demo-photo-panel {
   position: fixed !important;
   top: 0 !important; right: 0 !important; bottom: 0 !important; left: 0 !important;
   width: 100% !important; height: 100% !important; min-height: 100vh !important;
@@ -556,26 +556,26 @@ body.arkan-creative .auth-container.layout-creative > .brand-hero-panel.demo-pho
     url("https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1800&q=90") center / cover no-repeat,
     url("../images/demos/creative.svg") center / cover no-repeat !important;
 }
-body.arkan-creative .auth-container.layout-creative > .brand-hero-panel.demo-photo-panel > img.demo-photo {
+body.befarma-creative .auth-container.layout-creative > .brand-hero-panel.demo-photo-panel > img.demo-photo {
   display: none !important;
 }
-body.arkan-creative .auth-container.layout-creative > .brand-hero-panel.demo-photo-panel::before {
+body.befarma-creative .auth-container.layout-creative > .brand-hero-panel.demo-photo-panel::before {
   background: linear-gradient(90deg, rgba(6, 9, 22, 0.84) 0%, rgba(6, 9, 22, 0.44) 52%, rgba(6, 9, 22, 0.72) 100%) !important;
 }
-body.arkan-creative .auth-container.layout-creative > .brand-hero-panel > .hero-copy {
+body.befarma-creative .auth-container.layout-creative > .brand-hero-panel > .hero-copy {
   max-width: 440px;
   bottom: 64px !important;
 }
-html[dir="rtl"] body.arkan-creative .auth-container.layout-creative > .brand-hero-panel > .hero-copy { right: auto !important; left: 6% !important; }
-html[dir="ltr"] body.arkan-creative .auth-container.layout-creative > .brand-hero-panel > .hero-copy { left: auto !important; right: 6% !important; }
+html[dir="rtl"] body.befarma-creative .auth-container.layout-creative > .brand-hero-panel > .hero-copy { right: auto !important; left: 6% !important; }
+html[dir="ltr"] body.befarma-creative .auth-container.layout-creative > .brand-hero-panel > .hero-copy { left: auto !important; right: 6% !important; }
 @media (max-width: 1150px) and (min-width: 961px) {
-  body.arkan-creative .auth-container.layout-creative > .brand-hero-panel > .hero-copy { display: none !important; }
+  body.befarma-creative .auth-container.layout-creative > .brand-hero-panel > .hero-copy { display: none !important; }
 }
 
 /* ==========================================================================
    03 — CORPORATE: Formal Executive Boxed Split (Sharp 6px Corners, Deep Navy)
    ========================================================================== */
-body.arkan-corporate {
+body.befarma-corporate {
   --ad-primary: #1e40af;
   --ad-secondary: #0f295c;
   --ad-ink: #0f172a;
@@ -591,36 +591,36 @@ body.arkan-corporate {
   --ad-glow: rgba(30, 64, 175, 0.2);
   background: #eaeff6 !important;
 }
-body.arkan-corporate .auth-container.layout-corporate {
+body.befarma-corporate .auth-container.layout-corporate {
   max-width: 1020px !important; min-height: auto !important; padding: 0 !important;
   grid-template-columns: 0.94fr 1.06fr !important; gap: 0 !important;
   border-radius: 8px; overflow: hidden;
   border: 1px solid #cbd6e6;
   box-shadow: 0 24px 60px rgba(15, 23, 42, 0.12);
 }
-body.arkan-corporate .auth-container.layout-corporate > .glass-card {
+body.befarma-corporate .auth-container.layout-corporate > .glass-card {
   max-width: none !important; height: 100%;
   border-radius: 0 !important; border: 0 !important; box-shadow: none !important;
   padding: 44px 42px !important;
 }
-body.arkan-corporate .auth-container.layout-corporate > .brand-hero-panel.demo-photo-panel {
+body.befarma-corporate .auth-container.layout-corporate > .brand-hero-panel.demo-photo-panel {
   min-height: 580px !important; border-radius: 0 !important; border: 0 !important; box-shadow: none !important;
 }
-body.arkan-corporate .auth-container.layout-corporate > .brand-hero-panel.demo-photo-panel::before {
+body.befarma-corporate .auth-container.layout-corporate > .brand-hero-panel.demo-photo-panel::before {
   background: linear-gradient(180deg, rgba(12, 27, 58, 0.35) 10%, rgba(10, 22, 48, 0.92) 100%) !important;
 }
-body.arkan-corporate .tab-pills,
-body.arkan-corporate .tab-pill,
-body.arkan-corporate .input-wrapper input,
-body.arkan-corporate .btn-submit,
-body.arkan-corporate .btn-quick {
+body.befarma-corporate .tab-pills,
+body.befarma-corporate .tab-pill,
+body.befarma-corporate .input-wrapper input,
+body.befarma-corporate .btn-submit,
+body.befarma-corporate .btn-quick {
   border-radius: 6px !important;
 }
 
 /* ==========================================================================
    04 — E-COMMERCE: Reversed Boutique Split (Photo Start + Warm Coral Card End)
    ========================================================================== */
-body.arkan-commerce {
+body.befarma-commerce {
   --ad-primary: #ff5a36;
   --ad-secondary: #ff8f3f;
   --ad-ink: #2b1710;
@@ -641,28 +641,28 @@ body.arkan-commerce {
     radial-gradient(circle at 8% 12%, #ffe2d2, transparent 36%),
     #fff6f0 !important;
 }
-body.arkan-commerce .auth-container.layout-commerce {
+body.befarma-commerce .auth-container.layout-commerce {
   grid-template-columns: 1.06fr 0.94fr !important;
   gap: 32px !important;
 }
-body.arkan-commerce .auth-container.layout-commerce > .brand-hero-panel.demo-photo-panel {
+body.befarma-commerce .auth-container.layout-commerce > .brand-hero-panel.demo-photo-panel {
   order: 1 !important;
   min-height: 560px !important;
 }
-body.arkan-commerce .auth-container.layout-commerce > .glass-card {
+body.befarma-commerce .auth-container.layout-commerce > .glass-card {
   order: 2 !important;
 }
-body.arkan-commerce .auth-container.layout-commerce > .brand-hero-panel.demo-photo-panel::before {
+body.befarma-commerce .auth-container.layout-commerce > .brand-hero-panel.demo-photo-panel::before {
   background: linear-gradient(180deg, rgba(60, 18, 8, 0.08) 20%, rgba(46, 12, 4, 0.84) 100%) !important;
 }
-body.arkan-commerce .btn-submit {
+body.befarma-commerce .btn-submit {
   border-radius: 999px !important;
 }
 
 /* ==========================================================================
    05 — MOTION: Deep Cosmos + Animated 3D Planet & Orbit (Reacting to Tabs!)
    ========================================================================== */
-body.arkan-motion {
+body.befarma-motion {
   --ad-primary: #3b82f6;
   --ad-secondary: #a855f7;
   --ad-ink: #f8fafc;
@@ -681,7 +681,7 @@ body.arkan-motion {
     radial-gradient(circle at 86% 80%, rgba(168, 85, 247, 0.22), transparent 40%),
     #040714 !important;
 }
-body.arkan-motion .auth-container.layout-motion {
+body.befarma-motion .auth-container.layout-motion {
   max-width: 1100px !important;
   min-height: auto !important;
   padding: 0 !important;
@@ -692,7 +692,7 @@ body.arkan-motion .auth-container.layout-motion {
   border: 1px solid rgba(96, 165, 250, 0.35);
   box-shadow: 0 32px 90px rgba(0, 0, 0, 0.72), 0 0 50px rgba(59, 130, 246, 0.2);
 }
-body.arkan-motion .auth-container.layout-motion > .glass-card {
+body.befarma-motion .auth-container.layout-motion > .glass-card {
   max-width: none !important;
   height: 100%;
   border-radius: 0 !important;
@@ -700,7 +700,7 @@ body.arkan-motion .auth-container.layout-motion > .glass-card {
   box-shadow: none !important;
   padding: 42px 38px !important;
 }
-body.arkan-motion .auth-container.layout-motion > .brand-hero-panel.demo-photo-panel {
+body.befarma-motion .auth-container.layout-motion > .brand-hero-panel.demo-photo-panel {
   min-height: 600px !important;
   border-radius: 0 !important;
   border: 0 !important;
@@ -716,13 +716,13 @@ body.arkan-motion .auth-container.layout-motion > .brand-hero-panel.demo-photo-p
     radial-gradient(1.5px 1.5px at 64% 32%, rgba(147,197,253,0.75), transparent),
     radial-gradient(circle at 50% 38%, rgba(59, 130, 246, 0.28), rgba(15, 23, 52, 0.6) 45%, #030716 80%) !important;
 }
-body.arkan-motion .auth-container.layout-motion > .brand-hero-panel.demo-photo-panel > img.demo-photo,
-body.arkan-motion .auth-container.layout-motion > .brand-hero-panel.demo-photo-panel.demo-photo-motion > img.demo-photo {
+body.befarma-motion .auth-container.layout-motion > .brand-hero-panel.demo-photo-panel > img.demo-photo,
+body.befarma-motion .auth-container.layout-motion > .brand-hero-panel.demo-photo-panel.demo-photo-motion > img.demo-photo {
   display: none !important;
   animation: none !important;
 }
 /* Glowing 3D Tilted Orbit Ring */
-body.arkan-motion .auth-container.layout-motion > .brand-hero-panel.demo-photo-panel::before {
+body.befarma-motion .auth-container.layout-motion > .brand-hero-panel.demo-photo-panel::before {
   content: "" !important;
   position: absolute !important;
   top: 37% !important;
@@ -736,11 +736,11 @@ body.arkan-motion .auth-container.layout-motion > .brand-hero-panel.demo-photo-p
   border: 2px dashed rgba(125, 211, 252, 0.55) !important;
   box-shadow: 0 0 30px rgba(59, 130, 246, 0.35), inset 0 0 24px rgba(168, 85, 247, 0.25) !important;
   z-index: 2 !important;
-  animation: arkanOrbitLogin 14s linear infinite !important;
+  animation: befarmaOrbitLogin 14s linear infinite !important;
   transition: border-color 0.5s ease, box-shadow 0.5s ease;
 }
 /* Rotating 3D Lit Planet Globe */
-body.arkan-motion .auth-container.layout-motion > .brand-hero-panel.demo-photo-panel::after {
+body.befarma-motion .auth-container.layout-motion > .brand-hero-panel.demo-photo-panel::after {
   content: "" !important;
   display: block !important;
   position: absolute !important;
@@ -759,55 +759,55 @@ body.arkan-motion .auth-container.layout-motion > .brand-hero-panel.demo-photo-p
   background-position: center, center, 0% 50% !important;
   border: 1px solid rgba(147, 197, 253, 0.5) !important;
   box-shadow: inset -28px -12px 48px rgba(2, 6, 23, 0.92), 0 0 65px rgba(59, 130, 246, 0.55) !important;
-  animation: arkanPlanetSpin 18s linear infinite !important;
+  animation: befarmaPlanetSpin 18s linear infinite !important;
   transition: box-shadow 0.5s ease, border-color 0.5s ease;
 }
 
 /* Tab State 1: Login (Calm majestic blue orbit) */
-body.arkan-motion.motion-login .auth-container.layout-motion > .brand-hero-panel.demo-photo-panel::before {
-  animation: arkanOrbitLogin 14s linear infinite !important;
+body.befarma-motion.motion-login .auth-container.layout-motion > .brand-hero-panel.demo-photo-panel::before {
+  animation: befarmaOrbitLogin 14s linear infinite !important;
 }
-body.arkan-motion.motion-login .auth-container.layout-motion > .brand-hero-panel.demo-photo-panel::after {
+body.befarma-motion.motion-login .auth-container.layout-motion > .brand-hero-panel.demo-photo-panel::after {
   animation-duration: 18s !important;
 }
 
 /* Tab State 2: Register (Fast energetic violet-magenta warp spin!) */
-body.arkan-motion.motion-register .auth-container.layout-motion > .brand-hero-panel.demo-photo-panel::before {
+body.befarma-motion.motion-register .auth-container.layout-motion > .brand-hero-panel.demo-photo-panel::before {
   border: 2px solid rgba(192, 132, 252, 0.78) !important;
   box-shadow: 0 0 40px rgba(168, 85, 247, 0.55), inset 0 0 30px rgba(236, 72, 153, 0.35) !important;
-  animation: arkanOrbitRegister 4.5s linear infinite !important;
+  animation: befarmaOrbitRegister 4.5s linear infinite !important;
 }
-body.arkan-motion.motion-register .auth-container.layout-motion > .brand-hero-panel.demo-photo-panel::after {
+body.befarma-motion.motion-register .auth-container.layout-motion > .brand-hero-panel.demo-photo-panel::after {
   border-color: rgba(216, 180, 254, 0.75) !important;
   box-shadow: inset -28px -12px 48px rgba(12, 4, 28, 0.92), 0 0 80px rgba(168, 85, 247, 0.72) !important;
   animation-duration: 5.5s !important;
 }
 
 /* Tab State 3: OTP (Reverse direction cyan-emerald security radar orbit!) */
-body.arkan-motion.motion-otp .auth-container.layout-motion > .brand-hero-panel.demo-photo-panel::before {
+body.befarma-motion.motion-otp .auth-container.layout-motion > .brand-hero-panel.demo-photo-panel::before {
   border: 2px dashed rgba(52, 211, 153, 0.8) !important;
   box-shadow: 0 0 38px rgba(16, 185, 129, 0.45), inset 0 0 28px rgba(56, 189, 248, 0.35) !important;
-  animation: arkanOrbitOtp 6.5s linear infinite reverse !important;
+  animation: befarmaOrbitOtp 6.5s linear infinite reverse !important;
 }
-body.arkan-motion.motion-otp .auth-container.layout-motion > .brand-hero-panel.demo-photo-panel::after {
+body.befarma-motion.motion-otp .auth-container.layout-motion > .brand-hero-panel.demo-photo-panel::after {
   border-color: rgba(110, 231, 183, 0.7) !important;
   box-shadow: inset -28px -12px 48px rgba(2, 20, 18, 0.92), 0 0 75px rgba(16, 185, 129, 0.6) !important;
   animation-duration: 9s !important;
 }
 
-@keyframes arkanPlanetSpin {
+@keyframes befarmaPlanetSpin {
   0% { background-position: center, center, 0% 50%; }
   100% { background-position: center, center, 220% 50%; }
 }
-@keyframes arkanOrbitLogin {
+@keyframes befarmaOrbitLogin {
   0% { transform: translate(-50%, -50%) rotateX(70deg) rotateY(-12deg) rotateZ(0deg); }
   100% { transform: translate(-50%, -50%) rotateX(70deg) rotateY(-12deg) rotateZ(360deg); }
 }
-@keyframes arkanOrbitRegister {
+@keyframes befarmaOrbitRegister {
   0% { transform: translate(-50%, -50%) rotateX(60deg) rotateY(18deg) rotateZ(0deg); }
   100% { transform: translate(-50%, -50%) rotateX(60deg) rotateY(18deg) rotateZ(360deg); }
 }
-@keyframes arkanOrbitOtp {
+@keyframes befarmaOrbitOtp {
   0% { transform: translate(-50%, -50%) rotateX(74deg) rotateY(6deg) rotateZ(0deg); }
   100% { transform: translate(-50%, -50%) rotateX(74deg) rotateY(6deg) rotateZ(360deg); }
 }
@@ -815,7 +815,7 @@ body.arkan-motion.motion-otp .auth-container.layout-motion > .brand-hero-panel.d
 /* ==========================================================================
    06 — EDUCATION: Wide Two-Tier Academic Portal (Modern Photo Top + Wide Card)
    ========================================================================== */
-body.arkan-education {
+body.befarma-education {
   --ad-primary: #2563eb;
   --ad-secondary: #38bdf8;
   --ad-ink: #0f294d;
@@ -833,7 +833,7 @@ body.arkan-education {
     radial-gradient(circle at 85% 15%, rgba(56, 189, 248, 0.16), transparent 36%),
     #edf4ff !important;
 }
-body.arkan-education .auth-container.layout-education {
+body.befarma-education .auth-container.layout-education {
   display: flex !important;
   flex-direction: column !important;
   align-items: center !important;
@@ -846,7 +846,7 @@ body.arkan-education .auth-container.layout-education {
   border: 1px solid #d4e3f8;
   box-shadow: 0 26px 75px rgba(24, 62, 128, 0.14);
 }
-body.arkan-education .auth-container.layout-education > .brand-hero-panel.demo-photo-panel {
+body.befarma-education .auth-container.layout-education > .brand-hero-panel.demo-photo-panel {
   order: 1 !important;
   width: 100% !important;
   height: 210px !important;
@@ -858,19 +858,19 @@ body.arkan-education .auth-container.layout-education > .brand-hero-panel.demo-p
     url("https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1800&q=90") center / cover no-repeat,
     url("../images/demos/education.svg") center / cover no-repeat !important;
 }
-body.arkan-education .auth-container.layout-education > .brand-hero-panel.demo-photo-panel > img.demo-photo {
+body.befarma-education .auth-container.layout-education > .brand-hero-panel.demo-photo-panel > img.demo-photo {
   display: none !important;
 }
-body.arkan-education .auth-container.layout-education > .brand-hero-panel.demo-photo-panel::before {
+body.befarma-education .auth-container.layout-education > .brand-hero-panel.demo-photo-panel::before {
   background: linear-gradient(180deg, rgba(16, 44, 102, 0.25) 10%, rgba(12, 33, 78, 0.88) 100%) !important;
 }
-body.arkan-education .auth-container.layout-education > .brand-hero-panel > .hero-copy {
+body.befarma-education .auth-container.layout-education > .brand-hero-panel > .hero-copy {
   top: 0 !important; bottom: 0 !important; justify-content: center !important; padding: 24px 36px !important;
 }
-body.arkan-education .auth-container.layout-education > .brand-hero-panel > .hero-copy .hero-proof {
+body.befarma-education .auth-container.layout-education > .brand-hero-panel > .hero-copy .hero-proof {
   display: none !important;
 }
-body.arkan-education .auth-container.layout-education > .glass-card {
+body.befarma-education .auth-container.layout-education > .glass-card {
   order: 2 !important;
   max-width: none !important;
   width: 100% !important;
@@ -883,7 +883,7 @@ body.arkan-education .auth-container.layout-education > .glass-card {
 /* ==========================================================================
    07 — FINTECH: Boxed Dark Terminal Split on Fixed Dot-Matrix Canvas
    ========================================================================== */
-body.arkan-fintech {
+body.befarma-fintech {
   --ad-primary: #15946d;
   --ad-secondary: #34d399;
   --ad-ink: #ecfdf5;
@@ -904,26 +904,26 @@ body.arkan-fintech {
   background-size: 24px 24px, 100% 100% !important;
   background-attachment: fixed !important;
 }
-body.arkan-fintech .auth-container.layout-fintech {
+body.befarma-fintech .auth-container.layout-fintech {
   max-width: 1060px !important; min-height: auto !important; padding: 0 !important;
   grid-template-columns: 0.92fr 1.08fr !important; gap: 0 !important;
   border-radius: 18px; overflow: hidden;
   border: 1px solid rgba(94, 224, 182, 0.28);
   box-shadow: 0 30px 85px rgba(0, 0, 0, 0.62);
 }
-body.arkan-fintech .auth-container.layout-fintech > .glass-card {
+body.befarma-fintech .auth-container.layout-fintech > .glass-card {
   max-width: none !important; height: 100%;
   border-radius: 0 !important; border: 0 !important; box-shadow: none !important;
   padding: 42px 38px !important;
 }
-body.arkan-fintech .auth-container.layout-fintech > .brand-hero-panel.demo-photo-panel {
+body.befarma-fintech .auth-container.layout-fintech > .brand-hero-panel.demo-photo-panel {
   min-height: 590px !important; border-radius: 0 !important; border: 0 !important; box-shadow: none !important;
 }
 
 /* ==========================================================================
    08 — REAL ESTATE: Fixed Full-Screen Backdrop + Large Centered Form Card
    ========================================================================== */
-body.arkan-estate {
+body.befarma-estate {
   --ad-primary: #c28352;
   --ad-secondary: #e5b78b;
   --ad-ink: #fff8f0;
@@ -941,36 +941,36 @@ body.arkan-estate {
   --ad-shadow: 0 34px 95px rgba(0, 0, 0, 0.72);
   background: #130e0a !important;
 }
-body.arkan-estate .auth-container.layout-estate {
+body.befarma-estate .auth-container.layout-estate {
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
 }
-body.arkan-estate .auth-container.layout-estate > .brand-hero-panel.demo-photo-panel {
+body.befarma-estate .auth-container.layout-estate > .brand-hero-panel.demo-photo-panel {
   position: fixed !important;
   top: 0 !important; right: 0 !important; bottom: 0 !important; left: 0 !important;
   width: 100% !important; height: 100% !important; min-height: 100vh !important;
   z-index: 0 !important; border-radius: 0 !important; border: 0 !important;
 }
-body.arkan-estate .auth-container.layout-estate > .brand-hero-panel.demo-photo-panel::before {
+body.befarma-estate .auth-container.layout-estate > .brand-hero-panel.demo-photo-panel::before {
   background: radial-gradient(circle at 50% 45%, rgba(16, 11, 7, 0.45), rgba(12, 8, 5, 0.85)) !important;
 }
-body.arkan-estate .auth-container.layout-estate > .brand-hero-panel > .hero-copy {
+body.befarma-estate .auth-container.layout-estate > .brand-hero-panel > .hero-copy {
   display: none !important;
 }
-body.arkan-estate .auth-container.layout-estate > .glass-card {
+body.befarma-estate .auth-container.layout-estate > .glass-card {
   max-width: 550px !important;
   width: 100% !important;
   padding: 44px 46px !important;
   margin: 0 auto !important;
 }
-body.arkan-estate .input-wrapper input,
-body.arkan-estate .btn-submit { min-height: 52px; }
+body.befarma-estate .input-wrapper input,
+body.befarma-estate .btn-submit { min-height: 52px; }
 
 /* ==========================================================================
    09 — SAAS: Photo-Free Minimalist Centered Card (Clean Stripe / Vercel Style)
    ========================================================================== */
-body.arkan-saas {
+body.befarma-saas {
   --ad-primary: #4f46e5;
   --ad-secondary: #6366f1;
   --ad-ink: #0f172a;
@@ -993,16 +993,16 @@ body.arkan-saas {
     radial-gradient(#cbd5e1 1px, transparent 1px) !important;
   background-size: 100% 100%, 100% 100%, 26px 26px !important;
 }
-body.arkan-saas .auth-container.layout-saas {
+body.befarma-saas .auth-container.layout-saas {
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
   max-width: 500px !important;
 }
-body.arkan-saas .auth-container.layout-saas > .brand-hero-panel.demo-photo-panel {
+body.befarma-saas .auth-container.layout-saas > .brand-hero-panel.demo-photo-panel {
   display: none !important;
 }
-body.arkan-saas .auth-container.layout-saas > .glass-card {
+body.befarma-saas .auth-container.layout-saas > .glass-card {
   max-width: 465px !important;
   width: 100% !important;
   padding: 40px 38px !important;
@@ -1012,7 +1012,7 @@ body.arkan-saas .auth-container.layout-saas > .glass-card {
 /* ==========================================================================
    10 — BEAUTY: Soft Blush Editorial Split + Arched Portrait Frame
    ========================================================================== */
-body.arkan-beauty {
+body.befarma-beauty {
   --ad-primary: #b95c78;
   --ad-secondary: #d9829d;
   --ad-ink: #351d26;
@@ -1033,77 +1033,77 @@ body.arkan-beauty {
     radial-gradient(circle at 15% 15%, rgba(223, 160, 178, 0.26), transparent 40%),
     #fdf6f7 !important;
 }
-body.arkan-beauty .auth-container.layout-beauty > .brand-hero-panel.demo-photo-panel::before {
+body.befarma-beauty .auth-container.layout-beauty > .brand-hero-panel.demo-photo-panel::before {
   background: linear-gradient(180deg, rgba(64, 22, 38, 0.08) 25%, rgba(48, 15, 27, 0.84) 100%) !important;
 }
-body.arkan-beauty .auth-container.layout-beauty > .brand-hero-panel > .hero-copy {
+body.befarma-beauty .auth-container.layout-beauty > .brand-hero-panel > .hero-copy {
   padding: 34px 40px !important;
 }
 
 /* ==========================================================================
    RECOVERY PAGES (forgot-password.html)
    ========================================================================== */
-body[class*="arkan-forgot-"] {
+body[class*="befarma-forgot-"] {
   display: grid;
   place-items: center;
   padding: 24px;
 }
-body[class*="arkan-forgot-"] .frame,
-body[class*="arkan-forgot-"] .layout {
+body[class*="befarma-forgot-"] .frame,
+body[class*="befarma-forgot-"] .layout {
   width: 100%;
   max-width: 1020px;
   border-radius: 24px !important;
   box-shadow: 0 26px 80px rgba(10, 15, 30, 0.2) !important;
 }
-body[class*="arkan-forgot-"] .field input { min-height: 52px; border-radius: 12px !important; }
-body[class*="arkan-forgot-"] button[type="submit"],
-body[class*="arkan-forgot-"] form button {
+body[class*="befarma-forgot-"] .field input { min-height: 52px; border-radius: 12px !important; }
+body[class*="befarma-forgot-"] button[type="submit"],
+body[class*="befarma-forgot-"] form button {
   min-height: 52px; border-radius: 12px !important; font-weight: 700 !important;
 }
-body[class*="arkan-forgot-"] .art.demo-photo-art,
-body[class*="arkan-forgot-"] .visual.demo-photo-art {
+body[class*="befarma-forgot-"] .art.demo-photo-art,
+body[class*="befarma-forgot-"] .visual.demo-photo-art {
   position: relative !important; overflow: hidden !important; padding: 0 !important;
   background-position: center !important; background-size: cover !important; background-repeat: no-repeat !important;
 }
-body[class*="arkan-forgot-"] .demo-photo-art > img.demo-photo {
+body[class*="befarma-forgot-"] .demo-photo-art > img.demo-photo {
   position: absolute !important; top: 0 !important; right: 0 !important; bottom: 0 !important; left: 0 !important;
   width: 100% !important; height: 100% !important; object-fit: cover !important;
   animation: none !important; transform: none !important;
 }
-body.arkan-forgot-medical .demo-photo-art { background-image: url("../images/demos/medical.svg") !important; }
-body.arkan-forgot-creative .demo-photo-art { background-image: url("../images/demos/creative.svg") !important; }
-body.arkan-forgot-corporate .demo-photo-art { background-image: url("../images/demos/corporate.svg") !important; }
-body.arkan-forgot-commerce .demo-photo-art { background-image: url("../images/demos/commerce.svg") !important; }
-body.arkan-forgot-motion .demo-photo-art { background-image: url("../images/demos/motion.svg") !important; }
-body.arkan-forgot-education .demo-photo-art { background-image: url("../images/demos/education.svg") !important; }
-body.arkan-forgot-fintech .demo-photo-art { background-image: url("../images/demos/fintech.svg") !important; }
-body.arkan-forgot-estate .demo-photo-art { background-image: url("../images/demos/estate.svg") !important; }
-body.arkan-forgot-saas .demo-photo-art { background-image: url("../images/demos/saas.svg") !important; }
-body.arkan-forgot-beauty .demo-photo-art { background-image: url("../images/demos/beauty.svg") !important; }
+body.befarma-forgot-medical .demo-photo-art { background-image: url("../images/demos/medical.svg") !important; }
+body.befarma-forgot-creative .demo-photo-art { background-image: url("../images/demos/creative.svg") !important; }
+body.befarma-forgot-corporate .demo-photo-art { background-image: url("../images/demos/corporate.svg") !important; }
+body.befarma-forgot-commerce .demo-photo-art { background-image: url("../images/demos/commerce.svg") !important; }
+body.befarma-forgot-motion .demo-photo-art { background-image: url("../images/demos/motion.svg") !important; }
+body.befarma-forgot-education .demo-photo-art { background-image: url("../images/demos/education.svg") !important; }
+body.befarma-forgot-fintech .demo-photo-art { background-image: url("../images/demos/fintech.svg") !important; }
+body.befarma-forgot-estate .demo-photo-art { background-image: url("../images/demos/estate.svg") !important; }
+body.befarma-forgot-saas .demo-photo-art { background-image: url("../images/demos/saas.svg") !important; }
+body.befarma-forgot-beauty .demo-photo-art { background-image: url("../images/demos/beauty.svg") !important; }
 
 /* ==========================================================================
    MOBILE & TABLET RESPONSIVE RESET
    ========================================================================== */
 @media (max-width: 960px) {
-  body.arkan-medical .top-header,
-  body.arkan-creative .top-header,
-  body.arkan-corporate .top-header {
+  body.befarma-medical .top-header,
+  body.befarma-creative .top-header,
+  body.befarma-corporate .top-header {
     position: relative !important;
     width: 92% !important;
     padding: 16px 0 8px !important;
   }
-  body.arkan-corporate .brand-title,
-  body.arkan-corporate .brand-title span:first-child {
+  body.befarma-corporate .brand-title,
+  body.befarma-corporate .brand-title span:first-child {
     color: var(--ad-ink) !important;
     text-shadow: none !important;
   }
-  body.arkan-medical .btn-admin-link {
+  body.befarma-medical .btn-admin-link {
     color: var(--ad-ink) !important;
     background: #ffffff !important;
     border-color: var(--ad-line) !important;
   }
-  body[class*="arkan-"] .auth-container,
-  body[class*="arkan-"] .auth-container[class*="layout-"] {
+  body[class*="befarma-"] .auth-container,
+  body[class*="befarma-"] .auth-container[class*="layout-"] {
     display: flex !important;
     flex-direction: column !important;
     align-items: center !important;
@@ -1118,8 +1118,8 @@ body.arkan-forgot-beauty .demo-photo-art { background-image: url("../images/demo
     box-shadow: none !important;
     overflow: visible !important;
   }
-  body[class*="arkan-"] .auth-container > .glass-card,
-  body[class*="arkan-"] .auth-container[class*="layout-"] > .glass-card {
+  body[class*="befarma-"] .auth-container > .glass-card,
+  body[class*="befarma-"] .auth-container[class*="layout-"] > .glass-card {
     order: 1 !important;
     width: 100% !important;
     max-width: 540px !important;
@@ -1130,8 +1130,8 @@ body.arkan-forgot-beauty .demo-photo-art { background-image: url("../images/demo
     border: 1px solid var(--ad-line) !important;
     box-shadow: var(--ad-shadow) !important;
   }
-  body[class*="arkan-"] .auth-container > .brand-hero-panel.demo-photo-panel,
-  body[class*="arkan-"] .auth-container[class*="layout-"] > .brand-hero-panel.demo-photo-panel {
+  body[class*="befarma-"] .auth-container > .brand-hero-panel.demo-photo-panel,
+  body[class*="befarma-"] .auth-container[class*="layout-"] > .brand-hero-panel.demo-photo-panel {
     position: relative !important;
     top: auto !important; right: auto !important; bottom: auto !important; left: auto !important;
     order: 2 !important;
@@ -1141,27 +1141,27 @@ body.arkan-forgot-beauty .demo-photo-art { background-image: url("../images/demo
     border-radius: 18px !important;
     border: 1px solid var(--ad-line) !important;
   }
-  body.arkan-motion .auth-container.layout-motion > .brand-hero-panel.demo-photo-panel {
+  body.befarma-motion .auth-container.layout-motion > .brand-hero-panel.demo-photo-panel {
     height: 310px !important;
     min-height: 310px !important;
   }
-  body.arkan-motion .auth-container.layout-motion > .brand-hero-panel.demo-photo-panel::before {
+  body.befarma-motion .auth-container.layout-motion > .brand-hero-panel.demo-photo-panel::before {
     width: 210px !important; height: 210px !important; top: 34% !important;
   }
-  body.arkan-motion .auth-container.layout-motion > .brand-hero-panel.demo-photo-panel::after {
+  body.befarma-motion .auth-container.layout-motion > .brand-hero-panel.demo-photo-panel::after {
     width: 120px !important; height: 120px !important; top: 34% !important;
   }
-  body.arkan-saas .auth-container.layout-saas > .brand-hero-panel.demo-photo-panel {
+  body.befarma-saas .auth-container.layout-saas > .brand-hero-panel.demo-photo-panel {
     display: none !important;
   }
-  body[class*="arkan-"] .auth-container > .brand-hero-panel.demo-photo-panel > img.demo-photo {
+  body[class*="befarma-"] .auth-container > .brand-hero-panel.demo-photo-panel > img.demo-photo {
     min-height: 100% !important;
   }
-  body.arkan-estate .auth-container.layout-estate > .brand-hero-panel > .hero-copy {
+  body.befarma-estate .auth-container.layout-estate > .brand-hero-panel > .hero-copy {
     display: flex !important;
   }
-  body[class*="arkan-"] .auth-container > .brand-hero-panel > .hero-copy,
-  body[class*="arkan-"] .auth-container[class*="layout-"] > .brand-hero-panel > .hero-copy {
+  body[class*="befarma-"] .auth-container > .brand-hero-panel > .hero-copy,
+  body[class*="befarma-"] .auth-container[class*="layout-"] > .brand-hero-panel > .hero-copy {
     top: auto !important;
     bottom: 0 !important; right: 0 !important; left: 0 !important;
     max-width: none !important;
@@ -1170,17 +1170,17 @@ body.arkan-forgot-beauty .demo-photo-art { background-image: url("../images/demo
 }
 
 @media (max-width: 560px) {
-  body[class*="arkan-"] .tab-pill { font-size: 0.74rem; padding: 8px 4px; gap: 4px; }
-  body[class*="arkan-"] .brand-title span.badge { display: none; }
-  body[class*="arkan-"] .btn-admin-link { padding: 7px 11px; font-size: 0.76rem; }
-  body[class*="arkan-"] .otp-digit-box { width: 42px; height: 48px; font-size: 1.15rem; }
-  body[class*="arkan-"] .quick-auth-grid { grid-template-columns: 1fr; }
+  body[class*="befarma-"] .tab-pill { font-size: 0.74rem; padding: 8px 4px; gap: 4px; }
+  body[class*="befarma-"] .brand-title span.badge { display: none; }
+  body[class*="befarma-"] .btn-admin-link { padding: 7px 11px; font-size: 0.76rem; }
+  body[class*="befarma-"] .otp-digit-box { width: 42px; height: 48px; font-size: 1.15rem; }
+  body[class*="befarma-"] .quick-auth-grid { grid-template-columns: 1fr; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  body[class*="arkan-"] *,
-  body[class*="arkan-"] *::before,
-  body[class*="arkan-"] *::after {
+  body[class*="befarma-"] *,
+  body[class*="befarma-"] *::before,
+  body[class*="befarma-"] *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
@@ -1188,7 +1188,7 @@ body.arkan-forgot-beauty .demo-photo-art { background-image: url("../images/demo
 }
 
 /* ==========================================================================
-   ARKAN MOBILE QUALITY & FIRST-PAINT PATCH
+   BEFARMA MOBILE QUALITY & FIRST-PAINT PATCH
    Shared by the RTL/LTR authentication and recovery layouts.
    Keeps each demo's art direction while preventing mobile overflow and
    reducing expensive visual effects on constrained devices.
@@ -1196,77 +1196,77 @@ body.arkan-forgot-beauty .demo-photo-art { background-image: url("../images/demo
 
 /* Use an immediate Persian-capable fallback while the remote font is loading. */
 html,
-body[class*="arkan-"],
-body[class*="arkan-"] button,
-body[class*="arkan-"] input,
-body[class*="arkan-"] select,
-body[class*="arkan-"] textarea {
+body[class*="befarma-"],
+body[class*="befarma-"] button,
+body[class*="befarma-"] input,
+body[class*="befarma-"] select,
+body[class*="befarma-"] textarea {
   font-family: "Vazirmatn", Tahoma, Arial, sans-serif;
   font-synthesis: none;
   text-size-adjust: 100%;
   -webkit-text-size-adjust: 100%;
 }
 
-body[class*="arkan-"] {
+body[class*="befarma-"] {
   width: 100%;
   max-width: 100%;
   overflow-x: clip;
 }
 
-body[class*="arkan-"] *,
-body[class*="arkan-"] *::before,
-body[class*="arkan-"] *::after {
+body[class*="befarma-"] *,
+body[class*="befarma-"] *::before,
+body[class*="befarma-"] *::after {
   min-width: 0;
 }
 
-body[class*="arkan-"] img,
-body[class*="arkan-"] video,
-body[class*="arkan-"] svg {
+body[class*="befarma-"] img,
+body[class*="befarma-"] video,
+body[class*="befarma-"] svg {
   max-width: 100%;
 }
 
-body[class*="arkan-"] input,
-body[class*="arkan-"] textarea,
-body[class*="arkan-"] select {
+body[class*="befarma-"] input,
+body[class*="befarma-"] textarea,
+body[class*="befarma-"] select {
   max-width: 100%;
   font: inherit;
 }
 
-body[class*="arkan-"] input[type="email"],
-body[class*="arkan-"] input[type="tel"],
-body[class*="arkan-"] input[type="url"],
-body[class*="arkan-"] input[type="password"],
-body[class*="arkan-"] input[inputmode="numeric"],
-body[class*="arkan-"] .otp-digit-box {
+body[class*="befarma-"] input[type="email"],
+body[class*="befarma-"] input[type="tel"],
+body[class*="befarma-"] input[type="url"],
+body[class*="befarma-"] input[type="password"],
+body[class*="befarma-"] input[inputmode="numeric"],
+body[class*="befarma-"] .otp-digit-box {
   direction: ltr;
   text-align: left;
   unicode-bidi: plaintext;
 }
 
-body[class*="arkan-"] .brand-title,
-body[class*="arkan-"] .brand-title span,
-body[class*="arkan-"] .btn-admin-link,
-body[class*="arkan-"] .tab-pill,
-body[class*="arkan-"] .btn-submit {
+body[class*="befarma-"] .brand-title,
+body[class*="befarma-"] .brand-title span,
+body[class*="befarma-"] .btn-admin-link,
+body[class*="befarma-"] .tab-pill,
+body[class*="befarma-"] .btn-submit {
   overflow-wrap: anywhere;
 }
 
 @media (max-width: 960px) {
-  body[class*="arkan-"] {
+  body[class*="befarma-"] {
     min-height: 100svh;
     min-height: 100dvh;
     justify-content: flex-start;
   }
 
-  body[class*="arkan-"] .top-header {
+  body[class*="befarma-"] .top-header {
     width: calc(100% - 32px) !important;
     max-width: 720px !important;
     padding: 14px 0 8px !important;
     gap: 10px !important;
   }
 
-  body[class*="arkan-"] .auth-container,
-  body[class*="arkan-"] .auth-container[class*="layout-"] {
+  body[class*="befarma-"] .auth-container,
+  body[class*="befarma-"] .auth-container[class*="layout-"] {
     width: calc(100% - 32px) !important;
     max-width: 600px !important;
     margin: 8px auto 28px !important;
@@ -1274,15 +1274,15 @@ body[class*="arkan-"] .btn-submit {
     gap: 16px !important;
   }
 
-  body[class*="arkan-"] .auth-container > .glass-card,
-  body[class*="arkan-"] .auth-container[class*="layout-"] > .glass-card {
+  body[class*="befarma-"] .auth-container > .glass-card,
+  body[class*="befarma-"] .auth-container[class*="layout-"] > .glass-card {
     width: 100% !important;
     max-width: 600px !important;
     padding: clamp(20px, 4vw, 30px) !important;
   }
 
-  body[class*="arkan-"] .auth-container > .brand-hero-panel.demo-photo-panel,
-  body[class*="arkan-"] .auth-container[class*="layout-"] > .brand-hero-panel.demo-photo-panel {
+  body[class*="befarma-"] .auth-container > .brand-hero-panel.demo-photo-panel,
+  body[class*="befarma-"] .auth-container[class*="layout-"] > .brand-hero-panel.demo-photo-panel {
     width: 100% !important;
     max-width: 600px !important;
     height: clamp(180px, 34vw, 250px) !important;
@@ -1290,124 +1290,124 @@ body[class*="arkan-"] .btn-submit {
   }
 
   /* Avoid costly backdrop filters on touch devices. */
-  body[class*="arkan-"] .glass-card,
-  body[class*="arkan-"] .brand-hero-panel,
-  body[class*="arkan-"] .btn-admin-link {
+  body[class*="befarma-"] .glass-card,
+  body[class*="befarma-"] .brand-hero-panel,
+  body[class*="befarma-"] .btn-admin-link {
     -webkit-backdrop-filter: none !important;
     backdrop-filter: none !important;
   }
 }
 
 @media (max-width: 600px) {
-  body[class*="arkan-"] .top-header {
+  body[class*="befarma-"] .top-header {
     width: calc(100% - 24px) !important;
     padding-top: 12px !important;
   }
 
-  body[class*="arkan-"] .brand-link {
+  body[class*="befarma-"] .brand-link {
     gap: 8px !important;
     min-width: 0;
   }
 
-  body[class*="arkan-"] .brand-logo-img {
+  body[class*="befarma-"] .brand-logo-img {
     width: 36px !important;
     height: 36px !important;
     flex: 0 0 36px;
   }
 
-  body[class*="arkan-"] .brand-title {
+  body[class*="befarma-"] .brand-title {
     font-size: .96rem !important;
     gap: 5px !important;
   }
 
-  body[class*="arkan-"] .btn-admin-link {
+  body[class*="befarma-"] .btn-admin-link {
     padding: 8px 10px !important;
     font-size: .72rem !important;
     white-space: nowrap;
   }
 
-  body[class*="arkan-"] .auth-container,
-  body[class*="arkan-"] .auth-container[class*="layout-"] {
+  body[class*="befarma-"] .auth-container,
+  body[class*="befarma-"] .auth-container[class*="layout-"] {
     width: calc(100% - 24px) !important;
     margin: 6px auto 20px !important;
     gap: 12px !important;
   }
 
-  body[class*="arkan-"] .auth-container > .glass-card,
-  body[class*="arkan-"] .auth-container[class*="layout-"] > .glass-card {
+  body[class*="befarma-"] .auth-container > .glass-card,
+  body[class*="befarma-"] .auth-container[class*="layout-"] > .glass-card {
     padding: 22px 16px !important;
     border-radius: 18px !important;
   }
 
-  body[class*="arkan-"] .tab-pills {
+  body[class*="befarma-"] .tab-pills {
     display: grid !important;
     grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
     gap: 3px !important;
   }
 
-  body[class*="arkan-"] .tab-pill {
+  body[class*="befarma-"] .tab-pill {
     min-height: 42px;
     padding: 8px 3px !important;
     font-size: clamp(.66rem, 2.8vw, .76rem) !important;
     line-height: 1.5;
   }
 
-  body[class*="arkan-"] .form-group {
+  body[class*="befarma-"] .form-group {
     margin-bottom: 14px !important;
   }
 
-  body[class*="arkan-"] .input-wrapper input,
-  body[class*="arkan-"] .btn-submit,
-  body[class*="arkan-"] .input-wrapper select {
+  body[class*="befarma-"] .input-wrapper input,
+  body[class*="befarma-"] .btn-submit,
+  body[class*="befarma-"] .input-wrapper select {
     min-height: 48px;
   }
 
-  body[class*="arkan-"] .auth-container > .brand-hero-panel.demo-photo-panel {
+  body[class*="befarma-"] .auth-container > .brand-hero-panel.demo-photo-panel {
     height: 190px !important;
     min-height: 190px !important;
     border-radius: 16px !important;
   }
 
-  body[class*="arkan-"] .auth-container > .brand-hero-panel > .hero-copy {
+  body[class*="befarma-"] .auth-container > .brand-hero-panel > .hero-copy {
     padding: 14px !important;
   }
 
-  body[class*="arkan-"] .hero-copy h1,
-  body[class*="arkan-"] .hero-copy h2 {
+  body[class*="befarma-"] .hero-copy h1,
+  body[class*="befarma-"] .hero-copy h2 {
     font-size: clamp(1.05rem, 5vw, 1.4rem) !important;
     line-height: 1.5 !important;
   }
 
-  body[class*="arkan-"] .hero-copy p {
+  body[class*="befarma-"] .hero-copy p {
     font-size: .78rem !important;
     line-height: 1.8 !important;
   }
 }
 
 @media (max-width: 380px) {
-  body[class*="arkan-"] .brand-title {
+  body[class*="befarma-"] .brand-title {
     font-size: .86rem !important;
   }
 
-  body[class*="arkan-"] .btn-admin-link {
+  body[class*="befarma-"] .btn-admin-link {
     padding: 7px 8px !important;
     font-size: .68rem !important;
   }
 
-  body[class*="arkan-"] .auth-container > .glass-card {
+  body[class*="befarma-"] .auth-container > .glass-card {
     padding: 18px 13px !important;
   }
 
-  body[class*="arkan-"] .otp-digit-box {
+  body[class*="befarma-"] .otp-digit-box {
     width: min(38px, 10vw) !important;
     height: 44px !important;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  body[class*="arkan-"] *,
-  body[class*="arkan-"] *::before,
-  body[class*="arkan-"] *::after {
+  body[class*="befarma-"] *,
+  body[class*="befarma-"] *::before,
+  body[class*="befarma-"] *::after {
     scroll-behavior: auto !important;
     animation-duration: .01ms !important;
     animation-iteration-count: 1 !important;
@@ -1417,58 +1417,58 @@ body[class*="arkan-"] .btn-submit {
 
 
 /* ==========================================================================
-   ARKAN RESPONSIVE REBUILD — REAL MARKUP TARGETS
+   BEFARMA RESPONSIVE REBUILD — REAL MARKUP TARGETS
    Applies to all 10 RTL/LTR demo auth screens. The actual hero markup uses
    .brand-hero-panel; do not require the optional .demo-photo-panel class.
    ========================================================================== */
 
-body[class*="arkan-"] {
+body[class*="befarma-"] {
   min-width: 320px;
   min-height: 100vh;
   min-height: 100svh;
 }
 
-body[class*="arkan-"] .auth-container {
+body[class*="befarma-"] .auth-container {
   width: min(100% - 48px, 1180px);
   margin-inline: auto;
 }
 
-body[class*="arkan-"] .glass-card,
-body[class*="arkan-"] .brand-hero-panel {
+body[class*="befarma-"] .glass-card,
+body[class*="befarma-"] .brand-hero-panel {
   min-width: 0;
   max-width: 100%;
 }
 
-body[class*="arkan-"] .brand-hero-panel img,
-body[class*="arkan-"] .brand-hero-panel picture,
-body[class*="arkan-"] .brand-hero-panel svg {
+body[class*="befarma-"] .brand-hero-panel img,
+body[class*="befarma-"] .brand-hero-panel picture,
+body[class*="befarma-"] .brand-hero-panel svg {
   max-width: 100%;
 }
 
-body[class*="arkan-"] .tab-pills,
-body[class*="arkan-"] .quick-auth-grid,
-body[class*="arkan-"] .form-options,
-body[class*="arkan-"] .otp-timer-bar {
+body[class*="befarma-"] .tab-pills,
+body[class*="befarma-"] .quick-auth-grid,
+body[class*="befarma-"] .form-options,
+body[class*="befarma-"] .otp-timer-bar {
   min-width: 0;
 }
 
-body[class*="arkan-"] .tab-pill,
-body[class*="arkan-"] .btn-quick,
-body[class*="arkan-"] .form-options > *,
-body[class*="arkan-"] .otp-timer-bar > * {
+body[class*="befarma-"] .tab-pill,
+body[class*="befarma-"] .btn-quick,
+body[class*="befarma-"] .form-options > *,
+body[class*="befarma-"] .otp-timer-bar > * {
   min-width: 0;
   overflow-wrap: anywhere;
 }
 
 @media (max-width: 1024px) {
-  body[class*="arkan-"] .top-header {
+  body[class*="befarma-"] .top-header {
     width: min(100% - 48px, 900px) !important;
     margin-inline: auto !important;
     padding: 18px 0 12px !important;
   }
 
-  body[class*="arkan-"] main.auth-container,
-  body[class*="arkan-"] .auth-container[class*="layout-"] {
+  body[class*="befarma-"] main.auth-container,
+  body[class*="befarma-"] .auth-container[class*="layout-"] {
     display: grid !important;
     grid-template-columns: minmax(0, 1fr) !important;
     align-items: stretch !important;
@@ -1481,8 +1481,8 @@ body[class*="arkan-"] .otp-timer-bar > * {
     gap: 22px !important;
   }
 
-  body[class*="arkan-"] main.auth-container > .glass-card,
-  body[class*="arkan-"] .auth-container[class*="layout-"] > .glass-card {
+  body[class*="befarma-"] main.auth-container > .glass-card,
+  body[class*="befarma-"] .auth-container[class*="layout-"] > .glass-card {
     order: 1 !important;
     width: 100% !important;
     max-width: none !important;
@@ -1491,8 +1491,8 @@ body[class*="arkan-"] .otp-timer-bar > * {
     border-radius: 24px !important;
   }
 
-  body[class*="arkan-"] main.auth-container > .brand-hero-panel,
-  body[class*="arkan-"] .auth-container[class*="layout-"] > .brand-hero-panel {
+  body[class*="befarma-"] main.auth-container > .brand-hero-panel,
+  body[class*="befarma-"] .auth-container[class*="layout-"] > .brand-hero-panel {
     order: 2 !important;
     position: relative !important;
     inset: auto !important;
@@ -1510,7 +1510,7 @@ body[class*="arkan-"] .otp-timer-bar > * {
     text-align: start !important;
   }
 
-  body[class*="arkan-"] .brand-hero-panel .hero-copy {
+  body[class*="befarma-"] .brand-hero-panel .hero-copy {
     position: relative !important;
     inset: auto !important;
     width: 100% !important;
@@ -1519,65 +1519,65 @@ body[class*="arkan-"] .otp-timer-bar > * {
     padding: 0 !important;
   }
 
-  body[class*="arkan-"] .brand-hero-panel .hero-heading,
-  body[class*="arkan-"] .brand-hero-panel .hero-copy h1,
-  body[class*="arkan-"] .brand-hero-panel .hero-copy h2 {
+  body[class*="befarma-"] .brand-hero-panel .hero-heading,
+  body[class*="befarma-"] .brand-hero-panel .hero-copy h1,
+  body[class*="befarma-"] .brand-hero-panel .hero-copy h2 {
     font-size: clamp(1.45rem, 4vw, 2.2rem) !important;
     line-height: 1.55 !important;
     overflow-wrap: anywhere;
   }
 
-  body[class*="arkan-"] .brand-hero-panel .hero-copy p {
+  body[class*="befarma-"] .brand-hero-panel .hero-copy p {
     max-width: 58ch;
     font-size: clamp(.88rem, 2vw, 1rem) !important;
     line-height: 1.95 !important;
   }
 
-  body[class*="arkan-"] .brand-hero-panel > img.demo-photo,
-  body[class*="arkan-"] .brand-hero-panel img.demo-photo {
+  body[class*="befarma-"] .brand-hero-panel > img.demo-photo,
+  body[class*="befarma-"] .brand-hero-panel img.demo-photo {
     width: 100% !important;
     max-width: 100% !important;
     height: 100% !important;
     object-fit: cover !important;
   }
 
-  body.arkan-saas .auth-container.layout-saas > .brand-hero-panel {
+  body.befarma-saas .auth-container.layout-saas > .brand-hero-panel {
     display: none !important;
   }
 }
 
 @media (max-width: 680px) {
-  body[class*="arkan-"] {
+  body[class*="befarma-"] {
     justify-content: flex-start !important;
     padding-bottom: env(safe-area-inset-bottom, 0px);
   }
 
-  body[class*="arkan-"] .top-header {
+  body[class*="befarma-"] .top-header {
     width: calc(100% - 32px) !important;
     min-height: 58px;
     padding: 12px 0 8px !important;
     gap: 12px !important;
   }
 
-  body[class*="arkan-"] .brand-link {
+  body[class*="befarma-"] .brand-link {
     flex: 1 1 auto;
     min-width: 0;
     gap: 9px !important;
   }
 
-  body[class*="arkan-"] .brand-logo-img {
+  body[class*="befarma-"] .brand-logo-img {
     width: 38px !important;
     height: 38px !important;
     flex: 0 0 38px !important;
   }
 
-  body[class*="arkan-"] .brand-title {
+  body[class*="befarma-"] .brand-title {
     min-width: 0;
     font-size: clamp(.9rem, 3.8vw, 1.08rem) !important;
     line-height: 1.4 !important;
   }
 
-  body[class*="arkan-"] .btn-admin-link {
+  body[class*="befarma-"] .btn-admin-link {
     flex: 0 0 auto;
     min-height: 40px;
     padding: 8px 10px !important;
@@ -1585,20 +1585,20 @@ body[class*="arkan-"] .otp-timer-bar > * {
     white-space: nowrap;
   }
 
-  body[class*="arkan-"] main.auth-container,
-  body[class*="arkan-"] .auth-container[class*="layout-"] {
+  body[class*="befarma-"] main.auth-container,
+  body[class*="befarma-"] .auth-container[class*="layout-"] {
     width: calc(100% - 32px) !important;
     margin: 8px auto 24px !important;
     gap: 16px !important;
   }
 
-  body[class*="arkan-"] main.auth-container > .glass-card,
-  body[class*="arkan-"] .auth-container[class*="layout-"] > .glass-card {
+  body[class*="befarma-"] main.auth-container > .glass-card,
+  body[class*="befarma-"] .auth-container[class*="layout-"] > .glass-card {
     padding: 22px 18px !important;
     border-radius: 20px !important;
   }
 
-  body[class*="arkan-"] .tab-pills {
+  body[class*="befarma-"] .tab-pills {
     display: grid !important;
     grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
     gap: 4px !important;
@@ -1606,7 +1606,7 @@ body[class*="arkan-"] .otp-timer-bar > * {
     margin-bottom: 20px !important;
   }
 
-  body[class*="arkan-"] .tab-pill {
+  body[class*="befarma-"] .tab-pill {
     display: flex !important;
     flex-direction: column !important;
     justify-content: center !important;
@@ -1618,33 +1618,33 @@ body[class*="arkan-"] .otp-timer-bar > * {
     text-align: center !important;
   }
 
-  body[class*="arkan-"] .tab-pill .material-symbols-outlined {
+  body[class*="befarma-"] .tab-pill .material-symbols-outlined {
     font-size: 18px !important;
   }
 
-  body[class*="arkan-"] .form-group {
+  body[class*="befarma-"] .form-group {
     margin-bottom: 16px !important;
   }
 
-  body[class*="arkan-"] .form-group label {
+  body[class*="befarma-"] .form-group label {
     font-size: .82rem !important;
     line-height: 1.7 !important;
   }
 
-  body[class*="arkan-"] .input-wrapper input,
-  body[class*="arkan-"] .input-wrapper select,
-  body[class*="arkan-"] .input-wrapper textarea {
+  body[class*="befarma-"] .input-wrapper input,
+  body[class*="befarma-"] .input-wrapper select,
+  body[class*="befarma-"] .input-wrapper textarea {
     min-height: 50px !important;
     font-size: 16px !important;
   }
 
-  body[class*="arkan-"] .btn-submit,
-  body[class*="arkan-"] .btn-quick {
+  body[class*="befarma-"] .btn-submit,
+  body[class*="befarma-"] .btn-quick {
     min-height: 50px !important;
     font-size: .84rem !important;
   }
 
-  body[class*="arkan-"] .form-options {
+  body[class*="befarma-"] .form-options {
     display: flex !important;
     flex-wrap: wrap !important;
     align-items: center !important;
@@ -1653,51 +1653,51 @@ body[class*="arkan-"] .otp-timer-bar > * {
     line-height: 1.7 !important;
   }
 
-  body[class*="arkan-"] .quick-auth-grid {
+  body[class*="befarma-"] .quick-auth-grid {
     display: grid !important;
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
     gap: 10px !important;
   }
 
-  body[class*="arkan-"] .btn-quick {
+  body[class*="befarma-"] .btn-quick {
     padding: 10px 8px !important;
     gap: 6px !important;
     white-space: normal !important;
   }
 
-  body[class*="arkan-"] .brand-hero-panel {
+  body[class*="befarma-"] .brand-hero-panel {
     min-height: 190px !important;
     padding: 22px !important;
     border-radius: 20px !important;
   }
 
-  body[class*="arkan-"] .brand-hero-panel .hero-heading,
-  body[class*="arkan-"] .brand-hero-panel .hero-copy h1,
-  body[class*="arkan-"] .brand-hero-panel .hero-copy h2 {
+  body[class*="befarma-"] .brand-hero-panel .hero-heading,
+  body[class*="befarma-"] .brand-hero-panel .hero-copy h1,
+  body[class*="befarma-"] .brand-hero-panel .hero-copy h2 {
     font-size: clamp(1.25rem, 6vw, 1.7rem) !important;
     line-height: 1.55 !important;
   }
 
-  body[class*="arkan-"] .brand-hero-panel .hero-copy p {
+  body[class*="befarma-"] .brand-hero-panel .hero-copy p {
     font-size: .84rem !important;
     line-height: 1.9 !important;
   }
 
-  body[class*="arkan-"] .otp-digits-wrap {
+  body[class*="befarma-"] .otp-digits-wrap {
     display: flex !important;
     justify-content: center !important;
     gap: clamp(5px, 2vw, 10px) !important;
     flex-wrap: nowrap !important;
   }
 
-  body[class*="arkan-"] .otp-digit-box {
+  body[class*="befarma-"] .otp-digit-box {
     width: clamp(38px, 10vw, 46px) !important;
     height: 48px !important;
     flex: 0 1 46px !important;
     font-size: 1.1rem !important;
   }
 
-  body[class*="arkan-"] .page-footer {
+  body[class*="befarma-"] .page-footer {
     padding: 16px 12px !important;
     font-size: .72rem !important;
     line-height: 1.8 !important;
@@ -1705,120 +1705,120 @@ body[class*="arkan-"] .otp-timer-bar > * {
 }
 
 @media (max-width: 390px) {
-  body[class*="arkan-"] .top-header,
-  body[class*="arkan-"] main.auth-container,
-  body[class*="arkan-"] .auth-container[class*="layout-"] {
+  body[class*="befarma-"] .top-header,
+  body[class*="befarma-"] main.auth-container,
+  body[class*="befarma-"] .auth-container[class*="layout-"] {
     width: calc(100% - 24px) !important;
   }
 
-  body[class*="arkan-"] .brand-title {
+  body[class*="befarma-"] .brand-title {
     font-size: .84rem !important;
   }
 
-  body[class*="arkan-"] .btn-admin-link {
+  body[class*="befarma-"] .btn-admin-link {
     padding: 7px 8px !important;
     font-size: .66rem !important;
   }
 
-  body[class*="arkan-"] main.auth-container > .glass-card,
-  body[class*="arkan-"] .auth-container[class*="layout-"] > .glass-card {
+  body[class*="befarma-"] main.auth-container > .glass-card,
+  body[class*="befarma-"] .auth-container[class*="layout-"] > .glass-card {
     padding: 18px 13px !important;
   }
 
-  body[class*="arkan-"] .tab-pill {
+  body[class*="befarma-"] .tab-pill {
     font-size: .63rem !important;
   }
 
-  body[class*="arkan-"] .quick-auth-grid {
+  body[class*="befarma-"] .quick-auth-grid {
     grid-template-columns: 1fr !important;
   }
 
-  body[class*="arkan-"] .form-options {
+  body[class*="befarma-"] .form-options {
     align-items: flex-start !important;
     flex-direction: column !important;
   }
 }
 
 @media (max-width: 340px) {
-  body[class*="arkan-"] .btn-admin-link span:not(.material-symbols-outlined) {
+  body[class*="befarma-"] .btn-admin-link span:not(.material-symbols-outlined) {
     display: none !important;
   }
 
-  body[class*="arkan-"] .tab-pill {
+  body[class*="befarma-"] .tab-pill {
     font-size: .6rem !important;
   }
 }
 
 
 /* ==========================================================================
-   ARKAN MOBILE ART DIRECTION — each demo keeps its own visual identity
+   BEFARMA MOBILE ART DIRECTION — each demo keeps its own visual identity
    ========================================================================= */
 @media(max-width:1024px){
-  body[class*="arkan-"] main.auth-container{grid-template-columns:minmax(0,1fr)!important}
+  body[class*="befarma-"] main.auth-container{grid-template-columns:minmax(0,1fr)!important}
 }
 @media(max-width:680px){
-  body[class*="arkan-"] main.auth-container{display:flex!important;flex-direction:column!important;gap:14px!important}
-  body[class*="arkan-"] main.auth-container>.glass-card{order:1!important;position:relative;z-index:2}
-  body[class*="arkan-"] main.auth-container>.brand-hero-panel{order:2!important;position:relative!important;min-height:0!important;height:auto!important;max-height:none!important;overflow:hidden!important}
-  body[class*="arkan-"] .brand-hero-panel .hero-tag{margin-bottom:10px!important}
-  body[class*="arkan-"] .brand-hero-panel .feature-pill{max-width:100%;overflow-wrap:anywhere}
-  body[class*="arkan-"] .brand-hero-panel .hero-copy{max-width:100%!important}
-  body[class*="arkan-"] .brand-hero-panel .demo-photo{display:block!important;width:100%!important;max-width:100%!important;height:150px!important;object-fit:cover!important;border-radius:14px!important}
-  body[class*="arkan-"] .glass-card{box-shadow:0 16px 42px rgba(0,0,0,.24)!important}
-  body[class*="arkan-"] .tab-pills{position:relative}
-  body[class*="arkan-"] .form-group label{letter-spacing:0}
-  body[class*="arkan-"] .input-wrapper input{min-width:0}
-  body[class*="arkan-"] .divider-text{margin-block:16px}
-  body[class*="arkan-"] .page-footer{margin-top:auto}
+  body[class*="befarma-"] main.auth-container{display:flex!important;flex-direction:column!important;gap:14px!important}
+  body[class*="befarma-"] main.auth-container>.glass-card{order:1!important;position:relative;z-index:2}
+  body[class*="befarma-"] main.auth-container>.brand-hero-panel{order:2!important;position:relative!important;min-height:0!important;height:auto!important;max-height:none!important;overflow:hidden!important}
+  body[class*="befarma-"] .brand-hero-panel .hero-tag{margin-bottom:10px!important}
+  body[class*="befarma-"] .brand-hero-panel .feature-pill{max-width:100%;overflow-wrap:anywhere}
+  body[class*="befarma-"] .brand-hero-panel .hero-copy{max-width:100%!important}
+  body[class*="befarma-"] .brand-hero-panel .demo-photo{display:block!important;width:100%!important;max-width:100%!important;height:150px!important;object-fit:cover!important;border-radius:14px!important}
+  body[class*="befarma-"] .glass-card{box-shadow:0 16px 42px rgba(0,0,0,.24)!important}
+  body[class*="befarma-"] .tab-pills{position:relative}
+  body[class*="befarma-"] .form-group label{letter-spacing:0}
+  body[class*="befarma-"] .input-wrapper input{min-width:0}
+  body[class*="befarma-"] .divider-text{margin-block:16px}
+  body[class*="befarma-"] .page-footer{margin-top:auto}
   /* Medical: editorial photo banner leads, followed by a clean clinical form. */
-  body.arkan-medical main.auth-container>.brand-hero-panel{order:0!important;min-height:178px!important;padding:18px!important;background:linear-gradient(115deg,rgba(7,48,48,.94),rgba(10,100,86,.74))!important}
-  body.arkan-medical .brand-hero-panel .demo-photo{height:112px!important;object-position:center 38%;margin-bottom:12px}
-  body.arkan-medical main.auth-container>.glass-card{border-top:3px solid var(--primary)!important}
+  body.befarma-medical main.auth-container>.brand-hero-panel{order:0!important;min-height:178px!important;padding:18px!important;background:linear-gradient(115deg,rgba(7,48,48,.94),rgba(10,100,86,.74))!important}
+  body.befarma-medical .brand-hero-panel .demo-photo{height:112px!important;object-position:center 38%;margin-bottom:12px}
+  body.befarma-medical main.auth-container>.glass-card{border-top:3px solid var(--primary)!important}
   /* Creative: keep the form as the focal point; use a compact editorial identity card. */
-  body.arkan-creative main.auth-container>.brand-hero-panel{order:2!important;min-height:148px!important;background:linear-gradient(135deg,#25162d,#50334f)!important;border:1px solid rgba(218,177,201,.32)!important}
-  body.arkan-creative .brand-hero-panel .demo-photo{height:92px!important;filter:saturate(.78)}
-  body.arkan-creative main.auth-container>.glass-card{border-radius:26px 26px 18px 18px!important}
+  body.befarma-creative main.auth-container>.brand-hero-panel{order:2!important;min-height:148px!important;background:linear-gradient(135deg,#25162d,#50334f)!important;border:1px solid rgba(218,177,201,.32)!important}
+  body.befarma-creative .brand-hero-panel .demo-photo{height:92px!important;filter:saturate(.78)}
+  body.befarma-creative main.auth-container>.glass-card{border-radius:26px 26px 18px 18px!important}
   /* Corporate: no stock-photo block; a formal compact identity masthead. */
-  body.arkan-corporate main.auth-container>.brand-hero-panel{order:0!important;min-height:112px!important;padding:18px 20px!important;background:linear-gradient(110deg,#0b1b31,#1a3454)!important;border-inline-start:4px solid #b9a477!important}
-  body.arkan-corporate main.auth-container>.brand-hero-panel .hero-heading{font-size:1.18rem!important}
-  body.arkan-corporate main.auth-container>.brand-hero-panel .hero-copy p{display:none!important}
+  body.befarma-corporate main.auth-container>.brand-hero-panel{order:0!important;min-height:112px!important;padding:18px 20px!important;background:linear-gradient(110deg,#0b1b31,#1a3454)!important;border-inline-start:4px solid #b9a477!important}
+  body.befarma-corporate main.auth-container>.brand-hero-panel .hero-heading{font-size:1.18rem!important}
+  body.befarma-corporate main.auth-container>.brand-hero-panel .hero-copy p{display:none!important}
   /* Commerce: image-led compact storefront header with the form directly beneath. */
-  body.arkan-commerce main.auth-container>.brand-hero-panel{order:0!important;min-height:190px!important;padding:0!important;background:#172033!important}
-  body.arkan-commerce .brand-hero-panel .demo-photo{height:190px!important;position:absolute!important;inset:0!important;opacity:.72;border-radius:0!important}
-  body.arkan-commerce .brand-hero-panel .hero-copy{position:relative!important;z-index:2!important;padding:20px!important;background:linear-gradient(90deg,rgba(7,12,22,.86),rgba(7,12,22,.18))!important}
-  body.arkan-commerce .brand-hero-panel .hero-heading{color:#fff!important}
+  body.befarma-commerce main.auth-container>.brand-hero-panel{order:0!important;min-height:190px!important;padding:0!important;background:#172033!important}
+  body.befarma-commerce .brand-hero-panel .demo-photo{height:190px!important;position:absolute!important;inset:0!important;opacity:.72;border-radius:0!important}
+  body.befarma-commerce .brand-hero-panel .hero-copy{position:relative!important;z-index:2!important;padding:20px!important;background:linear-gradient(90deg,rgba(7,12,22,.86),rgba(7,12,22,.18))!important}
+  body.befarma-commerce .brand-hero-panel .hero-heading{color:#fff!important}
   /* Motion: full-bleed atmospheric form, no repeated secondary hero card. */
-  body.arkan-motion main.auth-container{max-width:520px!important}
-  body.arkan-motion main.auth-container>.glass-card{order:0!important;background:rgba(12,15,29,.88)!important;border:1px solid rgba(153,116,255,.32)!important;box-shadow:0 18px 55px rgba(67,45,145,.24)!important}
-  body.arkan-motion .top-header{background:rgba(8,10,20,.48);backdrop-filter:blur(12px)}
+  body.befarma-motion main.auth-container{max-width:520px!important}
+  body.befarma-motion main.auth-container>.glass-card{order:0!important;background:rgba(12,15,29,.88)!important;border:1px solid rgba(153,116,255,.32)!important;box-shadow:0 18px 55px rgba(67,45,145,.24)!important}
+  body.befarma-motion .top-header{background:rgba(8,10,20,.48);backdrop-filter:blur(12px)}
   /* Education: compact course/learning badge above a roomy form. */
-  body.arkan-education main.auth-container>.brand-hero-panel{order:0!important;min-height:126px!important;padding:16px 18px!important;background:linear-gradient(125deg,#30215f,#5946a0)!important}
-  body.arkan-education .brand-hero-panel .demo-photo{width:72px!important;height:72px!important;float:inline-end; margin-inline-start:14px;border-radius:18px!important}
-  body.arkan-education .brand-hero-panel .hero-heading{font-size:1.15rem!important}
-  body.arkan-education .brand-hero-panel .hero-copy p{font-size:.76rem!important}
+  body.befarma-education main.auth-container>.brand-hero-panel{order:0!important;min-height:126px!important;padding:16px 18px!important;background:linear-gradient(125deg,#30215f,#5946a0)!important}
+  body.befarma-education .brand-hero-panel .demo-photo{width:72px!important;height:72px!important;float:inline-end; margin-inline-start:14px;border-radius:18px!important}
+  body.befarma-education .brand-hero-panel .hero-heading{font-size:1.15rem!important}
+  body.befarma-education .brand-hero-panel .hero-copy p{font-size:.76rem!important}
   /* Fintech: high-contrast compact account-security banner. */
-  body.arkan-fintech main.auth-container>.brand-hero-panel{order:2!important;min-height:132px!important;padding:17px!important;background:linear-gradient(120deg,#0d241e,#123d31)!important;border-inline-start:3px solid #8be0b9!important}
-  body.arkan-fintech .brand-hero-panel .demo-photo{height:90px!important;object-position:center!important}
-  body.arkan-fintech main.auth-container>.glass-card{border-color:rgba(139,224,185,.3)!important}
+  body.befarma-fintech main.auth-container>.brand-hero-panel{order:2!important;min-height:132px!important;padding:17px!important;background:linear-gradient(120deg,#0d241e,#123d31)!important;border-inline-start:3px solid #8be0b9!important}
+  body.befarma-fintech .brand-hero-panel .demo-photo{height:90px!important;object-position:center!important}
+  body.befarma-fintech main.auth-container>.glass-card{border-color:rgba(139,224,185,.3)!important}
   /* Real estate: cinematic wide property image, then a floating login panel. */
-  body.arkan-estate main.auth-container>.brand-hero-panel{order:0!important;min-height:210px!important;padding:0!important;background:#29231a!important}
-  body.arkan-estate .brand-hero-panel .demo-photo{position:absolute!important;inset:0!important;height:100%!important;opacity:.74;border-radius:0!important}
-  body.arkan-estate .brand-hero-panel .hero-copy{position:relative!important;z-index:2!important;align-self:flex-end!important;padding:20px!important;background:linear-gradient(0deg,rgba(18,15,10,.88),transparent)!important}
-  body.arkan-estate main.auth-container>.glass-card{margin-top:-4px!important;border-color:rgba(196,164,111,.34)!important}
+  body.befarma-estate main.auth-container>.brand-hero-panel{order:0!important;min-height:210px!important;padding:0!important;background:#29231a!important}
+  body.befarma-estate .brand-hero-panel .demo-photo{position:absolute!important;inset:0!important;height:100%!important;opacity:.74;border-radius:0!important}
+  body.befarma-estate .brand-hero-panel .hero-copy{position:relative!important;z-index:2!important;align-self:flex-end!important;padding:20px!important;background:linear-gradient(0deg,rgba(18,15,10,.88),transparent)!important}
+  body.befarma-estate main.auth-container>.glass-card{margin-top:-4px!important;border-color:rgba(196,164,111,.34)!important}
   /* Cars: sporty compact image ribbon and orange-accented form. */
-  body.arkan-cars main.auth-container>.brand-hero-panel{order:2!important;min-height:160px!important;padding:0!important;background:#151515!important;border:1px solid rgba(255,90,0,.4)!important}
-  body.arkan-cars .brand-hero-panel .demo-photo{height:160px!important;opacity:.68;border-radius:0!important}
-  body.arkan-cars .brand-hero-panel .hero-copy{position:absolute!important;inset:auto 0 0!important;z-index:2;padding:15px!important;background:linear-gradient(0deg,rgba(0,0,0,.9),transparent)!important}
-  body.arkan-cars main.auth-container>.glass-card{border-top:3px solid #ff5a00!important}
+  body.befarma-cars main.auth-container>.brand-hero-panel{order:2!important;min-height:160px!important;padding:0!important;background:#151515!important;border:1px solid rgba(255,90,0,.4)!important}
+  body.befarma-cars .brand-hero-panel .demo-photo{height:160px!important;opacity:.68;border-radius:0!important}
+  body.befarma-cars .brand-hero-panel .hero-copy{position:absolute!important;inset:auto 0 0!important;z-index:2;padding:15px!important;background:linear-gradient(0deg,rgba(0,0,0,.9),transparent)!important}
+  body.befarma-cars main.auth-container>.glass-card{border-top:3px solid #ff5a00!important}
   /* Beauty: light, soft compact brand note instead of a large image panel. */
-  body.arkan-beauty main.auth-container>.brand-hero-panel{order:2!important;min-height:116px!important;padding:17px!important;background:linear-gradient(130deg,#4b263c,#77415e)!important;border:1px solid rgba(244,178,205,.28)!important}
-  body.arkan-beauty .brand-hero-panel .hero-heading{font-size:1.2rem!important}
-  body.arkan-beauty .brand-hero-panel .hero-copy p{font-size:.76rem!important}
+  body.befarma-beauty main.auth-container>.brand-hero-panel{order:2!important;min-height:116px!important;padding:17px!important;background:linear-gradient(130deg,#4b263c,#77415e)!important;border:1px solid rgba(244,178,205,.28)!important}
+  body.befarma-beauty .brand-hero-panel .hero-heading{font-size:1.2rem!important}
+  body.befarma-beauty .brand-hero-panel .hero-copy p{font-size:.76rem!important}
 }
 @media(max-width:390px){
-  body[class*="arkan-"] main.auth-container>.glass-card{padding:17px 13px!important}
-  body.arkan-medical .brand-hero-panel .demo-photo{height:92px!important}
-  body.arkan-commerce main.auth-container>.brand-hero-panel{min-height:166px!important}
-  body.arkan-estate main.auth-container>.brand-hero-panel{min-height:178px!important}
-  body.arkan-cars main.auth-container>.brand-hero-panel{min-height:140px!important}
+  body[class*="befarma-"] main.auth-container>.glass-card{padding:17px 13px!important}
+  body.befarma-medical .brand-hero-panel .demo-photo{height:92px!important}
+  body.befarma-commerce main.auth-container>.brand-hero-panel{min-height:166px!important}
+  body.befarma-estate main.auth-container>.brand-hero-panel{min-height:178px!important}
+  body.befarma-cars main.auth-container>.brand-hero-panel{min-height:140px!important}
 }
