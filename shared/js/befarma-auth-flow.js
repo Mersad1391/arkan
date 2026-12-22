@@ -1,7 +1,7 @@
 'use strict';
 
 /**
- * BEFARMA Demo Authentication Flow
+ * VOROODKADEH Demo Authentication Flow
  * Front-end demonstration only. No credentials, OTPs or accounts are sent to a server.
  */
 (() => {
