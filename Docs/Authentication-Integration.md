@@ -1,6 +1,6 @@
-# BEFARMA Authentication UI Kit
+# VOROODKADEH Authentication UI Kit
 
-BEFARMA is a static HTML/CSS/JavaScript authentication interface kit. The included authentication forms are front-end demonstrations; they are not a production identity provider.
+VOROODKADEH is a static HTML/CSS/JavaScript authentication interface kit. The included authentication forms are front-end demonstrations; they are not a production identity provider.
 
 ## Demo authentication flow
 
