@@ -1,7 +1,7 @@
 'use strict';
 
 /**
- * BEFARMA admin preview controls.
+ * VOROODKADEH admin preview controls.
  * Settings are stored only in this browser; no server changes are made.
  */
 (() => {
