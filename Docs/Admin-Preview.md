@@ -1,4 +1,4 @@
-# BEFARMA Admin Panel — Preview Behavior
+# VOROODKADEH Admin Panel — Preview Behavior
 
 The admin panel is a static front-end demonstration. It does not manage real users, sessions, authentication providers, or production infrastructure.
 
