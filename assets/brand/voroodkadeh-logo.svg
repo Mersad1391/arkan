@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="VOROODKADEH">
+  <defs>
+    <linearGradient id="entry" x1="14" y1="10" x2="114" y2="118" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#b69bff"/>
+      <stop offset=".55" stop-color="#8174f5"/>
+      <stop offset="1" stop-color="#49d9df"/>
+    </linearGradient>
+  </defs>
+  <rect x="5" y="5" width="118" height="118" rx="34" fill="#111827"/>
+  <rect x="5.8" y="5.8" width="116.4" height="116.4" rx="33" fill="none" stroke="url(#entry)" stroke-width="2"/>
+  <path d="M64 19c-22 0-39 17-39 39v31c0 8 6 14 14 14h50c8 0 14-6 14-14V58c0-22-17-39-39-39Z" fill="url(#entry)" opacity=".15"/>
+  <path d="M43 101V58c0-12 9-21 21-21s21 9 21 21v43" fill="none" stroke="url(#entry)" stroke-width="8" stroke-linecap="round"/>
+  <path d="M64 65v36" stroke="#f8fbff" stroke-width="6" stroke-linecap="round"/>
+  <path d="m53 79 11 10 20-22" fill="none" stroke="#49d9df" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="77" cy="58" r="3" fill="#f8fbff"/>
+</svg>
